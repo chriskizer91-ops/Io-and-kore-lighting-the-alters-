@@ -2,6 +2,29 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 27, 2026 (later the same morning)
+- **Artistic license.** Chris and Claude are the design team remaking the game. Any lore, model or system from any
+  earlier version or from Coven may be reused, changed or rebuilt. Nothing has to match Coven exactly.
+- **When:** the same time as Coven of the Moon Faire. In this game there are only two witches: Io and Kore.
+- **The home valley is Io and Kore's.** They are on a walkabout, learning spells. While doing that they learn of a
+  deeper thing that needs investigating, and that opens up the rest of the game.
+- **The entities** (not named yet): beings from another dimension, consuming and corrupting this one, "stealing the
+  fire". That is why the witches have to calm the creatures' spirits.
+- **No sword fighter.** Just the two witches. They are exceptionally skilled with ritual blades (a moon-crescent knife,
+  ritual knives, a scythe), so they get physical damaging attacks as well as more, more epic magic.
+- **More altars throughout the game.** Building altars should do something: **levelling up is building an altar.**
+  When there's enough XP you build an altar, and how you build it decides the level-up's effect. The altar ties into
+  the equipment system (the Final Fantasy 9-style gear mechanics) and should be a big part of it.
+- **Witching Hour is the trance gauge.** All their spells stay as they are; the trance makes them more powerful. It
+  fills slowly, over a couple of fights or one very rough fight. Kore's fate mechanics (her Fate rules, Sealed Fate)
+  are kept: Chris put a lot of work into them.
+- **Elements and blades:** Chris likes the suggestions (six elements: Ember, Tide, Root, Gale, Moon, Hollow; Io a
+  curved, crescent herb knife, Kore a sickle that grows into a scythe).
+- **Freed beasts** make a thank-you gesture, then go back to being wild animals doing their normal things.
+- **Creatures:** keep the ones the game has now; Chris will choose which more to bring over (the best-looking ones).
+- **The airship** carries them between the detailed regions, with the Grey Hat model as its captain.
+- The map with the valley on the island: Chris says it looks amazing.
+
 ## November 27, 2026
 - **The repo** is `Io-and-kore-lighting-the-alters-`. The game's final name is not chosen yet.
 - **The map first.** Start with a small change to the Aethermoor 3D continent map so the home valley is already on it,
