@@ -2,6 +2,13 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 27, 2026 (afternoon)
+- **The ten regions work** for Chris (`docs/regions.md`).
+- **Region edges must make sense on the ground:** walking up to a region's edge, the barrier has to be something real
+  (trees too thick, or similar). The witches can fly, so the edge must also not feel clunky in the air. (Coven makes its
+  whole map walkable, with fewer triangles.)
+- **This game's map has nothing hidden under mist**, and its controls and labels are this game's own.
+
 ## November 27, 2026 (midday)
 - **One altar per level.** Each level-up builds a new altar, and the altar's complexity grows with the level. The
   altars can still be built and customised freely.

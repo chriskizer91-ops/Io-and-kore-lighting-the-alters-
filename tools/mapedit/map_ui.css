@@ -1,0 +1,20 @@
+/* Io and Kore's map: Coven's names, landings and zone names are hidden; these are the ten regions */
+.map-tag.place,.map-tag.landing,.map-tag.zone,.map-tag.io{display:none!important}
+.ik-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.ik-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;translate:-50% -100%;white-space:nowrap;pointer-events:auto;cursor:pointer;
+  font:17px "IM Fell English",Georgia,serif;color:#fff4dc;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 12px rgba(0,0,0,.85)}
+.ik-tag i{font:700 13px/1 "Atkinson Hyperlegible",system-ui,sans-serif;font-style:normal;color:#2a1a08;background:#ffd98a;border-radius:50%;
+  width:24px;height:24px;display:grid;place-items:center;box-shadow:0 0 10px rgba(255,210,120,.7);text-shadow:none}
+.ik-tag.here i{background:#c9b6ff;box-shadow:0 0 12px rgba(190,170,255,.8)}
+.ik-tag.far span{font-size:14px}
+.ik-pin{position:absolute;left:0;top:0;translate:-50% -100%;margin-top:-6px;display:flex;flex-direction:column;align-items:center;padding:5px 12px 6px;border-radius:14px;
+  background:rgba(18,15,44,.8);border:1px solid rgba(214,206,255,.6);box-shadow:0 0 14px rgba(150,140,255,.35);pointer-events:none}
+.ik-pin b{font:700 14px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:#fff;letter-spacing:.04em}
+.ik-pin span{font:13px/1.15 "IM Fell English",Georgia,serif;color:#e7e2ff}
+.region{appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;margin:0 0 6px;border-radius:14px;
+  border:1px solid rgba(214,206,255,.22);background:rgba(40,36,80,.5);color:#f1eeff;font:14px "Atkinson Hyperlegible",system-ui,sans-serif}
+.region i{flex:none;font-style:normal;font-weight:700;color:#2a1a08;background:#ffd98a;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.region span{display:flex;flex-direction:column}
+.region b{font:18px "IM Fell English",Georgia,serif;font-weight:400}
+.region small{font-size:12.5px;color:#cfc9ef}
+.region.on{background:rgba(150,120,40,.55);border-color:rgba(255,226,160,.7)}

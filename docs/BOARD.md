@@ -7,7 +7,10 @@
   `game/src/world.js`). Every landmark kept its place. Loads in about 11 s in the test browser, no errors.
 - **The map** (`map/aethermoor-map.html`) has the ten-sided valley written into the south-west island at true scale
   (atlas 420, 2732; 1 atlas pixel = 10 m).
-- **Ten regions proposed** in `docs/regions.md` (pictures in `docs/ten-regions.png` and `docs/regions/`). Waiting for
+- **The map is this game's own:** no mist, Coven's names and zone lines hidden; the ten regions drawn as ten-sided
+  outlines with numbered names, the airship's dashed route, an "Io & Kore" pin, and a Regions list that flies to
+  each (`tools/mapedit/map_ui.js`, `map_ui.css`; pictures in `docs/map/`).
+- **Ten regions approved by Chris** (Nov 27) in `docs/regions.md` (pictures in `docs/ten-regions.png` and `docs/regions/`). Waiting for
   Chris to approve or move them.
 - The build plan doc (claude.ai): https://claude.ai/artifact/KidagZyHQpmrQ2fmCLpXpE. Parts of it are now out of
   date (it proposed four more areas and four witches); `docs/decisions.md` wins where they differ.
@@ -16,7 +19,7 @@
   creatures, the airship).
 
 ## Next
-1. Chris approves or moves the ten proposed regions.
+1. Decide what the edge of each region is, on foot and in the air (proposal sent to Chris).
 2. The hub writes one slip per session (`docs/slips/`) for the Sunday push.
 
 ## Running

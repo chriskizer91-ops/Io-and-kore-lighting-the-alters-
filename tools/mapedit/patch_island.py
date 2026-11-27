@@ -80,6 +80,26 @@ newh = enc(H, hp); newk = kp.copy(); newk[:, :, 0] = K
 html = html[:mh.start(1)] + png(newh) + html[mh.end(1):]
 mk = grab('kinds'); html = html[:mk.start(1)] + png(newk) + html[mk.end(1):]
 html = html.replace('<title>Envoi: the map of Aethermoor (where Io is)</title>', '<title>Aethermoor, with Io and Kore\'s valley</title>')
+# this game's own page: its title, its controls and its look (map_ui.js and map_ui.css, next to this script)
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+def swap(old, new):
+    global html
+    assert html.count(old) == 1, 'not found once in this copy of the map: ' + old[:60]
+    html = html.replace(old, new)
+swap("<title>Aethermoor, with Io and Kore's valley</title>", '<title>Io and Kore: the map of Aethermoor</title>')
+swap('<button id="move" class="pill" type="button" hidden>Move Io</button>', '<button id="move" class="pill" type="button" hidden>Regions</button>')
+swap('<button id="find" class="round" type="button" aria-label="Find Io" hidden>', '<button id="find" class="round" type="button" aria-label="Find Io and Kore" hidden>')
+swap('<b>Put Io in…</b>', '<b>The ten regions</b>')
+swap('</style>\n</head>', open(os.path.join(HERE, 'map_ui.css')).read() + '</style>\n</head>')
+swap('      if (lines > 0.5) {', '      if (lines > 0.5 && false) {') # Coven's zone lines are not drawn here
+i = html.index("<script>\n(function () {\n  'use strict';\n  const $ = (id) => document.getElementById(id), P = window.MapPlaces;")
+j = html.index('</script>', i) + len('</script>')
+html = html[:i] + '<script>\n' + open(os.path.join(HERE, 'map_ui.js')).read() + '</script>' + html[j:]
+# this game's map shows the whole of Aethermoor: no mist over zones Coven keeps closed
+MIST = 'uMistAmt: { value: 1 }'
+assert html.count(MIST) == 1, 'the mist setting moved in this copy of the map'
+html = html.replace(MIST, 'uMistAmt: { value: 0 }')
 open(OUT, 'w', encoding='utf-8').write(html)
 print('valley data px rows', r0, r0 + N - 1, 'cols', c0, c0 + N - 1, '| atlas centre', CX * 4, CY * 4)
 print('valley heights on map (atlas units): floor median', np.median(H[r0+8:r0+32, c0+8:c0+32]).round(2), 'rim max', H[r0:r0+N, c0:c0+N].max().round(1))
