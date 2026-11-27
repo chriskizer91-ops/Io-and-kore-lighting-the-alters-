@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { World, U, SPIRES, SPAWN, WL } from './world.js';
+import { World, U, SPIRES, SPAWN, WL, edgeD } from './world.js';
 import { makeWitch, animateWitch } from './chars.js';
 import { Particles, Bolts, COL } from './magic.js';
 import { Creatures } from './creatures.js';
@@ -175,7 +175,7 @@ function openBuild() {
 // a spot a few steps ahead of the witch, or null if it is no place for an altar
 function siteAhead() {
   const p = player.pos, x = p.x + Math.sin(S.camYaw) * 3.5, z = p.z + Math.cos(S.camYaw) * 3.5;
-  if (Math.max(Math.abs(x), Math.abs(z)) > 690) return { bad: 'That is too close to the mountains. Try further into the valley.' };
+  if (edgeD(x, z) > 0.76) return { bad: 'That is too close to the mountains. Try further into the valley.' };
   if (world.h(x, z) < WL + 0.4) return { bad: 'That spot is under water. Try on dry ground.' };
   for (const a of altars.list) if (Math.hypot(a.x - x, a.z - z) < 12) return { bad: 'That is too close to the ' + a.name + '.' };
   for (const sp of spires.list) if (Math.hypot(sp.x - x, sp.z - z) < 30) return { bad: 'That is too close to the ' + sp.name + '.' };
@@ -475,7 +475,7 @@ function stepWitch(w, dt, want, jumpHeld) {
   const swim = !moon && w.ground && world.h(w.pos.x, w.pos.z) < WL - 0.9; if (swim) v.multiplyScalar(0.6); // deep water: a slow swim, never stuck
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt, sfN = solids.floor(nx, w.pos.y, nz, 0.55, 2.5);
   if (world.h(nx, nz) > WL - 0.9 || w.dashT > 0 || !w.ground || swim || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
-  w.pos.x = Math.max(-770, Math.min(770, w.pos.x)); w.pos.z = Math.max(-770, Math.min(770, w.pos.z));
+  { const ed = edgeD(w.pos.x, w.pos.z); if (ed > 0.985) { const k = 0.985 / ed; w.pos.x *= k; w.pos.z *= k; } } // the rim's crest is the edge of the world
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // walls and ceilings of towers, islands, the cave
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);

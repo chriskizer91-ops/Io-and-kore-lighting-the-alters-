@@ -37,7 +37,8 @@ Chris can't code. He builds by talking. Every session follows these rules.
 - `game/` — the game's source (`game/src/`), its build scripts and test helpers. `cd game && npm install && node build.mjs`
   writes `game/dist/index.html`.
 - `play/` — the latest playable builds: `eleven-altars.html` (the game) and `altar-workshop.html`.
-- `map/aethermoor-map.html` — the Aethermoor 3D map with the home valley on the south-west island.
+- `map/aethermoor-map.html` — the Aethermoor 3D map with the home valley (ten-sided, 2 km) on the south-west island.
+- `docs/regions.md` — the ten regions and where each sits on the map.
 - `tools/mapedit/` — how the valley was put on the map (`patch_island.py`, the valley's heights in `valley_h.json`).
 - `tools/tests/` — Playwright screenshot and test scripts (headless Chrome with SwiftShader: slow frames, so watch
   game time, not real time).

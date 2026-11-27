@@ -3,7 +3,12 @@ import { noise, fbm, rng, smooth } from './noise.js';
 import * as G from './geo.js';
 
 import { MESAS, GORGE, PLATEAU, GROTTO, HILLS, ISLET, LEVEL, KEEPOUT, WELLSTAIR, NOGRASS, gorgeDist } from './layout.js';
-export const SIZE = 1600, HALF = 800, N = 1024, WL = 3;
+export const SIZE = 2000, HALF = 1000, N = 1280, WL = 3;
+// The valley is a ten-sided bowl (ten zones, ten-pointed stars), its corners softened so it reads as round from far off.
+// edgeD is 0 at the middle, 1 at the rim's crest (the decagon's flat sides sit APO metres out).
+export const APO = 970;
+const DEC = Array.from({ length: 10 }, (_, k) => [Math.cos(k * Math.PI / 5), Math.sin(k * Math.PI / 5)]);
+export function edgeD(x, z) { let s = 0; for (const [c, n] of DEC) { const d = x * c + z * n; if (d > 0) { const u = d / APO; s += u ** 24; } } return s ** (1 / 24); }
 export const SPIRES = [{ x: 390, z: -280, name: 'Ember Spire' }, { x: -430, z: -230, name: 'Hollow Spire' }, { x: 110, z: 470, name: 'Tide Spire' }];
 export const SPAWN = { x: 0, z: -525 };
 export const LAKE = { x: -270, z: 210, r: 135 };
@@ -64,7 +69,7 @@ function baseH(x, z) {
   let h = 10 + fbm(x * 0.0028, z * 0.0028, 5) * 24;
   const r = 1 - Math.abs(noise(x * 0.006 + 31, z * 0.006 - 7) * 2 - 1);
   h += r * r * 16 * Math.max(0, fbm(x * 0.0015 + 90, z * 0.0015, 2) + 0.2);
-  const d = Math.max(Math.abs(x), Math.abs(z)) / HALF;
+  const d = edgeD(x, z);
   const e = smooth(0.8, 0.98, d); h += e * e * 150 + e * fbm(x * 0.01, z * 0.01, 3) * 35;
   const rr = Math.hypot(x, z);
   const bowl = 1 - smooth(35, 115, rr);
@@ -120,7 +125,7 @@ export class World {
         const hx = HM[j * N + Math.min(N - 1, i + 1)] - HM[j * N + Math.max(0, i - 1)];
         const hz = HM[Math.min(N - 1, j + 1) * N + i] - HM[Math.max(0, j - 1) * N + i];
         const slope = Math.hypot(hx, hz) / (2 * step);
-        const edge = Math.max(Math.abs(x), Math.abs(z)) / HALF;
+        const edge = edgeD(x, z);
         const forest = smooth(-0.08, 0.3, fbm(x * 0.0045 + 50, z * 0.0045 - 20, 3)) * (1 - smooth(0.88, 0.97, edge));
         const rock = Math.max(smooth(0.55, 1.0, slope), smooth(0.85, 0.97, edge) * 0.8);
         const dry = smooth(WL + 0.2, WL + 1.0, h);
@@ -446,7 +451,7 @@ export class World {
 
   async makeKinds(progress) {
     const Q = this.Q, D = Q.detail, mat = this.propMaterial();
-    const CELL = this.CELL = 32, CN = this.CN = SIZE / CELL;
+    const CELL = this.CELL = 40, CN = this.CN = SIZE / CELL;
     const defs = [
       { name: 'oak', lods: G.oakLODs(D), dist: Q.treeD, solid: 0.5, h: 14 },
       { name: 'birch', lods: G.birchLODs(D), dist: Q.treeD, solid: 0.3, h: 14 },
@@ -477,7 +482,7 @@ export class World {
       const px = x + (R() - 0.5) * TS * 0.9, pz = z + (R() - 0.5) * TS * 0.9;
       const f = this.b(px, pz, 1), h = this.h(px, pz), rock = this.b(px, pz, 3);
       if (h < WL + 0.6 || rock > 0.6 || nearSpecial(px, pz, 32)) continue;
-      const edge = Math.max(Math.abs(px), Math.abs(pz)) / HALF;
+      const edge = edgeD(px, pz); if (edge > 1.03) continue;
       const p = f * 0.8 + 0.025 + (edge > 0.8 ? 0.25 : 0);
       if (R() > p) continue;
       const cu = this.curse(px, pz), lakeD = Math.hypot(px - LAKE.x, pz - LAKE.z) / LAKE.r;
@@ -494,13 +499,13 @@ export class World {
     for (let z = -HALF; z < HALF; z += 13) for (let x = -HALF; x < HALF; x += 13) {
       const px = x + R() * 13, pz = z + R() * 13, rock = this.b(px, pz, 3);
       if (this.h(px, pz) < WL - 1 || nearSpecial(px, pz, 26)) continue;
-      const edgeK = Math.max(Math.abs(px), Math.abs(pz)) / HALF;
+      const edgeK = edgeD(px, pz); if (edgeK > 1.03) continue;
       if (R() < 0.05 + rock * 0.6 && edgeK < 0.86) add('rock', px, pz, 0.5 + R() * R() * 2.6);
       else if (R() < 0.12 * (1 - this.b(px, pz, 1)) && this.h(px, pz) > WL + 0.5) add('bush', px, pz, 0.7 + R() * 0.7);
       if (R() < 0.04 + rock * 0.1 + this.curse(px, pz) * 0.12) add('crystal', px + 3, pz, 0.6 + R() * 0.9);
     }
     for (let z = -HALF; z < HALF; z += 3.2) for (let x = -HALF; x < HALF; x += 3.2) {
-      const px = x + R() * 3.2, pz = z + R() * 3.2, h = this.h(px, pz), f = this.b(px, pz, 1);
+      const px = x + R() * 3.2, pz = z + R() * 3.2; if (edgeD(px, pz) > 1.0) continue; const h = this.h(px, pz), f = this.b(px, pz, 1);
       if (h < WL - 0.5) { if (Math.hypot(px - LAKE.x, pz - LAKE.z) < LAKE.r * 0.9 && R() < 0.12) K.lily.items.push([px, WL, pz, R() * 6.28, 0.8 + R() * 0.5]); continue; }
       if (h < WL + 0.4 || nearSpecial(px, pz, 20)) continue;
       const r = R();

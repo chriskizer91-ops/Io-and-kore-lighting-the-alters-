@@ -12,16 +12,24 @@ hp = np.array(Image.open(io.BytesIO(base64.b64decode(mh.group(1)))).convert('RGB
 kp = np.array(Image.open(io.BytesIO(base64.b64decode(mk.group(1)))).convert('RGB')).astype(np.int32)
 H = (hp[:, :, 0] * 256 + hp[:, :, 1]) / 10 - 100            # atlas height units (10 m)
 K = kp[:, :, 0].copy()
-v = np.array(json.load(open(VAL))).reshape(321, 321)           # valley heights in metres, row j: z=-800+5j, col i: x=-800+5i
+v = np.array(json.load(open(VAL))); G = int(round(len(v) ** 0.5)); v = v.reshape(G, G)   # valley heights in metres, row j: z=-HALF+5j
+HALF = (G - 1) * 5 // 2                                        # 1000 m: the valley is a ten-sided bowl 2 km across
+APO = 970
+def edgeD(x, z):                                               # same as the game's: 1 at the rim's crest
+    s_ = 0.0
+    for k in range(10):
+        d_ = x * np.cos(k * np.pi / 5) + z * np.sin(k * np.pi / 5)
+        if d_ > 0: s_ += (d_ / APO) ** 24
+    return s_ ** (1 / 24)
 KIND = dict(sea=0, river=1, lake=2, pine=3, leafy=4, grass=5, rock=11)
 CX, CY = 105, 683          # data pixel of the valley's centre (atlas 420, 2732): the island's middle
-N = 40                     # 1.6 km / 40 m per data pixel
+N = 2 * HALF // 40          # 2 km / 40 m per data pixel
 r0, c0 = CY - N // 2, CX - N // 2
 def vblock(r, c):          # the valley's mean height over one 40 m data pixel (north is up: row 0 = z +800)
-    z1 = 800 - r * 40; x0 = -800 + c * 40
-    j0 = int((z1 - 40 + 800) / 5); i0 = int((x0 + 800) / 5)
+    z1 = HALF - r * 40; x0 = -HALF + c * 40
+    j0 = int((z1 - 40 + HALF) / 5); i0 = int((x0 + HALF) / 5)
     b = v[j0:j0 + 9, i0:i0 + 9]; return b.mean(), b.min(), b.max()
-VH = np.zeros((N, N)); VMIN = np.zeros((N, N)); VMAX = np.zeros((N, N))
+ED = np.zeros((N, N)); VH = np.zeros((N, N)); VMIN = np.zeros((N, N)); VMAX = np.zeros((N, N))
 for r in range(N):
     for c in range(N): VH[r, c], VMIN[r, c], VMAX[r, c] = vblock(r, c)
 before = H.copy()
@@ -31,6 +39,9 @@ _r = np.random.default_rng(3).random((N, N)); FOREST = _nd.gaussian_filter(_r, 2
 for r in range(N):
     for c in range(N):
         h = VH[r, c]; y, x = r0 + r, c0 + c
+        wx, wz = -HALF + (c + 0.5) * 40, HALF - (r + 0.5) * 40
+        ED[r, c] = edgeD(wx, wz)
+        if ED[r, c] > 1.0: continue                              # beyond the crest: left to the skirt below
         H[y, x] = max(h, 2.0) / 10
         slope = VMAX[r, c] - VMIN[r, c]
         if VMIN[r, c] < 3 and h < 4: K[y, x] = KIND['lake']
@@ -45,16 +56,17 @@ rng = np.random.default_rng(7)
 noise = rng.random((N + 2 * S + 8, N + 2 * S + 8))
 from scipy import ndimage
 noise = ndimage.gaussian_filter(noise, 2.2); noise = (noise - noise.mean()) / noise.std()
+CREST = np.median([VH[r, c] for r in range(N) for c in range(N) if 0.97 < ED[r, c] <= 1.0]) / 10   # the rim's crest height
 for y in range(r0 - S, r0 + N + S):
     for x in range(c0 - S, c0 + N + S):
-        if r0 <= y < r0 + N and c0 <= x < c0 + N: continue
-        dy = max(r0 - y, y - (r0 + N - 1), 0); dx = max(c0 - x, x - (c0 + N - 1), 0)
+        wx, wz = -HALF + (x - c0 + 0.5) * 40, HALF - (y - r0 + 0.5) * 40
+        ed = edgeD(wx, wz)
+        if ed <= 1.0: continue
         nz = noise[y - r0 + S + 4, x - c0 + S + 4]
-        d = np.hypot(dx, dy) * (1 + 0.18 * nz)                 # rounded corners, ragged edge
+        d = (ed - 1.0) * APO / 40 * (1 + 0.18 * nz)              # data pixels out from the crest, ragged
         if d >= S: continue
-        ry, rx = min(max(y - r0, 0), N - 1), min(max(x - c0, 0), N - 1)
-        edge = VH[ry, rx] / 10; t = d / S
-        hill = edge * (1 - t) ** 1.6 + 0.8 * nz * (1 - t)       # the massif's outer slope
+        t = d / S
+        hill = CREST * (1 - t) ** 1.6 + 0.8 * nz * (1 - t)       # the massif's outer slope
         b0 = before[y, x]
         H[y, x] = max(b0, hill) if hill > 0.3 else b0
         if H[y, x] > b0 + 0.3:

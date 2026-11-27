@@ -2,6 +2,18 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 27, 2026 (midday)
+- **One altar per level.** Each level-up builds a new altar, and the altar's complexity grows with the level. The
+  altars can still be built and customised freely.
+- **More than one altar must physically exist per level's worth of play**, because altars are the save and rest points.
+- **Two kinds of altar:**
+  - The **lesser altar**: the save and rest point. Like setting up a little table, a tiny altar.
+  - The **great altar**: one in each of the ten regions. A dais you step up onto, maybe with a big arch over it.
+- **Ten regions, ten-sided.** The home valley is reshaped from a square into a ten-sided shape (ten-pointed stars, ten
+  regions), its edges smoothed so it reads almost as a circle on the map. Every region is a ten-sided cut.
+- **Claude picks the ten regions** on the map: ten unique areas a ten-sided shape can be cut out of, using the map's
+  eco-regions (for example a coastal one, an inland-sea one, and the central island).
+
 ## November 27, 2026 (later the same morning)
 - **Artistic license.** Chris and Claude are the design team remaking the game. Any lore, model or system from any
   earlier version or from Coven may be reused, changed or rebuilt. Nothing has to match Coven exactly.

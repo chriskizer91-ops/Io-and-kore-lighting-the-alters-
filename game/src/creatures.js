@@ -1,7 +1,7 @@
 // Creatures of the Moonwood. Cursed ones see, chase and lunge at the witches;
 // unweave the curse and they go back to being themselves.
 import * as THREE from 'three';
-import { WL } from './world.js';
+import { WL, edgeD } from './world.js';
 import { COL } from './magic.js';
 import { makeM7 } from './m7.js';
 import { V3 as KV, T, paint, prep, tube, ell, warp, tufts, glowMat } from './kit.js';
@@ -248,7 +248,7 @@ export class Creatures {
       const nx = c.x + Math.sin(c.yaw) * c.speed * dt, nz = c.z + Math.cos(c.yaw) * c.speed * dt;
       const gh = W.h(nx, nz);
       if (S.fly || gh > WL - 0.5) { c.x = nx; c.z = nz; } else { c.yaw += 1.5 * dt * 3; c.t = Math.min(c.t, 0.2); c.wt = null; }
-      c.x = Math.max(-760, Math.min(760, c.x)); c.z = Math.max(-760, Math.min(760, c.z));
+      { const ed = edgeD(c.x, c.z); if (ed > 0.95) { c.x *= 0.95 / ed; c.z *= 0.95 / ed; } }
       if (!S.fly) { const p = { x: c.x, z: c.z }; W.collide(p, S.R * 0.6); c.x = p.x; c.z = p.z; }
       const g = Math.max(W.h(c.x, c.z), S.fly ? WL : -99);
       if (S.fly) {
@@ -274,7 +274,7 @@ export class Creatures {
   }
   populate(SPIRES, rngf) {
     const W = this.world, R = rngf;
-    const ok = (x, z) => W.h(x, z) > WL + 0.5 && Math.abs(x) < 740 && Math.abs(z) < 740;
+    const ok = (x, z) => W.h(x, z) > WL + 0.5 && edgeD(x, z) < 0.9;
     const pickSp = () => { const r = R(); return r < 0.28 ? 'hound' : r < 0.48 ? 'stag' : r < 0.66 ? 'moth' : r < 0.84 ? 'stoat' : 'cap'; };
     for (const s of SPIRES) for (let k = 0; k < 7; k++) { const a = R() * 6.28, r = 22 + R() * 40, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r; if (ok(x, z) || true) this.spawn(k < 3 ? 'hound' : pickSp(), x, z, true, { x: s.x, z: s.z }); }
     for (let k = 0; k < 14; k++) { const a = k / 14 * 6.28, r = 140 + R() * 80, x = Math.cos(a) * r, z = Math.sin(a) * r; if (ok(x, z)) this.spawn(pickSp(), x, z, true); }
