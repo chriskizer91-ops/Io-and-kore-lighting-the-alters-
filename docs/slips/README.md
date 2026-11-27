@@ -1,0 +1,28 @@
+# Work orders (slips)
+
+One slip per session. Each session works on its own branch `slip/<name>`, only in the files its slip says it owns,
+and never on `main`. The hub (Chris's main conversation) merges finished branches into the game.
+
+| Slip | What | When | Depends on |
+| --- | --- | --- | --- |
+| `rules.md` | The growth rules: XP, levels as altars, gear, passives, Witching Hour, combos, weaving. Logic and tests only | Start now | nothing |
+| `regionkit.md` | The region builder: cut any region out of the map into a playable 2 km ten-sided land. First: Mirrormere | Start now | nothing |
+| `edges.md` | Region edges: the wind that pushes back, the walls on foot, the far land, the airship call | Sunday | nothing (hooks for the hub) |
+| `altars.md` | Lesser altars (tables), great altars (dais and arch), and levelling up by building an altar | Sunday | `rules` (reads its data) |
+| `blades.md` | The ritual blades, blade attacks, and how the Witching Hour looks | Sunday | nothing |
+| `airship.md` | Grey Hat, the airship, and travelling between regions | Sunday | nothing |
+| `creatures.md` | Beasts and entities for regions 2 to 4 | Sunday | nothing |
+
+## How every slip ends
+1. Write a short **Report for the hub** at the top of your slip (on your branch): what was built, screenshots, simple
+   numbers, what is left, anything Chris must decide.
+2. Push your branch.
+3. Tell Chris in plain words that the slip is done and what he can look at. He passes it to the hub, which merges it.
+
+## Rules that save everyone time
+- Don't edit `game/src/main.js`, `game/src/world.js`, `docs/BOARD.md` or `docs/decisions.md`. If you need a change
+  there, write it as a short "hook for the hub" in your report (where, what, why), and the hub makes it.
+- Put new code in your own folder (each slip names it). Your module should be usable with one or two lines from
+  `main.js`; say which lines in your report.
+- Test in headless Chrome (`tools/tests/` has examples). SwiftShader is slow: count game time, not real time.
+- Ask Chris only what only Chris can answer, in plain words. Otherwise make the sensible call and say so in your report.

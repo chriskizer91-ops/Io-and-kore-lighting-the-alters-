@@ -2,6 +2,15 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 27, 2026 (mid-afternoon)
+- **All four edge parts approved:** a real wall on foot that fits each region (as listed in `docs/regions.md`), the
+  wind in the air, the far land at low detail, and the airship call at the edge.
+- **The wind is a diffused edge:** it pushes lightly at a certain point, then harder, then harder the further in you
+  go, so it feels like you could get through and it's just too hard. In a weird set of circumstances you might reach
+  the hard limit far inside it.
+- **How the work runs:** the hub writes a project-knowledge page with instructions; Chris starts a second and a third
+  conversation now, and the rest together on Sunday.
+
 ## November 27, 2026 (afternoon)
 - **The ten regions work** for Chris (`docs/regions.md`).
 - **Region edges must make sense on the ground:** walking up to a region's edge, the barrier has to be something real

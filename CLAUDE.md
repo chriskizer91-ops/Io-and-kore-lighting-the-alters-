@@ -42,4 +42,5 @@ Chris can't code. He builds by talking. Every session follows these rules.
 - `tools/mapedit/` — how the valley was put on the map (`patch_island.py`, the valley's heights in `valley_h.json`).
 - `tools/tests/` — Playwright screenshot and test scripts (headless Chrome with SwiftShader: slow frames, so watch
   game time, not real time).
-- `docs/` — the board, decisions, slips and the build plan.
+- `docs/` — the board, decisions, the design (`docs/design.md`), the regions, and the slips (`docs/slips/`).
+- `tools/mapedit/source/` — the original Coven map the edits start from.

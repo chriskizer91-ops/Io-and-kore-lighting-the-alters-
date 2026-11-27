@@ -19,12 +19,16 @@
   creatures, the airship).
 
 ## Next
-1. Decide what the edge of each region is, on foot and in the air (proposal sent to Chris).
-2. The hub writes one slip per session (`docs/slips/`) for the Sunday push.
+1. Two sessions start now: `rules` and `regionkit` (`docs/slips/`).
+2. Sunday: `edges`, `altars`, `blades`, `airship`, `creatures` start together.
+3. The hub merges each finished branch, tests it in the home valley and reports to Chris with screenshots.
 
 ## Running
-- Nothing yet.
+- `slip/rules`: waiting for its session to start.
+- `slip/regionkit`: waiting for its session to start.
 
 ## Done
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
-- The valley on the Aethermoor map.
+- The ten-sided valley, in the game and on the map.
+- The map made this game's own; the ten regions approved.
+- Design written in order: `docs/design.md`. Slips written for seven sessions.
