@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Io &amp; Kore: Eleven Altars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a moonlit storybook — hushed, magical, never cluttered
+   IDEA: the title page of an illuminated grimoire, then a clean window into the wood
+   PICTURE: the live 3D Moonwood itself; title screen is a crescent-moon night plate
+   COLOUR and TYPE: deep plum night, moss green, candle gold; Cinzel Decorative + Cormorant Garamond
+   LAYOUT: everything at the edges, the middle of the screen belongs to the world */
+:root{--night:#0d0816;--plum:#2a1236;--gold:#f0c97a;--moss:#8fc79a;--rose:#ff8ad6;--ink:#efe6f7;
+  --serif:'Cormorant Garamond',Georgia,serif;--title:'Cinzel Decorative','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font:17px/1.45 var(--serif);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#game canvas{position:fixed;inset:0;display:block}
+.gone{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+/* start plate */
+#start,#loading,#win{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:20;
+  background:radial-gradient(120% 80% at 70% 15%,#3a1d55 0%,#1a0d28 45%,#07040c 100%)}
+#start::before{content:"";position:absolute;width:min(46vw,300px);aspect-ratio:1;right:12%;top:8%;border-radius:50%;
+  box-shadow:inset -38px 14px 0 0 #f5ecd6,0 0 90px 10px rgba(240,201,122,.18);opacity:.95}
+#start::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;
+  background:radial-gradient(60% 120% at 20% 100%,#13261a 0 40%,transparent 41%),radial-gradient(50% 110% at 75% 100%,#0f1f16 0 45%,transparent 46%),linear-gradient(transparent,#05030a)}
+.plate{position:relative;z-index:1;max-width:560px;text-align:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 33% 8%,#fde,transparent),radial-gradient(1.5px 1.5px at 58% 30%,#fff,transparent),radial-gradient(1px 1px at 82% 52%,#dff,transparent),radial-gradient(1px 1px at 22% 46%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 12%,#fff,transparent),radial-gradient(1px 1px at 45% 60%,#ffd,transparent),radial-gradient(1px 1px at 68% 8%,#fff,transparent)}
+h1{font:700 clamp(38px,8vw,64px)/1.02 var(--title);margin:0;color:var(--gold);text-shadow:0 0 30px rgba(240,201,122,.35);text-wrap:balance}
+h1 small{display:block;font:italic 500 clamp(22px,4.4vw,30px)/1.2 var(--serif);color:var(--rose);margin-top:8px;text-shadow:none}
+.lore{margin:18px auto 26px;max-width:30em;color:#d9cce6}
+.q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 auto 12px;max-width:470px}
+.q button{min-height:76px;border-radius:14px;border:1px solid rgba(240,201,122,.45);background:rgba(42,18,54,.7);padding:10px 8px}
+.q button b{display:block;font:700 19px var(--serif);color:var(--gold)}
+.q button span{font-size:14px;color:#cdbfdb}
+.q button:hover,.q button:focus-visible{background:rgba(80,36,100,.85);outline:2px solid var(--gold)}
+.hint{font-size:14px;color:#b9a9c9;margin:6px 0 0}
+#loading .plate{width:min(420px,86vw)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+#loadBar{height:100%;width:0;background:linear-gradient(90deg,var(--moss),var(--gold));transition:width .2s}
+#loadMsg{margin:0 0 12px;font-style:italic;color:#e2d6ee}
+/* hud */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+.who{position:absolute;left:14px;top:12px;width:min(230px,42vw)}
+#who{font:700 22px var(--title);color:var(--gold);letter-spacing:.02em}
+#hud[data-who=kore] #who{color:var(--rose)}
+.meter{height:7px;border-radius:7px;background:rgba(10,4,16,.6);overflow:hidden;margin-top:5px;border:1px solid rgba(255,255,255,.12)}
+#lightFill{height:100%;width:100%;background:linear-gradient(90deg,#f6d48a,#fff4d8);transition:width .2s}
+#allyFill{height:100%;width:100%;background:#c9a0ff;transition:width .2s}
+.meter.small{height:4px;width:60%}
+.top{position:absolute;left:50%;top:12px;transform:translateX(-50%);text-align:center;width:min(440px,52vw)}
+#obj{font:600 16px var(--serif);text-shadow:0 1px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#compass{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:3px;font-size:14px;color:var(--gold);text-shadow:0 1px 4px #000}
+#arrow{width:18px;height:18px;transition:transform .15s}
+#boss{margin:8px auto 0;width:min(360px,50vw)}
+#boss .meter{height:8px}#bossFill{height:100%;background:linear-gradient(90deg,#8020c0,#ff60e0)}
+#boss small{font-size:13px;color:#e8b8ff}
+.tr{position:absolute;right:14px;top:12px;display:flex;gap:8px;pointer-events:auto}
+.tr button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.55);font-size:13px;font-weight:700}
+#stats{position:absolute;right:14px;top:64px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:rgba(8,4,14,.62);padding:8px 10px;border-radius:10px;text-align:right;color:#e6dcf0}
+#stats b{color:var(--gold);font-size:15px}
+#skills{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px}
+.chip{position:relative;overflow:hidden;font-size:13px;padding:3px 12px;border-radius:20px;background:rgba(20,8,30,.6);border:1px solid rgba(255,255,255,.18)}
+.chip::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);transform-origin:left;transform:scaleX(var(--p,0))}
+#toast{position:fixed;left:50%;bottom:62px;transform:translate(-50%,10px);max-width:86vw;text-align:center;font:italic 600 19px var(--serif);
+  color:#fff3df;text-shadow:0 2px 10px #000;opacity:0;transition:.4s;pointer-events:none;z-index:6}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#hurt{position:fixed;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 160px 40px rgba(170,20,200,.75);opacity:0}
+#hurt.on{animation:hurt .6s ease-out}
+@keyframes hurt{from{opacity:1}to{opacity:0}}
+#fade{position:fixed;inset:0;background:#0a0410;opacity:0;pointer-events:none;transition:opacity .6s;z-index:8}#fade.on{opacity:1}
+/* touch */
+#touch{position:fixed;inset:0;pointer-events:none;z-index:5}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.25);opacity:0;transition:opacity .15s}
+#joy.on{opacity:1}#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(240,201,122,.45)}
+.pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:230px;height:200px;pointer-events:none}
+.pad button{position:absolute;pointer-events:auto;border-radius:50%;border:1.5px solid rgba(240,201,122,.6);background:rgba(30,10,44,.55);font-size:12px;font-weight:700;display:grid;place-items:center}
+.pad button.press{background:rgba(240,201,122,.45)}
+#bCast{right:0;bottom:0;width:92px;height:92px;font-size:15px}
+#bSpec{right:104px;bottom:6px;width:62px;height:62px}
+#bDash{right:72px;bottom:96px;width:56px;height:56px}
+#bJump{right:6px;bottom:108px;width:56px;height:56px}
+#bRite{right:70px;bottom:162px;width:54px;height:54px;border-color:#bfe0ff;color:#dff0ff;font-size:11px}
+#bRite.glow,#cdRite.glow{box-shadow:0 0 18px rgba(255,220,150,.8);border-color:#f0c97a;color:#f0c97a}
+#bRiteNext{right:132px;bottom:176px;width:32px;height:32px;font-size:15px}
+#bUlt{right:150px;bottom:86px;width:60px;height:60px;border-color:#f0c97a;color:#f0c97a;font-size:11px}
+#win .plate p{font-size:19px}
+#pause{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(8,4,14,.55);padding:20px}
+#pause .panel{width:min(380px,90vw);background:rgba(26,12,38,.94);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:22px 22px 18px;text-align:center}
+#pause h2{font:700 28px var(--title);color:var(--gold);margin:0 0 16px}
+#pause .row{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:12px;align-items:center;text-align:left;font-weight:700}
+#pause input[type=range]{width:100%;height:44px;accent-color:#f0c97a}
+#buildPick{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(8,4,14,.55);padding:20px}
+#buildPick .panel{width:min(400px,92vw);background:rgba(26,12,38,.94);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:22px 22px 18px;text-align:center}
+#buildPick h2{font:700 28px var(--title);color:var(--gold);margin:0 0 8px}
+#buildPick .hint{margin:0 0 14px;font-size:14px;color:#c9bad8}
+#pickList{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+#pickList button{min-height:52px;border-radius:14px;border:1px solid rgba(240,201,122,.45);background:rgba(42,18,54,.8);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;text-align:left}
+#pickList small{font-weight:500;color:#c9bad8}
+#pickCancel{min-height:44px;padding:0 22px;border-radius:22px;border:1px solid rgba(240,201,122,.3);background:none;color:#c9bad8}
+#pause .hint{margin:6px 0 14px;font-size:14px;color:#c9bad8}
+#resume{min-height:48px;padding:0 30px;border-radius:24px;border:1px solid var(--gold);background:rgba(60,26,80,.9);color:var(--gold);font-weight:700}
+#glowVal{text-align:right;font-variant-numeric:tabular-nums}
+#mini{display:block;width:132px;height:132px;margin-top:10px;border-radius:50%;pointer-events:auto;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.prow{display:flex;gap:10px;justify-content:center;margin:0 0 12px}
+.prow button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(240,201,122,.45);background:rgba(42,18,54,.8);color:var(--ink);font-weight:700}
+#mapView,#grimoire{position:fixed;inset:0;z-index:16;display:grid;place-items:center;background:rgba(8,4,14,.7);padding:16px}
+#mapView .panel{position:relative;width:min(560px,94vw);background:rgba(26,12,38,.96);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:16px;text-align:center}
+#mapView h2,#grimoire h2{font:700 24px var(--title);color:var(--gold);margin:0 0 10px}
+#bigmap{width:min(520px,86vw,70vh);height:auto;aspect-ratio:1;border-radius:10px;display:block;margin:0 auto}
+.closeX{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--gold);font-size:30px;line-height:1}
+.book{position:relative;width:min(860px,96vw);height:min(640px,88vh);display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 18px;
+  background:linear-gradient(90deg,#1c0d27,#2a1438 48%,#24112f 52%,#1c0d27);border:1px solid rgba(240,201,122,.5);border-radius:16px;padding:18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.book h2{grid-column:1/-1}
+#gNav{display:flex;flex-direction:column;gap:6px;overflow:auto}
+#gNav button{min-height:44px;text-align:left;padding:0 14px;border-radius:10px;border:1px solid transparent;background:none;color:#d8c8e8;font:600 17px var(--serif)}
+#gNav button.on{border-color:rgba(240,201,122,.5);background:rgba(240,201,122,.12);color:var(--gold)}
+#gPage{overflow:auto;padding-right:6px}
+#gPage h3{font:700 26px var(--title);color:var(--rose);margin:4px 0 12px}
+#gPage article{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(240,201,122,.15);max-width:62ch}
+#gPage h4{font:700 19px var(--serif);color:var(--gold);margin:0 0 4px}
+#gPage p{margin:0;color:#ece2f6}
+#gPage .faint{opacity:.6}#gPage .note{font-size:14px;font-style:italic;color:#bba8cc;margin-top:4px}
+.seal{font-size:12px;padding:1px 8px;border-radius:10px;background:rgba(240,201,122,.2);color:var(--gold);vertical-align:2px}
+@media(max-width:600px){#mini{width:96px;height:96px}.book{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding:14px}
+  #gNav{flex-direction:row;overflow-x:auto;padding-bottom:6px}#gNav button{flex:none;white-space:nowrap}}
+#again{margin-top:16px;min-height:48px;padding:0 26px;border-radius:24px;border:1px solid var(--gold);background:rgba(42,18,54,.8);color:var(--gold);font-weight:700}
+@media(max-width:600px){.who{width:36vw}#who{font-size:18px}.top{width:46vw;top:14px}#obj{font-size:14px}#skills{display:none}.q button{min-height:68px}}
+@media (prefers-reduced-motion:reduce){#toast,#hurt.on{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<section id="start"><div class="stars"></div>
+  <div class="plate">
+    <h1>Io &amp; Kore<small>Eleven Altars</small></h1>
+    <p class="lore">Something fell from between the stars and hollowed the Moonwood. The creatures aren't wicked — they're bound. Two witches walk in to unweave the curse, one creature at a time.</p>
+    <div class="q">
+      <button data-q="phone"><b>Phone</b><span>light &amp; smooth</span></button>
+      <button data-q="laptop"><b>Laptop</b><span>lush</span></button>
+      <button data-q="ultra"><b>10M View</b><span>everything on</span></button>
+    </div>
+    <p class="hint" id="suggest"></p>
+    <p class="hint" id="controlsHint"></p>
+  </div>
+</section>
+
+<section id="loading" class="gone"><div class="plate"><p id="loadMsg">Opening the grimoire…</p><div class="bar"><div id="loadBar"></div></div></div></section>
+
+<div id="hud" class="gone" data-who="io">
+  <div class="who"><div id="who">Io</div><div class="meter"><div id="lightFill"></div></div><div class="meter small"><div id="allyFill"></div></div><canvas id="mini" width="132" height="132" aria-label="Map"></canvas></div>
+  <div class="top"><div id="obj"></div>
+    <div id="compass"><svg id="arrow" viewBox="0 0 20 20"><path d="M10 1 L16 17 L10 13 L4 17 Z" fill="#f0c97a"/></svg><span id="dist"></span></div>
+    <div id="boss" class="gone"><small id="bossName">The Hollow Star</small><div class="meter"><div id="bossFill"></div></div></div>
+  </div>
+  <div class="tr"><button id="bBuild" aria-label="Build an altar">Build</button><button id="bSwap" aria-label="Swap witch">Swap</button><button id="bStats" aria-label="Show triangle stats">Tris</button><button id="bPause" aria-label="Pause">II</button></div>
+  <div id="stats" class="gone"></div>
+  <div id="skills"><span class="chip" id="cdSpec"><span id="specName">Moonwell</span></span><span class="chip" id="cdDash">Dash</span><span class="chip" id="cdUlt"><span id="ultName">Lunara</span></span><span class="chip gone" id="cdRite"></span></div>
+</div>
+
+<div id="touch" class="gone">
+  <div id="joy"><div id="knob"></div></div>
+  <div class="pad"><button id="bCast">Cast</button><button id="bSpec">Spell</button><button id="bDash">Dash</button><button id="bJump">Jump</button><button id="bUlt">Lunara</button><button id="bRite" class="gone"></button><button id="bRiteNext" class="gone" aria-label="Next rite">⟳</button></div>
+</div>
+<section id="pause" class="gone"><div class="panel">
+  <h2>Paused</h2>
+  <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="150" step="1" value="42"><span id="glowVal">42%</span></div>
+  <p class="hint">How much the magic, flowers and moon shine. Lower is easier on a phone.</p>
+  <div class="prow"><button id="pMap">Map</button><button id="pBook">Grimoire</button><button id="pBuild">Build</button></div>
+  <button id="resume">Resume</button></div></section>
+<section id="buildPick" class="gone"><div class="panel">
+  <h2>Build an altar</h2>
+  <p class="hint">Choose which of your three altars to raise here, a few steps ahead of you. One that stands somewhere else will move here, pieces and all.</p>
+  <div id="pickList"></div>
+  <button id="pickCancel">Not now</button></div></section>
+<section id="mapView" class="gone"><div class="panel wide"><button class="closeX" aria-label="Close">×</button><h2>Map of the Moonwood</h2>
+  <canvas id="bigmap" width="1040" height="1040"></canvas>
+  <p class="hint">Gold diamonds are unbound Spires, violet ones still stand. Gold dots are kindled altars. The ring in the middle is the Hollow Star.</p></div></section>
+<section id="grimoire" class="gone"><div class="book"><button class="closeX" aria-label="Close">×</button>
+  <h2>The Grimoire</h2><nav id="gNav" class="scroll"></nav><div id="gPage"></div></div></section>
+<div id="toast"></div><div id="hurt"></div><div id="fade"></div>
+
+<section id="win" class="gone"><div class="stars"></div><div class="plate">
+  <h1>Unbound<small>The Hollow Star remembers it was a star</small></h1>
+  <p><span id="winFreed">0</span> creatures are themselves again. Look up — there's a new ring of stars over the Moonwood.</p>
+  <button id="again">Keep wandering</button></div></section>
+
+<script>/*BUNDLE*/</script>
+</body>
+</html>
