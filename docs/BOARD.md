@@ -22,6 +22,7 @@
 - **Benchmark built** (pause menu > Benchmark; `#bench-phone` / `#bench-laptop` / `#bench-ultra`; `game/src/bench.js`):
   7 fixed spots, real frame rate and triangles drawn, "Run all three settings", "Copy results". Stats panel now says
   drawn now / loaded / whole valley at full detail. Waiting for Chris's numbers from his laptop and phone.
+- Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
 - Hub to-do: redraw the map's outlines when borders are set.
 
 ## Next
@@ -30,7 +31,7 @@
 3. The hub merges each finished branch, tests it in the home valley and reports to Chris with screenshots.
 
 ## Running
-- `slip/rules`: waiting for its session to start.
+- `slip/rules`: running (started Nov 28).
 - `slip/regionkit`: waiting for its session to start.
 - `slip/lore`: waiting for its session to start.
 
