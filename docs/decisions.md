@@ -2,6 +2,20 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 27, 2026 (evening)
+- **Regions fit the land**, not a fixed ten-sided shape: every region gets the same triangle budget; dense places
+  (more buildings, creatures or plants) are smaller, sparse places larger. The ten-pointed star and ten-sided shapes
+  live on the altars and in the home valley.
+- **Nature and ruins only.** The only towns are ruins, with strange light. No townsfolk: **Grey Hat is the one
+  friendly face**. (Coven's town models can come back as these ruins.)
+- **Ten locations, eleven altars:** one great altar in each of the ten, and the biggest altar in an eleventh place.
+- **The list is approved:** 1 Home Isle, 2 Mirrormere, 3 Bogmire Fen, 4 The Heartwood (the mixed old forest, lakes
+  and ruined towns in the middle of the west), 5 Northwood, 6 Harvest Downs (ruined farms), 7 the east coast range
+  (long and slim along the coastal mountains), 8 Frostcrown Peaks, 9 Red Mesas, 10 Glass Desert, and 11 The Heartisle
+  (the eleventh, greatest altar, at the ruined castle in the middle).
+- Chris makes lore art as reference material (`docs/reference/art/`), not for use in the game.
+- Chris thinks the first valley could already hold more triangles.
+
 ## November 27, 2026 (mid-afternoon)
 - **All four edge parts approved:** a real wall on foot that fits each region (as listed in `docs/regions.md`), the
   wind in the air, the far land at low detail, and the airship call at the edge.
