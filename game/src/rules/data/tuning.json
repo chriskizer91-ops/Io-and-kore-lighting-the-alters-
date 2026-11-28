@@ -1,0 +1,29 @@
+{
+  "_about": "The knobs. Change numbers here, not in code.",
+  "elements": ["Ember", "Tide", "Root", "Gale", "Moon", "Hollow"],
+  "elementMult": { "weak": 1.5, "resist": 0.5, "immune": 0, "absorb": -1, "boost": 1.5 },
+  "slots": ["blade", "hat", "robe", "bangle", "charm"],
+  "blade": {
+    "_about": "missChance: how often a blade strike misses (Kore never misses). bareHands: a blade's power with no blade worn.",
+    "missChance": 0.05,
+    "bareHands": 1,
+    "quick": { "name": "Quick strike", "mult": 1 },
+    "heavy": { "name": "Heavy swing", "mult": 2.2 }
+  },
+  "hurt": { "guardSoftness": 30 },
+  "resolve": { "pivot": 20, "base": 5 },
+  "statuses": {
+    "silenced": { "name": "Silenced", "seconds": 8, "bad": true },
+    "cursed":   { "name": "Cursed", "seconds": 10, "bad": true },
+    "snared":   { "name": "Snared", "seconds": 3 },
+    "drowsy":   { "name": "Drowsy", "seconds": 4 }
+  },
+  "witching": {
+    "_about": "Gauge 0 to 100. A hit fills (damage / her max light) x hitScale. Started by the player when full. While it runs, spells are 'spellPower' times stronger and it drains over 'seconds'.",
+    "hitScale": 40,
+    "calm": 8,
+    "thread": 6,
+    "seconds": 20,
+    "spellPower": 1.3
+  }
+}

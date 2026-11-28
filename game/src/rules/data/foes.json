@@ -1,0 +1,9 @@
+{
+  "_about": "Fight numbers for the home valley's foes. 'curse' matches the beasts in game/src/creatures.js (how much calming they need). 'ward' resists spells, 'guard' resists blades. 'smallSpells' scales small spells (Wraiths barely feel them).",
+  "stag":   { "name": "Rot-Stag", "kind": "beast", "curse": 90, "guard": 2, "ward": 3, "elements": { "weak": ["Ember"] } },
+  "hound":  { "name": "Thornhound", "kind": "beast", "curse": 55, "guard": 2, "ward": 3, "elements": { "weak": ["Tide"] } },
+  "stoat":  { "name": "Wickstoat", "kind": "beast", "curse": 60, "guard": 2, "ward": 3, "elements": { "weak": ["Tide"] } },
+  "cap":    { "name": "Glowcap", "kind": "beast", "curse": 50, "guard": 2, "ward": 3, "elements": { "weak": ["Ember"], "absorb": ["Root"] } },
+  "moth":   { "name": "Gloam Moth", "kind": "beast", "curse": 45, "guard": 2, "ward": 3, "elements": { "weak": ["Gale"] } },
+  "wraith": { "name": "Blight Wraith", "kind": "entity", "curse": 400, "threads": 4, "guard": 4, "ward": 6, "smallSpells": 0.12, "elements": { "resist": ["Hollow"], "weak": ["Moon"] } }
+}

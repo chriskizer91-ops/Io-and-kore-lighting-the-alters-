@@ -1,0 +1,28 @@
+{
+  "_about": "Every ability. 'learn' says which witch can learn it and how much XP (worn) it takes: {io: 40} means only Io, after 40 XP. kind: spell (hurts or calms), heal, great (great ritual), blade (a blade art), action (no damage), passive (needs candles; 'cost' is its flames). 'innate' ones are always known and never need learning.",
+
+  "starbolt":   { "name": "Starbolt", "kind": "spell", "element": "Moon", "power": 8, "innate": true, "text": "A homing bolt of moonlight." },
+  "moonwell":   { "name": "Moonwell", "kind": "heal", "power": 6, "innate": true, "text": "A well of moonlight that mends both witches." },
+  "lunara":     { "name": "Lunara's Answer", "kind": "great", "element": "Moon", "power": 40, "innate": true, "text": "Lunara, the moth goddess, lances the foe with moonlight." },
+  "lunaraFullPrayer": { "name": "Lunara's Answer (full prayer)", "kind": "great", "element": "Moon", "power": 60, "innate": true, "witchingOnly": true, "text": "In the Witching Hour Lunara stays and answers every prayer." },
+  "jestSparks": { "name": "Jest Sparks", "kind": "spell", "element": "Hollow", "power": 5, "count": 3, "innate": true, "text": "A fan of three mocking sparks." },
+  "mirage":     { "name": "Mirage", "kind": "action", "innate": true, "text": "A laughing double draws the foes away." },
+  "sealedFate": { "name": "Sealed Fate", "kind": "great", "element": "Hollow", "power": 45, "innate": true, "text": "A thrown seal; a black hole falls on the foe." },
+  "curtainCall": { "name": "Curtain Call", "kind": "great", "element": "Hollow", "power": 70, "innate": true, "witchingOnly": true, "text": "Sealed Fate's last bow: purple light, mist and pixel motes." },
+
+  "emberleaf":   { "name": "Emberleaf", "kind": "spell", "element": "Ember", "power": 9, "learn": { "io": 40 }, "text": "A smouldering leaf that bursts on the foe." },
+  "tidewhisper": { "name": "Tidewhisper", "kind": "spell", "element": "Tide", "power": 9, "learn": { "io": 50 }, "text": "A cold whisper of the sea." },
+  "rootsnare":   { "name": "Rootsnare", "kind": "spell", "element": "Root", "power": 7, "status": "snared", "learn": { "io": 40, "kore": 60 }, "text": "Roots grab the foe's feet." },
+  "galeKnot":    { "name": "Gale Knot", "kind": "spell", "element": "Gale", "power": 8, "learn": { "kore": 50 }, "text": "A knot of wind, thrown and untied in the foe's face." },
+  "thornWaltz":  { "name": "Thorn Waltz", "kind": "blade", "mult": 1.8, "wakes": true, "learn": { "kore": 70 }, "text": "A spinning blade dance that always wakes the blade's sleeping effect, if it has one." },
+
+  "eagerHands":  { "name": "Eager Hands", "kind": "passive", "cost": 3, "effect": { "masteryGain": 2 }, "learn": { "io": 60, "kore": 60 }, "text": "Abilities on worn gear are learned twice as fast." },
+  "wakenBlade":  { "name": "Waken the Blade", "kind": "passive", "cost": 3, "effect": { "wakeBlade": true }, "learn": { "io": 50, "kore": 40 }, "text": "The blade's sleeping effect can strike." },
+  "longReach":   { "name": "Long Reach", "kind": "passive", "cost": 2, "effect": { "reach": 1.5 }, "learn": { "io": 30, "kore": 30 }, "text": "Blade strikes reach further." },
+  "hushWard":    { "name": "Unquiet Tongue", "kind": "passive", "cost": 5, "effect": { "immune": ["silenced"] }, "learn": { "io": 60, "kore": 80 }, "text": "Nothing can silence her." },
+  "moonTithe":   { "name": "Moon's Tithe", "kind": "passive", "cost": 4, "effect": { "witchingRate": 25 }, "learn": { "io": 50, "kore": 50 }, "text": "The Witching Hour fills a quarter faster." },
+  "greenHands":  { "name": "Green Hands", "kind": "passive", "cost": 3, "effect": { "healing": 20 }, "learn": { "io": 40 }, "text": "Her heals are a fifth stronger." },
+  "hearthheart": { "name": "Hearthheart", "kind": "passive", "cost": 4, "effect": { "boost": ["Ember"] }, "learn": { "io": 50, "kore": 50 }, "text": "Her Ember is half again as strong." },
+  "lastLaugh":   { "name": "Last Laugh", "kind": "passive", "cost": 6, "effect": { "lowLightStrength": 50 }, "learn": { "kore": 70 }, "text": "Below a quarter of her light, her blade hits half again as hard." },
+  "evergreen":   { "name": "Evergreen", "kind": "passive", "cost": 11, "effect": { "regen": 1 }, "learn": { "io": 100, "kore": 120 }, "text": "Always mending: one light back every second." }
+}

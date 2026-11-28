@@ -1,0 +1,25 @@
+{
+  "_about": "Every piece of gear. slot: blade, hat, robe, bangle, charm. 'stats' are added while worn. 'attack' is a blade's power. 'element' is a blade's own element. 'elements' are what she is weak to, resists, is immune to, absorbs, or boosts. 'abilities' (up to 3) are taught while worn. 'sleeping' is an effect that only Waken the Blade (or a blade art that wakes it) lets strike. 'offering' is the small lasting bonus for laying the fully learned piece on an altar.",
+
+  "crescentKnife":  { "name": "Crescent Herb Knife", "slot": "blade", "attack": 6, "abilities": ["emberleaf"], "offering": { "magic": 1 }, "text": "Io's curved knife for cutting herbs by moonlight." },
+  "sickle":         { "name": "Moon Sickle", "slot": "blade", "attack": 8, "abilities": ["galeKnot"], "offering": { "strength": 1 }, "text": "Kore's sickle. One day it will be a scythe." },
+  "briarSickle":    { "name": "Briar Sickle", "slot": "blade", "attack": 11, "sleeping": { "status": "drowsy", "chance": 0.3 }, "abilities": ["thornWaltz", "wakenBlade"], "offering": { "strength": 1 }, "text": "Thorns grow along the edge; they carry a drowsy sap." },
+  "moonsilverKnife":{ "name": "Moonsilver Knife", "slot": "blade", "attack": 9, "element": "Moon", "abilities": ["wakenBlade", "tidewhisper"], "offering": { "magic": 1 }, "text": "Forged under a full moon; it cuts with moonlight." },
+
+  "wideBrim":       { "name": "Wide-Brim Hat", "slot": "hat", "stats": { "guard": 1, "ward": 2 }, "abilities": ["greenHands"], "offering": { "light": 4 }, "text": "Io's hat. Her face stays in its shadow." },
+  "mourningVeil":   { "name": "Mourning Veil", "slot": "hat", "stats": { "ward": 2 }, "abilities": ["hushWard"], "offering": { "resolve": 1 }, "text": "Kore's veil. It is always down." },
+  "owlHat":         { "name": "Owl-Feather Hat", "slot": "hat", "stats": { "magic": 1, "resolve": 1 }, "abilities": ["eagerHands", "moonTithe"], "offering": { "resolve": 1 }, "text": "Owl feathers for a quick mind." },
+
+  "mothRobe":       { "name": "Moth-Wing Robe", "slot": "robe", "stats": { "guard": 3, "ward": 2 }, "elements": { "resist": ["Gale"] }, "abilities": ["evergreen"], "offering": { "light": 6 }, "text": "Dusty soft, like a moth's wing." },
+  "ashCloak":       { "name": "Ash Cloak", "slot": "robe", "stats": { "guard": 4 }, "elements": { "absorb": ["Ember"], "weak": ["Tide"] }, "abilities": [], "offering": { "light": 6 }, "text": "Woven from hearth ash. Fire feeds it; water soaks it." },
+
+  "emberBangle":    { "name": "Ember Bangle", "slot": "bangle", "elements": { "boost": ["Ember"] }, "abilities": ["hearthheart"], "offering": { "magic": 1 }, "text": "Warm to the touch; her Ember burns brighter." },
+  "boneBangle":     { "name": "Bone Bangle", "slot": "bangle", "stats": { "resolve": 2 }, "abilities": ["rootsnare", "lastLaugh"], "offering": { "resolve": 1 }, "text": "Small bones on a cord." },
+
+  "moonLocket":     { "name": "Moon Locket", "slot": "charm", "stats": { "resolve": 1 }, "abilities": ["moonTithe"], "offering": { "resolve": 1 }, "text": "A locket with a sliver of moon inside." },
+  "rabbitTooth":    { "name": "Rabbit's Tooth", "slot": "charm", "stats": { "strength": 1 }, "abilities": ["longReach"], "offering": { "strength": 1 }, "text": "For a quick hand." },
+
+  "cinderCrescent": { "name": "Cinder Crescent", "slot": "blade", "attack": 12, "element": "Ember", "abilities": ["emberleaf", "hearthheart"], "offering": { "magic": 2 }, "text": "Woven from the herb knife and the ember bangle." },
+  "ossuaryScythe":  { "name": "Ossuary Scythe", "slot": "blade", "attack": 15, "abilities": ["rootsnare", "lastLaugh", "thornWaltz"], "offering": { "strength": 2 }, "text": "The sickle has grown into a scythe, bound with bone." },
+  "stargazerHat":   { "name": "Stargazer's Hat", "slot": "hat", "stats": { "guard": 1, "ward": 3, "magic": 1, "resolve": 1 }, "abilities": ["greenHands", "eagerHands", "moonTithe"], "offering": { "magic": 1 }, "text": "Brim and feathers woven into one. Stars sit in the band." }
+}

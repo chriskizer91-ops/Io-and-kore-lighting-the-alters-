@@ -1,0 +1,33 @@
+{
+  "_about": "The two witches at level 1, before any altar or gear. 'knows' are spells they always have. 'flames' is the candle budget they start with (the little altar they already keep at home).",
+  "io": {
+    "name": "Io",
+    "title": "the Herbal Witch",
+    "stats": { "light": 100, "magic": 4, "strength": 2, "guard": 2, "ward": 3, "resolve": 5 },
+    "flames": 4,
+    "knows": ["starbolt", "moonwell", "lunara"],
+    "fate": {},
+    "witching": {
+      "text": "Io's heals also calm, and Lunara becomes a full prayer.",
+      "healsCalm": true,
+      "change": { "lunara": "lunaraFullPrayer" }
+    }
+  },
+  "kore": {
+    "name": "Kore",
+    "title": "the Jester",
+    "stats": { "light": 140, "magic": 3, "strength": 4, "guard": 3, "ward": 2, "resolve": 5 },
+    "flames": 4,
+    "knows": ["jestSparks", "mirage", "sealedFate"],
+    "fate": {
+      "text": "Kore's Fate rules: very high light, draws foes onto herself, never misses.",
+      "neverMisses": true,
+      "drawsFoes": true
+    },
+    "witching": {
+      "text": "Kore's Sealed Fate becomes Curtain Call.",
+      "healsCalm": false,
+      "change": { "sealedFate": "curtainCall" }
+    }
+  }
+}

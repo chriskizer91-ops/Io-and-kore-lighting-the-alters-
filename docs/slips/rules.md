@@ -2,6 +2,8 @@
 
 Branch: `slip/rules` (from `main`)      Written: November 27, 2026 by the hub
 
+**Status: done (November 28, 2026). The report for the hub is at the bottom of this page.**
+
 ## The job
 Build the game's growth rules as plain JavaScript with no 3D and no page code, checked by automatic tests that print
 plain pass or fail. Everything the player grows by lives here, so the altar, blade and fight sessions can use it.
@@ -58,3 +60,117 @@ game's own voice (no Final Fantasy names).
   the Witching Hour fills at the target pace; an altar's pieces give the expected growth; save and load round-trip.
 - A one-page plain-words summary for Chris in your report, with a small table of what each altar piece kind gives.
 - A "hooks for the hub" list: the few lines `main.js` needs to use the rules.
+
+---
+
+## Report for the hub (November 28, 2026)
+
+**Built:** the growth rules in `game/src/rules/` (7 small files, plain JavaScript, no 3D), their tables in
+`game/src/rules/data/` (9 JSON files), and 22 tests in `tools/tests/rules/`. Nothing outside those folders was
+changed. `node tools/tests/rules/run.mjs` prints **22 passed, 0 failed**. The rules also bundle with the game's
+esbuild (about 18 KB minified) with no changes to `build.mjs`.
+
+### For Chris, in plain words
+- **One XP number per witch.** Calming a beast gives 10, cutting a thread 4, cutting an entity loose 40, solving a
+  rite 30, lighting an altar 15, finding a place 20. Both witches get it, so they level together. Level 2 at 60 XP,
+  3 at 180, 4 at 360, 5 at 600, 10 at 2,700. The home valley holds about 800, so they leave it around level 5.
+- **A level is an altar.** When the XP is there, she builds her next altar. The altar for level L holds L + 2 pieces
+  (level 2: 4 pieces, level 10: 12), with more candle holders as she grows. Finer pieces come at level 4. Only the
+  kinds of piece count, not where they sit: try any layout you like.
+- **Gear teaches.** Five slots each (blade, hat, robe, bangle, charm). A piece's abilities work the moment she puts
+  it on. XP earned while wearing it fills each one; once full it is hers for good. Take it off early and only the
+  unfinished ones go.
+- **Passives cost candles.** She switches them on herself. Small ones cost 2 to 4 flames, big ones 4 to 7, always-on
+  ones 9 to 15. Her flames are the candles on her altars (4 to start, +2 a candle, +3 a tall candle). She can never
+  go over.
+- **Old gear isn't wasted.** A fully learned piece laid on an altar gives a small bonus for good. Two laid together
+  weave into a new piece (the herb knife and ember bangle make the Cinder Crescent; the sickle and bone bangle
+  grow into the Ossuary Scythe). If anything on them isn't learned yet, she's warned first.
+- **Fights stay as they feel now.** Starbolt still does 20 a cast. Every beast in the valley calms in 3 to 5 small
+  spells. Kore has more light (140 to Io's 100), draws the foes, and never misses.
+- **The Witching Hour** fills about a third in an ordinary fight (full during the third), or all at once in a very
+  rough one. She starts it. It runs 20 seconds: spells are 30% stronger, Io's heals also calm and Lunara becomes a
+  full prayer, and Kore's Sealed Fate becomes Curtain Call.
+- **Together:** while Io is up and not silenced, Kore's blade can carry Io's elements (Moon from Starbolt, Ember from
+  Emberleaf). It stops the moment Io faints or is silenced.
+
+### What each altar piece kind gives
+| Piece | Gives | Finer piece (from level 4) | Gives |
+| --- | --- | --- | --- |
+| Candle | +2 flames (for passives) | Tall candle | +3 flames |
+| Jar | +6 light (health) | Vessel | +10 light |
+| Little blade | +1 strength (blade attacks) | Thorn crown | +2 strength |
+| Crystal | +1 magic (spells) | Galaxy jar | +2 magic |
+| Bone | +1 Resolve | Skull | +2 Resolve |
+| Moon charm | Witching Hour fills 4% faster | Star charm | 7% faster |
+| Herb bundle | Heals 4% stronger | Flower crown | 7% stronger |
+
+### Numbers from the test run
+```
+Rot-Stag (curse 90) by Starbolt: 20 a cast, calms in 5
+Rot-Stag (curse 90) by Jest Sparks: 18 a cast, calms in 5
+Thornhound (curse 55) by Starbolt: 20 a cast, calms in 3
+Thornhound (curse 55) by Jest Sparks: 18 a cast, calms in 4
+Wickstoat (curse 60) by Starbolt: 20 a cast, calms in 3
+Wickstoat (curse 60) by Jest Sparks: 18 a cast, calms in 4
+Glowcap (curse 50) by Starbolt: 20 a cast, calms in 3
+Glowcap (curse 50) by Jest Sparks: 18 a cast, calms in 3
+Gloam Moth (curse 45) by Starbolt: 20 a cast, calms in 3
+Gloam Moth (curse 45) by Jest Sparks: 18 a cast, calms in 3
+Blight Wraith (curse 400): Starbolt 1 a cast, Lunara's Answer 204
+Blades at level 1 on a Rot-Stag: Io quick 8, Kore quick 24, Kore heavy 52
+Witching Hour, Io: one ordinary fight fills 36%, so it is full during fight 3
+Witching Hour, Kore: one ordinary fight fills 37%, so it is full during fight 3
+Witching Hour: runs 20 s at the starting Resolve
+Resolve 5 -> 8: silence on Io 8.0 s -> 7.1 s; her snare 3.0 s -> 3.4 s
+Levels: 2 at 60 XP, 3 at 180, 4 at 360, 5 at 600, 10 at 2700
+A saved game is 830 characters
+```
+All 22 tests, by name: the tables check out; a new hat added only to the tables works; gear gives abilities at
+once and only to the witch who can learn them; learned abilities stay after removal and unlearned ones go; XP fills
+each witch on her own; Eager Hands doubles learning (not level XP); the candle budget refuses going over; an
+unlearned passive switches off when its gear comes off; a sleeping effect stays asleep until Waken the Blade (or
+Thorn Waltz); element boost and absorb both work; Hearthheart boosts Ember; beasts calm in 3 to 6 small spells;
+blades use the same math, Io can miss, Kore never does and draws foes; the combo comes and goes as Io is silenced
+or faints; weaving warns first; laying a learned piece gives its bonus; the Witching Hour fills at the target pace
+and changes each witch; Resolve sets durations and the gauge's pace; altar pieces give the expected growth
+wherever they sit; worn gear leaves a small mark on growth; the XP table; save and load round-trip.
+
+### Sample data
+16 gear pieces (13 to find, 3 woven), 22 abilities (6 spells the witches already have, 2 Witching Hour versions,
+5 gear-taught actions, 9 passives), 14 altar piece kinds, 3 weaving recipes, the home valley's 5 beasts and the
+Blight Wraith. All names are this game's own.
+
+### Calls I made (no need to ask Chris unless he disagrees)
+- Each witch has her own level and her own altars, but every deed gives both the same XP, so they level together.
+- Kore's very high light: 140 to Io's 100. Today the game gives both 100.
+- Worn gear's mark on growth is 1/8 of its bonus per level (the spec said 1/32; our numbers are small, so 1/32 would
+  take 32 levels to show). It lives in `levels.json` as `gearGrowth`.
+- Being hurt: guard softens hits a little (guard 3 takes about 91%). Foes' elements and guard live in `foes.json`.
+- Calming a beast or cutting a thread fills **both** witches' Witching Hour; a hit fills only the one hit.
+- Every number Chris might want to change is in the JSON tables (`tuning.json` holds the knobs), never in the code.
+
+### Hooks for the hub (`main.js`)
+1. Load and save next to the rite progress:
+   `import * as R from './rules/index.js';`
+   `const RS = R.load(JSON.parse(localStorage.getItem('eleven-altars.rules') || 'null')).st;`
+   and in `remember()`: `localStorage.setItem('eleven-altars.rules', JSON.stringify(R.save(RS)));`
+2. Deeds: when a beast calms (`onFree`) `R.award(RS, 'calmBeast'); R.witchingFrom(RS, 'calm');` — a rite solved
+   `R.award(RS, 'solveRite')` — an altar kindled `R.award(RS, 'lightAltar')` — a place found `R.award(RS, 'findPlace')`
+   — a Wraith thread `R.award(RS, 'cutThread'); R.witchingFrom(RS, 'thread');` — a Wraith freed `R.award(RS, 'cutEntity')`.
+3. Spell power: in `cast()`, set each bolt's `power` from `R.spellHit(RS, w.kind, 'starbolt', speciesId).damage`
+   (Kore: `'jestSparks'`, one bolt per entry in `.hits`). Same number as today at level 1.
+4. Light: in `taint()` call `R.hurt(RS, w.kind, dmg)` and show `RS.witches[k].light` out of `R.stats(RS, k).light`.
+5. Each frame: `R.tick(RS, dt)`.
+6. The Witching Hour button: `R.startWitching(RS, player.kind)`; in `ultimate()` cast `R.castAs(RS, w.kind, 'lunara')`
+   (or `'sealedFate'`).
+The level-up screen (altars slip) uses `R.nextLevel`, `R.checkAltar` and `R.buildAltar`; the gear screen uses
+`R.equip`, `R.learning`, `R.candles`, `R.setPassive`, `R.offer` and `R.weave`. Every call returns `{ ok, problems }`
+in plain words, ready to show.
+
+### Left over / for the hub
+- Not wired into the game yet (that's the hub's merge). No screen was built: the altars slip and the hub own those.
+- Housekeeping: git tracks `game/node_modules` as a link to `/home/claude/moonwood/node_modules` (a folder on the
+  hub's machine). `npm install` anywhere else replaces it. I left it out of this branch untouched.
+- One for Chris, only if he wants a say: should each witch build her own altar every level (how it works now), or
+  should the two of them build one altar together?
