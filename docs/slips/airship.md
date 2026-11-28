@@ -3,7 +3,8 @@
 Branch: `slip/airship` (from `main`)      Written: November 27, 2026 by the hub
 
 ## The job
-The witches travel between the ten regions by airship, with Grey Hat (Coven's model) as captain. Read
+The witches travel between the eleven places (ten regions and the Heartisle) by airship, with Grey Hat (Coven's
+model) as captain. Grey Hat is the one friendly face in the game: there are no townsfolk. Read
 `docs/design.md` (World), `docs/regions.md`, `docs/decisions.md`.
 
 Coven's pieces to start from (read only, from `chriskizer91-ops/coven-of-the-moon-faire`; copy into this repo, never

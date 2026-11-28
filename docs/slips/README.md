@@ -6,12 +6,12 @@ and never on `main`. The hub (Chris's main conversation) merges finished branche
 | Slip | What | When | Depends on |
 | --- | --- | --- | --- |
 | `rules.md` | The growth rules: XP, levels as altars, gear, passives, Witching Hour, combos, weaving. Logic and tests only | Start now | nothing |
-| `regionkit.md` | The region builder: cut any region out of the map into a playable 2 km ten-sided land. First: Mirrormere | Start now | nothing |
+| `regionkit.md` | The region builder: cut any region out of the map into a playable land shaped by the land itself, on a fixed triangle budget. First: Mirrormere | Start now | nothing |
 | `edges.md` | Region edges: the wind that pushes back, the walls on foot, the far land, the airship call | Sunday | nothing (hooks for the hub) |
 | `altars.md` | Lesser altars (tables), great altars (dais and arch), and levelling up by building an altar | Sunday | `rules` (reads its data) |
 | `blades.md` | The ritual blades, blade attacks, and how the Witching Hour looks | Sunday | nothing |
 | `airship.md` | Grey Hat, the airship, and travelling between regions | Sunday | nothing |
-| `creatures.md` | Beasts and entities for regions 2 to 4 | Sunday | nothing |
+| `creatures.md` | Beasts and entities for regions 2 to 4 (Mirrormere, Bogmire Fen, the Heartwood) | Sunday | nothing |
 
 ## How every slip ends
 1. Write a short **Report for the hub** at the top of your slip (on your branch): what was built, screenshots, simple

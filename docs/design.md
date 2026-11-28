@@ -15,18 +15,40 @@ proposals marked **(proposal)**. The old plan doc on claude.ai is out of date; t
 - Any lore from any earlier version or from Coven may be reused or changed (artistic licence).
 
 ## The world
-- **Ten regions** (`docs/regions.md`), each a ten-sided cut 2 km across, with the same level of detail as the home
-  valley. The **airship**, captained by **Grey Hat** (Coven's model), carries the witches between them.
-- **The map** (`map/aethermoor-map.html`) is Coven's Aethermoor map made this game's own: no mist, ten outlines, the
-  route, the witches' pin, a Regions list.
+- **Ten regions and an eleventh place** (`docs/regions.md`): ten regions with one great altar each, and the Heartisle
+  with the greatest altar. Each region is as detailed as the home valley. Shapes fit the land, not a fixed shape:
+  every region has the same triangle budget, so dense regions are smaller and sparse ones larger.
+- **Nature and ruins only.** No living towns, no townsfolk; towns are ruins with strange light. The **airship**,
+  captained by **Grey Hat** (Coven's model), carries the witches between places, and Grey Hat is the one friendly face.
+- **The map** (`map/aethermoor-map.html`) is Coven's Aethermoor map made this game's own: no mist, region outlines,
+  the route, the witches' pin, a Regions list. (Its outlines are still the first ten-sided proposal; the hub redraws
+  them once the real borders are set.)
 - **Region edges** (Chris approved all four parts):
   1. On foot, a real wall that fits the land (see `docs/regions.md`): rim, crater ridges, deep water and thickets,
-     trees too thick, downs and river, sea currents, cliffs, crevasses and whiteout, canyon walls, sandstorm.
+     ancient trunks and ruin walls, trees too thick, downs and river, sea and cliffs, crevasses and whiteout, canyon
+     walls, sandstorm, sea currents.
   2. In the air, a **diffused edge of wind**: it pushes lightly at first, then harder, then harder still the further in
      you go, so it feels like you might get through but it is just too hard. A last hard limit exists far inside it,
      reachable only in odd circumstances.
   3. Past the edge the real Aethermoor shows at low detail (from the map's own data), so the land looks whole.
   4. Pushing against the wind brings the airship: "Call the airship?" The edge is a door, not a dead end.
+
+## Budget (triangles)
+Measured in the home valley (2 km), November 27, 2026, in the test browser:
+
+| Setting | Drawn each frame (busiest view) | Loaded at once | The whole valley at full detail |
+| --- | --- | --- | --- |
+| Phone | 0.9 million | 6.9 million | (counts every blade and tree at its finest) |
+| Laptop | 2.2 million | 8.8 million | about 1.04 billion |
+| Ultra | 3.8 million | 9.4 million | about 1.78 billion |
+
+The game only ever builds full detail near the witch, so the "whole valley" number never exists all at once (it is
+mostly grass: about 880 million of the laptop's billion).
+
+Every region gets the same budget. **Proposal, to be confirmed by a benchmark on Chris's MSI laptop and Pixel 7a:**
+drawn each frame, about 1 million on Phone, 3 to 5 million on Laptop, 8 to 10 million on Ultra; loaded at once, about
+15 to 25 million. Chris thinks the home valley could already hold more; the room is in what is drawn around the
+witch (thicker far forest, grass and trees further out, richer landmarks and creatures), not in the total.
 
 ## Fighting and calming (real time only)
 - **Beasts** are calmed (their spirit soothed), never killed. **Entities** are fought and cut loose.
@@ -44,7 +66,9 @@ proposals marked **(proposal)**. The old plan doc on claude.ai is out of date; t
   effect. Each level's altar is more complex. Altars can still be built and customised freely (the Altar Workshop).
 - **Lesser altars** (a little table set up like a tiny altar) are the save and rest points; more than one exists for
   every level's worth of play.
-- **Great altars**: one in each region, a dais you step up onto under a big arch.
+- **Great altars**: one in each of the ten regions, a dais you step up onto under a big arch; the **eleventh and
+  greatest** is on the Heartisle. Look: Chris's lore art (`docs/reference/art/`), especially the ten-sided star floor
+  in the ruined observatory.
 - **Gear** works the Final Fantasy 9 way, in real time and in this game's words (Chris's spec:
   `docs/reference/gear-spec-from-chris.md`): gear teaches abilities while worn, and they are kept once learned; a
   budget for passive skills; gear shapes growth; the two witches combine; a trance; old gear is fused into new.

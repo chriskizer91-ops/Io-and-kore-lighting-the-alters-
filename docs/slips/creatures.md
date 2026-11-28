@@ -4,8 +4,9 @@ Branch: `slip/creatures` (from `main`)      Written: November 27, 2026 by the hu
 
 ## The job
 Each region needs its own wildlife to calm and its own entities to fight. Start with regions 2 to 4: Mirrormere
-(lake in a pine crater), Bogmire Fen (reed fen and rivers), Northwood (deep pine forest). See `docs/regions.md`,
-`docs/design.md` and `docs/decisions.md`.
+(lake in a pine crater), Bogmire Fen (reed fen and rivers), the Heartwood (mixed old forest, small lakes, ruined
+towns with strange light). See `docs/regions.md`, `docs/design.md` and `docs/decisions.md`. No people: this game has
+no townsfolk.
 
 - **Beasts** are real animals of that land with the entities' corruption in them. Each has a corrupted look and a
   freed look (same model; the corruption is threads, colour and glow). When freed it makes a thank-you gesture, then
@@ -17,7 +18,7 @@ Each region needs its own wildlife to calm and its own entities to fight. Start 
   `m7data.js`); reuse or recolour where they fit, and say which. Chris will choose which more come over from M7.
 
 Proposal to start from (Chris may change it): Mirrormere: herons, otters, a lake elk; Bogmire: giant frogs, eels,
-marsh lanterns (glowing moths); Northwood: wolves, owls, a great antlered boar. One great beast per region becomes a
+marsh lanterns (glowing moths); Heartwood: deer, owls, badgers, a great antlered stag. One great beast per region becomes a
 spirit Io can call once freed.
 
 ## Models

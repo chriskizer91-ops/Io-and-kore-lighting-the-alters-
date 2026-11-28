@@ -1,7 +1,7 @@
 # The board
 
 ## Hub handoff (November 27, 2026)
-- The game (`game/`, playable at `play/eleven-altars.html`) is the home valley: 1.6 km, 11 altars (6 with rite
+- The game (`game/`, playable at `play/eleven-altars.html`) is the home valley: 2 km, 11 altars (6 with rite
   puzzles that teach travel spells), the Altar Workshop with 3 build sites, landmarks, freed creatures, saved rites.
 - **The valley is ten-sided** now (rounded decagon, 2 km across, rim crest 970 m from the middle; `edgeD()` in
   `game/src/world.js`). Every landmark kept its place. Loads in about 11 s in the test browser, no errors.
@@ -10,13 +10,17 @@
 - **The map is this game's own:** no mist, Coven's names and zone lines hidden; the ten regions drawn as ten-sided
   outlines with numbered names, the airship's dashed route, an "Io & Kore" pin, and a Regions list that flies to
   each (`tools/mapedit/map_ui.js`, `map_ui.css`; pictures in `docs/map/`).
-- **Ten regions approved by Chris** (Nov 27) in `docs/regions.md` (pictures in `docs/ten-regions.png` and `docs/regions/`). Waiting for
-  Chris to approve or move them.
-- The build plan doc (claude.ai): https://claude.ai/artifact/KidagZyHQpmrQ2fmCLpXpE. Parts of it are now out of
-  date (it proposed four more areas and four witches); `docs/decisions.md` wins where they differ.
-- Chris is answering the 12 open questions (story timing, whose home the valley is, the entities' name, companions,
-  altars in every region, the Witching Hour, the rite/gear split, elements, blades, freed beasts, which M7
-  creatures, the airship).
+- **Eleven places approved by Chris** (Nov 27, evening) in `docs/regions.md`: ten regions with shapes that fit the
+  land on one triangle budget, plus the Heartisle for the greatest altar. Nature and ruins only; Grey Hat is the one
+  friendly face. The map still shows the first ten-sided proposal: **the hub redraws its outlines** once `regionkit`
+  sets real borders, and fixes the "Io & Kore" pin covering the "1 Home Isle" label when zoomed out.
+- **Budget measured** in the home valley (`docs/design.md`, Budget). Waiting for a benchmark on Chris's laptop and phone.
+- The first ten-sided region proposal is kept for the record (`docs/ten-regions.png`, `docs/regions/`).
+- Chris answered the open questions (all in `docs/decisions.md`). Still open: the entities' name, which more M7
+  creatures come over, the game's final name.
+- The old plan doc on claude.ai is out of date; `docs/design.md` replaces it.
+- Hub to-dos between merges: the benchmark button and clearer stats panel (drawn now / loaded / whole valley at full
+  detail); redraw the map's outlines when borders are set.
 
 ## Next
 1. Two sessions start now: `rules` and `regionkit` (`docs/slips/`).
@@ -30,5 +34,5 @@
 ## Done
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
 - The ten-sided valley, in the game and on the map.
-- The map made this game's own; the ten regions approved.
+- The map made this game's own; the eleven places approved.
 - Design written in order: `docs/design.md`. Slips written for seven sessions.

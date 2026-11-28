@@ -12,7 +12,12 @@ Read first: `docs/design.md` (the Growing part), `docs/decisions.md`, then the e
    restores light. More than one exists for every level's worth of play.
 2. **The great altar**, one per region: a dais you step up onto with a big arch over it. It must be the most striking
    built thing in its region and match the existing altars' detail. One shared design with a slot for each region's
-   own touch (stone, flowers, ice, glass...).
+   own touch (stone, flowers, ice, glass...). The **eleventh and greatest** altar stands on the Heartisle, at the
+   ruined castle: the grandest version of the same design.
+   **Look:** Chris's lore art in `docs/reference/art/` (ten-sided stones and floors with ten-pointed stars inset in
+   gold, drip candles, the horned skull, galaxy jars, threads and bells, lilac blossom, wet stone at night). The
+   ruined observatory's star floor is the great altar's feel; the rainy crossroads stone with its candle niche,
+   pendulum and spool is the lesser altar's.
 3. **Levelling up = building an altar.** When the rules say a level is ready: a chime, a small "an altar wants to rise"
    line (never mid-fight), and at the next lesser or great altar the Workshop opens in its focused view with the new
    pieces this level allows. What the player places decides the growth (from the `rules` slip's data; if it isn't

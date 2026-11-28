@@ -6,8 +6,10 @@ Branch: `slip/edges` (from `main`)      Written: November 27, 2026 by the hub
 Make the edge of a region feel natural, on foot and in the air, first in the home valley. Chris approved all four
 parts (see `docs/design.md`, World):
 1. **On foot:** a real wall that fits the land. The home valley's is its ten-sided mountain rim (already there).
-   Make the kit that the other regions' walls will use (thickets, deep water, cliffs, sandstorm and so on) as
-   reusable pieces, and describe how each region in `docs/regions.md` uses them.
+   Make the kit that the other regions' walls will use (thickets, deep water, ancient trunks and ruin walls, cliffs,
+   crevasses, sandstorm, sea currents and so on) as reusable pieces, and describe how each place in
+   `docs/regions.md` uses them. Regions have shapes that fit the land, so work from a distance-to-border measure
+   (0 in the middle, 1 at the wall), not from a fixed shape.
 2. **In the air: a diffused edge of wind.** It pushes lightly at first, then harder, then harder still the further in
    you go: it should feel as if you might get through but it's just too hard. A last hard limit sits far inside it,
    reachable only in odd circumstances. The wind must be seen: streaming leaves, mist, snow or sand by region.
