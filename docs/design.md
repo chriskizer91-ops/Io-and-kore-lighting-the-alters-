@@ -34,21 +34,22 @@ proposals marked **(proposal)**. The old plan doc on claude.ai is out of date; t
   4. Pushing against the wind brings the airship: "Call the airship?" The edge is a door, not a dead end.
 
 ## Budget (triangles)
-Measured in the home valley (2 km), November 27, 2026, in the test browser:
+Measured by the in-game benchmark (pause menu, Benchmark) in the home valley (2 km), November 28, 2026, in the test
+browser (software graphics, so its frame rates mean nothing; the triangle counts are real). An earlier hand count
+was about three times too low and is replaced by this one.
 
-| Setting | Drawn each frame (busiest view) | Loaded at once | The whole valley at full detail |
+| Setting | Drawn each frame (range over 7 spots) | Loaded at once | The whole valley at full detail |
 | --- | --- | --- | --- |
-| Phone | 0.9 million | 6.9 million | (counts every blade and tree at its finest) |
-| Laptop | 2.2 million | 8.8 million | about 1.04 billion |
-| Ultra | 3.8 million | 9.4 million | about 1.78 billion |
+| Phone | 1.2 to 2.4 million | 6.9 million | 432 million |
+| Laptop | 3.2 to 6.7 million | 8.6 million | 1.04 billion |
+| 10M View (ultra) | 5.4 to 13.0 million | 8.8 million | 1.78 billion |
 
 The game only ever builds full detail near the witch, so the "whole valley" number never exists all at once (it is
 mostly grass: about 880 million of the laptop's billion).
 
-Every region gets the same budget. **Proposal, to be confirmed by a benchmark on Chris's MSI laptop and Pixel 7a:**
-drawn each frame, about 1 million on Phone, 3 to 5 million on Laptop, 8 to 10 million on Ultra; loaded at once, about
-15 to 25 million. Chris thinks the home valley could already hold more; the room is in what is drawn around the
-witch (thicker far forest, grass and trees further out, richer landmarks and creatures), not in the total.
+Every region gets the same budget: **the home valley's own numbers above are the budget** until the benchmark has
+been run on Chris's MSI laptop and Pixel 7a (`Run all three settings`, then `Copy results`). If his laptop holds a
+smooth frame rate on 10M View, the budget can grow; if the phone struggles at 2 million, Phone gets trimmed.
 
 ## Fighting and calming (real time only)
 - **Beasts** are calmed (their spirit soothed), never killed. **Entities** are fought and cut loose.

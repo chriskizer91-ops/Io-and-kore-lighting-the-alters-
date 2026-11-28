@@ -20,6 +20,7 @@ import { Wraiths } from './entity.js';
 import { MapUI, Grimoire, GRIMOIRE } from './ui.js';
 import { RITES, SPELLS, openRite, riteOpen, loadProgress, saveProgress, chime } from './rites.js';
 import { FieldRites } from './fieldspells.js';
+import { runBench, countLoaded } from './bench.js';
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -262,6 +263,7 @@ function bindInput() {
   $('#bPause').addEventListener('click', openPause);
   $('#mini').addEventListener('click', openMap); $('#pMap').addEventListener('click', openMap); $('#pBook').addEventListener('click', openGrimoire);
   for (const b of document.querySelectorAll('.closeX')) b.addEventListener('click', closePause); $('#resume').addEventListener('click', closePause);
+  $('#pBench').addEventListener('click', () => { closePause(); setTimeout(benchRun, 300); });
   $('#glow').addEventListener('input', e => setGlow(e.target.value));
   document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && S.started && !S.paused && S.wasLocked) openPause(); S.wasLocked = !!document.pointerLockElement; });
   $('#bBuild').addEventListener('click', openBuild); $('#pBuild').addEventListener('click', () => { closePause(); openBuild(); }); $('#pickCancel').addEventListener('click', () => { $('#buildPick').classList.add('gone'); S.paused = false; });
@@ -395,7 +397,7 @@ function boltTargets(b) {
   return spellTargets();
 }
 function taint(w, dmg, src) {
-  if (w.invT > 0 || w.faint > 0 || S.won) { parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.free, 10, 3, 0.3, 0.4); return; }
+  if (w.invT > 0 || w.faint > 0 || S.won || S.bench) { parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.free, 10, 3, 0.3, 0.4); return; }
   w.light -= dmg; w.hurtT = 0.5; w.regenWait = 3;
   const k = V3(w.pos.x - src.x, 0, w.pos.z - src.z).normalize();
   w.knock = k.multiplyScalar(9); w.vy = 4; w.ground = false;
@@ -671,7 +673,8 @@ function hud() {
   else if (star.phase === 1) { $('#boss').classList.remove('gone'); $('#bossName').textContent = 'The Hollow Star'; $('#bossFill').style.width = Math.max(0, star.curse / star.max * 100) + '%'; } else $('#boss').classList.add('gone');
   if (S.showStats) {
     const view = world.viewGrass + world.viewProps + world.terrainTris + altars.list.reduce((s, a) => s + (a.grp.visible ? a.tris : 0), 0) + BUILT.list.reduce((s, b) => s + (b.grp.visible ? b.tris : 0), 0);
-    $('#stats').innerHTML = `<b>${fmt(view)}</b> triangles in view<br><b>${fmt(world.stats.world)}</b> triangles in the world<br>${fps.toFixed(0)} fps · ${renderer.info.render.calls} draws<br>GPU drew ${fmt(renderer.info.render.triangles)} · ${creatures.activeCount} creatures awake`;
+    if (!S.loadedT || S.t - S.loadedT > 2) { S.loadedT = S.t; S.loaded = countLoaded(scene); }
+    $('#stats').innerHTML = `<b>${fmt(renderer.info.render.triangles)}</b> triangles drawn now<br><b>${fmt(S.loaded)}</b> loaded<br><b>${fmt(world.stats.world)}</b> in the whole valley at full detail<br>${fps.toFixed(0)} frames a second · ${renderer.info.render.calls} draws · ${creatures.activeCount} creatures awake`;
   }
 }
 function win() {
@@ -691,6 +694,9 @@ $('#controlsHint').innerHTML = TOUCH
   : 'WASD move · mouse look (click to lock) · click cast · right-click / E special · R great spell · Shift dash · Space jump, hold to glide, press again in the air to Moonleap (hold to glide) · Esc pause · Q swap witch · M map · G grimoire · Tab stats · B build an altar';
 // test hook: #auto-phone / #auto-laptop / #auto-ultra starts immediately
 if (/^#auto-(phone|laptop|ultra)$/.test(location.hash)) start(location.hash.slice(6));
+// the benchmark: #bench-phone / #bench-laptop / #bench-ultra starts on that setting and runs the route
+function benchRun() { runBench({ S, player, world, renderer, scene, solids, preset: S.preset }); }
+if (/^#bench-(phone|laptop|ultra)$/.test(location.hash)) { const q = location.hash.slice(7); start(q).then(() => setTimeout(benchRun, 2500)); }
 window.__ult = w => ultimate(w); window.__great = () => great;
 window.__A = () => altars.list; window.__A.kindle = a => altars.kindle(a);
 window.__G = () => ({ S, player, ally, world, creatures, spires, star, camera, U, fps, renderer, look, cast, special, swap, toggleStats, hud, scene, solids, landmarks, altars, input, field, progress: () => progress, riteKey, beginRite, nearRite, pickSpell, updateRiteBtn });

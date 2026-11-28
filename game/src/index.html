@@ -88,6 +88,14 @@ h1 small{display:block;font:italic 500 clamp(22px,4.4vw,30px)/1.2 var(--serif);c
 #bRiteNext{right:132px;bottom:176px;width:32px;height:32px;font-size:15px}
 #bUlt{right:150px;bottom:86px;width:60px;height:60px;border-color:#f0c97a;color:#f0c97a;font-size:11px}
 #win .plate p{font-size:19px}
+#bench{position:fixed;inset:0;z-index:16;display:grid;place-items:center;background:rgba(8,4,14,.45);padding:16px;pointer-events:auto}
+#bench .panel{width:min(760px,94vw);max-height:90vh;overflow:auto;background:rgba(26,12,38,.94);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:18px 18px 12px;text-align:center}
+#bench h2{font:700 24px var(--title);color:var(--gold);margin:0 0 10px}
+#bench .btable{overflow-x:auto}
+#bench table{border-collapse:collapse;margin:8px auto 10px;font-size:13px}
+#bench th,#bench td{padding:5px 9px;border-bottom:1px solid rgba(240,201,122,.18);text-align:left;white-space:nowrap}
+#bench th{color:var(--gold);font-weight:700}
+#bench small{opacity:.7}
 #pause{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(8,4,14,.55);padding:20px}
 #pause .panel{width:min(380px,90vw);background:rgba(26,12,38,.94);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:22px 22px 18px;text-align:center}
 #pause h2{font:700 28px var(--title);color:var(--gold);margin:0 0 16px}
@@ -171,6 +179,7 @@ h1 small{display:block;font:italic 500 clamp(22px,4.4vw,30px)/1.2 var(--serif);c
   <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="150" step="1" value="42"><span id="glowVal">42%</span></div>
   <p class="hint">How much the magic, flowers and moon shine. Lower is easier on a phone.</p>
   <div class="prow"><button id="pMap">Map</button><button id="pBook">Grimoire</button><button id="pBuild">Build</button></div>
+  <div class="prow"><button id="pBench">Benchmark</button></div>
   <button id="resume">Resume</button></div></section>
 <section id="buildPick" class="gone"><div class="panel">
   <h2>Build an altar</h2>

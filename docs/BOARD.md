@@ -19,8 +19,10 @@
 - Chris answered the open questions (all in `docs/decisions.md`). Still open: the entities' name, which more M7
   creatures come over, the game's final name.
 - The old plan doc on claude.ai is out of date; `docs/design.md` replaces it.
-- Hub to-dos between merges: the benchmark button and clearer stats panel (drawn now / loaded / whole valley at full
-  detail); redraw the map's outlines when borders are set.
+- **Benchmark built** (pause menu > Benchmark; `#bench-phone` / `#bench-laptop` / `#bench-ultra`; `game/src/bench.js`):
+  7 fixed spots, real frame rate and triangles drawn, "Run all three settings", "Copy results". Stats panel now says
+  drawn now / loaded / whole valley at full detail. Waiting for Chris's numbers from his laptop and phone.
+- Hub to-do: redraw the map's outlines when borders are set.
 
 ## Next
 1. Three sessions start now: `rules`, `regionkit` and `lore` (`docs/slips/`). The Sunday sessions read `lore` first.
