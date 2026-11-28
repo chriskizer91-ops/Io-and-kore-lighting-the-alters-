@@ -8,13 +8,14 @@ const STAT_KEYS = ['light', 'magic', 'strength', 'guard', 'ward', 'resolve', 'fl
 function newWitch(who) {
   const worn = {}; for (const s of D.tuning.slots) worn[s] = (STARTER[who] || {})[s] || null;
   return {
-    xp: 0, level: 1, altars: [], worn, progress: {}, learned: [], passives: [], growth: {}, offerings: [],
+    worn, progress: {}, learned: [], passives: [], growth: {}, offerings: [],
     light: 0, fainted: false, status: {}, witching: { gauge: 0, active: false },
   };
 }
 
 export function newGame() {
-  const st = { v: 1, bag: {}, witches: {} };
+  // xp, level and altars belong to both witches: the player builds one altar per level, and it grows them both.
+  const st = { v: 2, xp: 0, level: 1, altars: [], bag: {}, witches: {} };
   for (const w of WHO) st.witches[w] = newWitch(w);
   for (const w of WHO) st.witches[w].light = stats(st, w).light;
   return st;
@@ -65,7 +66,7 @@ export function stats(st, who) {
   const s = {}; for (const k of STAT_KEYS) s[k] = 0;
   const addAll = o => { for (const k in o || {}) s[k] = (s[k] || 0) + o[k]; };
   addAll(base.stats); s.flames += base.flames;
-  for (const a of w.altars) addAll(piecesGive(a.pieces));
+  for (const a of st.altars) addAll(piecesGive(a.pieces));
   for (const g of wornGear(st, who)) addAll(g.stats);
   for (const o of w.offerings) addAll(o.bonus);
   for (const k in w.growth) s[k] += Math.floor(w.growth[k] + 1e-9);

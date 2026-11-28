@@ -7,7 +7,7 @@ const ok = (cond, msg) => { if (!cond) throw new Error(msg); };
 const eq = (a, b, msg) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg}: expected ${JSON.stringify(b)}, got ${JSON.stringify(a)}`); };
 const low = () => 0, high = () => 0.999999;           // the lowest and highest dice rolls
 const fresh = () => R.newGame();
-const levelUp = (st, who, pieces) => { st.witches[who].xp = Math.max(st.witches[who].xp, R.xpFor(st.witches[who].level + 1)); const r = R.buildAltar(st, who, pieces); ok(r.ok, (r.problems || []).join(' ')); return r; };
+const levelUp = (st, pieces) => { st.xp = Math.max(st.xp, R.xpFor(st.level + 1)); const r = R.buildAltar(st, pieces); ok(r.ok, (r.problems || []).join(' ')); return r; };
 
 // ------------------------------------------------------------------ the tables
 test('the data tables all point at things that exist', () => {
@@ -45,7 +45,7 @@ test('learned abilities stay after taking gear off; unlearned ones go', () => {
   for (let i = 0; i < 3; i++) R.award(st, 'calmBeast', 'io');
   ok(!R.isLearned(st, 'io', 'emberleaf'), 'Emberleaf not learned at 30 of 40');
   const r = R.award(st, 'calmBeast', 'io');
-  eq(r.io.learned.sort(), ['emberleaf', 'greenHands'], 'Emberleaf and Green Hands learned at 40');
+  eq(r.learned.io.sort(), ['emberleaf', 'greenHands'], 'Emberleaf and Green Hands learned at 40');
   R.addGear(st, 'owlHat'); R.equip(st, 'io', 'owlHat');          // wide-brim hat off, owl hat on
   ok(R.canUse(st, 'io', 'greenHands'), 'Green Hands stays after the wide-brim hat comes off');
   ok(R.canUse(st, 'io', 'eagerHands'), 'Eager Hands usable while the owl hat is worn');
@@ -55,12 +55,13 @@ test('learned abilities stay after taking gear off; unlearned ones go', () => {
   ok(R.canUse(st, 'io', 'emberleaf'), 'Emberleaf stays with no blade worn');
 });
 
-test('XP fills each witch on her own, at her own pace', () => {
+test('XP fills each witch\'s learning on her own, at her own pace', () => {
   const st = fresh(); R.addGear(st, 'boneBangle', 2);
   R.equip(st, 'io', 'boneBangle'); R.equip(st, 'kore', 'boneBangle');
   R.award(st, 40, 'io');
   ok(R.isLearned(st, 'io', 'rootsnare'), 'Io learns Rootsnare at 40');
-  eq(st.witches.kore.xp, 0, 'Kore got none of Io\'s XP');
+  eq(st.witches.kore.progress, {}, 'XP given to Io alone teaches Kore nothing');
+  eq(st.xp, 40, 'but it counts toward the shared level');
   R.award(st, 40, 'kore');
   ok(!R.isLearned(st, 'kore', 'rootsnare'), 'Kore needs 60 for Rootsnare, so not yet at 40');
   eq(R.learning(st, 'kore').find(a => a.id === 'rootsnare').have, 40, 'Kore is 40 of 60 along');
@@ -72,7 +73,7 @@ test('the doubling passive (Eager Hands) doubles learning, not level XP', () => 
   R.award(st, 10);
   eq(st.witches.io.progress.moonTithe, 20, 'Io: 10 XP counts as 20 toward Moon\'s Tithe');
   eq(st.witches.kore.progress.moonTithe, 10, 'Kore (passive off): 10 counts as 10');
-  eq(st.witches.io.xp, 10, 'level XP is not doubled');
+  eq(st.xp, 10, 'level XP is not doubled');
 });
 
 // ------------------------------------------------------------------ passives and candles
@@ -83,8 +84,9 @@ test('the candle budget refuses going over', () => {
   const no = R.setPassive(st, 'io', 'moonTithe');
   ok(!no.ok && /needs 4 flames; only 1/.test(no.problems[0]), 'Moon\'s Tithe (4) refused with 1 free');
   ok(!R.setPassive(st, 'io', 'evergreen').ok, 'Evergreen (11) refused');
-  levelUp(st, 'io', [{ kind: 'candle' }, { kind: 'candle' }]);
+  levelUp(st, [{ kind: 'candle' }, { kind: 'candle' }]);
   eq(R.candles(st, 'io').have, 8, 'two candles on the new altar: 8 flames');
+  eq(R.candles(st, 'kore').have, 8, 'the altar is both witches\': Kore has 8 too');
   ok(R.setPassive(st, 'io', 'moonTithe').ok, 'now Moon\'s Tithe fits (3 + 4 = 7 of 8)');
   ok(R.candles(st, 'io').used <= R.candles(st, 'io').have, 'never over budget');
 });
@@ -121,7 +123,7 @@ test('element boost and absorb both work', () => {
 });
 
 test('the Hearthheart passive boosts Ember without the bangle', () => {
-  const st = fresh(); st.witches.io.learned.push('hearthheart'); st.witches.io.altars.push({ level: 2, pieces: [{ kind: 'candle' }] });
+  const st = fresh(); st.witches.io.learned.push('hearthheart'); st.altars.push({ level: 2, pieces: [{ kind: 'candle' }] });
   ok(R.setPassive(st, 'io', 'hearthheart').ok, 'Hearthheart on');
   eq(R.spellHit(st, 'io', 'emberleaf', 'stag', { rng: low }).damage, 54, 'boosted like the bangle');
 });
@@ -244,47 +246,51 @@ test('Resolve sets how long effects last and how fast the Witching Hour moves', 
   const a = fresh(); R.witchingFrom(a, 'calm', 'io'); R.witchingFrom(st, 'calm', 'io');
   ok(st.witches.io.witching.gauge > a.witches.io.witching.gauge, 'the Witching Hour fills faster');
   numbers.push(`Resolve 5 -> 8: silence on Io ${silence0.toFixed(1)} s -> ${R.statusSeconds(st, 'silenced', { onWho: 'io' }).toFixed(1)} s; her snare ${snare0.toFixed(1)} s -> ${R.statusSeconds(st, 'snared', { byWho: 'io' }).toFixed(1)} s`);
-  st.witches.io.learned.push('hushWard'); st.witches.io.altars.push({ level: 2, pieces: [{ kind: 'candle' }] });
+  st.witches.io.learned.push('hushWard'); st.altars.push({ level: 2, pieces: [{ kind: 'candle' }] });
   R.setPassive(st, 'io', 'hushWard');
   ok(R.addStatus(st, 'io', 'silenced').immune, 'Unquiet Tongue: nothing can silence her');
 });
 
 // ------------------------------------------------------------------ levelling up by building an altar
-test('an altar\'s pieces give the expected growth, wherever they sit', () => {
-  const st = fresh(), s0 = R.stats(st, 'io');
-  ok(!R.buildAltar(st, 'io', [{ kind: 'candle' }]).ok, 'no altar before 60 XP');
-  R.award(st, 60, 'io');
-  ok(R.levelReady(st, 'io'), 'level 2 is ready at 60 XP');
-  eq(R.nextLevel(st, 'io').altar, { pieces: 4, candles: 2, fine: false }, 'the level-2 altar holds 4 pieces, 2 of them candles');
-  ok(!R.checkAltar(st, 'io', [1, 2, 3, 4, 5].map(() => ({ kind: 'jar' }))).ok, '5 pieces refused');
-  ok(!R.checkAltar(st, 'io', [{ kind: 'skull' }]).ok, 'a finer piece (skull) refused before level 4');
-  ok(!R.checkAltar(st, 'io', [{ kind: 'candle' }, { kind: 'candle' }, { kind: 'candle' }]).ok, '3 candles refused');
-  const twin = R.newGame(); R.award(twin, 60, 'io');
-  const r = R.buildAltar(st, 'io', [{ kind: 'candle', x: 0, y: 0 }, { kind: 'jar', x: 1, y: 0 }, { kind: 'crystal', x: 0, y: 1 }, { kind: 'bone', x: 1, y: 1 }]);
-  R.buildAltar(twin, 'io', [{ kind: 'bone', x: 9, y: 4 }, { kind: 'crystal', x: 2, y: 7 }, { kind: 'jar', x: 5, y: 5 }, { kind: 'candle', x: 3, y: 3 }]);
-  ok(r.ok && r.level === 2, 'Io is level 2');
-  const s1 = R.stats(st, 'io');
-  eq([s1.flames - s0.flames, s1.light - s0.light, s1.magic - s0.magic, s1.resolve - s0.resolve], [2, 6, 1, 1], 'candle +2 flames, jar +6 light, crystal +1 magic, bone +1 Resolve');
-  eq(R.stats(twin, 'io'), s1, 'the same kinds in other spots give the same growth');
-  eq(st.witches.io.light, s1.light, 'building the altar is a rest: light full');
-  for (let L = 3; L <= 4; L++) levelUp(st, 'io', [{ kind: 'herb' }]);
-  ok(R.checkAltar({ ...st, witches: { ...st.witches, io: { ...st.witches.io, xp: 99999 } } }, 'io', [{ kind: 'skull' }]).ok, 'finer pieces allowed from level 4 on');
+test('the witches build one altar together; its pieces give the expected growth, wherever they sit', () => {
+  const st = fresh(), s0 = { io: R.stats(st, 'io'), kore: R.stats(st, 'kore') };
+  ok(!R.buildAltar(st, [{ kind: 'candle' }]).ok, 'no altar before 60 XP');
+  R.award(st, 60);
+  ok(R.levelReady(st), 'level 2 is ready at 60 XP');
+  eq(R.nextLevel(st).altar, { pieces: 4, candles: 2, fine: false }, 'the level-2 altar holds 4 pieces, 2 of them candles');
+  ok(!R.checkAltar(st, [1, 2, 3, 4, 5].map(() => ({ kind: 'jar' }))).ok, '5 pieces refused');
+  ok(!R.checkAltar(st, [{ kind: 'skull' }]).ok, 'a finer piece (skull) refused before level 4');
+  ok(!R.checkAltar(st, [{ kind: 'candle' }, { kind: 'candle' }, { kind: 'candle' }]).ok, '3 candles refused');
+  const twin = R.newGame(); R.award(twin, 60);
+  const r = R.buildAltar(st, [{ kind: 'candle', x: 0, y: 0 }, { kind: 'jar', x: 1, y: 0 }, { kind: 'crystal', x: 0, y: 1 }, { kind: 'bone', x: 1, y: 1 }]);
+  R.buildAltar(twin, [{ kind: 'bone', x: 9, y: 4 }, { kind: 'crystal', x: 2, y: 7 }, { kind: 'jar', x: 5, y: 5 }, { kind: 'candle', x: 3, y: 3 }]);
+  ok(r.ok && r.level === 2, 'both witches are level 2');
+  eq(st.altars.length, 1, 'one altar, not two');
+  for (const w of R.WHO) {
+    const s1 = R.stats(st, w);
+    eq([s1.flames - s0[w].flames, s1.light - s0[w].light, s1.magic - s0[w].magic, s1.resolve - s0[w].resolve], [2, 6, 1, 1], `${w}: candle +2 flames, jar +6 light, crystal +1 magic, bone +1 Resolve`);
+    eq(R.stats(twin, w), s1, `${w}: the same kinds in other spots give the same growth`);
+    eq(st.witches[w].light, s1.light, `${w}: building the altar is a rest, light full`);
+  }
+  for (let L = 3; L <= 3; L++) levelUp(st, [{ kind: 'herb' }]);
+  st.xp = 99999;
+  ok(R.checkAltar(st, [{ kind: 'skull' }]).ok, 'finer pieces allowed for the level-4 altar');
 });
 
 test('worn gear leaves a small mark on growth', () => {
   const st = fresh(); R.addGear(st, 'owlHat'); R.equip(st, 'io', 'owlHat');
   const m0 = R.stats(st, 'io').magic;
-  for (let i = 0; i < 7; i++) levelUp(st, 'io', []);
+  for (let i = 0; i < 7; i++) levelUp(st, []);
   R.unequip(st, 'io', 'hat');
   eq(R.stats(st, 'io').magic, m0 - 1, 'after 7 levels in the owl hat: not yet');
-  R.equip(st, 'io', 'owlHat'); levelUp(st, 'io', []); R.unequip(st, 'io', 'hat');
+  R.equip(st, 'io', 'owlHat'); levelUp(st, []); R.unequip(st, 'io', 'hat');
   eq(R.stats(st, 'io').magic, m0, 'after 8: +1 magic kept for good (hat +1 x 1/8 per level)');
 });
 
 test('XP levels: 60, 180, 360, 600 ... and the deeds\' XP', () => {
   eq([2, 3, 4, 5, 10].map(R.xpFor), [60, 180, 360, 600, 2700], 'XP for levels 2, 3, 4, 5, 10');
-  const st = fresh(); const r = R.award(st, 'solveRite');
-  eq(r.io.xp + r.kore.xp, 60, 'a rite gives 30 to each witch');
+  const st = fresh(); R.award(st, 'solveRite');
+  eq(st.xp, 30, 'a rite gives 30 to the shared total');
   numbers.push(`Levels: 2 at ${R.xpFor(2)} XP, 3 at ${R.xpFor(3)}, 4 at ${R.xpFor(4)}, 5 at ${R.xpFor(5)}, 10 at ${R.xpFor(10)}`);
 });
 
@@ -293,7 +299,7 @@ test('save and load round-trip', () => {
   const st = fresh(); R.addGear(st, 'owlHat'); R.addGear(st, 'briarSickle'); R.addGear(st, 'mothRobe');
   R.equip(st, 'io', 'owlHat'); R.equip(st, 'kore', 'briarSickle');
   R.award(st, 'solveRite'); R.award(st, 'calmBeast'); R.setPassive(st, 'io', 'eagerHands'); R.award(st, 'findPlace');
-  levelUp(st, 'io', [{ kind: 'candle', x: 1, y: 2 }, { kind: 'crystal' }]); R.hurt(st, 'kore', 30); R.addStatus(st, 'kore', 'cursed');
+  levelUp(st, [{ kind: 'candle', x: 1, y: 2 }, { kind: 'crystal' }]); R.hurt(st, 'kore', 30); R.addStatus(st, 'kore', 'cursed');
   R.witchingFrom(st, 'calm');
   const text = JSON.stringify(R.save(st));
   const { st: back, problems } = R.load(JSON.parse(text));
@@ -306,4 +312,14 @@ test('save and load round-trip', () => {
   const odd = R.save(st); odd.bag.lostThing = 1; odd.witches.io.worn.charm = 'goneCharm';
   eq(R.load(odd).problems.length, 2, 'gear that no longer exists is dropped, with a note');
   numbers.push(`A saved game is ${text.length} characters`);
+});
+
+test('a save from the first version (one altar per witch) still loads', () => {
+  const old = { v: 1, bag: { owlHat: 1 }, witches: {
+    io: { xp: 200, level: 3, altars: [{ level: 2, pieces: [{ kind: 'candle' }] }, { level: 3, pieces: [{ kind: 'jar' }] }], learned: ['emberleaf'] },
+    kore: { xp: 200, level: 2, altars: [{ level: 2, pieces: [{ kind: 'bone' }] }] } } };
+  const { st } = R.load(old);
+  eq([st.xp, st.level, st.altars.length], [200, 3, 2], 'the furthest-along witch\'s XP, level and altars become the shared ones');
+  ok(R.isLearned(st, 'io', 'emberleaf'), 'learned abilities kept');
+  eq(R.candles(st, 'kore').have, 6, 'the shared altar\'s candle counts for Kore too');
 });

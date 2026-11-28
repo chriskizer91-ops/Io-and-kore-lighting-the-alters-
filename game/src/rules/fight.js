@@ -87,7 +87,7 @@ export function spellHit(st, who, id, foe, { rng } = {}) {
   if (a.kind === 'spell' && f.smallSpells != null) mult *= f.smallSpells;
   const boosted = elementsOf(st, who).boost.includes(a.element), hits = [];
   for (let i = 0; i < (a.count || 1); i++)
-    hits.push(twoStep({ power: a.power, defence: f.ward || 0, stat: s.magic, level: w.level, mult, element: a.element, aff: f.elements, boosted, rng }).damage);
+    hits.push(twoStep({ power: a.power, defence: f.ward || 0, stat: s.magic, level: st.level, mult, element: a.element, aff: f.elements, boosted, rng }).damage);
   const out = { ok: true, ability: used, element: a.element || null, hits, damage: hits.reduce((x, y) => x + y, 0) };
   if (a.status) out.status = { id: a.status, seconds: statusSeconds(st, a.status, { byWho: who }) };
   return out;
@@ -98,7 +98,7 @@ export function heal(st, who, id, { rng } = {}) {
   if (isDown(st, who) || hasStatus(st, who, 'silenced')) return { ok: false, problems: [`${D.witches[who].name} cannot cast now.`] };
   const a = abilityOf(id), s = stats(st, who), now = witchingNow(st, who);
   if (a.kind !== 'heal') return { ok: false, problems: [`${a.name} is not a heal.`] };
-  const amount = Math.floor(a.power * (s.magic + roll(rng, Math.floor((witch(st, who).level + s.magic) / 8))) * (1 + s.healing / 100) * now.spellPower);
+  const amount = Math.floor(a.power * (s.magic + roll(rng, Math.floor((st.level + s.magic) / 8))) * (1 + s.healing / 100) * now.spellPower);
   return { ok: true, amount, calms: now.healsCalm ? amount : 0 };
 }
 export function mend(st, who, amount) {
@@ -118,7 +118,7 @@ export function bladeHit(st, who, foe, { move = 'quick', rng, element } = {}) {
   let strength = s.strength;
   if (w.light < s.light * 0.25) for (const v of passiveEffect(st, who, 'lowLightStrength')) strength = Math.floor(strength * (1 + v / 100));
   const el = element || g?.element || null;
-  const r = twoStep({ power: g ? g.attack : D.tuning.blade.bareHands, defence: f.guard || 0, stat: strength, level: w.level, mult: m.mult, element: el, aff: f.elements, boosted: elementsOf(st, who).boost.includes(el), rng });
+  const r = twoStep({ power: g ? g.attack : D.tuning.blade.bareHands, defence: f.guard || 0, stat: strength, level: st.level, mult: m.mult, element: el, aff: f.elements, boosted: elementsOf(st, who).boost.includes(el), rng });
   const out = { ok: true, hit: true, damage: r.damage, element: el };
   if (g?.sleeping && (m.wakes || hasPassiveEffect(st, who, 'wakeBlade')) && R() < g.sleeping.chance)
     out.status = { id: g.sleeping.status, seconds: statusSeconds(st, g.sleeping.status, { byWho: who }) };
@@ -135,7 +135,7 @@ export function comboStrike(st, ioSpell, foe, { move = 'quick', rng } = {}) {
   const opt = comboOptions(st).find(o => o.ability === ioSpell);
   if (!opt) return { ok: false, problems: ['Io cannot lend that element right now.'] };
   const w = witch(st, 'kore'), s = stats(st, 'kore'), f = foeOf(foe), g = w.worn.blade ? D.gear[w.worn.blade] : null, m = D.tuning.blade[move];
-  const r = twoStep({ power: (g ? g.attack : D.tuning.blade.bareHands) + opt.power, defence: f.guard || 0, stat: s.strength, level: w.level, mult: m.mult, element: opt.element, aff: f.elements, boosted: elementsOf(st, 'kore').boost.includes(opt.element), rng });
+  const r = twoStep({ power: (g ? g.attack : D.tuning.blade.bareHands) + opt.power, defence: f.guard || 0, stat: s.strength, level: st.level, mult: m.mult, element: opt.element, aff: f.elements, boosted: elementsOf(st, 'kore').boost.includes(opt.element), rng });
   return { ok: true, hit: true, damage: r.damage, element: opt.element };
 }
 
