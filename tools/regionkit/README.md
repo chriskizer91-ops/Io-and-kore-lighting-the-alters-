@@ -64,8 +64,13 @@ channel), `makeKinds()` places the props (each kind's mix of trees, rocks and pl
    cattails along the shore. Far trees get one more very light level out to 2.6 times the normal tree distance.
 6. **The land is drawn in 200 m chunks**, each at four levels of detail (the valley's spacing near the witch, coarser
    further off) and skipped when out of view, so a region bigger than the valley costs no more each frame.
+6b. Near the witch the land is drawn on exactly the grid she walks on (1.56 m), so what you see is what you stand on.
 7. **The wall on foot** is the border: from 38 m inside it to 22 m outside, pines too thick to pass with rocks and
-   brush between them; walking stops 12 m inside the border. Above it, the `edges` slip adds the wind.
+   brush between them. A wind blows straight back in from 60 m inside the border, growing until it is faster than a
+   witch can walk or dash (`world.windAt`, `WIND`); in the wall's band the trees never catch a witch, only the wind
+   holds her. A hard stop 12 m inside the border is the last guard.
+8. **Maps:** `game/src/regions/map.js` (mini map and full map: the region, and all of Aethermoor from
+   `aethermoor-small.js`; run `python3 tools/regionkit/worldmap.py` after cutting a new region to add its border).
 
 ## Hooks for the hub (loading a region in the game)
 
@@ -82,6 +87,8 @@ const SP = world.SPAWN || SPAWN;     // world.SPAWN = { x, z, yaw }
 // line 480: the edge of the world on foot
 if (world.holdInside) world.holdInside(w.pos); else { const ed = edgeD(w.pos.x, w.pos.z); if (ed > 0.985) { ... } }
 // line 179 (an altar site too near the edge): in a region use world.wallDist(x, z) < 60
+// in stepWitch, after the move is decided: the wind at the wall (see play.js, stepWitch, for the few lines)
+const wind = world.windAt && world.windAt(w.pos.x, w.pos.z);
 ```
 
 - The valley-only parts (creatures' spire nests, spires, the Hollow Star, the eleven altars, landmarks, wraiths, field

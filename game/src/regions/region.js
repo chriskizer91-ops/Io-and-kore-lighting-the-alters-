@@ -29,6 +29,9 @@ const WATERS = ['lake', 'sea'];
 // the wall on foot, in metres from the border (wallDist): pines too thick to pass from `inner` in to `outer` beyond it;
 // walking stops `stop` metres inside the border (the edges slip adds the wind above it)
 export const WALL = { inner: 38, outer: -22, stop: 12 };
+// the wind at the wall: it starts `start` metres in from the border and blows straight back in, strongest at the stop
+// (`speed` metres a second, faster than a witch can walk); the wall's trees are seen but never snag a witch
+export const WIND = { start: 60, speed: 11 };
 
 // Catmull-Rom weights
 function cr(t) { const t2 = t * t, t3 = t2 * t; return [-0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, -1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2]; }
@@ -124,6 +127,14 @@ export class RegionWorld extends World {
     const w = this.wallDist(p.x, p.z); if (w >= WALL.stop) return false;
     const e = 2, gx = this.wallDist(p.x + e, p.z) - this.wallDist(p.x - e, p.z), gz = this.wallDist(p.x, p.z + e) - this.wallDist(p.x, p.z - e), l = Math.hypot(gx, gz) || 1;
     p.x += gx / l * (WALL.stop - w); p.z += gz / l * (WALL.stop - w); return true;
+  }
+
+  // the wind at (x, z): which way it blows (unit vector, straight back into the region) and how hard (0 to 1)
+  windAt(x, z) {
+    const w = this.wallDist(x, z), s = smooth(WIND.start, WALL.stop, w);
+    if (s <= 0) return { x: 0, z: 0, s: 0 };
+    const e = 3, gx = this.wallDist(x + e, z) - this.wallDist(x - e, z), gz = this.wallDist(x, z + e) - this.wallDist(x, z - e), l = Math.hypot(gx, gz) || 1;
+    return { x: gx / l, z: gz / l, s };
   }
 
   // seven fixed spots for the benchmark, found from the land itself (the valley's are in game/src/bench.js)
@@ -334,58 +345,79 @@ export class RegionWorld extends World {
         gl_FragColor=vec4(fogIt(col,vW),1.); ${FINISH} }`,
     });
   }
+  // The land is drawn on the very grid the witches walk on (the region's 1.56 m height grid), so what you see and
+  // what you stand on are the same ground. Pieces of 128 x 128 grid squares (200 m); near the witch every grid point,
+  // further off every 2nd, 4th, 8th. The two finest levels are built only near the witch and let go further off, so
+  // a phone never holds the whole region at full detail.
   makeTerrain() {
-    const quad = 2000 / this.Q.terrainSeg;                  // the valley's spacing for this setting
-    const CH = this.CHUNK = 200, cn = this.CHN = Math.ceil(this.SIZE / CH);
-    const q0 = Math.max(8, Math.round(CH / quad));          // quads along a chunk at full detail
-    const mat = this.terrainMaterial(), grp = new THREE.Group(); this.terrain = grp; this.scene.add(grp);
-    this.chunks = [];
+    const CG = this.CG = 128, N = this.N, cn = this.CHN = Math.ceil((N - 1) / CG);
+    this.CHUNK = CG * this.STEP;
+    this.tmat = this.terrainMaterial(); const grp = new THREE.Group(); this.terrain = grp; this.scene.add(grp);
+    this.chunks = []; let full = 0;
     for (let cj = 0; cj < cn; cj++) for (let ci = 0; ci < cn; ci++) {
-      const x0 = -this.HALF + ci * CH, z0 = -this.HALF + cj * CH, w = Math.min(CH, this.HALF - x0), d = Math.min(CH, this.HALF - z0);
-      const c = { x: x0 + w / 2, z: z0 + d / 2, lods: [], lo: 1e9, hi: -1e9 };
-      for (let l = 0; l < 4; l++) {
-        const q = Math.max(2, q0 >> l), g = this.chunkGeo(x0, z0, w, d, q, l === 0 ? 0.6 : 2.5 * l);
-        const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.visible = false; m.matrixAutoUpdate = false; grp.add(m);
-        c.lods.push({ mesh: m, tris: g.index.count / 3 });
-        g.computeBoundingBox(); c.lo = Math.min(c.lo, g.boundingBox.min.y); c.hi = Math.max(c.hi, g.boundingBox.max.y);
-      }
-      c.box = new THREE.Box3(new THREE.Vector3(x0, c.lo, z0), new THREE.Vector3(x0 + w, c.hi, z0 + d));
+      const i0 = ci * CG, j0 = cj * CG, i1 = Math.min(N - 1, i0 + CG), j1 = Math.min(N - 1, j0 + CG);
+      let lo = 1e9, hi = -1e9;
+      for (let j = j0; j <= j1; j += 2) for (let i = i0; i <= i1; i += 2) { const h = this.HM[j * N + i]; lo = Math.min(lo, h); hi = Math.max(hi, h); }
+      const c = { i0, j0, i1, j1, x: -this.HALF + (i0 + i1) / 2 * this.STEP, z: -this.HALF + (j0 + j1) / 2 * this.STEP, lo: lo - 3, hi: hi + 1, lods: [null, null, null, null], shown: -1 };
+      c.box = new THREE.Box3(new THREE.Vector3(-this.HALF + i0 * this.STEP, c.lo, -this.HALF + j0 * this.STEP), new THREE.Vector3(-this.HALF + i1 * this.STEP, c.hi, -this.HALF + j1 * this.STEP));
+      full += (i1 - i0) * (j1 - j0) * 2;
+      this.buildLod(c, 2); this.buildLod(c, 3);
       this.chunks.push(c);
     }
-    this.terrainTris = this.chunks.reduce((s, c) => s + c.lods[0].tris, 0);  // the whole region at full detail
+    this.terrainTris = full;                                 // the whole region at full detail
     this.terrainDrawn = 0;
   }
-  // one chunk: a grid of q x q quads, with a skirt hanging down its edges so neighbours at other detail never show a crack
-  chunkGeo(x0, z0, w, d, q, skirt) {
-    const nv = (q + 1) * (q + 1), sk = 4 * (q + 1), pos = new Float32Array((nv + sk) * 3), nor = new Float32Array((nv + sk) * 3), idx = [];
-    const e = 1.2;
-    const put = (k, x, z, y) => { pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z; const nx = this.h(x - e, z) - this.h(x + e, z), nz = this.h(x, z - e) - this.h(x, z + e), l = Math.hypot(nx, 2 * e, nz); nor[k * 3] = nx / l; nor[k * 3 + 1] = 2 * e / l; nor[k * 3 + 2] = nz / l; };
-    for (let j = 0; j <= q; j++) for (let i = 0; i <= q; i++) { const x = x0 + w * i / q, z = z0 + d * j / q; put(j * (q + 1) + i, x, z, this.h(x, z)); }
-    for (let j = 0; j < q; j++) for (let i = 0; i < q; i++) { const a = j * (q + 1) + i, b = a + 1, c = a + q + 1, dd = c + 1; idx.push(a, c, b, b, c, dd); }
-    // skirts: the four edges, each row of edge vertices copied downward
-    const edges = [[...Array(q + 1).keys()].map(i => i), [...Array(q + 1).keys()].map(i => q * (q + 1) + i), [...Array(q + 1).keys()].map(j => j * (q + 1)), [...Array(q + 1).keys()].map(j => j * (q + 1) + q)];
-    let k = nv;
-    edges.forEach((E, ei) => {
+  buildLod(c, l) {
+    const s = 1 << l, N = this.N, H = this.HM, st = this.STEP, H0 = this.HALF;
+    const xs = [], zs = [];
+    for (let i = c.i0; i < c.i1; i += s) xs.push(i); xs.push(c.i1);
+    for (let j = c.j0; j < c.j1; j += s) zs.push(j); zs.push(c.j1);
+    const nx = xs.length, nz = zs.length, nv = nx * nz, sk = 2 * (nx + nz), skirt = l === 0 ? 0.6 : 2.5 * l;
+    const pos = new Float32Array((nv + sk) * 3), nor = new Float32Array((nv + sk) * 3), idx = [];
+    const at = (i, j) => H[Math.min(N - 1, Math.max(0, j)) * N + Math.min(N - 1, Math.max(0, i))];
+    let k = 0;
+    for (const j of zs) for (const i of xs) {
+      pos[k * 3] = -H0 + i * st; pos[k * 3 + 1] = H[j * N + i]; pos[k * 3 + 2] = -H0 + j * st;
+      const gx = at(i - s, j) - at(i + s, j), gz = at(i, j - s) - at(i, j + s), gy = 2 * s * st, L = Math.hypot(gx, gy, gz);
+      nor[k * 3] = gx / L; nor[k * 3 + 1] = gy / L; nor[k * 3 + 2] = gz / L; k++;
+    }
+    for (let b = 0; b < nz - 1; b++) for (let a = 0; a < nx - 1; a++) { const p = b * nx + a, q = p + 1, r = p + nx, d = r + 1; idx.push(p, r, q, q, r, d); }
+    // skirts hanging from the four edges, so a neighbour drawn coarser never shows a crack
+    const edges = [[...Array(nx).keys()], [...Array(nx).keys()].map(a => (nz - 1) * nx + a), [...Array(nz).keys()].map(b => b * nx), [...Array(nz).keys()].map(b => b * nx + nx - 1)];
+    for (const E of edges) {
       const s0 = k;
       for (const v of E) { pos[k * 3] = pos[v * 3]; pos[k * 3 + 1] = pos[v * 3 + 1] - skirt; pos[k * 3 + 2] = pos[v * 3 + 2]; nor[k * 3] = nor[v * 3]; nor[k * 3 + 1] = nor[v * 3 + 1]; nor[k * 3 + 2] = nor[v * 3 + 2]; k++; }
-      for (let t = 0; t < q; t++) { const a = E[t], b = E[t + 1], c = s0 + t, dd = s0 + t + 1; idx.push(a, b, c, b, dd, c, a, c, b, b, c, dd); } // both faces (the skirt is seen from either side)
-    });
+      for (let t = 0; t < E.length - 1; t++) { const a = E[t], b = E[t + 1], c2 = s0 + t, d = s0 + t + 1; idx.push(a, b, c2, b, d, c2, a, c2, b, b, c2, d); }
+    }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     g.setIndex(nv + sk > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
-    return g;
+    const m = new THREE.Mesh(g, this.tmat); m.frustumCulled = false; m.visible = false; m.matrixAutoUpdate = false; this.terrain.add(m);
+    c.lods[l] = { mesh: m, tris: idx.length / 3 };
   }
-  updateTerrain(cam, frustum) {
-    const CH = this.CHUNK; let drawn = 0;
+  dropLod(c, l) { const L = c.lods[l]; if (!L) return; this.terrain.remove(L.mesh); L.mesh.geometry.dispose(); c.lods[l] = null; }
+  // which detail each piece wants, given where the camera is; builds at most `budget` fine pieces a frame (nearest first)
+  updateTerrain(cam, frustum, budget = 3) {
+    const CH = this.CHUNK; let drawn = 0; const want = [];
     for (const c of this.chunks) {
       const d = Math.hypot(c.x - cam.position.x, c.z - cam.position.z, Math.max(0, cam.position.y - c.hi) * 0.7);
-      const l = d < CH * 1.3 ? 0 : d < CH * 3.2 ? 1 : d < CH * 6.5 ? 2 : 3;
+      c.want = d < CH * 1.3 ? 0 : d < CH * 3.2 ? 1 : d < CH * 6.5 ? 2 : 3; c.d = d;
+      if (!c.lods[c.want]) want.push(c);
+      if (c.lods[0] && d > CH * 2.2) this.dropLod(c, 0);       // let go of fine pieces left far behind
+      if (c.lods[1] && d > CH * 5) this.dropLod(c, 1);
+    }
+    want.sort((a, b) => a.d - b.d);
+    for (let n = 0; n < Math.min(budget, want.length); n++) this.buildLod(want[n], want[n].want);
+    for (const c of this.chunks) {
+      let l = c.want; while (!c.lods[l]) l++;                  // the finest built level at or past the one wanted
       const vis = frustum.intersectsBox(c.box);
-      c.lods.forEach((L, i) => { L.mesh.visible = vis && i === l; });
+      c.lods.forEach((L, i) => { if (L) L.mesh.visible = vis && i === l; });
       if (vis) drawn += c.lods[l].tris;
     }
     this.terrainDrawn = drawn;
   }
+  // build every fine piece the camera wants right now (used once before the first frame)
+  readyTerrain(cam, frustum) { this.updateTerrain(cam, frustum, 1e9); }
 
   // the lake: the valley's water, shown only where the region's still water is; the sea (if the frame holds any) at its own level
   makeWater() {
@@ -600,6 +632,7 @@ export class RegionWorld extends World {
   }
 
   collide(p, r) {
+    if (this.wallDist(p.x, p.z) < WALL.inner + 2) return;      // in the wall's band only the wind holds a witch back
     const CELL = this.CELL, CN = this.CN, H0 = this.HALF;
     const ci = Math.floor((p.x + H0) / CELL), cj = Math.floor((p.z + H0) / CELL);
     for (const kind of Object.values(this.kinds)) {

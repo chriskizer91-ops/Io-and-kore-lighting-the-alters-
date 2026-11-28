@@ -38,9 +38,19 @@ h1 small{display:block;font:italic 500 clamp(19px,4vw,26px)/1.25 var(--serif);co
 #place{position:absolute;left:14px;top:12px}
 #place b{display:block;font:700 20px var(--title);color:var(--gold);text-shadow:0 1px 8px #000}
 #where{font:italic 600 15px var(--serif);text-shadow:0 1px 6px #000}
-#bStats{position:absolute;right:14px;top:12px;pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.55);font-size:12px;font-weight:700}
-#stats{position:absolute;right:14px;top:60px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:rgba(8,4,14,.62);padding:8px 10px;border-radius:10px;text-align:right;color:#e6dcf0}
+#bStats{position:absolute;right:14px;top:152px;pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.55);font-size:12px;font-weight:700}
+#stats{position:absolute;right:14px;top:200px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:rgba(8,4,14,.62);padding:8px 10px;border-radius:10px;text-align:right;color:#e6dcf0}
 #stats b{color:var(--gold);font-size:15px}
+#mini{position:absolute;right:14px;top:12px;width:132px;height:132px;border-radius:50%;pointer-events:auto;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+#mapView{position:fixed;inset:0;z-index:16;display:grid;place-items:center;background:rgba(8,4,14,.7);padding:16px}
+#mapView .panel{position:relative;width:min(560px,94vw);background:rgba(26,12,38,.96);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:14px 14px 12px;text-align:center}
+#mapView h2{font:700 22px var(--title);color:var(--gold);margin:0 0 8px}
+#bigmap{width:min(520px,86vw,64vh);height:auto;aspect-ratio:1;border-radius:10px;display:block;margin:0 auto}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tabs button{min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid rgba(240,201,122,.45);background:rgba(42,18,54,.8);font-size:16px}
+.tabs button.on{background:rgba(240,201,122,.3);color:#fff3df}
+.closeX{position:absolute;right:8px;top:6px;width:40px;height:40px;border-radius:50%;border:0;background:none;font-size:28px;line-height:1;color:var(--gold)}
+@media(max-width:600px){#mini{width:96px;height:96px}#bStats{top:116px!important}#stats{top:164px!important}}
 #toast{position:fixed;left:50%;bottom:62px;transform:translate(-50%,10px);max-width:86vw;text-align:center;font:italic 600 19px var(--serif);
   color:#fff3df;text-shadow:0 2px 10px #000;opacity:0;transition:.4s;pointer-events:none;z-index:6}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -69,10 +79,14 @@ h1 small{display:block;font:italic 500 clamp(19px,4vw,26px)/1.25 var(--serif);co
 <section id="loading" class="gone"><div class="plate"><p id="loadMsg">Reading the map…</p><div class="bar"><div id="loadBar"></div></div></div></section>
 <div id="hud" class="gone">
   <div id="place"><b id="hudName"></b><span id="where"></span></div>
+  <canvas id="mini" width="132" height="132" aria-label="Map"></canvas>
   <button id="bStats" aria-label="Numbers">123</button>
   <div id="stats" class="gone"></div>
 </div>
 <div id="touch" class="gone"><div id="joy"><div id="knob"></div></div><div class="pad"><button id="bDash">Dash</button><button id="bJump">Jump</button></div></div>
+<section id="mapView" class="gone"><div class="panel"><button class="closeX" aria-label="Close">×</button><h2 id="mapTitle">Map</h2>
+  <canvas id="bigmap" width="1040" height="1040"></canvas>
+  <div class="tabs"><button data-page="here">This region</button><button data-page="world">Aethermoor</button></div></div></section>
 <div id="toast"></div>
 <script>/*BUNDLE*/</script>
 </body>

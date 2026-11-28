@@ -3,24 +3,24 @@
   "phone": {
    "region": "mirrormere",
    "preset": "phone",
-   "load": 15.8,
+   "load": 14.9,
    "rows": [
     {
      "name": "Spawn on the shore",
      "x": 496,
      "z": 192,
-     "fps": 6,
-     "low": 5,
-     "drawn": 663605,
+     "fps": 5,
+     "low": 4,
+     "drawn": 910721,
      "draws": 176
     },
     {
      "name": "Swimming in the lake",
      "x": 269,
      "z": -90,
-     "fps": 5,
+     "fps": 4,
      "low": 4,
-     "drawn": 583975,
+     "drawn": 814891,
      "draws": 145
     },
     {
@@ -29,17 +29,17 @@
      "z": 80,
      "fps": 4,
      "low": 3,
-     "drawn": 1023771,
+     "drawn": 1327805,
      "draws": 255
     },
     {
      "name": "Far shore, looking back",
      "x": 42,
      "z": -372,
-     "fps": 7,
-     "low": 6,
-     "drawn": 463219,
-     "draws": 66
+     "fps": 6,
+     "low": 5,
+     "drawn": 576577,
+     "draws": 64
     },
     {
      "name": "Ridge top, looking in",
@@ -47,8 +47,8 @@
      "z": 788,
      "fps": 4,
      "low": 3,
-     "drawn": 1022689,
-     "draws": 230
+     "drawn": 1288282,
+     "draws": 229
     },
     {
      "name": "The wall, up close",
@@ -56,23 +56,23 @@
      "z": 818,
      "fps": 4,
      "low": 3,
-     "drawn": 986997,
+     "drawn": 1161959,
      "draws": 110
     },
     {
      "name": "In the air over the crater",
      "x": 296,
      "z": -56,
-     "fps": 7,
-     "low": 5,
-     "drawn": 497109,
+     "fps": 5,
+     "low": 4,
+     "drawn": 774490,
      "draws": 168
     }
    ],
-   "loaded": 513974,
-   "whole": 438387583,
+   "loaded": 792034,
+   "whole": 447288303,
    "stats": {
-    "world": 438387582.8402953,
+    "world": 447288302.8402953,
     "per": {
      "oak": 0,
      "birch": 4580,
@@ -89,7 +89,7 @@
     },
     "grassBlades": 59377877.02561191,
     "flowers": 418666.7140294791,
-    "terrain": 2172498,
+    "terrain": 11073218,
     "props": 135976365.99999997,
     "trees": 83848
    },
@@ -107,7 +107,7 @@
   "laptop": {
    "region": "mirrormere",
    "preset": "laptop",
-   "load": 15.6,
+   "load": 15.5,
    "rows": [
     {
      "name": "Spawn on the shore",
@@ -115,7 +115,7 @@
      "z": 192,
      "fps": 3,
      "low": 2,
-     "drawn": 1368934,
+     "drawn": 1477786,
      "draws": 196
     },
     {
@@ -124,7 +124,7 @@
      "z": -90,
      "fps": 2,
      "low": 2,
-     "drawn": 1169498,
+     "drawn": 1267549,
      "draws": 160
     },
     {
@@ -133,7 +133,7 @@
      "z": 80,
      "fps": 2,
      "low": 1,
-     "drawn": 3346544,
+     "drawn": 3456524,
      "draws": 270
     },
     {
@@ -142,8 +142,8 @@
      "z": -372,
      "fps": 4,
      "low": 4,
-     "drawn": 566056,
-     "draws": 78
+     "drawn": 603940,
+     "draws": 76
     },
     {
      "name": "Ridge top, looking in",
@@ -151,16 +151,16 @@
      "z": 788,
      "fps": 2,
      "low": 1,
-     "drawn": 3282922,
-     "draws": 248
+     "drawn": 3384467,
+     "draws": 247
     },
     {
      "name": "The wall, up close",
      "x": -418,
      "z": 818,
-     "fps": 1,
+     "fps": 2,
      "low": 1,
-     "drawn": 2504704,
+     "drawn": 2561058,
      "draws": 123
     },
     {
@@ -168,15 +168,15 @@
      "x": 296,
      "z": -56,
      "fps": 3,
-     "low": 2,
-     "drawn": 1000874,
-     "draws": 183
+     "low": 3,
+     "drawn": 1112638,
+     "draws": 182
     }
    ],
-   "loaded": 1064599,
-   "whole": 1051218932,
+   "loaded": 1183881,
+   "whole": 1054191310,
    "stats": {
-    "world": 1051218932.2446206,
+    "world": 1054191310.2446206,
     "per": {
      "oak": 0,
      "birch": 4580,
@@ -193,7 +193,7 @@
     },
     "grassBlades": 148444692.56402978,
     "flowers": 837333.4280589581,
-    "terrain": 8100840,
+    "terrain": 11073218,
     "props": 294195961.99999994,
     "trees": 83848
    },
@@ -211,7 +211,7 @@
   "ultra": {
    "region": "mirrormere",
    "preset": "ultra",
-   "load": 17.4,
+   "load": 15.9,
    "rows": [
     {
      "name": "Spawn on the shore",
@@ -219,7 +219,7 @@
      "z": 192,
      "fps": 2,
      "low": 2,
-     "drawn": 2167038,
+     "drawn": 2275890,
      "draws": 198
     },
     {
@@ -228,7 +228,7 @@
      "z": -90,
      "fps": 2,
      "low": 2,
-     "drawn": 1309686,
+     "drawn": 1407434,
      "draws": 163
     },
     {
@@ -237,7 +237,7 @@
      "z": 80,
      "fps": 1,
      "low": 1,
-     "drawn": 8441198,
+     "drawn": 8537106,
      "draws": 271
     },
     {
@@ -246,8 +246,8 @@
      "z": -372,
      "fps": 4,
      "low": 3,
-     "drawn": 590982,
-     "draws": 80
+     "drawn": 625954,
+     "draws": 78
     },
     {
      "name": "Ridge top, looking in",
@@ -255,8 +255,8 @@
      "z": 788,
      "fps": 1,
      "low": 1,
-     "drawn": 7743646,
-     "draws": 248
+     "drawn": 7829502,
+     "draws": 247
     },
     {
      "name": "The wall, up close",
@@ -264,7 +264,7 @@
      "z": 818,
      "fps": 1,
      "low": 1,
-     "drawn": 5287508,
+     "drawn": 5343862,
      "draws": 120
     },
     {
@@ -272,15 +272,15 @@
      "x": 296,
      "z": -56,
      "fps": 3,
-     "low": 2,
-     "drawn": 1176614,
-     "draws": 182
+     "low": 3,
+     "drawn": 1269230,
+     "draws": 181
     }
    ],
-   "loaded": 1276927,
-   "whole": 1817582571,
+   "loaded": 1389195,
+   "whole": 1820554949,
    "stats": {
-    "world": 1817582570.678498,
+    "world": 1820554948.678498,
     "per": {
      "oak": 0,
      "birch": 4580,
@@ -297,7 +297,7 @@
     },
     "grassBlades": 251214095.1083581,
     "flowers": 1256000.1420884372,
-    "terrain": 8100840,
+    "terrain": 11073218,
     "props": 543363254,
     "trees": 83848
    },

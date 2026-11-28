@@ -2,6 +2,37 @@
 
 ## Report for the hub (November 28, 2026, `slip/regionkit`)
 
+## Update after Chris tried it (November 28, 2026, same branch)
+
+Chris played `play/region-mirrormere.html` on his phone and found three things; all three are fixed.
+
+1. **Ground floating near the start.** At a spot by the start, the grass and the ground the witches walked on stood
+   above the ground you could see. Cause: the drawn ground used fewer points than the walking ground (one every 3.9 m
+   on Phone, 2 m on Laptop), and at the little cliffs near the start it cut the corner, up to 11 m too low. Now the
+   land near the witch is drawn on the very 1.56 m grid she walks on, on every setting, so the two are the same
+   ground; further off it uses every 2nd, 4th and 8th point as before. The finest pieces are built only near the
+   witch and let go behind her, so a phone never holds the whole region at full detail.
+2. **World map and mini map.** The test page now has the valley's round mini map (top right; 96 px on a phone, tap it
+   or press M) and a full map with two pages: **This region** (the border in gold, the land past the wall dimmed, the
+   start, a 500 m bar) and **Aethermoor** (the whole continent painted from the map's data, the eleven places from
+   `docs/regions.md`, Mirrormere's border, and an arrow where the witches are). New: `game/src/regions/map.js`,
+   `game/src/regions/aethermoor-small.js` (made by `tools/regionkit/worldmap.py`).
+3. **Getting stuck at the edge.** The thick pines of the wall caught the witches, and the hard stop pushed them back
+   into the trees. Now the edge is a **strong wind** blowing straight back into the region: it starts 60 m from the
+   border and grows until it is faster than a witch can walk or dash, with motes of air and leaves streaming past,
+   and the place name reads "In the wind off the rim". In the wall's band the trees no longer catch anyone; only the
+   wind holds you. Test: at four places round the crater, holding forward and dashing for 20 seconds of game time,
+   the witch was held 38 to 39 m from the border every time (at the edge of the thick pines), and walking back she
+   was 81 to 85 m in again after 6 seconds. Never stuck. Hooks: `world.windAt(x, z)` (which way and how hard), `WIND`
+   in `region.js`; the `edges` slip can take over the look of the wind.
+
+**New numbers** (the finer ground counts a little more): whole place at full detail Phone 447 million (valley 432),
+Laptop 1.05 billion (1.04), 10M View 1.82 billion (1.78), 1 to 3.5% over; drawn each frame Phone 0.58 to 1.3 million,
+Laptop 0.60 to 3.5 million, 10M View 0.63 to 8.5 million, all under the valley's; loads in 14.9 to 15.9 s. Pictures:
+`tools/regionkit/shots/mirrormere-sheet-2.jpg` and `mirrormere-10` to `-15`.
+
+### First report
+
 **Done.** A tool that cuts any region out of the Aethermoor map and makes it playable at the home valley's level of
 detail, proved on **Mirrormere**: `play/region-mirrormere.html` (walk, jump, glide, Moonleap, dash; Io and Kore; no
 creatures or altars). Loads with no errors on all three settings. The method for the next regions is in

@@ -12,7 +12,8 @@ import { U, WL } from '../world.js';
 import { makeWitch, animateWitch } from '../chars.js';
 import { Particles, COL } from '../magic.js';
 import { countLoaded } from '../bench.js';
-import { RegionWorld, WALL } from './region.js';
+import { RegionWorld, WALL, WIND } from './region.js';
+import { RegionMap } from './map.js';
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -25,7 +26,7 @@ const PRESETS = {
 };
 const LABEL = { phone: 'Phone', laptop: 'Laptop', ultra: '10M View' };
 
-let DATA, Q, renderer, scene, camera, composer, world, parts, clock, player, ally;
+let DATA, Q, renderer, scene, camera, composer, world, parts, clock, player, ally, map;
 const S = { started: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.22, camDist: 6.5, showStats: false };
 const input = { x: 0, y: 0, jump: false, keys: {} };
 const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n));
@@ -76,6 +77,9 @@ async function start(preset) {
   composer.addPass(new OutputPass());
   parts.mat.uniforms.uScale.value = innerHeight * 0.6; world.ffMat.uniforms.uScale.value = innerHeight;
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+  map = new RegionMap(world, () => ({ player, ally, camYaw: S.camYaw }));
+  const cam0 = camera; cam0.position.set(world.SPAWN.x, world.h(world.SPAWN.x, world.SPAWN.z) + 3, world.SPAWN.z); cam0.updateMatrixWorld();
+  world.readyTerrain(cam0, new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam0.projectionMatrix, cam0.matrixWorldInverse)));
   bindInput();
   S.showStats = preset === 'ultra'; $('#stats').classList.toggle('gone', !S.showStats);
   $('#loading').classList.add('gone'); $('#hud').classList.remove('gone');
@@ -93,6 +97,8 @@ function bindInput() {
     if (e.code === 'Space') { input.jump = true; e.preventDefault(); }
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') dash(player);
     if (e.code === 'KeyQ') { [player, ally] = [ally, player]; toast(player.kind === 'io' ? 'Io' : 'Kore', 1200); }
+    if (e.code === 'KeyM') toggleMap();
+    if (e.code === 'Escape' && S.mapOpen) toggleMap();
     if (e.code === 'Tab') { e.preventDefault(); S.showStats = !S.showStats; $('#stats').classList.toggle('gone', !S.showStats); }
   });
   addEventListener('keyup', e => { input.keys[e.code] = false; if (e.code === 'Space') input.jump = false; });
@@ -124,7 +130,15 @@ function bindInput() {
   const btn = (id, fn, up) => { const b = $(id); b.addEventListener('touchstart', e => { e.preventDefault(); fn(); b.classList.add('press'); }, { passive: false }); b.addEventListener('touchend', e => { e.preventDefault(); b.classList.remove('press'); up && up(); }); b.addEventListener('click', fn); };
   btn('#bJump', () => { input.jump = true; }, () => { input.jump = false; });
   btn('#bDash', () => dash(player));
+  $('#mini').addEventListener('click', () => toggleMap());
+  $('#mapView .closeX').addEventListener('click', () => toggleMap());
+  $('#mapView').addEventListener('click', e => { if (e.target.id === 'mapView') toggleMap(); });
+  for (const b of document.querySelectorAll('[data-page]')) b.addEventListener('click', () => map.show(b.dataset.page));
   $('#bStats').addEventListener('click', () => { S.showStats = !S.showStats; $('#stats').classList.toggle('gone', !S.showStats); });
+}
+function toggleMap() {
+  S.mapOpen = !S.mapOpen; $('#mapView').classList.toggle('gone', !S.mapOpen);
+  if (S.mapOpen) { if (document.pointerLockElement) document.exitPointerLock(); map.show(); }
 }
 function look(dx, dy) { S.camYaw -= dx * 0.0042; S.camPitch = Math.max(-0.35, Math.min(1.25, S.camPitch + dy * 0.0035)); }
 function camFwd() { return V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)); }
@@ -159,6 +173,14 @@ function stepWitch(w, dt, want, jumpHeld) {
   }
   if (w.dashT > 0) { w.dashT -= dt; v = w.dashDir.clone().multiplyScalar(w.soar ? 26 : 19); if (w.soar) w.flyV = v.clone().multiplyScalar(0.8); }
   const swim = w.ground && world.h(w.pos.x, w.pos.z) < WL - 0.9; if (swim) v.multiplyScalar(0.6);
+  // the wind at the wall: it blows straight back in, harder the nearer the border, faster than a witch can walk
+  const wind = world.windAt(w.pos.x, w.pos.z); w.wind = wind.s;
+  if (wind.s > 0) {
+    const into = -(v.x * wind.x + v.z * wind.z);             // how much of her move is pushing out against it
+    if (into > 0) { v.x += wind.x * into * wind.s; v.z += wind.z * into * wind.s; }   // walking out gets slower and slower
+    v.x += wind.x * wind.s * WIND.speed; v.z += wind.z * wind.s * WIND.speed;
+    if (w.soar && w.flyV) { w.flyV.x += wind.x * wind.s * WIND.speed * dt * 2; w.flyV.z += wind.z * wind.s * WIND.speed * dt * 2; }
+  }
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt;
   if (world.h(nx, nz) > WL - 0.9 || w.dashT > 0 || !w.ground || swim) { w.pos.x = nx; w.pos.z = nz; }
   world.holdInside(w.pos);
@@ -216,6 +238,7 @@ function loop() {
   if (!S.bench) stepWitch(player, dt, moveVec().multiplyScalar(7), input.jump || input.keys.Space);
   else player.m.root.position.copy(player.pos);
   allyStep(dt);
+  windFx(dt);
   parts.update(dt);
   const tgt = player.pos.clone().add(V3(0, 1.55, 0));
   S.flyCam = (S.flyCam || 0) + ((player.soar && !player.ground ? 1 : 0) - (S.flyCam || 0)) * Math.min(1, dt * 2);
@@ -236,11 +259,29 @@ function loop() {
   renderer.info.reset();
   composer.render();
   fpsAcc += dt; fpsN++; if (fpsAcc > 0.5) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
-  if (S.frame % 6 === 0) hud();
+  if (S.frame % 6 === 0) { hud(); map.drawMini(); if (S.mapOpen && S.frame % 30 === 0) map.drawBig(); }
+}
+// the wind, seen: streaks of pale air and leaves blowing past the witches, back into the region
+function windFx(dt) {
+  const s = player.wind || 0;
+  if (s > 0.02 && !S.windTold) { S.windTold = true; toast('A strong wind off the rim pushes you back.', 3000); }
+  if (s < 0.4) S.windTold = s < 0.02 ? false : S.windTold;
+  if (s <= 0.02) return;
+  const wd = world.windAt(player.pos.x, player.pos.z), n = Math.min(60, Math.round(s * 900 * dt));
+  for (let i = 0; i < n; i++) {
+    // born upwind (further out) of the witch, carried past her and on in
+    const side = (Math.random() - 0.5) * 22, back = 2 + Math.random() * 16, up = Math.random() * 4.5;
+    const x = player.pos.x - wd.x * back - wd.z * side, z = player.pos.z - wd.z * back + wd.x * side, y = Math.max(world.h(x, z), WL) + 0.3 + up;
+    const sp = WIND.speed * (1.6 + Math.random()) * (0.5 + s);
+    const leaf = Math.random() < 0.25;
+    parts.emit(x, y, z, wd.x * sp, (Math.random() - 0.4) * 1.2, wd.z * sp, leaf ? [0.55, 0.8, 0.4] : [0.85, 0.88, 1.1], leaf ? 0.3 : 0.24, 0.9 + Math.random() * 0.6, 0.15);
+    // a second, trailing mote just behind each one: at speed the pair reads as a streak of air
+    if (!leaf) parts.emit(x - wd.x * 0.5, y, z - wd.z * 0.5, wd.x * sp, 0, wd.z * sp, [0.6, 0.62, 0.85], 0.17, 0.9, 0.15);
+  }
 }
 function hud() {
   const ed = world.edgeD(player.pos.x, player.pos.z), wd = world.wallDist(player.pos.x, player.pos.z);
-  $('#where').textContent = wd < WALL.inner ? 'At the crater wall' : world.shoreAt(player.pos.x, player.pos.z) < 0 ? 'In the lake' : world.shoreAt(player.pos.x, player.pos.z) < 25 ? 'On the shore' : player.pos.y > WL + 120 ? 'High on the crater side' : 'In the woods';
+  $('#where').textContent = (player.wind || 0) > 0.05 ? 'In the wind off the rim' : world.shoreAt(player.pos.x, player.pos.z) < 0 ? 'In the lake' : world.shoreAt(player.pos.x, player.pos.z) < 25 ? 'On the shore' : player.pos.y > WL + 120 ? 'High on the crater side' : 'In the woods';
   if (!S.showStats) return;
   if (!S.loadedT || S.t - S.loadedT > 2) { S.loadedT = S.t; S.loaded = countLoaded(scene); }
   $('#stats').innerHTML = `<b>${fmt(renderer.info.render.triangles)}</b> triangles drawn now<br><b>${fmt(S.loaded)}</b> loaded<br><b>${fmt(world.stats.world)}</b> in the whole region at full detail<br>${fps.toFixed(0)} frames a second · ${renderer.info.render.calls} draws<br>edge ${ed.toFixed(2)} · ${Math.round(world.wallDist(player.pos.x, player.pos.z))} m from the wall`;
