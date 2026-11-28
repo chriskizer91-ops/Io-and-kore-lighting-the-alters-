@@ -1,0 +1,9 @@
+{
+  "_about": "One entry per region. 'at' is the spot on map/aethermoor-map.html in atlas pixels (1 = 10 m). 'method' says how the cutter finds the natural border (see tools/regionkit/README.md). 'reach' is the budget lever: how far (metres) the border may run from the region's heart. 'margin' is the land kept outside the border, so the far side of the wall is real ground. 'wall' is the wall on foot (docs/regions.md).",
+  "mirrormere": {
+    "n": 2, "name": "Mirrormere", "at": [1396, 2452],
+    "method": "crater-lake", "reach": 900, "margin": 200, "minWall": 120,
+    "wall": "Steep wooded crater ridges around the lake",
+    "spawn": "shore"
+  }
+}

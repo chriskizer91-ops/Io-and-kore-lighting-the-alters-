@@ -1,0 +1,336 @@
+{
+ "region": {
+  "phone": {
+   "region": "mirrormere",
+   "preset": "phone",
+   "load": 15.8,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 496,
+     "z": 192,
+     "fps": 6,
+     "low": 5,
+     "drawn": 663605,
+     "draws": 176
+    },
+    {
+     "name": "Swimming in the lake",
+     "x": 269,
+     "z": -90,
+     "fps": 5,
+     "low": 4,
+     "drawn": 583975,
+     "draws": 145
+    },
+    {
+     "name": "Deep forest",
+     "x": -928,
+     "z": 80,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1023771,
+     "draws": 255
+    },
+    {
+     "name": "Far shore, looking back",
+     "x": 42,
+     "z": -372,
+     "fps": 7,
+     "low": 6,
+     "drawn": 463219,
+     "draws": 66
+    },
+    {
+     "name": "Ridge top, looking in",
+     "x": -388,
+     "z": 788,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1022689,
+     "draws": 230
+    },
+    {
+     "name": "The wall, up close",
+     "x": -418,
+     "z": 818,
+     "fps": 4,
+     "low": 3,
+     "drawn": 986997,
+     "draws": 110
+    },
+    {
+     "name": "In the air over the crater",
+     "x": 296,
+     "z": -56,
+     "fps": 7,
+     "low": 5,
+     "drawn": 497109,
+     "draws": 168
+    }
+   ],
+   "loaded": 513974,
+   "whole": 438387583,
+   "stats": {
+    "world": 438387582.8402953,
+    "per": {
+     "oak": 0,
+     "birch": 4580,
+     "willow": 111,
+     "pine": 79157,
+     "cap": 0,
+     "rock": 11534,
+     "bush": 5341,
+     "crystal": 542,
+     "fern": 102975,
+     "shroom": 17847,
+     "lily": 960,
+     "reed": 6440
+    },
+    "grassBlades": 59377877.02561191,
+    "flowers": 418666.7140294791,
+    "terrain": 2172498,
+    "props": 135976365.99999997,
+    "trees": 83848
+   },
+   "sizeM": 3680,
+   "check": {
+    "lakeKm2": 1.2994920152750538,
+    "ridgeMedian": 320.20132226141186,
+    "ridgeHighest": 439.7311326268858,
+    "ridgeLowest": 149.97404418434812,
+    "shapeRms": 5.508779422611072,
+    "areaKm2": 5.170688
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "mirrormere",
+   "preset": "laptop",
+   "load": 15.6,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 496,
+     "z": 192,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1368934,
+     "draws": 196
+    },
+    {
+     "name": "Swimming in the lake",
+     "x": 269,
+     "z": -90,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1169498,
+     "draws": 160
+    },
+    {
+     "name": "Deep forest",
+     "x": -928,
+     "z": 80,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3346544,
+     "draws": 270
+    },
+    {
+     "name": "Far shore, looking back",
+     "x": 42,
+     "z": -372,
+     "fps": 4,
+     "low": 4,
+     "drawn": 566056,
+     "draws": 78
+    },
+    {
+     "name": "Ridge top, looking in",
+     "x": -388,
+     "z": 788,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3282922,
+     "draws": 248
+    },
+    {
+     "name": "The wall, up close",
+     "x": -418,
+     "z": 818,
+     "fps": 1,
+     "low": 1,
+     "drawn": 2504704,
+     "draws": 123
+    },
+    {
+     "name": "In the air over the crater",
+     "x": 296,
+     "z": -56,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1000874,
+     "draws": 183
+    }
+   ],
+   "loaded": 1064599,
+   "whole": 1051218932,
+   "stats": {
+    "world": 1051218932.2446206,
+    "per": {
+     "oak": 0,
+     "birch": 4580,
+     "willow": 111,
+     "pine": 79157,
+     "cap": 0,
+     "rock": 11534,
+     "bush": 5341,
+     "crystal": 542,
+     "fern": 102975,
+     "shroom": 17847,
+     "lily": 960,
+     "reed": 6440
+    },
+    "grassBlades": 148444692.56402978,
+    "flowers": 837333.4280589581,
+    "terrain": 8100840,
+    "props": 294195961.99999994,
+    "trees": 83848
+   },
+   "sizeM": 3680,
+   "check": {
+    "lakeKm2": 1.2994920152750538,
+    "ridgeMedian": 320.20132226141186,
+    "ridgeHighest": 439.7311326268858,
+    "ridgeLowest": 149.97404418434812,
+    "shapeRms": 5.508779422611072,
+    "areaKm2": 5.170688
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "mirrormere",
+   "preset": "ultra",
+   "load": 17.4,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 496,
+     "z": 192,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2167038,
+     "draws": 198
+    },
+    {
+     "name": "Swimming in the lake",
+     "x": 269,
+     "z": -90,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1309686,
+     "draws": 163
+    },
+    {
+     "name": "Deep forest",
+     "x": -928,
+     "z": 80,
+     "fps": 1,
+     "low": 1,
+     "drawn": 8441198,
+     "draws": 271
+    },
+    {
+     "name": "Far shore, looking back",
+     "x": 42,
+     "z": -372,
+     "fps": 4,
+     "low": 3,
+     "drawn": 590982,
+     "draws": 80
+    },
+    {
+     "name": "Ridge top, looking in",
+     "x": -388,
+     "z": 788,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7743646,
+     "draws": 248
+    },
+    {
+     "name": "The wall, up close",
+     "x": -418,
+     "z": 818,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5287508,
+     "draws": 120
+    },
+    {
+     "name": "In the air over the crater",
+     "x": 296,
+     "z": -56,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1176614,
+     "draws": 182
+    }
+   ],
+   "loaded": 1276927,
+   "whole": 1817582571,
+   "stats": {
+    "world": 1817582570.678498,
+    "per": {
+     "oak": 0,
+     "birch": 4580,
+     "willow": 111,
+     "pine": 79157,
+     "cap": 0,
+     "rock": 11534,
+     "bush": 5341,
+     "crystal": 542,
+     "fern": 102975,
+     "shroom": 17847,
+     "lily": 960,
+     "reed": 6440
+    },
+    "grassBlades": 251214095.1083581,
+    "flowers": 1256000.1420884372,
+    "terrain": 8100840,
+    "props": 543363254,
+    "trees": 83848
+   },
+   "sizeM": 3680,
+   "check": {
+    "lakeKm2": 1.2994920152750538,
+    "ridgeMedian": 320.20132226141186,
+    "ridgeHighest": 439.7311326268858,
+    "ridgeLowest": 149.97404418434812,
+    "shapeRms": 5.508779422611072,
+    "areaKm2": 5.170688
+   },
+   "errors": []
+  }
+ },
+ "valley": {
+  "phone": {
+   "load": 18.4,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/28/2026, 1:08:37 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\nPhone (1000\u00d7640 at 1\u00d7 (0.75\u00d7 drawn)):\n  Spawn meadow: 3 frames/s (low 2), 2.0 million drawn, 149 draws\n  Valley middle: 3 frames/s (low 2), 2.3 million drawn, 145 draws\n  Old forest: 3 frames/s (low 2), 1.9 million drawn, 163 draws\n  Lake shore: 3 frames/s (low 2), 2.3 million drawn, 149 draws\n  Waterfall: 4 frames/s (low 3), 1.3 million drawn, 149 draws\n  Moonstair top: 3 frames/s (low 2), 2.4 million drawn, 149 draws\n  Rim, looking in: 5 frames/s (low 3), 1.2 million drawn, 89 draws\n  loaded 6.9 million, whole valley 431.8 million",
+   "whole": 431764740.83590066,
+   "errors": []
+  },
+  "laptop": {
+   "load": 17.6,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/28/2026, 1:09:49 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\nLaptop (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn meadow: 1 frames/s (low 1), 6.0 million drawn, 169 draws\n  Valley middle: 1 frames/s (low 1), 5.8 million drawn, 163 draws\n  Old forest: 1 frames/s (low 1), 5.6 million drawn, 171 draws\n  Lake shore: 1 frames/s (low 1), 6.7 million drawn, 178 draws\n  Waterfall: 2 frames/s (low 2), 3.5 million drawn, 163 draws\n  Moonstair top: 1 frames/s (low 1), 5.6 million drawn, 170 draws\n  Rim, looking in: 2 frames/s (low 2), 3.2 million drawn, 100 draws\n  loaded 8.6 million, whole valley 1.04 billion",
+   "whole": 1044407515.7934384,
+   "errors": []
+  },
+  "ultra": {
+   "load": 21.1,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/28/2026, 1:11:14 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\n10M View (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn meadow: 1 frames/s (low 0), 11.5 million drawn, 169 draws\n  Valley middle: 1 frames/s (low 1), 9.9 million drawn, 170 draws\n  Old forest: 1 frames/s (low 1), 11.1 million drawn, 167 draws\n  Lake shore: 1 frames/s (low 0), 12.7 million drawn, 189 draws\n  Waterfall: 1 frames/s (low 1), 5.8 million drawn, 157 draws\n  Moonstair top: 1 frames/s (low 1), 9.7 million drawn, 172 draws\n  Rim, looking in: 1 frames/s (low 1), 5.4 million drawn, 105 draws\n  loaded 8.8 million, whole valley 1.78 billion",
+   "whole": 1779205007.8840396,
+   "errors": []
+  }
+ }
+}
