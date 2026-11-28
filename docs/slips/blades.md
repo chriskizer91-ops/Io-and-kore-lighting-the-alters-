@@ -18,6 +18,11 @@ as well as bigger magic. Read `docs/design.md` (Fighting and calming) and `docs/
    with mist or pixel motes (Coven's decision for Curtain Call). Kore's Sealed Fate (in `game/src/ults.js`) becomes
    Curtain Call while it runs: make Curtain Call's look, built from Sealed Fate's. Don't change what Sealed Fate is.
 
+## Lore first
+If `slip/lore` has been pushed (or merged), read `docs/lore/` and `docs/assets.md` on it before you start: it names
+the creatures, entities, altar pieces, gear and ruins, and says which models to reuse. Where it disagrees with this
+slip, the lore wins, unless `docs/decisions.md` says otherwise.
+
 ## You own
 - `game/src/blades/` and `game/src/trance/` (new).
 - `play/blades-test.html` (new).

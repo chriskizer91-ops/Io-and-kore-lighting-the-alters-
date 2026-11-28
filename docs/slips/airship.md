@@ -20,6 +20,11 @@ Pick the ship that suits a captain who ferries two witches; say why.
 3. **One page per region.** Each region will be its own page (to keep phones fast). Plan how the game hands over the
    saved progress when it moves from one page to the next, and build it for the home valley and one stand-in page.
 
+## Lore first
+If `slip/lore` has been pushed (or merged), read `docs/lore/` and `docs/assets.md` on it before you start: it names
+the creatures, entities, altar pieces, gear and ruins, and says which models to reuse. Where it disagrees with this
+slip, the lore wins, unless `docs/decisions.md` says otherwise.
+
 ## You own
 - `game/src/airship/` (new), `play/airship-test.html` (new), and a small addition to the map's controls in
   `tools/mapedit/map_ui.js` (the "go here" choice), redone with `tools/mapedit/patch_island.py`.

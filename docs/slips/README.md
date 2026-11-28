@@ -6,6 +6,7 @@ and never on `main`. The hub (Chris's main conversation) merges finished branche
 | Slip | What | When | Depends on |
 | --- | --- | --- | --- |
 | `rules.md` | The growth rules: XP, levels as altars, gear, passives, Witching Hour, combos, weaving. Logic and tests only | Start now | nothing |
+| `lore.md` | The lore bible (story, chapters, the eleven places, things to find, encounters, Grey Hat) and the master list of every model to build | Start now | nothing |
 | `regionkit.md` | The region builder: cut any region out of the map into a playable land shaped by the land itself, on a fixed triangle budget. First: Mirrormere | Start now | nothing |
 | `edges.md` | Region edges: the wind that pushes back, the walls on foot, the far land, the airship call | Sunday | nothing (hooks for the hub) |
 | `altars.md` | Lesser altars (tables), great altars (dais and arch), and levelling up by building an altar | Sunday | `rules` (reads its data) |

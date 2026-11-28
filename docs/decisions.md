@@ -2,6 +2,16 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 28, 2026
+- **The game's name is "Io & Kore: Eleven Altars".** It has chapters: **Chapter I is "Curse of the Moonwood"** (the
+  home valley). Each further chapter (region) gets its own chapter title and an opening clip of similar length.
+  In the opening film the game title fades in (about 54 s, the in-game part), fades away, then "Chapter I / Curse of
+  the Moonwood" fades in, then a smooth hand-off into play.
+- **No character's face is ever shown**, at any moment: Io's face stays hidden under her hat, Kore's veil is always
+  down. Quiet lore for players who notice; never stated in the game.
+- **Lore before the rest:** a lore session builds most of the lore now, so the later sessions don't have to change
+  anything. It also lists every model the game needs.
+
 ## November 27, 2026 (evening)
 - **Regions fit the land**, not a fixed ten-sided shape: every region gets the same triangle budget; dense places
   (more buildings, creatures or plants) are smaller, sparse places larger. The ten-pointed star and ten-sided shapes

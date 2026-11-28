@@ -1,6 +1,7 @@
-# Io and Kore: Lighting the Altars — rules for every session
+# Io & Kore: Eleven Altars — rules for every session
 
-This repo holds the game Chris is building with Claude (working title; the old working title was "Eleven Altars").
+This repo (named "Io and Kore: Lighting the Altars") holds **Io & Kore: Eleven Altars**, the game Chris is building
+with Claude. Chapter I, the home valley, is "Curse of the Moonwood". No character's face is ever shown.
 Chris can't code. He builds by talking. Every session follows these rules.
 
 ## Start here

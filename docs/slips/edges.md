@@ -22,6 +22,11 @@ parts (see `docs/design.md`, World):
 4. **The airship call:** pushing hard against the wind brings up one small prompt, "Call the airship?" For now it
    only shows the prompt and reports the choice (the `airship` slip does the flight).
 
+## Lore first
+If `slip/lore` has been pushed (or merged), read `docs/lore/` and `docs/assets.md` on it before you start: it names
+the creatures, entities, altar pieces, gear and ruins, and says which models to reuse. Where it disagrees with this
+slip, the lore wins, unless `docs/decisions.md` says otherwise.
+
 ## You own
 - `game/src/edges/` (new): the wind, the far land, the prompt, the wall kit.
 - `play/edges-test.html` (new): the home valley with your edge in it, built from your branch.

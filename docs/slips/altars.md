@@ -24,6 +24,11 @@ Read first: `docs/design.md` (the Growing part), `docs/decisions.md`, then the e
    ready, use a stand-in table and say so). A short ritual moment at the end shows what grew, in numbers.
 4. **Phone first.** The level-up flow must stay uncluttered on a phone.
 
+## Lore first
+If `slip/lore` has been pushed (or merged), read `docs/lore/` and `docs/assets.md` on it before you start: it names
+the creatures, entities, altar pieces, gear and ruins, and says which models to reuse. Where it disagrees with this
+slip, the lore wins, unless `docs/decisions.md` says otherwise.
+
 ## You own
 - `game/src/altars2/` (new): the lesser and great altar models and their behaviour.
 - Additions inside `game/src/workshop/` for the level-up mode (keep the existing free-build mode working).

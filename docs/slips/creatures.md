@@ -27,6 +27,11 @@ million triangles or more) baked onto a game model, painted from images that alr
 screenshots before anything goes into the game. Each needs: stand, walk or swim, run, attack, flinch, calmed,
 thank-you, and its normal wild life loop.
 
+## Lore first
+If `slip/lore` has been pushed (or merged), read `docs/lore/` and `docs/assets.md` on it before you start: it names
+the creatures, entities, altar pieces, gear and ruins, and says which models to reuse. Where it disagrees with this
+slip, the lore wins, unless `docs/decisions.md` says otherwise.
+
 ## You own
 - `game/src/creatures2/<region>/` (new), and `play/creatures-viewer.html` (new).
 

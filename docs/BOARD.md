@@ -23,13 +23,14 @@
   detail); redraw the map's outlines when borders are set.
 
 ## Next
-1. Two sessions start now: `rules` and `regionkit` (`docs/slips/`).
+1. Three sessions start now: `rules`, `regionkit` and `lore` (`docs/slips/`). The Sunday sessions read `lore` first.
 2. Sunday: `edges`, `altars`, `blades`, `airship`, `creatures` start together.
 3. The hub merges each finished branch, tests it in the home valley and reports to Chris with screenshots.
 
 ## Running
 - `slip/rules`: waiting for its session to start.
 - `slip/regionkit`: waiting for its session to start.
+- `slip/lore`: waiting for its session to start.
 
 ## Done
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
