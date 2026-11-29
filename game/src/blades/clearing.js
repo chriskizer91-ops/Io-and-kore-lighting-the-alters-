@@ -1,7 +1,7 @@
 // The test clearing (play/blades-test.html): a moonlit glade with Io and Kore, cursed beasts and a Blight Wraith,
 // wired the way the game would wire the blades, the Witching Hour and Curtain Call (see the slip's hooks).
 // Controls: WASD move, drag to look, C blade (tap / hold), H Witching Hour, G wake a Wraith, R great ritual, Q swap witch,
-// 2 Kore's Moon Sickle, 3 the Ossuary Scythe, +/- Kore's level. Phone: left thumb moves, Blade button,
+// 1 Io's next knife, 2 Kore's next sickle or scythe (every blade in catalog.js), +/- Kore's level. Phone: left thumb moves, Blade button,
 // Hour, Swap. Test hooks for screenshots: window.__T.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -16,6 +16,7 @@ import { loadM7 } from '../m7.js';
 import { Wraiths } from '../entity.js';
 import { GreatSpells } from '../ults.js';
 import { Blades, STANDIN } from './attacks.js';
+import { BLADES, KNIVES, KORE_BLADES } from './catalog.js';
 import { bindBladeInput } from './ui.js';
 import { bladesReady } from './make.js';
 import { WitchingHour } from '../trance/trance.js';
@@ -133,9 +134,10 @@ export async function startClearing() {
   const swap = () => { [player, ally] = [ally, player]; $('#hud').dataset.who = player.kind; $('#touch').dataset.who = player.kind; $('#who').textContent = NAMES[player.kind]; $('#cdUlt').textContent = player.kind === 'io' ? 'Lunara' : 'Sealed Fate'; $('#cdSpec').textContent = player.kind === 'io' ? 'Moonwell' : 'Mirage'; $('#bUlt').textContent = player.kind === 'io' ? 'Lunara' : 'Fate'; };
   addEventListener('keydown', e => { S.keys[e.code] = true;
     if (e.code === 'KeyH') startHour(player); if (e.code === 'KeyG') { __T.wake(player.pos.x + 12, player.pos.z + 10); toast('A Blight Wraith rises.'); } if (e.code === 'KeyR') ult(player); if (e.code === 'KeyQ') swap();
-    if (e.code === 'Digit3') { blades.get(W.kore).b.setBlade('scythe'); toast('Kore: the Ossuary Scythe'); }
-    if (e.code === 'Digit2') { blades.get(W.kore).b.setBlade('sickle'); toast('Kore: the Moon Sickle, level ' + blades.get(W.kore).b.level); }
-    if (e.code === 'Equal' || e.code === 'Minus') { const b = blades.get(W.kore).b; b.setLevel(Math.max(1, Math.min(11, b.level + (e.code === 'Equal' ? 1 : -1)))); toast('Kore is level ' + b.level + ': her sickle has ' + (b.blade.n ?? '') + ' haft segments'); } });
+    if (e.code === 'Digit1' || e.code === 'Digit2') { // the next blade in the catalogue: 1 for Io, 2 for Kore
+      const w = e.code === 'Digit1' ? W.io : W.kore, list = w.kind === 'io' ? KNIVES : KORE_BLADES, b = blades.get(w).b, n = list[(list.indexOf(b.name) + 1) % list.length];
+      blades.setBlade(w, n); const c = BLADES[n]; toast(`${NAMES[w.kind]}: the ${c.label} (${c.where})`, 2600); }
+    if (e.code === 'Equal' || e.code === 'Minus') { const b = blades.get(W.kore).b; b.setLevel(Math.max(1, Math.min(11, b.level + (e.code === 'Equal' ? 1 : -1)))); toast('Kore is level ' + b.level + (b.type === 'sickle' ? ': her sickle has ' + b.blade.n + ' haft segments' : '')); } });
   addEventListener('keyup', e => { S.keys[e.code] = false; });
   const cv = renderer.domElement; let drag = null;
   cv.addEventListener('mousedown', e => { drag = { x: e.clientX, y: e.clientY }; });
@@ -148,7 +150,7 @@ export async function startClearing() {
   cv.addEventListener('touchend', tend); cv.addEventListener('touchcancel', tend);
   const tbtn = (id, fn) => { const b = $(id); if (!b) return; b.addEventListener('touchstart', e => { e.preventDefault(); b.classList.add('press'); fn(); }, { passive: false }); b.addEventListener('touchend', e => { e.preventDefault(); b.classList.remove('press'); }); b.addEventListener('click', fn); };
   tbtn('#bUlt', () => ult(player)); $('#bHour').addEventListener('click', () => startHour(player)); $('#bSwap').addEventListener('click', swap);
-  $('#help').innerHTML = TOUCH ? 'Blade: tap to strike, hold for a heavy swing · Hour: the Witching Hour' : '<b>C</b> blade (tap to strike, hold for a heavy swing) · <b>H</b> Witching Hour · <b>G</b> wake a Wraith · <b>R</b> great ritual · <b>Q</b> swap · <b>WASD</b> move, drag to look · <b>2 3</b> Kore\u2019s sickle or scythe · <b>+ −</b> Kore’s level';
+  $('#help').innerHTML = TOUCH ? 'Blade: tap to strike, hold for a heavy swing · Hour: the Witching Hour' : '<b>C</b> blade (tap to strike, hold for a heavy swing) · <b>H</b> Witching Hour · <b>G</b> wake a Wraith · <b>R</b> great ritual · <b>Q</b> swap · <b>WASD</b> move, drag to look · <b>1</b> Io\u2019s next knife · <b>2</b> Kore\u2019s next blade · <b>+ −</b> Kore’s level';
   // ---- movement (a trimmed main.js stepWitch: walk, turn, the walk animation)
   const moveVec = () => { let ix = S.input.x, iy = S.input.y; const K = S.keys; if (K.KeyW) iy += 1; if (K.KeyS) iy -= 1; if (K.KeyA) ix -= 1; if (K.KeyD) ix += 1; const l = Math.hypot(ix, iy); if (l > 1) { ix /= l; iy /= l; }
     const f = V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)), r = V3(-Math.cos(S.camYaw), 0, Math.sin(S.camYaw)); return f.multiplyScalar(iy).addScaledVector(r, ix); };
@@ -178,6 +180,7 @@ export async function startClearing() {
     press: k => blades.press(W[k] || player), release: k => blades.release(W[k] || player),
     wake: (x = 14, z = 12) => { const wr = wraiths.list[0]; wr.state = 'fight'; wr.t = 0; wr.root.visible = true; wr.pos.set(x, 0, z); wr.hover = 1.2; wr.pin = wr.pos.clone(); },
     beasts: spawnBeasts,
+    blade: (k, n) => blades.setBlade(W[k], n),
     step: (n, dt = 1 / 30) => { S.manual = true; for (let i = 0; i < n; i++) frame(dt, i === n - 1 ? 'hud' : false); composer.render(); },
     run: () => { S.manual = false; },
     beast: sp => creatures.list.find(c => c.sp === sp),

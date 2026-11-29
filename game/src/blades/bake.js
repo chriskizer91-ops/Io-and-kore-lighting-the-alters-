@@ -5,10 +5,12 @@
 // for every game-model vertex by testing it against the source model from many directions.
 import * as THREE from 'three';
 import { LOD } from '../wkit.js';
-import { buildBlades, MODELS } from './models.js';
+import { buildBlades, MODELS, SHEET } from './models.js';
 
-// detail level per model, chosen so every source model is over a million triangles
+// detail level per model, chosen so every source model is over a million triangles (the first seven keep the levels
+// they were baked at; every other model gets the smallest level that passes a million, checked after building)
 export const DETAIL = { herbknife: 18, sheath: 26, sickle: 23, grip: 19, segment: 35, scythe: 13, hook: 26 };
+const MILLION = 1.0e6;
 
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(1000, 1000); renderer.sortObjects = false;
@@ -30,17 +32,19 @@ function clay(root, yaw, pitch, frame) {
 }
 function frameOf(root) { root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root), s = new THREE.Sphere(); b.getBoundingSphere(s); return { c: s.center.clone(), r: s.radius }; }
 
-window.bake = async (S = 2048, NDIR = 128, relief = 0.00025) => {
+window.bake = async (sheet = 'home', S = 2048, NDIR = 128, relief = 0.00025) => {
   const t0 = performance.now();
-  LO = buildBlades(() => [1, false]);
+  LO = buildBlades(() => [1, false], sheet);
   const st = { models: {} };
   const rtHi = new THREE.WebGLRenderTarget(S, S, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
   renderer.setRenderTarget(rtHi); renderer.setClearColor(0x000000, 0); renderer.clear();
   const m1 = new THREE.ShaderMaterial({ vertexShader: VS_UV, fragmentShader: `varying vec3 vN; void main(){ gl_FragColor = vec4(normalize(vN), 1.0); }`, side: THREE.DoubleSide, depthTest: false, depthWrite: false });
   const ao = {}, shots = {};
   for (const name of Object.keys(MODELS)) {
-    const tm = performance.now();
-    const HI = buildBlades(n => n === name ? [DETAIL[name], true] : [1, false]);
+    if (SHEET[name] !== sheet) continue;
+    const tm = performance.now(), loT = count(LO.models[name]).tris;
+    let K = DETAIL[name] || Math.ceil(Math.sqrt(MILLION * 1.04 / loT)), HI = buildBlades(n => n === name ? [K, true] : [1, false], sheet);
+    while (count(HI.models[name]).tris < MILLION) { for (const m of Object.values(HI.models)) for (const x of m.meshes) x.geometry.dispose(); K++; HI = buildBlades(n => n === name ? [K, true] : [1, false], sheet); }
     const lo = LO.models[name], hi = HI.models[name];
     lo.root.updateMatrixWorld(true); hi.root.updateMatrixWorld(true);
     const sHi = new THREE.Scene(); sHi.add(hi.root);
@@ -89,7 +93,7 @@ window.bake = async (S = 2048, NDIR = 128, relief = 0.00025) => {
     sHi.overrideMaterial = null;
     // clay pictures: the source model and the game model, from the front and three-quarters
     shots[name] = { hi: [clay(hi.root, 0, 0.1, fr), clay(hi.root, 0.9, 0.35, fr)], lo: [clay(lo.root, 0, 0.1, fr), clay(lo.root, 0.9, 0.35, fr)] };
-    st.models[name] = { lo: count(lo), hi: count(hi), detail: DETAIL[name], aoMean: +(sum / nV / 255).toFixed(3), ms: Math.round(performance.now() - tm) };
+    st.models[name] = { sheet, lo: count(lo), hi: count(hi), detail: K, aoMean: +(sum / nV / 255).toFixed(3), ms: Math.round(performance.now() - tm) };
     for (const x of hi.meshes) x.geometry.dispose();
     rtD.dispose(); rtA.dispose(); pg.dispose(); mD.dispose(); mA.dispose();
     for (const [n, m] of Object.entries(HI.models)) if (n !== name) for (const x of m.meshes) x.geometry.dispose();

@@ -4,12 +4,19 @@ import * as THREE from 'three';
 import { bladeKit, makeBlade, bladesReady, BLADE_TEX } from './make.js';
 import { buildSickle } from './fit.js';
 import { BAKE } from './bladebake.js';
+import { BAKE as BAKE_MID } from './bladebake-mid.js';
+import { BAKE as BAKE_FAR } from './bladebake-far.js';
 import { DETAIL_TRIS } from './numbers.js';
+import { BLADES } from './catalog.js';
 
-const NAMES = {
-  herbknife: ['Crescent Herb Knife', 'Io'], sheath: ['Belt sheath', 'Io'], sickle0: ['Moon Sickle', 'Kore, level 1'], sickle3: ['Moon Sickle, growing', 'Kore, level 4'],
-  sickle6: ['Moon Sickle, grown', 'Kore, level 7'], scythe: ['Ossuary Scythe', 'Kore’s first scythe'], hook: ['Back hook', 'Kore'],
-};
+// every blade in the catalogue (Kore's sickles at three growth stages), plus the sheath and the hook
+const NAMES = {};
+for (const [k, c] of Object.entries(BLADES)) {
+  const who = (c.who === 'io' ? 'Io' : 'Kore') + (c.region === 1 ? ', Home Isle' : ', region ' + c.region) + ': ' + c.where;
+  if (c.kind === 'sickle') { NAMES[k + '0'] = [c.label, who + ' (level 1)']; NAMES[k + '3'] = [c.label + ', growing', 'level 4: three haft segments']; NAMES[k + '6'] = [c.label + ', grown', 'level 7: six haft segments']; }
+  else NAMES[k] = [c.label, who];
+}
+NAMES.sheath = ['Belt sheath', 'Io: every knife rests in it']; NAMES.hook = ['Back hook', 'Kore: her sickles and scythes hang on it'];
 export function startViewer() {
   BLADE_TEX.size = 2048; // close-ups
   document.body.classList.add('viewer');
@@ -27,8 +34,9 @@ export function startViewer() {
   let cur = null, yaw = 0.5, pitch = 0.15, dist = 1, auto = true, clayOn = false;
   const clay = new THREE.MeshStandardMaterial({ color: '#b9aeb4', roughness: 0.6, side: THREE.DoubleSide });
   function make(id) {
-    if (id.startsWith('sickle')) return buildSickle(+id.slice(6), 'kore');
-    const b = makeBlade(id, id === 'scythe' || id === 'hook' ? 'kore' : 'io'); return { root: b.root, tris: b.tris, parts: [id] };
+    const st = id.match(/^(.*?)(\d)$/); if (st && BLADES[st[1]] && BLADES[st[1]].kind === 'sickle') return buildSickle(+st[2], 'kore', st[1]);
+    const c = BLADES[id], model = c ? c.model : id, who = c ? c.who : id === 'hook' ? 'kore' : 'io';
+    const b = makeBlade(model, who); return { root: b.root, tris: b.tris, parts: [model] };
   }
   function show(id, o = {}) {
     if (cur) stand.remove(cur.root);
@@ -44,9 +52,9 @@ export function startViewer() {
   }
   function setClay(v) { clayOn = v; if (cur) cur.root.traverse(m => { if (m.isMesh) m.material = v ? clay : m.userData.mat; }); }
   const list = document.getElementById('vList');
-  for (const id of Object.keys(NAMES)) { const bt = document.createElement('button'); bt.textContent = NAMES[id][0].replace('Moon Sickle, ', 'Sickle, '); bt.dataset.id = id; bt.onclick = () => show(id); list.appendChild(bt); }
-  const bakeKB = Math.round((JSON.stringify(BAKE).length) / 1024);
-  document.getElementById('vData').textContent = K.baked ? `All blades share one painted sheet and one baked detail map: ${(bakeKB / 1024).toFixed(2)} MB of bake data.` : 'Not baked yet: painted sheet only.';
+  for (const id of Object.keys(NAMES)) { const bt = document.createElement('button'); bt.textContent = NAMES[id][0].replace(/(Moon|Briar) Sickle, /, '$1, ').replace(' Knife', '').replace(' Scythe', ' Sc.'); bt.dataset.id = id; bt.onclick = () => show(id); list.appendChild(bt); }
+  const bakeKB = Math.round((JSON.stringify(BAKE).length + JSON.stringify(BAKE_MID).length + JSON.stringify(BAKE_FAR).length) / 1024);
+  document.getElementById('vData').textContent = K.baked ? `The blades share three painted sheets (Home Isle, regions 2 to 6, regions 7 to 11) and their baked detail maps: ${(bakeKB / 1024).toFixed(2)} MB of bake data in all.` : 'Not baked yet: painted sheet only.';
   let drag = null;
   renderer.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; auto = false; });
   addEventListener('pointerup', () => drag = null);

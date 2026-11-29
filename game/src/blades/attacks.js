@@ -23,7 +23,7 @@ export const STANDIN = {
   kore: { light: [22, 22, 34], heavy: 84, wave: 50 },   // Kore's power is extremely strong (Chris)
   beast: 0.3,                       // blades are gentle with beasts: this share of the number unwinds their curse
   hour: { io: 1.5, kore: 1.8 },     // the Witching Hour's boost
-  scythe: 1.35, segment: 0.05,      // the Ossuary Scythe hits harder; each Moon Sickle haft segment adds 5%
+  segment: 0.05,                    // each sickle haft segment adds 5% (each blade's own strength: `power` in catalog.js)
 };
 export const TIMING = { hold: 0.3, combo: 0.5, sheathe: 2.8 };
 // A Blight Wraith keeps its distance (entity.js), so against the Gnaw a strike begins with a rush: the witch darts in
@@ -119,13 +119,20 @@ export class Blades {
     this.scene = scene; this.parts = parts; this.threads = new Threads(scene, parts); this.W = new Map(); this.waves = [];
     this.stats = { strikes: 0, hits: 0, heavies: 0, log: [] };
   }
-  // w: a game witch ({ kind, m, pos, yaw, ... }); o: { level, scythe } (Kore's blade)
+  // w: a game witch ({ kind, m, pos, yaw, ... }); o: { level, blade } (her level, and which blade from catalog.js she carries)
   add(w, o = {}) {
     const io = w.kind === 'io';
     const s = { w, b: new WitchBlades(w.m, w.kind, o), step: 0, cur: null, t: 0, comboT: 0, idle: 9, down: false, downT: 0, queued: 0, hitSet: new Set(),
       trail: new Trail(this.scene, io ? '#9fb4ff' : '#7a20d0', io ? '#fff4d8' : '#ff7ae8'), arc: slashArc(io ? '#a8b8ff' : '#8a20e0', io ? '#ffffff' : '#ff9af4'), glow: 0, yaw0: 0, spinYaw: 0, lungeLeft: 0, hitstop: 0 };
     s.arc.visible = false; this.scene.add(s.arc); s.arcGeo = null;
-    this.W.set(w, s); return s;
+    this.W.set(w, s); this.colours(s); return s;
+  }
+  // change the blade a witch carries (any name in catalog.js that is hers); the swing takes its colours
+  setBlade(w, name) { const s = this.W.get(w); if (!s) return; s.b.setBlade(name); this.colours(s); }
+  setLevel(w, level) { const s = this.W.get(w); if (s) s.b.setLevel(level); }
+  colours(s) {
+    const [c1, c2] = s.b.info.trail; s.trail.mat.uniforms.uC1.value.set(c1); s.trail.mat.uniforms.uC2.value.set(c2);
+    s.arc.material.uniforms.uC1.value.set(c1); s.arc.material.uniforms.uC2.value.set(c2).lerp(new THREE.Color('#ffffff'), 0.4);
   }
   get(w) { return this.W.get(w); }
   // input: the Blade button / key went down or up (for the player's witch)
@@ -165,7 +172,7 @@ export class Blades {
   }
   power(s, base) {
     const w = s.w, io = w.kind === 'io', tr = this.ctx && this.ctx.trance && this.ctx.trance(w);
-    let k = 1; if (!io) k *= s.b.name === 'scythe' ? STANDIN.scythe : 1 + STANDIN.segment * (s.b.blade.n || 0);
+    let k = s.b.info.power; if (s.b.type === 'sickle') k *= 1 + STANDIN.segment * (s.b.blade.n || 0);
     if (tr) k *= STANDIN.hour[w.kind];
     return base * k;
   }
@@ -179,8 +186,8 @@ export class Blades {
     const tr = this.ctx.trance && this.ctx.trance(w);
     if (kind === 'entity') this.threads.snap(at, dir, 'gnaw', s.cur.heavy ? 6 : 4, s.cur.heavy ? 1.35 : 1);
     else if (kind === 'beast') this.threads.snap(at, dir, 'snarl', 1, 0.8);
-    const c = w.kind === 'io' ? [0.85, 0.9, 1] : [1, 0.45, 0.95];
-    this.parts.burst(at, c, s.cur.heavy ? 34 : 16, s.cur.heavy ? 7 : 4, tr ? 0.4 : 0.3, 0.5);
+    this.parts.burst(at, s.b.info.spark, s.cur.heavy ? 34 : 16, s.cur.heavy ? 7 : 4, tr ? 0.4 : 0.3, 0.5);
+    this.bladeFx(s.b.info.fx, at, s.cur.heavy);
     if (s.cur.heavy) s.hitstop = 0.06;
     this.ctx.hit(t, amount, w, kind);
     this.stats.hits++; this.stats.log.push([w.kind, s.cur.def.name, kind, Math.round(amount)]); if (this.stats.log.length > 40) this.stats.log.shift();
@@ -282,18 +289,32 @@ export class Blades {
     u.uA.value = (t < d.h0 * 0.7 ? 0 : 1) * (1 - ease((t - d.h1) / 0.18)) * (tr ? 1.5 : 1) * (s.cur.heavy ? 1.3 : 1);
     A.visible = u.uA.value > 0.01;
   }
-  glint(s) { const p = V3(); (s.b.drawn ? s.b.blade.mark('mid') : s.b.blade.mark('base')).getWorldPosition(p); this.parts.burst(p, s.w.kind === 'io' ? [0.9, 0.95, 1] : [0.9, 0.5, 1], 10, 1.5, 0.22, 0.35); }
+  // what each blade's hits throw off, besides sparks (catalog.js fx)
+  bladeFx(fx, at, heavy) {
+    if (!fx) return; const P = this.parts, n = heavy ? 18 : 9, r = () => Math.random() - 0.5;
+    for (let i = 0; i < n; i++) {
+      if (fx === 'embers') P.emit(at.x, at.y, at.z, r() * 3, 1.5 + Math.random() * 2.5, r() * 3, Math.random() < 0.5 ? [1, 0.45, 0.1] : [1, 0.8, 0.3], 0.16, 0.9, 1, -1.5);
+      else if (fx === 'stars') P.emit(at.x, at.y, at.z, r() * 4, r() * 4 + 0.5, r() * 4, [1, 1, 1], 0.2, 0.6, 3, 0);
+      else if (fx === 'frost') P.emit(at.x, at.y, at.z, r() * 4, r() * 2, r() * 4, Math.random() < 0.5 ? [0.7, 0.88, 1] : [1, 1, 1], 0.2, 0.7, 3, 2);
+      else if (fx === 'void') P.emit(at.x, at.y, at.z, r() * 2, r() * 2, r() * 2, [0.45, 0.15, 0.8], 0.3, 0.9, 0.5, 0);
+      else if (fx === 'leaves' || fx === 'thorns') P.emit(at.x, at.y, at.z, r() * 3, Math.random() * 2, r() * 3, fx === 'leaves' ? [0.5, 0.8, 0.3] : [0.9, 0.3, 0.4], 0.2, 1.0, 2, 1.5);
+      else if (fx === 'wheat') P.emit(at.x, at.y, at.z, r() * 3, Math.random() * 2.5, r() * 3, [1, 0.82, 0.4], 0.18, 1.1, 2, 1.2);
+      else if (fx === 'spray') P.emit(at.x, at.y, at.z, r() * 3, 1 + Math.random() * 2, r() * 3, [0.75, 0.9, 1], 0.14, 0.6, 0.8, 6);
+      else if (fx === 'shards') P.emit(at.x, at.y, at.z, r() * 5, Math.random() * 3, r() * 5, [0.95, 0.97, 1], 0.15, 0.5, 0.8, 5);
+    }
+  }
+  glint(s) { const p = V3(); (s.b.drawn ? s.b.blade.mark('mid') : s.b.blade.mark('base')).getWorldPosition(p); this.parts.burst(p, s.b.info.spark, 10, 1.5, 0.22, 0.35); }
   wave(s, type, ctx) {
     const w = s.w, io = w.kind === 'io', tr = ctx.trance && ctx.trance(w), f = V3(Math.sin(s.yaw0), 0, Math.cos(s.yaw0));
     if (type === 'crescent') {
-      const mesh = crescentWave('#9fb4ff', '#fff6dc'); this.scene.add(mesh);
+      const mesh = crescentWave(s.b.info.trail[0], s.b.info.trail[1]); this.scene.add(mesh);
       const v = { mesh, type, s, t: 0, life: 0.45, from: w.pos.clone().add(V3(0, 1.15, 0)).addScaledVector(f, 0.8), f, dist: tr ? 11 : 8, hit: new Set(), base: STANDIN.io.wave, size: tr ? 1.6 : 1.2 };
       mesh.position.copy(v.from); mesh.lookAt(v.from.clone().add(f)); mesh.rotateZ(-0.9); this.waves.push(v);
     } else {
-      const mesh = ringWave('#7a20d0', '#ff8af0'); this.scene.add(mesh);
+      const mesh = ringWave(s.b.info.trail[0], s.b.info.trail[1]); this.scene.add(mesh);
       const v = { mesh, type, s, t: 0, life: 0.5, from: w.pos.clone().add(V3(0, 0.9, 0)), r: (s.b.reach + 1.4) * (tr ? 2.4 : 1.9), hit: new Set(), base: STANDIN.kore.wave };
       mesh.position.copy(v.from); this.waves.push(v);
-      this.parts.ring(v.from.clone(), [0.8, 0.3, 1], 60, 0.8, 9, 0.35, 0.6);
+      this.parts.ring(v.from.clone(), s.b.info.spark, 60, 0.8, 9, 0.35, 0.6);
     }
   }
   waveStep(v, dt, ctx) {

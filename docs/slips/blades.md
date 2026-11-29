@@ -10,16 +10,20 @@ Everything was checked twice: in the test clearing (`play/blades-test.html`) and
 hooks below to a scratch copy of `main.js` and playing it headless (blades free a Thornhound and cut a Blight Wraith,
 Curtain Call lands, no errors). Every picture is taken from behind or above: no face shows anywhere.
 
+**Then the other fourteen blades** (same day, second pass): every blade in the lore is now built, the same way, all 17.
+Each one has its own look, swing colours, sparks and a stand-in strength, fits the witch's hand, sheath or hook, and
+was swung in the test clearing and in the real game (section 1b).
+
 **Try it:** `play/blades-test.html` (works offline). C = blade (tap / hold), H = Witching Hour, G = wake a Blight
-Wraith, R = great ritual (Curtain Call when Kore's Hour runs), Q = swap, 2 / 3 = Kore's Moon Sickle / Ossuary
-Scythe, + / − = Kore's level (her sickle grows). On a phone: Blade button, Hour, Swap. `#viewer` = the blade viewer,
-`#fit` = the blades on the witches.
+Wraith, R = great ritual (Curtain Call when Kore's Hour runs), Q = swap, **1 = Io's next knife,
+2 = Kore's next blade** (a note says its name and where it is found), + / − = Kore's level (her sickle grows). On a
+phone: Blade button, Hour, Swap. `#viewer` = the blade viewer (every blade), `#fit` = the blades on the witches.
 
 ### 1. The blades (models)
 Built the witches' way (`wkit.js` surfaces): one piece of code makes the light game model and a detail model of
 **over a million triangles** with hammer marks, grind lines, bone grain, thread wraps and stitching sculpted in; the
 detail is baked onto the game model (normal map + shading in the creases), like the witches' own bake.
-All blades share one painted sheet; colours are measured from Chris's lore art (`game/src/blades/palette.md`).
+Colours are measured from Chris's lore art (`game/src/blades/palette.md`).
 
 | Model | In the game | Detail model (baked from) |
 | --- | --- | --- |
@@ -32,12 +36,50 @@ All blades share one painted sheet; colours are measured from Chris's lore art (
 | Back hook (Kore): brass ten-pointed star on a leather strap | 1,584 | 1.07 million |
 
 For scale: Io is 182,000 triangles and Kore 229,000; the blades add about 3% (6% with the scythe).
-**Size:** the game file grows by **0.29 MB** (0.22 MB of baked detail, 0.07 MB of code); graphics memory about
-**11 MB** (one 1024 sheet and one 1024 normal map, shared by every blade). Re-bake after changing a blade:
-`cd game && python3 src/blades/bake.py` (2 minutes).
 
 Pictures: `game/src/blades/shots/01-blades-viewer.jpg` (every blade, with its numbers),
 `02-kore-blade-grows.jpg` (level 1, 4, 7, then the scythe), `03-blades-on-the-witches.jpg` (held and at rest).
+
+### 1b. The other fourteen blades
+Built from `docs/lore/4-things-to-find.md` and `docs/assets.md` section 4, the same way: a detail model of over a
+million triangles each, baked onto the game model and painted. Io's knives sit in the same belt sheath (only the grip
+shows); Kore's sickles hang on the hook and her scythes are slung across her back.
+
+| Blade | Whose, where found | Look | In the game | Detail model | Strength (stand-in) |
+| --- | --- | --- | --- | --- | --- |
+| Moonsilver Knife | Io, Home Isle: the Starfall Observatory | silver with starfall ripples and moon phases, blue enamel grip, moonstone pommel | 3,376 | 1.09 M | 1.12 |
+| Cinder Crescent | Io, Home Isle, woven: herb knife + Ember Bangle | dark steel with glowing ember cracks, charred bone grip, the bangle coiled round it | 4,816 | 1.08 M | 1.18 |
+| Briar Sickle | Kore, Home Isle: under the Thornroot Altar's arch | green-black hook with thorn barbs, thornwood grip, a rose-hip charm; grows like the Moon Sickle | 7,112 (12,152 grown) | 2.17 M | 1.12 |
+| Heron-Bill Knife | Io, 2 Mirrormere | long, slender, nearly straight; pearl dots, reed grip | 3,376 | 1.09 M | 1.30 |
+| Bog Oak Knife | Io, 3 Bogmire | broad iron crescent, black bog-oak grip, bronze ring | 3,536 | 1.15 M | 1.42 |
+| Acorn Knife | Io, 4 Heartwood | leaf-shaped with veins, oak grip with green thread, acorn pommel | 3,608 | 1.04 M | 1.55 |
+| Wolf's-Tooth Scythe | Kore, 5 Northwood | tooth-notched blade, charred snath, iron rings, a wolf's tooth | 12,016 | 1.20 M | 1.70 |
+| Reaper's Scythe | Kore, 6 Harvest Downs | long blade, ash snath with straw plaits, red lashings, a poppy | 9,232 | 1.12 M | 1.85 |
+| Sea-Glass Knife | Io, 7 the Stormwall | green glass that glows faintly, driftwood and rope grip | 3,024 | 1.09 M | 1.95 |
+| Frost Scythe | Kore, 8 Frostcrown | icy blade with ice spikes, birch snath, an icicle | 10,496 | 1.05 M | 2.10 |
+| Sun-Bronze Knife | Io, 9 Red Mesas | bronze sunburst with turquoise, red leather grip, sun-disc pommel | 5,120 | 1.15 M | 2.25 |
+| Glass Knife | Io, 10 Glass Desert | knapped smoky glass, sand-cord grip, glass bead | 3,024 | 1.09 M | 2.40 |
+| First Crescent (Io's last) | Io, 11 the Heartisle | gold starlight with eleven stars, white and gold grip, ten-pointed star pommel | 4,736 | 1.07 M | 2.80 |
+| Hollow Scythe (Kore's last) | Kore, 11 the Heartisle | black starry blade with a violet glowing rim, root snath with ten rings, gold star collar | 9,792 | 1.18 M | 2.90 |
+
+**Strength** multiplies the stand-in hits of section 2 (the first blades are 1.0; the Ossuary Scythe 1.35). Measured
+in the test, Kore's three-strike combo on a Rot-Stag: Moon Sickle 23, Briar 26, Ossuary 32, Wolf's-Tooth 40,
+Reaper's 43, Frost 49, Hollow 68; Io's: herb knife 17, Moonsilver 19, Cinder 20, Heron-Bill 22, Bog Oak 24,
+Acorn 26, Sea-Glass 33, Sun-Bronze 38, Glass 40, First Crescent 47. On a Wraith: Cinder Crescent combo 19, 19, 28,
+moon cut 61 + 40; Hollow Scythe combo 64, 64, 99, harvest arc 244 + 145. All in `game/src/blades/catalog.js`, one
+line a blade, for the `rules` slip to set.
+Each blade has its own swing colours and sparks (embers for the Cinder Crescent and Sun-Bronze, stars for Moonsilver
+and the First Crescent, thorns, leaves, spray, wheat, frost, glass shards, a violet void for the Hollow Scythe).
+
+**Size (all 17 blades):** the game file grows by **1.05 MB** (0.95 MB of baked detail, 0.1 MB of code). The blades
+are painted on three sheets (Home Isle, regions 2 to 6, regions 7 to 11); a sheet is only painted and loaded when a
+witch first carries a blade from it, about **11 MB of graphics memory each** (so 11 MB at the start, 33 MB at most).
+Re-bake after changing a blade: `cd game && python3 src/blades/bake.py` (about 6 minutes for all three sheets).
+
+Pictures: `10-the-other-blades-viewer.jpg` (all fourteen and the grown Briar Sickle, with numbers),
+`11-the-other-blades-on-the-witches.jpg` (sheathed, in hand, on the hook, slung), `12-cinder-crescent-vs-wraith.jpg`
+and `12-hollow-scythe-vs-wraith.jpg` (combo and heavy), `13-late-blades-in-the-real-valley.jpg` (First Crescent and
+Hollow Scythe freeing a Thornhound in the real game, the hooks applied to a scratch copy, no errors).
 
 ### 2. Blade attacks
 Real time. **Tap** = a quick strike (three in a row make the combo; a tap during a strike queues the next one, so
@@ -54,7 +96,8 @@ The blade is drawn with a glint and goes back to its sheath or hook after 3 s of
 
 **Stand-in numbers** (`STANDIN` in `game/src/blades/attacks.js`, for the `rules` slip to replace): Io 16, 16, 24,
 heavy 52, crescent 34; Kore 22, 22, 34, heavy 84, ring 50. Beasts take 30% of that (gentle), the Gnaw the full amount.
-Witching Hour ×1.5 Io, ×1.8 Kore; the scythe ×1.35; each sickle segment +5%. For scale: a Blight Wraith has 700,
+Witching Hour ×1.5 Io, ×1.8 Kore; each blade's own strength (table in 1b; the Ossuary Scythe ×1.35); each sickle
+segment +5%. For scale: a Blight Wraith has 700,
 one of Io's bolts does 20 (only 12% of it to a Wraith). Measured in the test: Io's combo on a Wraith 16 + 16 + 24,
 heavy 52 + 34; Kore's 22 + 22 + 34, heavy 84 + 50; on a Rot-Stag 5, 5, 7 (Io) and 7, 7, 10 (Kore).
 
@@ -100,19 +143,23 @@ Pictures: `06-witching-hour.jpg`, `07-curtain-call.jpg` (Sealed Fate first, for 
 9. The controls lines on the start screen mention the blade.
 
 **For the other slips:** `rules` replaces `STANDIN`, decides how the Hour fills and calls `hour.start(w)` /
-`hour.stop(w)` (the test fills it a little per hit). `altars`: when Kore levels, `blades.get(W.kore).b.setLevel(level)`
-(her sickle grows); weaving the Ossuary Scythe: `blades.get(W.kore).b.setBlade('scythe')`. `creatures`: any new Gnaw
-works with the blades if it has `entity: true`, `pos`, `radius`, `alive()` and `point()`.
+`hour.stop(w)` (the test fills it a little per hit), and sets `power` in `catalog.js`. `altars` / gear: when Kore
+levels, `blades.setLevel(W.kore, level)` (her sickle grows); whenever a witch's blade changes (found, woven, chosen),
+`blades.setBlade(W.io, 'moonsilver')` or `blades.setBlade(W.kore, 'scythe')`; the names are the keys of `BLADES` in
+`catalog.js` (each line also says whose it is and where it is found). A blade for the wrong witch is refused.
+`creatures`: any new Gnaw works with the blades if it has `entity: true`, `pos`, `radius`, `alive()` and `point()`.
 
 ### Left, and for Chris to decide
 - **How the Witching Hour is started** in the game (a key and a button): not in this slip. The test uses H and an
   "Hour" button; a suggestion: H on a laptop, and on a phone tap the Hour meter itself (no new button).
 - Is the **Blade button's place** right (bottom row, left of Spell)? And the **C** key?
-- Not built yet: the other home blades (Briar Sickle, Moonsilver Knife, Cinder Crescent) and the later ones; the blade
-  arts (Crescent Cut, Reaping Arc, Final Bow…) wait for the rules tables. The witches' fingers don't close round the
-  grip (their hands are fixed shapes); it reads fine at play distance.
-- Files: `game/src/blades/` (models, bake, fit, attacks, threads, ui, test clearing, viewer, pictures),
-  `game/src/trance/` (the Hour, Curtain Call), `play/blades-test.html`. Nothing else was changed.
+- Every blade in the lore is built. Not built: the woven extras the lore only suggests (Tide Crescent, Antler Scythe,
+  Noon Crescent), say if you want them; the blade arts (Crescent Cut, Reaping Arc, Final Bow…) wait for the rules
+  tables. The witches' fingers don't close round the grip (their hands are fixed shapes); it reads fine at play distance.
+- The strengths in 1b are only a smooth climb from 1.0 to 2.9 so later blades feel stronger; the `rules` slip decides.
+- Files: `game/src/blades/` (models in `models.js`, `more.js` and `bladekit.js`, the list in `catalog.js`, three
+  bakes, fit, attacks, threads, ui, test clearing, viewer, pictures), `game/src/trance/` (the Hour, Curtain Call),
+  `play/blades-test.html`. Nothing else was changed.
 
 ---
 
