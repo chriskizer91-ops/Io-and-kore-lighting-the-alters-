@@ -16,7 +16,8 @@ distance to the region's border, 0 in the middle and 1 at the wall (the home val
 | `prompt.js` | "Call the airship?" — one small line with two buttons; reports the choice |
 | `wallkit.js` | The wall kit on foot: ground shapes, pieces, pushes, and how they are placed along a band of d |
 | `places.js` | The eleven places: each one's wind style and the wall it is made of |
-| `viewer.js`, `kit-viewer.html` | The kit's viewer page (`#pieces`, `#piece-trunk`, `#wall-heartwood`, …) |
+| `viewer.js`, `kit-viewer.html` | The kit's viewer page (`#pieces`, `#piece-trunk`, `#wall-heartwood`, …; baked pieces also `#piece-rockface-close`, `-clay`, `-maps`; options `?game` for the game's exposure, `?rocks` on a wall to look at a rock face) |
+| `bake/` | The bake kit: very detailed source models baked onto the pieces (`bake/README.md`); `bake/rockface.baked.js` is the rock face |
 | `build-test.mjs` | Builds `play/edges-test.html` (the game with the hook lines put in while bundling) and the viewer |
 | `tests/` | The Playwright tests and picture scripts used for the report |
 
@@ -70,7 +71,8 @@ the same from where you are, and nothing about the camera has to change.
 ## The wall kit, and how each place uses it
 Pieces are first-pass shapes in the valley's own style (vertex colours, lit like its trees), each with a near and a
 far version. **Every piece still needs its proper very detailed model baked onto it before a region ships with it**
-(CLAUDE.md, Models); their places in the recipes stay the same.
+(CLAUDE.md, Models); their places in the recipes stay the same. **Baked so far: the rock face** (grey and red), from
+a 7 million triangle source onto 3,914 triangles near and 592 far (`bake/README.md`); the others follow the same way.
 
 | Kit part | Kind | What it is |
 | --- | --- | --- |

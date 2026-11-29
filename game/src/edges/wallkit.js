@@ -5,11 +5,15 @@
 //   PIECES  things that stand along the band: thicket (drowned or briar), ancient trunk, ruin wall, rock face, dead
 //           fall, drowned stumps, ice blocks, sea stacks; dense pines come from the valley's own kit (geo.js)
 //   FORCES  weather and water that push you back on foot: sandstorm, whiteout, current
-// The pieces are first-pass shapes in the valley's own style (vertex colours, lit like its trees). Each still needs
-// its proper very detailed model baked onto it (CLAUDE.md, Models) before a region ships with it.
+// The pieces start as first-pass shapes in the valley's own style (vertex colours, lit like its trees). Each gets its
+// proper very detailed model baked onto it (CLAUDE.md, Models; the bake kit is in bake/, see bake/README.md) before a
+// region ships with it. Baked so far: rockface. A baked piece carries `baked` (its data) and `material(kind)`; its
+// first-pass builder stays as `firstPass` (set `useBake = false` on the piece to see it again).
 import * as THREE from 'three';
 import { B, C, cyl, blob, leaf, pineLODs } from '../geo.js';
 import { rng, noise, fbm } from '../noise.js';
+import { bakedBuild, bakedPieceMaterial } from './bake/baked.js';
+import ROCKFACE from './bake/rockface.baked.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -99,7 +103,10 @@ export const PIECES = {
     if (!lod) for (let k = 0; k < 120; k++) { const x = (R() - 0.5) * L, y = R() * R() * 4.5, s = R() < 0.5 ? 1 : -1; leaf(b, V(x, y, s * 0.62), V(0, 0.2, s), 0.2, jit(C(ivy[k % 3]), R), 0, 0.1, R); }
     return b;
   } },
-  rockface: { tall: 16, solid: 4.5, wide: 9, build(lod, kind, seed = 4) { // a tall face of rock, banded
+  rockface: { tall: 16, solid: 4.5, wide: 10, low: 4, sink: 8.5, baked: ROCKFACE, useBake: true, // a tall face of rock, banded: four slabs leaning together (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 4) { // the first-pass stand-in
     const b = new B(), red = kind === 'red';
     const A = C(red ? '#8a4a34' : '#4c4858'), Bc = C(red ? '#a8603e' : '#625e70'), Dk = C(red ? '#5a2e22' : '#353240');
     const R = rng(seed), band = (d, nz, y) => { const k = Math.sin(y * 1.1 + nz * 1.2); return k > 0.6 ? Dk : k > -0.3 ? A : Bc; };
@@ -175,10 +182,15 @@ export function buildWall(region, ground, material, { lod = 0, D, waterLine = nu
   region.walls.forEach((L, li) => {
     if (!L.piece || !PIECES[L.piece]) return;
     const P = PIECES[L.piece], geo = P.build(lod, L.kind, 11 + li * 7, D).build(), list = scatter(region, L, stand, 101 + li), ks = L.scale || 1;
-    const mesh = new THREE.InstancedMesh(geo, material, list.length);
+    const mesh = new THREE.InstancedMesh(geo, (P.material && P.material(L.kind)) || material, list.length); // baked pieces bring their own material
+    // `low`: stand on the lowest ground within that many metres (slopes), so the downhill side does not show its
+    // underside. Where the ground falls away further than the piece reaches below its foot (`sink`: a sheer cliff's or
+    // a canyon step's very edge) it stays where it was put, its root running on down the drop; `hanging` counts those.
+    let hanging = 0;
+    if (P.low) for (const it of list) { const r = P.low * it[4] * ks, y0 = it[1], deep = (P.sink || 3) * it[4] * ks; for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r], [0.7 * r, 0.7 * r], [-0.7 * r, 0.7 * r], [0.7 * r, -0.7 * r], [-0.7 * r, -0.7 * r]]) it[1] = Math.min(it[1], stand(it[0] + dx, it[2] + dz)); if (y0 - it[1] > deep) { hanging++; it[1] = y0; } }
     list.forEach(([x, y, z, r, k], i) => { q.setFromAxisAngle(up, r); s.setScalar(k * ks); m4.compose(V(x, y, z), q, s); mesh.setMatrixAt(i, m4); });
     mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); group.add(mesh);
-    tris += geo.userData.tris * list.length; count += list.length; items.push({ piece: L.piece, n: list.length, tris: geo.userData.tris });
+    tris += geo.userData.tris * list.length; count += list.length; items.push({ piece: L.piece, n: list.length, tris: geo.userData.tris, hanging });
   });
   return { group, tris, count, items };
 }
