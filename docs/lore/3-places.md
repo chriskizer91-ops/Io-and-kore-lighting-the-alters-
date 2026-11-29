@@ -1,27 +1,31 @@
 # 3. The eleven places
 
-**Status: a proposal by the lore session (Claude), November 28, 2026.** The places, their order and their walls are
-Chris's (`docs/regions.md`). Everything else here is a proposal. Spots are atlas pixels on `map/aethermoor-map.html`
+**Status:** written by the lore session (Claude) and reworked the same night (November 28, 2026) with Chris's first
+answers and a full read of Coven's map and star map. The places, their order and their walls are Chris's
+(`docs/regions.md`), and so are the chapter titles, "the Gnaw", "the First Coven", "the Stormwall" and Noi.
+Everything else here is a proposal. Spots are atlas pixels on `map/aethermoor-map.html`
 (1 pixel = 10 m). "Near X" spots are things the map already has close by, for `regionkit` to take in if the border
 allows.
 
 How to read each place:
+- **Watches**: the light in the sky its great altar keeps watch on (`1-spine.md`).
 - **History** and why it is ruins. **Great altar**: the shared design's own touch here, and its rite (the puzzle).
 - **Great beast**: the one Io can call as a spirit once it is freed (Io's summons; Kore's great ritual stays Sealed
   Fate / Curtain Call). **Beasts**: what is calmed here (M7 = Chris's Aethermoor M7 creatures; see `docs/assets.md`).
-- **Entities**: small ones and the great one, and the stolen thing each wears.
+- **The Gnaw**: the small ones and the great one, and the stolen thing each wears.
 - **Rites**: the travel rite needed to get to the heart of the place, and the one it teaches.
 - **Landmarks** and **gear** hidden there (gear details in `4-things-to-find.md`).
 
-Every entity follows one rule (`1-spine.md`): **a knot of violet and magenta threads tied around something stolen
+Every Gnaw follows one rule (`1-spine.md`): **a knot of violet and magenta threads tied around something stolen
 from this world.** The small ones are **snarls** (one shared model with a different stolen thing in its knot) and
 **husks** (a bigger stolen thing, walked about). The **Blight Wraiths** (already in the game) are the threads given a
 body of night, around a crown of black crystal; they guard.
 
 ---
 
-## 1. Home Isle: the Moonwood (Chapter I, levels 1 to 5)
-- **History.** An island off the south-west coast with a walled valley in it. The Kindlers' practice ground: eleven
+## 1. Home Isle: the Moonwood (Chapter I: Curse of the Moonwood, levels 1 to 5)
+- **Watches:** the far stars (the fixed stars; one of them fell).
+- **History.** An island off the south-west coast with a walled valley in it. The First Coven's practice ground: eleven
   little altars in one valley, a small copy of the great pattern. Io and Kore's home. Not ruined, only old: the
   Thimble Cottage and the observatory are the only buildings, both long empty.
 - **Great altar.** The **Starfall Observatory's star floor** on the Low Mesa: the ten-sided floor with the ten-pointed
@@ -32,9 +36,9 @@ body of night, around a crown of black crystal; they guard.
   (birches, moss and a nest). Cursed, it stands at the Rift and charges anything. Freed: Io's first spirit. It
   tramples in a line and roots grow behind it (Root).
 - **Beasts.** Rot-Stag, Thornhound, Wickstoat, Glowcap, Gloam Moth (all in the game now).
-- **Entities.** Small: snarls (wearing a candle stub, a thimble, a spoon from the cottage, a loose star shard).
+- **The Gnaw.** Small: snarls (wearing a candle stub, a thimble, a spoon from the cottage, a loose star shard).
   Guards: three **Blight Wraiths** at the Ember, Hollow and Tide Spires. Great: **the Hollow Star**, a fallen star the
-  Unbidden hollowed out and wear (in the game).
+  Gnaw hollowed out and wear (in the game).
 - **Rites.** Needed to get in: none. Taught: Lantern Sight, Windcall, Moonstep, Threadbridge, Starfold, Vinecall (the
   six rites already in the game).
 - **Landmarks** (in the game): the Moon Circle, Moonstair, Windneedle, the updraft wells, the Sky Garden and the
@@ -44,8 +48,9 @@ body of night, around a crown of black crystal; they guard.
   Found: Moth-Wing Robe, Ash Cloak, Owl-Feather Hat, Ember Bangle, Bone Bangle, Moon Locket, Rabbit's Tooth, Briar
   Sickle, Moonsilver Knife.
 
-## 2. Mirrormere (Chapter II, levels 5 to 9)
-- **History.** A round lake in a pine-ringed crater, so still it was called the Mirror. A Kindler great altar stood on
+## 2. Mirrormere (Chapter II: Moonlight in the Mere, levels 5 to 9)
+- **Watches:** Auros, the moon. The lake was the moon's mirror; the moon-watchers kept the watch from its shore.
+- **History.** A round lake in a pine-ringed crater, so still it was called the Mirror. A great altar of the First Coven stood on
   the island in the middle; a fishing village and a moon-watchers' lodge stood on the shore. When the altar guttered the
   lake froze earlier every year, the fish went deep, and the village moved away. The lodge's jetties still reach out
   into the water. Near: a lone tower on the map at about (1138, 2318).
@@ -57,7 +62,7 @@ body of night, around a crown of black crystal; they guard.
   she stands in the shallows spearing at shadows. Freed: a spirit that stabs down from above and leaves a ring of
   still water that slows foes (Tide).
 - **Beasts.** Grey herons, otters, a lake elk (bull and cows), pike in the shallows, dragonflies the size of hands.
-- **Entities.** Small: snarls wearing old fishing floats and lures; **mirrorlings** (husks that rise out of the lake
+- **The Gnaw.** Small: snarls wearing old fishing floats and lures; **mirrorlings** (husks that rise out of the lake
   wearing the reflection of a beast on the shore, flipped and wrong-coloured). Great: **the False Moon**, which wears
   the lake's own reflection of Auros: a second moon in the water that is not in the sky. It drags at every beast
   toward the shore; in its fight it rises out of the lake as a disc of threads and water.
@@ -67,7 +72,8 @@ body of night, around a crown of black crystal; they guard.
   village under the east shore (Reedbreath); the crater rim's lookout cairns; the Pearl Spring.
 - **Gear.** Heron-Bill Knife, Reed Hat, Mist-Silk Robe, Pearl-Shell Bangle, Drowned Moon Coin.
 
-## 3. Bogmire Fen (Chapter III, levels 9 to 13)
+## 3. Bogmire Fen (Chapter III: Lamps of the Black Fen, levels 9 to 13)
+- **Watches:** Brasa, the Fire-Eater, the red spark low over the fen at dusk. The fen's lamps were lit to answer it.
 - **History.** A wide flat fen of reeds, rivers and black pools. A stilt town stood on the water with lamps on every
   pole (Coven's Bogmire, here a ruin; near (1752, 2512); the fen's dark heart near (1800, 2385)). The fen's great altar
   kept the water warm enough in winter that nothing froze. When it went out the stilts rotted, the town slid into the
@@ -76,11 +82,11 @@ body of night, around a crown of black crystal; they guard.
   (black wood), rush-lights, reed weaving, and moss**, with the star in copper gone green. Rite: **The Rite of the
   Rush-Lights**: a ring of rush-lights on poles; lighting one also flips its two neighbours; make every flame stand.
 - **Great beast: Old Gulp, the fen toad.** A toad the size of a cottage, moss and reeds growing on its back, a little
-  lantern-lure of light hanging over its brow. Freed: a spirit whose tongue snatches an entity, shakes the threads out
+  lantern-lure of light hanging over its brow. Freed: a spirit whose tongue snatches a Gnaw, shakes the threads out
   of it, and spits it back (Root and Tide).
 - **Beasts.** Fen toads (dog-sized), eels, marsh lanterns (pale moths that glow; a recolour of the Gloam Moth),
   bitterns, water voles, and Bogcaps (a fen kind of Glowcap).
-- **Entities.** Small: snarls wearing the town's dead lamps and lamp-hooks; **pole-walkers** (husks wearing a whole
+- **The Gnaw.** Small: snarls wearing the town's dead lamps and lamp-hooks; **pole-walkers** (husks wearing a whole
   lamp-pole, stilting across the water). Great: **the Lantern Choir**: every lamp of the drowned town gathered into one
   hanging mass of threads, like a chandelier the size of a house, humming. Each lamp in it is a light it stole.
   (Inspired by Coven's great wraith at Bogmire with the lamps in its ribs: art inspired by art.)
@@ -90,9 +96,13 @@ body of night, around a crown of black crystal; they guard.
   the bell buoy; the peat cutters' huts; the dark heart.
 - **Gear.** Bog Oak Knife, Rush Hat, Peat-Dyed Robe, Eel-Skin Cord (shed skin), Lamp-Hook Charm.
 
-## 4. The Heartwood (Chapter IV, levels 13 to 17)
+## 4. The Heartwood (Chapter IV: The Tolling, levels 13 to 17)
+- **Watches:** Saffren, the Outrider, the bright light before dawn and after dusk. The chapel bell rang when it rose.
 - **History.** The mixed old forest in the middle of the west, with small lakes and the ruins of Coven's towns (walled
-  town and chapel ruins; Dawnroost's walls are the model). It was the richest land on Aethermoor while its altar burned:
+  town and chapel ruins; Dawnroost's walls are the model). Around it on the map lie Coven's places: Dawnroost to the
+  north (1325, 1098), Wickhollow to the south (1348, 1838), the Thornwood toward the fen (1530, 2160), and the **Ember
+  Line** road to the west (1000, 1420). In this timeline the Ember Line is the First Coven's road of small hearth-stones
+  strung between the great altars; its stones are dark, and they light again one by one as the altars do. It was the richest land on Aethermoor while its altar burned:
   the trees grew enormous. When it guttered the trees kept growing and the towns did not; the forest closed over them.
   The roads are roots now.
 - **Great altar.** Under the ruined chapel, among the roots of the oldest oak in the world. Touch: **living roots
@@ -102,7 +112,7 @@ body of night, around a crown of black crystal; they guard.
   Freed: a spirit that burrows under foes and throws them up (Root).
 - **Beasts.** Red deer, tawny owls, badgers, wild boar, pine martens, Thornhound packs (in the game), Glowcaps, and the
   **Sapwight** (Chris's M7 creature: it suits the old forest).
-- **Entities.** Small: snarls wearing handbells and chapel candlesticks; **Rotwardens** (Chris's M7 creature, kept by
+- **The Gnaw.** Small: snarls wearing handbells and chapel candlesticks; **Rotwardens** (Chris's M7 creature, kept by
   name: armour from the town walls with nobody in it, walked about by threads). Great: **the Knell**, which wears the
   town's great bell and the timbers of its belfry. Each stroke sends a ring of corruption out through the trees.
 - **Rites.** Needed: **Vinecall** (the way in is the high root arch). Taught: **Rootway** (step into an old tree's
@@ -111,18 +121,20 @@ body of night, around a crown of black crystal; they guard.
   its windows; the green lakes; the root bridge; the hollow giant (a tree you can climb inside).
 - **Gear.** Acorn Knife, Chapel Hood, Oakleaf Robe, Root Bangle, Belfry Clapper (a tiny one, as a charm).
 
-## 5. Northwood (Chapter V, levels 17 to 21)
+## 5. Northwood (Chapter V: Midnight, levels 17 to 21)
+- **Watches:** the Vigil, the red star of the night watch. This was the First Coven's school of the watch itself.
 - **History.** Deep pine forest so thick it is night at noon. A logging town stood on its south edge (a cluster on the
   map near (990, 728)) and a hunting lodge in the middle. Northwood's altar kept the dark kind: it was where the
-  Kindlers learned to see without light. When it guttered the forest got darker, not warmer, and people stopped going in.
-- **Great altar.** In a ring of the oldest pines, so tall the arch is lost in their crowns. Touch: **black pine wood,
+  First Coven learned to see without light and to keep the night watch. When it guttered the forest got darker, not warmer, and people stopped going in.
+- **Great altar.** In **Eldergrove** (Coven's old grove, on the map at (1390, 655)), in a ring of the oldest pines, so
+  tall the arch is lost in their crowns. The Vigil shows through the one gap in them. Touch: **black pine wood,
   owl feathers, antler, and pine resin that glows amber**, the star in silver. Rite: **The Owl's Rite**: the owl calls
   long and short; answer each call (a rhythm puzzle like the Briar Bell, played by ear in the dark).
 - **Great beast: Nightwing, the great owl.** A grey owl with a wingspan wider than the arch. Freed: a silent spirit that
   sweeps through foes and blinds entities for a moment (Moon and Gale).
 - **Beasts.** Pine wolves (a grey, unthorned recolour of the Thornhound), lynx, wild boar, ravens, pine martens.
-- **Entities.** Small: snarls wearing shed antlers and old bones. Great: **the Bare Crown**, which wears the antlers of
-  an elk that died before the Kindlers came: a ring of antler points far too wide for any living elk, with nothing
+- **The Gnaw.** Small: snarls wearing shed antlers and old bones. Great: **the Bare Crown**, which wears the antlers of
+  an elk that died before the First Coven came: a ring of antler points far too wide for any living elk, with nothing
   under them but threads. It walks the dark wood crowned.
 - **Rites.** Needed: **Rootway** (the wood is too thick to walk; you go under it). Taught: **Owl's Eye** (see in the
   dark, and see the threads: hidden paths, snarls inside beasts, entities' weak knots).
@@ -130,7 +142,8 @@ body of night, around a crown of black crystal; they guard.
   the trees stop and you can see the sky; the frozen waterfall.
 - **Gear.** Raven-Feather Hat, Pine-Shadow Robe, Antler Bangle, Owl-Eye Charm, Wolf's-Tooth Sickle (a shed tooth).
 
-## 6. Harvest Downs (Chapter VI, levels 21 to 25)
+## 6. Harvest Downs (Chapter VI: The Reaping, levels 21 to 25)
+- **Watches:** Pavane, the Hoop-Dancer, the slow ringed giant. The harvest dances were danced to its turning.
 - **History.** A wide vale of farmland in rolling chalk downs, a wide river round it. The richest farms in the north.
   Their altar was the harvest altar: the last sheaf of every year was laid on it. The year it went out, the harvest was
   left standing because nobody had the heart to bring it in, and the farms were left with it. A great white horse is
@@ -141,7 +154,7 @@ body of night, around a crown of black crystal; they guard.
 - **Great beast: the Chalk Mare.** A great white mare who lives on the downs; the hill figure is cut in her shape.
   Freed: a spirit that gallops through foes in a straight line, faster than anything (Gale).
 - **Beasts.** Brown hares, crows and rooks, feral goats from the farms, wild horses, harvest mice (in swarms), boar.
-- **Entities.** Small: **scarecrows** (husks), snarls wearing rusted farm sickles and weathervanes. Great: **the
+- **The Gnaw.** Small: **scarecrows** (husks), snarls wearing rusted farm sickles and weathervanes. Great: **the
   Gleaner**, made of every scarecrow in the vale at once, the windmill's sails on its back, dragging a millstone. It
   mirrors Kore: it reaps too.
 - **Rites.** Needed: **Owl's Eye** (the way up the downs is a hidden track that only shows at night). Taught:
@@ -150,7 +163,8 @@ body of night, around a crown of black crystal; they guard.
   barrows (old grave mounds); the river ford; the uncut field.
 - **Gear.** Poppy Hat, Harvest Robe, Wheat-Plait Bangle, Hagstone (a flint with a hole), Reaper's Sickle.
 
-## 7. The east coast range (Chapter VII, levels 25 to 29)
+## 7. The Stormwall (Chapter VII: Cliffs of the Wrecklight, levels 25 to 29)
+- **Watches:** the Taper, the thin candle that lights the others. The lighthouse was built to answer it.
 - **History.** A long, slim band of mountains standing straight out of the sea, over 400 m high within half a
   kilometre of the water. Fishing hamlets in the coves, a lighthouse on a causeway, a cliff road. The altar here kept
   the sea calm; when it guttered the storms came, the boats were lost, and the coves emptied. Near: two towers on the
@@ -162,7 +176,7 @@ body of night, around a crown of black crystal; they guard.
   same ledge for a hundred years. Freed: a spirit that charges and knocks entities off their feet (Gale and Root).
   (His horns echo the horned skull on every altar.)
 - **Beasts.** Gulls, puffins, seals on the rocks, cliff goats, sea eagles, crabs.
-- **Entities.** Small: snarls wearing old fishing nets and cork floats; **anchor husks** dragging rusted anchors up the
+- **The Gnaw.** Small: snarls wearing old fishing nets and cork floats; **anchor husks** dragging rusted anchors up the
   cliff road. Great: **the Wrecklight**, which wears the lighthouse's great lens and shines violet; every seabird on the
   coast flies into it.
 - **Rites.** Needed: **Thistledown** (the only way onto the ledges is a long glide). Taught: **Ivyhold** (climb sheer
@@ -171,11 +185,13 @@ body of night, around a crown of black crystal; they guard.
   wreck on the rocks.
 - **Gear.** Sea-Glass Knife, Gull-Wing Hat, Storm Cloak, Barnacle Bangle, Lens Shard.
 
-## 8. Frostcrown Peaks (Chapter VIII, levels 29 to 33)
+## 8. Frostcrown Peaks (Chapter VIII: Crown of Frost, levels 29 to 33)
+- **Watches:** Glaswen, the Straggler, the frozen world. The mountain observatory followed it for years at a time.
 - **History.** The snow peaks of the north-east, 1.8 to 2.6 km high. A stone town on a ledge and a well above it
   (Coven's Misthollow and dead Moonwell, here ruins; near (3500, 735) and (3522, 645)) and a mountain observatory.
   The altar here held the snow line where it belonged; when it guttered the whiteout came down and never lifted, and
-  the town was left under ice. Near: a frost town and tower at about (3790, 538).
+  the town was left under ice. Near: a frost town and tower at about (3790, 538), and **Frostmere**, Coven's frozen
+  lake, to the south-west (3180, 1125). The Moonwell was where moonlight was kept for the long nights; here it is dry.
 - **Great altar.** In the ruined observatory's dome, open to the sky. Touch: **blue ice, frosted silver, rime crystals,
   white heather**, the star in frost that never melts. Rite: **The Rite of the Frozen Rings**: thaw the orrery's three
   rings in the right order; each one you thaw lets the next turn (like the Star Orrery, with ice).
@@ -183,15 +199,16 @@ body of night, around a crown of black crystal; they guard.
   that stamps and drops an avalanche of snow on foes (Tide).
 - **Beasts.** Snow Wickstoats (Coven's Wickstoat is already the white high-snow stoat), snow hares, ptarmigan, snow
   lynx, mountain goats.
-- **Entities.** Small: snarls wearing icicles and frozen bells; **rime wraiths** (a white Blight Wraith). Great: **the
+- **The Gnaw.** Small: snarls wearing icicles and frozen bells; **rime wraiths** (a white Blight Wraith). Great: **the
   Rime Orrery**, which wears the observatory's great orrery: rings of ice turning slowly in the whiteout over the town.
 - **Rites.** Needed: **Ivyhold** (the ice walls) and **Featherfoot** (the snow crust). Taught: **Ember-in-Hand** (warmth
   held in the palm: it melts ice walls and holds the cold and the whiteout off for a while).
-- **Landmarks.** The ice town (ruin) and its well; the observatory; the frozen lake; the crevasse bridges; the
+- **Landmarks.** The ice town (ruin) and its well; the observatory; Frostmere's frozen shore; the crevasse bridges; the
   hermit's cave; the summit cairn.
 - **Gear.** Frost Sickle, Fur-Trim Hood, Snowdrift Robe, Rime Bangle, Hoarfrost Bell.
 
-## 9. Red Mesas (Chapter IX, levels 33 to 37)
+## 9. Red Mesas (Chapter IX: The Third Sun, levels 33 to 37)
+- **Watches:** the Cresset, the great gold sun. The sun temple greeted it every dawn.
 - **History.** Red stone tablelands cut by deep canyons. Cliff dwellings in the canyon walls and a sun temple on the
   highest mesa. The altar here was a sun altar: it kept the Cresset's warmth in the stone at night. When it guttered the
   nights turned bitter cold, the dwellers left, and the temple's great bronze sun disc tarnished. Near: a ten-sided tower
@@ -204,18 +221,19 @@ body of night, around a crown of black crystal; they guard.
   defensive spirit; Root).
 - **Beasts.** Collared lizards, jackrabbits, vultures, bighorn sheep, rattlesnakes, and the **Forge-Spark** (Chris's
   M7 creature: a living spark of heat, at home in the mesas).
-- **Entities.** Small: snarls wearing painted clay pots; **mirror husks** carrying the temple's bronze mirrors and
-  flashing them. Great: **the Brass Sun**, which wears the temple's sun disc and hangs as a second sun, slightly too low,
-  drinking the Cresset's light before it reaches the ground.
+- **The Gnaw.** Small: snarls wearing painted clay pots; **mirror husks** carrying the temple's bronze mirrors and
+  flashing them. Great: **the Third Sun**, which wears the temple's sun disc and hangs beside the Cresset and the Taper, slightly too low,
+  gnawing the Cresset's light before it reaches the ground.
 - **Rites.** Needed: **Ivyhold** (canyon walls). Taught: **Stonesong** (sing to stone and ledges and steps rise out of
   it for a while).
 - **Landmarks.** The cliff dwellings; the sun temple; the ten-sided tower; the arch of stone; the slot canyon; the dry
   falls.
 - **Gear.** Sun-Bronze Knife, Wide Sun Hat, Canyon Robe, Turquoise Bangle, Clay Whistle.
 
-## 10. Glass Desert (Chapter X, levels 37 to 41)
-- **History.** Open desert where long stretches of the dunes are glass. The Kindlers burned the first Unbidden here in
-  the first war against them; the sand melted. A caravan town stood at an oasis (a cluster on the map near
+## 10. Glass Desert (Chapter X: The Hourglass, levels 37 to 41)
+- **Watches:** the Amberwake, the band of free crystal. Caravans steered by it, and its amber is in the desert's glass.
+- **History.** Open desert where long stretches of the dunes are glass. The First Coven burned the first Gnaw here in
+  the first war against them, long before the Long Quiet; the sand melted. A caravan town stood at an oasis (a cluster on the map near
   (3560, 2108)). The altar kept the oasis; when it guttered the well dried and the caravans stopped.
 - **Great altar.** At the dry oasis, on a dais of fused glass. Touch: **glass of every colour, sand, brass astrolabes,
   palm wood**, the star in gold. Rite: **The Rite of the Glass**: measure exactly nine minutes with a seven-minute
@@ -223,31 +241,32 @@ body of night, around a crown of black crystal; they guard.
 - **Great beast: Old Sounding, the sand whale.** A whale that swims under the dunes and sounds at night. Freed: a
   spirit that rises out of the ground under foes and swallows the threads (Gale and Root).
 - **Beasts.** Fennec foxes, glass scorpions (pale, see-through), sand vipers, oryx, desert moths.
-- **Entities.** Small: snarls wearing glass shards; **hourglass husks** wearing broken caravan hourglasses. Great:
+- **The Gnaw.** Small: snarls wearing glass shards; **hourglass husks** wearing broken caravan hourglasses. Great:
   **the Hourglass**, which wears a ruined hourglass as tall as a tower; around it sand falls upward and time runs wrong.
 - **Rites.** Needed: **Owl's Eye** (see through the sandstorm wall) and **Featherfoot** (the soft dunes). Taught:
   **Sandglass** (for a heartbeat the world slows: crumbling glass bridges hold, falling things hang).
-- **Landmarks.** The caravan town (ruin); the dry oasis; the glass fields that ring in the wind; the Kindlers' burn
+- **Landmarks.** The caravan town (ruin); the dry oasis; the glass fields that ring in the wind; the Old Burn
   (a crater of black glass, the first war's scar); the buried caravan.
 - **Gear.** Glass Knife, Veil of Sand (Kore), Desert Robe, Astrolabe Bangle, Hourglass Charm.
 
-## 11. The Heartisle (Chapter XI, levels 41 to 45)
-- **History.** The island in the middle of the inland sea, open grass, and the ruin of **Hearthstone Keep** inside a
-  ring wall with **ten towers** (the map already builds it that way, at (2340, 1240)). The Kindlers' seat. The eleventh
+## 11. The Heartisle (Chapter XI: The Eleventh Altar, levels 41 to 45)
+- **Watches:** the whole sky. The eleventh watch keeps the other ten.
+- **History.** The island in the middle of the Hearthsea, the inland sea, open grass, and the ruin of **Hearthstone Keep** inside a
+  ring wall with **ten towers** (the map already builds it that way, at (2340, 1240)). The First Coven's seat. Each of the ten towers faces one of the ten watches. The eleventh
   altar sits over the Heartfire's own root under the keep. It was the last to go dark, and when it does, everything
   does: that is what the whole game is about.
 - **Great altar: the greatest.** The grandest version of the shared design: a ten-sided dais in the keep's great hall,
   ten arches (one toward each region) meeting in one crown overhead, and a piece of each region's touch on each arch.
   Rite: **The Rite of Ten Roots**: light the ten towers so the beams meet on the star (it uses all ten rites' ideas).
-- **Great beast: the Hearth Swan.** A great black swan whose wings carry embers, the Kindlers' bird. Freed: a spirit
+- **Great beast: the Hearth Swan.** A great black swan whose wings carry embers, the First Coven's bird. Freed: a spirit
   that carries both witches and heals them while it flies (Ember and Moon). The last spirit.
 - **Beasts.** Wild ponies, swans, hares; and, once the ten are lit, beasts from every region come back over the water.
-- **Entities.** Small: every kind of snarl. Guards: **ten Blight Wraiths**, one in each tower. Great: **the First
-  Guest** (Chris names it), coiled round the Heartfire's root and drinking from it. It wears no stolen thing: it is
+- **The Gnaw.** Small: every kind of snarl. Guards: **ten Blight Wraiths**, one in each tower. Great: **the Gnaw's
+  Cold Heart** (Chris), coiled round the Heartfire's root and gnawing at it. It wears no stolen thing: it is
   trying to wear the world's own fire.
 - **Rites.** Needed: **Reedbreath** (the currents), **Ivyhold** and **Stonesong** (the ring wall), **Sandglass** (the
   keep falling in). Taught, after the end: **Hearthcall** (fly to any lit great altar at once).
-- **Landmarks.** Hearthstone Keep; the ten towers; the causeway (drowned); the Kindlers' hall of hats and veils (statues,
+- **Landmarks.** Hearthstone Keep; the ten towers; the causeway (drowned); the First Coven's hall of hats and veils (statues,
   all faceless); the root under the keep.
-- **Gear.** The Kindler's Crescent (Io's last blade), the Hollow Scythe (Kore's last blade), the Kindler's Hat, the
-  Kindler's Veil, the Starcloth Robe, the Ten-Root Bangle, the Heart Ember.
+- **Gear.** The First Crescent (Io's last blade), the Hollow Scythe (Kore's last blade), the Watcher's Hat, the
+  Watcher's Veil, the Starcloth Robe, the Ten-Root Bangle, the Heart Ember.

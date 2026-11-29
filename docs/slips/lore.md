@@ -2,7 +2,8 @@
 
 Branch: `slip/lore` (from `main`)      Written: November 28, 2026 by the hub
 
-**Status: done (November 28, 2026). The report for the hub is at the bottom of this page.**
+**Status: done (November 28, 2026), with a second pass the same night after Chris's first answers. The report for the
+hub is at the bottom of this page.**
 
 ## The job
 Write the lore this game needs, in one place, before the model and region sessions start, so they build the right
@@ -119,3 +120,42 @@ None: this slip is words only. Nothing to screenshot.
 The 12 choices in `docs/lore/for-chris.md` (the entities' name, the fire's name, the first witches' name, the
 greatest entity's name, the ten chapter titles, a name for the east coast range, Grey Hat's and his ship's names, the M7
 creatures' places, the Heartwood's great beast, the ending, the no-faces reason).
+
+### Second pass, the same night: Chris's answers, and the full map and star map
+
+**Chris's words (21:51, for the hub to copy into `docs/decisions.md`):** "I think the entities should be called the
+gnaw. The Heartfire. The first coven. The gnawings cold heart. The alters went dark when the gnaw started coming after
+the long quiet where the world slowly forgot the stars needed to be watched. The long quiet and the dimming." Chapter
+titles: II Moonlight in the Mere, III Lamps of the Black Fen, IV The Tolling, V Midnight, VI The Reaping, VII Cliffs
+of the Wrecklight, VIII Crown of Frost, IX The Third Sun, X The Hourglass, XI The Eleventh Altar. The east coast range
+is the Stormwall. The Grey Hat is called Noi; his ship's name is never said. He asked for the full map and Coven's star
+map to be looked at: "this is the same fantasy world I have been building in for a while though the circumstances of
+this game is a different time or alternate timeline" (this replaces "same time as Coven", November 27).
+
+**What was done:** every lore file and the asset list now use his names. "The Gnaw's Cold Heart" is how I read "the
+gnawings cold heart" (asked in `for-chris.md`). Read from Coven, read only: the star map (drawn and screenshotted),
+its names and cards, the world map's places, the lore pages and story. Drawn: a flat overview of the whole map with
+the eleven places and Coven's towns marked.
+
+| Picture | What it shows |
+| --- | --- |
+| `docs/lore/map-overview.jpg` | The whole of Aethermoor: a ring of land round the inland sea, the Heartisle in the middle, the eleven places (gold) and Coven's towns (blue) |
+| `docs/lore/star-map.jpg` | Coven's star map: the Cresset and the Taper, Brasa, Saffren, Thareia, Pavane, Glaswen, the Amberwake |
+
+**What changed in the lore because of them (proposals, in `1-spine.md` and `3-places.md`):**
+- The Heartfire is starlight charged into the land (Coven's star map says crystal charges from the three stars'
+  light). The First Coven kept a **watch** on the sky from each great altar; nothing can take a light that someone is
+  watching. That is why forgetting the stars let the Gnaw in.
+- **Each great altar watches one light in the sky** (11 in all: the far stars, Auros, Brasa, Saffren, the Vigil,
+  Pavane, the Taper, Glaswen, the Cresset, the Amberwake, and the whole sky at the Heartisle). Each arch carries that
+  light's sign (3 new rows in `docs/assets.md`, now 169 rows).
+- The inland sea is called the Hearthsea (asked). The Gnaw come from the cold past the Vigil.
+- Coven's places placed as ruins: the Ember Line (the First Coven's road of hearth-stones), Eldergrove (Northwood's
+  altar grove), Misthollow, the dead Moonwell and Frostmere (Frostcrown), Dawnroost and Wickhollow (round the
+  Heartwood), Bogmire (the fen).
+- Noi is the last person who still keeps a watch: his father taught him to look up every night, and neither knew why.
+- A new kind of encounter: keeping the watch on the first night after a great altar is lit.
+
+**Still left for Chris** (`for-chris.md`, "Still open"): when this game is (long after Coven or a branch), the
+Hearthsea, the sky light for each altar, the M7 creatures' places, the Heartwood's great beast, the ending, the
+no-faces reason.

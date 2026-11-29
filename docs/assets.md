@@ -5,16 +5,16 @@ model to build or to reuse. `CLAUDE.md`'s model rules apply to every **new** row
 effort; a very detailed model of a million triangles or more baked onto a simpler game model; painted from images that
 already exist; a viewer page and screenshots before it goes into the game).
 
-**Columns.** *Place*: 1 Home Isle, 2 Mirrormere, 3 Bogmire Fen, 4 Heartwood, 5 Northwood, 6 Harvest Downs, 7 east
-coast range, 8 Frostcrown, 9 Red Mesas, 10 Glass Desert, 11 Heartisle. *Make*: **reuse** (as it is), **recolour**
+**Columns.** *Place*: 1 Home Isle, 2 Mirrormere, 3 Bogmire Fen, 4 Heartwood, 5 Northwood, 6 Harvest Downs, 7 the
+Stormwall, 8 Frostcrown, 9 Red Mesas, 10 Glass Desert, 11 Heartisle. *Make*: **reuse** (as it is), **recolour**
 (same model, new colours or small changes), **new**. *Path*: where an existing model is; "Coven" means
 `chriskizer91-ops/coven-of-the-moon-faire` (read only: copy into this repo, never write there). *Size*: **small**
 (hand-sized to knee-high, seen in numbers), **medium** (person- to horse-sized), **hero** (big, seen close, the most
 detail). *First*: the Sunday session that needs it first (`creatures`, `altars`, `blades`, `airship`, `edges`), or
 "later".
 
-**Counts:** 166 rows (several rows hold a family of small looks). The big new models: 9 great beasts (the Elder Hart
-is a recolour and the Hoarmantle is reused), 10 great entities, the shared great altar and the greatest altar. The biggest
+**Counts:** 169 rows (several rows hold a family of small looks). The big new models: 9 great beasts (the Elder Hart
+is a recolour and the Hoarmantle is reused), 10 great Gnaw, the shared great altar and the greatest altar. The biggest
 savings: **one snarl model** carries every small stolen thing; **beasts reuse** M7 bodies with new colours where they
 fit; **altar pieces** keep the rules' seven kinds and only change looks per region.
 
@@ -85,7 +85,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Old Sounding, the sand whale | 10 | new | | hero | later |
 | The Hearth Swan | 11 | new (from the swan) | | hero | later |
 
-### 1c. Entities (threads of violet and magenta knotted round a stolen thing; when cut loose, the thing drops, ordinary)
+### 1c. The Gnaw (threads of violet and magenta knotted round a stolen thing; when cut loose, the thing drops, ordinary)
 | What | Place | Make | Path | Size | First |
 | --- | --- | --- | --- | --- | --- |
 | **Snarl** (one model: a small knot of threads with a socket for any small stolen thing) | all | new | | small | creatures |
@@ -111,9 +111,9 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | The Gleaner (all the scarecrows, windmill sails, a millstone) | 6 | new | | hero | later |
 | The Wrecklight (a lighthouse lens) | 7 | new | | hero | later |
 | The Rime Orrery (ice-sheathed orrery rings) | 8 | new (the Star Orrery altar's rings as a start) | `game/src/altars.js` (Star Orrery) | hero | later |
-| The Brass Sun (a bronze sun disc) | 9 | new | | hero | later |
+| The Third Sun (a bronze sun disc hung beside the real suns) | 9 | new | | hero | later |
 | The Hourglass (tower-tall) | 10 | new | | hero | later |
-| The First Guest (threads round the Heartfire's root) | 11 | new | | hero | later |
+| The Gnaw's Cold Heart (threads round the Heartfire's root) | 11 | new | | hero | later |
 
 ### 1d. Io's summons
 | What | Place | Make | Path | Size | First |
@@ -132,6 +132,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Great altar, region touch: celadon, lilies, pearl (2); bog oak, rush-lights, moss (3); roots, acorns, stained glass (4); black pine, owl feathers, amber resin (5); chalk, flint, sheaves, poppies (6); granite, shells, sea glass (7); ice, frosted silver, white heather (8); red sandstone, turquoise, bronze (9); fused glass, brass astrolabes (10) | 2 to 10 | new (swappable parts on the shared design) | | hero | altars (Mirrormere first) |
 | The Home Isle's great altar: the Starfall Observatory's star floor rising as a dais with an arch | 1 | new (on the existing observatory) | `game/src/landmarks.js` (`observatory`) | hero | altars |
 | **The greatest altar**: ten arches meeting in one crown, a piece of each region's touch on each arch | 11 | new | | hero | later |
+| Sky signs on the arches: one sign for each watched light (the far stars, Auros, Brasa, Saffren, the Vigil, Pavane, the Taper, Glaswen, the Cresset, the Amberwake), and all ten on the greatest altar | 1 to 11 | new (ten small carvings) | the star map's looks: Coven `game/maps/sky/thareia-system-star-map.html` | small | altars |
 | The valley's eleven little altars | 1 | reuse | `game/src/altars.js` | medium | in game |
 | The horned skull | all | reuse | `game/src/skull.js`, `skullbake.js`, `skullsrc.js` | small | in game |
 
@@ -159,8 +160,8 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | What | Place | Make | Path | Size | First |
 | --- | --- | --- | --- | --- | --- |
 | Io and Kore themselves | all | reuse | `game/src/chars.js`, `wkit.js`, `witchbake.js`, `game/tex/` | hero | in game |
-| Io's hat trims (band and trim only, on the same crimson horned hat): owl feathers, reeds, rushes, raven feathers, poppies, gull wing, sun band, Kindler's band | 1 to 11 | new (small add-ons) | `chars.js` (Io's hat) | small | later |
-| Kore's veils and hoods (the veil always down): mourning veil, chapel hood, fur-trim hood, veil of sand, Kindler's veil | 1 to 11 | new (variants of her hood and veil) | `chars.js` (Kore's veil) | medium | later |
+| Io's hat trims (band and trim only, on the same crimson horned hat): owl feathers, reeds, rushes, raven feathers, poppies, gull wing, sun band, watcher's band | 1 to 11 | new (small add-ons) | `chars.js` (Io's hat) | small | later |
+| Kore's veils and hoods (the veil always down): mourning veil, chapel hood, fur-trim hood, veil of sand, watcher's veil | 1 to 11 | new (variants of her hood and veil) | `chars.js` (Kore's veil) | medium | later |
 | Robes: solid colour and hem changes only (no patterns) | 1 to 11 | recolour | `chars.js` | (colour only) | later |
 | Bangles (one wrist model, swapped looks): ember, bone, pearl-shell, eel-skin cord, root, antler, wheat-plait, barnacle, rime, turquoise, astrolabe, ten-root | 1 to 11 | new | | small | later |
 | Charms at the belt: moon locket, rabbit's tooth, drowned moon coin, lamp-hook, belfry clapper, owl-eye, hagstone, lens shard, hoarfrost bell, clay whistle, hourglass, heart ember | 1 to 11 | new | | small | later |
@@ -175,7 +176,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Heron-Bill Knife, Bog Oak Knife, Acorn Knife | 2 to 4 | new | | small | later |
 | Wolf's-Tooth Scythe, Reaper's Scythe, Frost Scythe | 5, 6, 8 | new | | medium | later |
 | Sea-Glass Knife, Sun-Bronze Knife, Glass Knife | 7, 9, 10 | new | | small | later |
-| Kindler's Crescent (Io's last), Hollow Scythe (Kore's last) | 11 | new | | medium | later |
+| First Crescent (Io's last), Hollow Scythe (Kore's last) | 11 | new | | medium | later |
 | A belt sheath for Io's knives, a back hook for Kore's sickle and scythe | all | new | | small | **blades** |
 
 ## 5. Ruins (Coven's towns come back as ruins with straylight: broken roofs, ivy, moss, the strange light in windows)
@@ -185,15 +186,16 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Moon-watchers' lodge and jetties; drowned fishing village | 2 | recolour from Coven's jetty and Wickhollow houses | Coven `game/places/jetty.js`, `wickhollow.js` | hero | later (regionkit leaves room) |
 | Drowned stilt town | 3 | ruin of Coven's Bogmire | Coven `game/places/bogmire.js`, `bogmire-heart.js` | hero | later |
 | Walled town, chapel, fallen belfry | 4 | ruin of Coven's Dawnroost | Coven `game/places/dawnroost.js`, `dawnroost-node.js` | hero | later |
-| Logging town, sawmill, hunting lodge | 5 | ruin from Coven's Wickhollow houses; new sawmill | Coven `game/places/wickhollow.js` | hero | later |
+| Logging town, sawmill, hunting lodge; Eldergrove (the great altar's grove) | 5 | ruin from Coven's Wickhollow houses; new sawmill; Eldergrove from Coven's grove | Coven `game/places/wickhollow.js`, `eldergrove-edge.js` | hero | later |
 | Ruined farms, barn, windmill | 6 | new (Coven's cottage as a farmhouse) | Coven `game/places/cottage.js` | hero | later |
 | Lighthouse and causeway, cove hamlets, twin towers | 7 | new lighthouse; hamlets from Coven's shipyard and jetty | Coven `game/places/shipyard.js`; map towers in `map/aethermoor-map.html` | hero | later |
-| Ice town and its well, mountain observatory | 8 | ruins of Coven's Misthollow and dead Moonwell; observatory from ours | Coven `game/places/misthollow.js`, `moonwell.js` | hero | later |
+| Ice town and its well, mountain observatory, Frostmere's frozen shore | 8 | ruins of Coven's Misthollow and dead Moonwell; observatory from ours; Frostmere from Coven's shore | Coven `game/places/misthollow.js`, `moonwell.js`, `frostmere-shore.js` | hero | later |
 | Cliff dwellings, sun temple, ten-sided tower | 9 | new | | hero | later |
 | Caravan town, dry oasis | 10 | new (sand-coloured stone, from Coven's houses) | Coven texture packs | hero | later |
 | Hearthstone Keep: ring wall with ten towers, the keep, the hall of hats and veils | 11 | new at full detail (the map already builds its shape) | `map/aethermoor-map.html` (Hearthstone Keep) | hero | later |
-| Kindler statues (hooded, veiled or turned away: never a face) | 2 to 11 | new | | medium | later |
+| Statues of the First Coven (hooded, veiled or turned away: never a face) | 2 to 11 | new | | medium | later |
 | Ruin wall and textures | all | reuse | Coven `game/texture-packs/` (e.g. `made-web/eldergrove_ruin_stone.webp`, `shared_wall_castle.webp`) | (textures) | later |
+| Ember Line hearth-stones (the First Coven's road stones between the altars; dark, then lit) | 4, and along the roads | recolour of Coven's Ember Line road stones | Coven `game/places/ember-line-road.js` | medium | later |
 
 ## 6. Environment kits by region (the home valley's kits first: `game/src/geo.js` has oak, birch, willow, pine, thorn tree, giant mushroom, rock, bush, crystal, standing stone, fern, mushroom cluster, lily)
 | What | Place | Make | Path | Size | First |
@@ -210,6 +212,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Glass dunes, sand, sandstorm (wall), dry palms | 10 | new | | medium | edges (sandstorm) |
 | Open grass, ruined causeway, sea currents (wall) | 11 | new | | medium | edges (sea currents) |
 | Straylight pools (warm amber; violet) for any ruin | 2 to 11 | new (effect) | | small | later |
+| The watched light brightening in the sky (one per great altar, on the night it is lit) | 1 to 11 | new (effect on the sky dome) | the star map's looks | (effect) | altars |
 
 ## 7. Props (rite tools, lore finds, small things)
 | What | Place | Make | Path | Size | First |
@@ -225,13 +228,13 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Three singing stones | 9 | new | | medium | later |
 | A seven-minute and a four-minute hourglass | 10 | new | | small | later |
 | Ten tower braziers | 11 | new | | medium | later |
-| Kindler leaf (a loose page), book, memory crystal (amber) | all | new (three props, reused everywhere) | | small | later |
-| The Kindlers' chart (the star floor lit, as a map) | 1 | new (an effect on the observatory floor) | | hero | later |
+| coven leaf (a loose page), book, memory crystal (amber) | all | new (three props, reused everywhere) | | small | later |
+| The First Coven's chart (the star floor lit, as a map) | 1 | new (an effect on the observatory floor) | | hero | later |
 
 ## 8. The airship
 | What | Place | Make | Path | Size | First |
 | --- | --- | --- | --- | --- | --- |
-| Grey Hat (face always in his hat brim's shadow) | all | reuse | Coven `game/people/folk/greyhat_npc.js` | medium | **airship** |
+| Noi, the Grey Hat (face always in his hat brim's shadow) | all | reuse | Coven `game/people/folk/greyhat_npc.js` | medium | **airship** |
 | The airship: small, old, much-mended, one captain and two passengers, bow lamp, sunstone hold | all | reuse one of Coven's ships | Coven `game/flight/src/ships/` (skiff, cutter, brig, frigate, galleon, man-o'-war), `game/flight/src/ship/`, `game/flight/moored/moored-ship.js`, `game/flight/assets/ships/` | hero | **airship** |
 | Landing spot: a mooring post and lamp, one per place | 1 to 11 | new | | medium | **airship** |
 | The sunstone glow (dim at the start, brighter with every great altar lit) | all | new (effect) | | small | airship |

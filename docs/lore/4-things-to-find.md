@@ -65,12 +65,12 @@ show at the wrist, charms hang at the belt. Blades show in hand and at the belt.
 | Harvest Robe | robe | both | Gale Ward | Harvest Downs: the windmill |
 | Wheat-Plait Bangle | bangle | both | Second Wind | Harvest Downs: dropped by the Gleaner |
 | Hagstone | charm | both | Jester's Luck | Harvest Downs: a barrow |
-| Sea-Glass Knife | blade | Io | Spindrift | the coast: the wreck on the rocks |
-| Gull-Wing Hat (trim) | hat | Io | Skylark | the coast: a puffin ledge |
-| Storm Cloak | robe | both | Squall | the coast: the cliff road's shrine |
-| Barnacle Bangle | bangle | both | Cling | the coast: a sea cave |
-| Lens Shard | charm | both | Lantern Heart | the coast: dropped by the Wrecklight |
-| Frost Scythe | blade | Kore | Rimebite | Frostcrown: the frozen lake |
+| Sea-Glass Knife | blade | Io | Spindrift | the Stormwall: the wreck on the rocks |
+| Gull-Wing Hat (trim) | hat | Io | Skylark | the Stormwall: a puffin ledge |
+| Storm Cloak | robe | both | Squall | the Stormwall: the cliff road's shrine |
+| Barnacle Bangle | bangle | both | Cling | the Stormwall: a sea cave |
+| Lens Shard | charm | both | Lantern Heart | the Stormwall: dropped by the Wrecklight |
+| Frost Scythe | blade | Kore | Rimebite | Frostcrown: Frostmere's frozen shore |
 | Fur-Trim Hood | hat | Kore | Hearth-Warmth | Frostcrown: the hermit's cave |
 | Snowdrift Robe | robe | both | Echo | Frostcrown: the ice town's well |
 | Rime Bangle | bangle | both | Ember Ward | Frostcrown: the summit cairn |
@@ -79,16 +79,16 @@ show at the wrist, charms hang at the belt. Blades show in hand and at the belt.
 | Wide Sun Hat (trim) | hat | Io | Moon Ward | Red Mesas: the cliff dwellings |
 | Canyon Robe | robe | both | Fate's Thread | Red Mesas: the slot canyon |
 | Turquoise Bangle | bangle | both | Bright Tithe | Red Mesas: the ten-sided tower |
-| Clay Whistle | charm | both | Hollowmark | Red Mesas: dropped by the Brass Sun |
-| Glass Knife | blade | Io | Shardstep | Glass Desert: the Kindlers' burn |
+| Clay Whistle | charm | both | Hollowmark | Red Mesas: dropped by the Third Sun |
+| Glass Knife | blade | Io | Shardstep | Glass Desert: the Old Burn |
 | Veil of Sand | hat | Kore | Glasswind | Glass Desert: the buried caravan |
 | Desert Robe | robe | both | Heat-Shimmer | Glass Desert: the caravan town |
 | Astrolabe Bangle | bangle | both | Starwise | Glass Desert: the dry oasis |
 | Hourglass Charm | charm | both | Quickening | Glass Desert: dropped by the Hourglass |
-| Kindler's Crescent | blade | Io | Heartfire Cut | the Heartisle: the hall of hats and veils |
+| First Crescent | blade | Io | Heartfire Cut | the Heartisle: the hall of hats and veils |
 | Hollow Scythe | blade | Kore | Final Bow | the Heartisle: the root under the keep |
-| Kindler's Hat (trim) | hat | Io | Kindler's Grace | the Heartisle: the first tower |
-| Kindler's Veil | hat | Kore | Unseen | the Heartisle: the tenth tower |
+| Watcher's Hat (trim) | hat | Io | Watcher's Grace | the Heartisle: the first tower |
+| Watcher's Veil | hat | Kore | Unseen | the Heartisle: the tenth tower |
 | Starcloth Robe | robe | both | Evergreen, Second Wind | the Heartisle: the keep's great hall |
 | Ten-Root Bangle | bangle | both | Tenfold | the Heartisle: the drowned causeway |
 | Heart Ember | charm | both | Half-Hour | given by the eleventh altar when it is lit |
@@ -116,7 +116,7 @@ Knife → **Noon Crescent** (Io; Brass Flare, Shardstep).
 | Glasswind | spell | Gale | Kore | a storm of glass sand in a cone |
 | Hollowmark | spell | Hollow | Kore | marks a foe: it can't hide, and Kore's hits on it count double for the Witching Hour |
 | Rimebite | spell | Tide | both | frost locks a foe's feet for a moment |
-| Hush | spell | Moon | Io | silences an entity: it can't call snarls for a while |
+| Hush | spell | Moon | Io | silences a Gnaw: it can't call snarls for a while |
 | Poppy Sleep | spell | Moon | Io | small beasts fall asleep and wake calm |
 | Spindrift | spell | Tide | Io | a spray that knocks foes back |
 | Brass Flare | spell | Ember | Io | a burst of sunlight that hits all around her |
@@ -126,7 +126,7 @@ Knife → **Noon Crescent** (Io; Brass Flare, Shardstep).
 | Featherweight | passive (2) | | both | no light lost from falls |
 | Steady Hands | passive (3) | | both | full speed while casting |
 | Oakheart | passive (4) | | both | guard rises while she stands still |
-| Bellringer | passive (5) | | both | a spell that hits an entity also loosens a thread |
+| Bellringer | passive (5) | | both | a spell that hits a Gnaw also loosens a thread |
 | Shepherd | passive (7) | | both | a freed beast stays and helps for a short while |
 | Long Prayer | passive (5) | | Io | great rituals last longer |
 | Kindred | passive (6) | | both | when one witch faints, the other's Witching Hour fills by half |
@@ -143,8 +143,8 @@ Knife → **Noon Crescent** (Io; Brass Flare, Shardstep).
 | Heat-Shimmer | passive (4) | | both | the first hit in each fight misses |
 | Starwise | passive (3) | | both | travel rites last longer |
 | Quickening | passive (5) | | both | the Witching Hour fills faster while her light is low |
-| Unseen | passive (6) | | Kore | standing still, entities lose track of her |
-| Kindler's Grace | passive (15) | | both | resists every element a little |
+| Unseen | passive (6) | | Kore | standing still, the Gnaw lose track of her |
+| Watcher's Grace | passive (15) | | both | resists every element a little |
 | Tenfold | passive (15) | | both | every element she casts is a little stronger |
 | Half-Hour | passive (9) | | both | the Witching Hour can be started at half full, shorter |
 | Tide / Root / Gale / Ember / Hollow / Moon Ward | passive (4 each) | | both | resists that element |
@@ -156,35 +156,35 @@ they are found (found at lesser altars, in ruins, and dropped by freed beasts as
 
 | Kind (rules) | Basic / finer | In the game now (`workshop/pieces.js`) | Region looks |
 | --- | --- | --- | --- |
-| Candles | Candle / Tall candle | Candle, Candles, Candle group, Oath lamp, Three oath lamps | drip candles in lilac wax (home); rush-lights (Bogmire); beeswax tapers (Heartwood); pine-resin candles (Northwood); a lantern of sea glass (coast); ice candles that burn blue (Frostcrown); clay lamps (Red Mesas); glass lamps (Glass Desert); the Kindlers' ten-wick candle (Heartisle) |
-| Jars and vessels | Jar / Vessel | Potion bottle, Three bottles, Shell ewer on a stand, Star cauldron, Dye cups | lily-pad jar (Mirrormere); stoneware crock (Harvest); conch (coast); painted pot (Red Mesas); glass flask (Glass Desert) |
+| Candles | Candle / Tall candle | Candle, Candles, Candle group, Oath lamp, Three oath lamps | drip candles in lilac wax (home); rush-lights (Bogmire); beeswax tapers (Heartwood); pine-resin candles (Northwood); a lantern of sea glass (Stormwall); ice candles that burn blue (Frostcrown); clay lamps (Red Mesas); glass lamps (Glass Desert); the First Coven's ten-wick candle (Heartisle) |
+| Jars and vessels | Jar / Vessel | Potion bottle, Three bottles, Shell ewer on a stand, Star cauldron, Dye cups | lily-pad jar (Mirrormere); stoneware crock (Harvest); conch (Stormwall); painted pot (Red Mesas); glass flask (Glass Desert) |
 | Blades and thorns | Little blade / Thorn crown | Splintered shards (stand-in) | little crescent knives; briar crowns (home); flint blades (Harvest); a ring of icicles (Frostcrown); obsidian (Red Mesas); glass thorns (Glass Desert) |
 | Crystals | Crystal / Galaxy jar | Crystal cluster, Moonstones, Bowl of moonstones, Galaxy jar, Galaxy pot | pearls (Mirrormere); amber with a spark inside (Northwood); rime crystals (Frostcrown); turquoise (Red Mesas); sun-glass (Glass Desert) |
-| Skulls and bones | Bone / Skull | Horned skull, Skull pedestal | heron skull (Mirrormere); toad skull (Bogmire); antler (Northwood); ram skull (coast); ox skull with frost (Frostcrown); cattle skull (Red Mesas). All from long-dead animals, never from a beast the witches freed |
-| Moon and star charms | Moon charm / Star charm | Standing crescent, Enamel roundel, Star chart on a stand, Armillary orrery | brass crescents; a star of plaited straw (Harvest); a star of sea glass (coast); an astrolabe (Glass Desert); a ten-pointed gold star (Heartisle) |
-| Herbs and flowers | Herb bundle / Flower crown | Pale flowers, Plants, Fern, Glowcap, Reed bed | lilac blossom (home); water lilies (Mirrormere); bog myrtle (Bogmire); acorns and oak leaves (Heartwood); poppies and cornflowers (Harvest); sea thrift (coast); white heather (Frostcrown); desert flowers (Red Mesas, Glass Desert) |
+| Skulls and bones | Bone / Skull | Horned skull, Skull pedestal | heron skull (Mirrormere); toad skull (Bogmire); antler (Northwood); ram skull (Stormwall); ox skull with frost (Frostcrown); cattle skull (Red Mesas). All from long-dead animals, never from a beast the witches freed |
+| Moon and star charms | Moon charm / Star charm | Standing crescent, Enamel roundel, Star chart on a stand, Armillary orrery | brass crescents; a star of plaited straw (Harvest); a star of sea glass (Stormwall); an astrolabe (Glass Desert); a ten-pointed gold star (Heartisle) |
+| Herbs and flowers | Herb bundle / Flower crown | Pale flowers, Plants, Fern, Glowcap, Reed bed | lilac blossom (home); water lilies (Mirrormere); bog myrtle (Bogmire); acorns and oak leaves (Heartwood); poppies and cornflowers (Harvest); sea thrift (Stormwall); white heather (Frostcrown); desert flowers (Red Mesas, Glass Desert) |
 | Cloth, books, bells, threads (no growth: for looks) | | Table runner, Banner, Open spellbook, Stack of books, Handbells, Basket of yarn | Kore's red and gold thread on bells (Chris's art); a spool and pendulum (the wayside altar art) |
 
 ## Lore to find: pages, books and crystals
-Three kinds. **Kindler leaves** are loose pages in the Kindlers' hand (short, read in the Grimoire). **Books** are
+Three kinds. **Coven leaves** are loose pages in the First Coven's hand (short, read in the Grimoire). **Books** are
 longer and found in the bigger ruins. **Memory crystals** are amber aether crystal with an old moment caught inside:
 touched, they play a short cut-away scene (no faces: hands, hoods, backs, firelight).
 
 | Place | Leaves | Book | Memory crystal |
 | --- | --- | --- | --- |
-| Home Isle | "Ten roots and a heart" (under the star floor); "On keeping a face in shadow" (it only says *do*, never *why*) | *The Little Altars* (how to set a table altar) | Kindlers practising in the Moonwood |
+| Home Isle | "Ten watches and a heart. Keep them." (under the star floor); "On keeping a face in shadow" (it only says *do*, never *why*) | *The Little Altars* (how to set a table altar) | First Coven practising in the Moonwood |
 | Mirrormere | "The Mirror tells the truth backwards"; a fisher's tally of the last catch | *Moon-Watchers' Log* | the island altar lit, a whole village of lamps on the shore |
 | Bogmire Fen | "The lamps were left lit for whoever came back"; a ferry ticket | (none) | boats leaving at dawn, lamps still burning on the poles |
-| The Heartwood | "When the bell rings by itself, leave"; a chapel hymn with no words | *The Heartwood Chronicle* (the towns, the Long Cooling) | the great bell cast and hung |
-| Northwood | "To see without light, stop asking for it"; a hunter's map | (none) | a Kindler in the dark with an owl on her arm, hood up |
+| The Heartwood | "When the bell rings by itself, leave"; a chapel hymn with no words | *The Heartwood Chronicle* (the towns, the Long Quiet and the Dimming) | the great bell cast and hung |
+| Northwood | "To see without light, stop asking for it"; a hunter's map | (none) | a witch of the First Coven in the dark with an owl on her arm, hood up |
 | Harvest Downs | "The last sheaf goes on the altar"; a farm wife's recipe | *The Almanac of the Downs* | the harvest brought in, the sheaf laid on the altar |
-| The east coast | "A lighthouse is a promise to the sea"; a keeper's last log line | (none) | the lens lit, boats coming home in a storm |
+| The Stormwall | "A lighthouse is a promise to the sea"; a keeper's last log line | (none) | the lens lit, boats coming home in a storm |
 | Frostcrown | "The snow knows its line"; a star chart with one star crossed out | *The Observatory Notes* (what the Hollow Star was before it fell) | the orrery turning, warm, people around it |
 | Red Mesas | "Keep the Cresset in the stone"; a child's clay tablet | (none) | the sun disc raised at dawn |
-| Glass Desert | "Here we burned the first of them"; a caravan's water list | *The First War* (the Kindlers against the Unbidden) | the burn: the sand going to glass, the threads falling back below |
-| The Heartisle | "Keep them lit" (the last Kindler's last leaf) | *The Book of Eleven* (the Kindlers' own record) | the eleventh altar lit for the first time |
+| Glass Desert | "Here we burned the first of them"; a caravan's water list | *The First War* (the First Coven against the Gnaw) | the burn: the sand going to glass, the threads falling back below |
+| The Heartisle | "Keep them" (the last leaf of the last of the First Coven) | *The Book of Eleven* (the First Coven's own record) | the eleventh altar lit for the first time |
 
-Plus the main finds: **the Kindlers' chart** (the star floor, Chapter I), and each region's **great altar stone** (the
+Plus the main finds: **the First Coven's chart** (the star floor, Chapter I), and each region's **great altar stone** (the
 carving on the dais tells that altar's story in pictures, read in the Grimoire once lit).
 
 ## Rite tools (the puzzles' pieces)
@@ -196,7 +196,7 @@ carving on the dais tells that altar's story in pictures, read in the Grimoire o
 | The Heartwood | The Rite of the Rings | a cut trunk with five turning rings |
 | Northwood | The Owl's Rite | a carved owl perch (the sound does the rest) |
 | Harvest Downs | The Rite of the Last Sheaf | a pair of brass scales; weights of one, three and nine; a sheaf |
-| The east coast | The Rite of the Lamp Room | the lighthouse lens; four turning prisms |
+| The Stormwall | The Rite of the Lamp Room | the lighthouse lens; four turning prisms |
 | Frostcrown | The Rite of the Frozen Rings | three ice-sheathed orrery rings |
 | Red Mesas | The Rite of Echoes | three singing stones; the carved song |
 | Glass Desert | The Rite of the Glass | a seven-minute and a four-minute hourglass |
