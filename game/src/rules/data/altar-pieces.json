@@ -1,0 +1,17 @@
+{
+  "_about": "What each kind of altar piece gives when it is placed on a level's altar. Where it sits does not matter, only the kind. 'fine' pieces are the finer versions, allowed from the level in levels.json 'fineFrom'. Gives: flames (candle budget for passives), light (health), strength (blade attacks), magic (spells), resolve, witching (% faster Witching Hour), healing (% stronger heals).",
+  "candle":     { "name": "Candle", "group": "candles", "gives": { "flames": 2 } },
+  "tallCandle": { "name": "Tall candle", "group": "candles", "fine": true, "gives": { "flames": 3 } },
+  "jar":        { "name": "Jar", "group": "jars and vessels", "gives": { "light": 6 } },
+  "vessel":     { "name": "Vessel", "group": "jars and vessels", "fine": true, "gives": { "light": 10 } },
+  "blade":      { "name": "Little blade", "group": "blades and thorns", "gives": { "strength": 1 } },
+  "thorn":      { "name": "Thorn crown", "group": "blades and thorns", "fine": true, "gives": { "strength": 2 } },
+  "crystal":    { "name": "Crystal", "group": "crystals", "gives": { "magic": 1 } },
+  "galaxyJar":  { "name": "Galaxy jar", "group": "crystals", "fine": true, "gives": { "magic": 2 } },
+  "bone":       { "name": "Bone", "group": "skulls and bones", "gives": { "resolve": 1 } },
+  "skull":      { "name": "Skull", "group": "skulls and bones", "fine": true, "gives": { "resolve": 2 } },
+  "moonCharm":  { "name": "Moon charm", "group": "moon and star charms", "gives": { "witching": 4 } },
+  "starCharm":  { "name": "Star charm", "group": "moon and star charms", "fine": true, "gives": { "witching": 7 } },
+  "herb":       { "name": "Herb bundle", "group": "herbs and flowers", "gives": { "healing": 4 } },
+  "flower":     { "name": "Flower crown", "group": "herbs and flowers", "fine": true, "gives": { "healing": 7 } }
+}
