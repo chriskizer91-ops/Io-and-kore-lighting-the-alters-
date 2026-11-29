@@ -87,7 +87,8 @@ async function show(key) {
   $('#msg').classList.remove('gone'); $('#msg').textContent = 'Waking the ' + e.name.toLowerCase() + '…';
   if (cur) { scene.remove(cur.root); cur.dispose && cur.dispose(); }
   cur = null; curE = e;
-  const inst = await build(e, { scene });
+  // pictures: the same moment every time (the owl, for one, looks round at random otherwise)
+  const inst = await build(SHOT && e.P ? { ...e, P: { seed: 2.96, ...e.P } } : e, { scene });
   if (curE !== e) return; cur = inst; scene.add(inst.root);
   const S = curView = autoView(e, inst), R = Math.max(3, S.dist * 2.4);
   ground.scale.setScalar(R); water.scale.setScalar(R);
@@ -117,8 +118,9 @@ function autoView(e, inst) {
   if (box.isEmpty()) box.set(new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 1, 0.5));
   const sz = box.getSize(new THREE.Vector3()), h = Math.max(sz.y, sz.z * 0.8, sz.x * 0.8, 0.05);
   const lift = (e.P && e.P.fly ? e.P.fly : 0) * (e.scale || 1), T = Math.tan(16 * Math.PI / 180);
-  const dv = sz.y * 1.25 / (2 * T), dh = Math.max(sz.x, sz.z) * 1.1 / (2 * T * asp);
-  e.view = { ...(e.view || {}), dist: Math.max(Math.max(h * 2.25, dv, dh) * (asp < 1 ? 1.15 : 1), 0.12), y: box.min.y + sz.y * 0.5 + lift, auto: true, fixed: true };
+  const up = e.P && e.P.thanks === 'stand' ? 1.6 : 1; // room for a beast that sits up on its hind legs
+  const dv = sz.y * 1.25 * up / (2 * T), dh = Math.max(sz.x, sz.z) * 1.1 / (2 * T * asp);
+  e.view = { ...(e.view || {}), dist: Math.max(Math.max(h * 2.25, dv, dh) * (asp < 1 ? 1.15 : 1), 0.12) * (e.viewK || 1), y: box.min.y + sz.y * 0.5 * up + lift, auto: true, fixed: true };
   return e.view;
 }
 function camTo(yaw, pitch, k = 1) { const S = curView, d = S.dist * k; camera.position.set(Math.sin(yaw) * Math.cos(pitch) * d, S.y + Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d); controls.target.set(0, S.y, 0); controls.update(); }
@@ -184,5 +186,5 @@ window.V = {
   list: () => CATALOG.map(e => ({ key: e.key, name: e.name, region: e.region, kind: e.kind, moves: e.moves || BEAST_MOVES })),
   stats: () => ({ ...cur.info, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
   render: () => renderer.render(scene, camera),
-  cur: () => cur, scene, camera, THREE,
+  cur: () => cur, scene, camera, THREE, entry: k => byKey[k],
 };

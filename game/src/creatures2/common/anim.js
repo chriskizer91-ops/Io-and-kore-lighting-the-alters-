@@ -205,11 +205,12 @@ PLANS.quad = (o, m, t, P, st) => {
 
 // ---- the tawny owl (wings modelled open, folded by the bones when perched)
 PLANS.owl = (o, m, t, P, st) => {
+  const F = P.fold || [-0.2, 1.45, -1.3, 0.22, 0.18, 0]; // [wing0 x, y, z, wing1 y, wing2 y, wing1 z]: tucked along the body
   const fold = (k, flap = 0, f2 = 0) => { // k = 1 folded, 0 open
     for (const [s, q] of [['l_', 1], ['r_', -1]]) {
-      o.r(s + 'wing0', 0, q * 1.38 * k, q * (-1.2 * k + flap));
-      o.r(s + 'wing1', 0, q * 0.22 * k, q * (f2 * 0.4));
-      o.r(s + 'wing2', 0, q * 0.18 * k, q * f2 * 0.6);
+      o.r(s + 'wing0', F[0] * k, q * F[1] * k, q * (F[2] * k + flap));
+      o.r(s + 'wing1', 0, q * F[3] * k, q * (f2 * 0.4 + F[5] * k));
+      o.r(s + 'wing2', 0, q * F[4] * k, q * f2 * 0.6);
     }
   };
   const look = () => { const a = sin(t * 0.45 + st.seed) * 1.1 + sin(t * 1.3) * 0.3; const snap = Math.round(a * 2) / 2; o.r('head', 0, snap * 0.9, sin(t * 0.8) * 0.08); };
@@ -324,4 +325,31 @@ PLANS.cap = (o, m, t, P) => {
   else if (m === 'calmed') { const wob = env(t, 0, 0.2, 1.0, 1.4) * sin(t * 25) * 0.15, sit = env(t, 1.0, 1.6, 2.4, 3.2); o.r('body', 0, 0, wob); o.p('body', 0, -0.08 * sit, 0); o.r('r_thigh', -1.0 * sit, 0, 0); o.r('l_thigh', -1.0 * sit, 0, 0); }
   else if (m === 'thanks') { const bow = env(t, 0.2, 0.8, 1.8, 2.6), wave = env(t, 1.2, 1.4, 2.2, 2.5); o.r('body', 0.45 * bow, 0, 0); o.r('head', 0.3 * bow, 0, 0); o.r('r_arm', -2.4 * wave, 0, -0.4 * wave + sin(t * 14) * 0.25 * wave); }
   else if (m === 'wild') { const c = t % 6, hop = env(c, 1, 1.15, 1.3, 1.45) + env(c, 1.5, 1.65, 1.8, 1.95); o.p('body', 0, 0.06 * hop, 0); o.r('head', sin(c * 0.8) * 0.06, sin(c * 0.6) * 0.25, 0); }
+};
+
+// ---- Chris's M7 walkers (the Sapwight, the Rotwarden): their own moves from Aethermoor M7 (common/m7walkers.js),
+// played through a stand-in skeleton and handed over as a pose. P: { foe: 'sapwight' | 'rotwarden', boneNames }
+import * as W7 from './m7walkers.js';
+const mockBone = () => { const v = () => ({ x: 0, y: 0, z: 0, set(a, b, c) { this.x = a; this.y = b; this.z = c; return this; }, copy(p) { this.x = p.x; this.y = p.y; this.z = p.z; return this; } }); return { rotation: v(), position: v(), scale: v(), userData: { p0: { x: 0, y: 0, z: 0 } } }; };
+ONE_SHOT.roots = 2.0; ONE_SHOT.hide = 1.8; AFTER.roots = 'idle'; AFTER.hide = 'idle';
+PLANS.m7walker = (o, m, t, P, st) => {
+  const foe = W7[P.foe];
+  if (!st.W) { const bones = {}; for (const n of P.boneNames) bones[n] = mockBone(); st.W = { bones, foe, body: { position: mockBone().position, rotation: mockBone().rotation } }; }
+  const W = st.W, b = W.bones, k1 = (d) => Math.min(1, t / d);
+  const own = { sapwight: { attack: 'grasp', wild: 'sap-leech', hide: 'bark-hide' }, rotwarden: { attack: 'rootlash', roots: 'grasping-roots', hide: 'bark-hide' } }[P.foe];
+  if (m === 'walk') W7.pose(W, 'walk', 0, t, t * 3.0);
+  else if (m === 'run') W7.pose(W, 'walk', 0, t, t * 5.2);
+  else if (m === 'attack') W7.pose(W, own.attack, k1(ONE_SHOT.attack), t, 0);
+  else if (m === 'flinch') W7.pose(W, 'hurt', k1(ONE_SHOT.flinch), t, 0);
+  else if (m === 'roots' || m === 'hide') W7.pose(W, own[m], k1(ONE_SHOT[m]), t, 0);
+  else if (m === 'calmed') { W7.pose(W, t < 1.0 ? 'hurt' : 'bark-hide', t < 1.0 ? t : Math.min(1, (t - 1.0) / 2.4), t, 0); }
+  else if (m === 'cutloose') W7.pose(W, 'ko', Math.min(1, t / 2.6), t, 0);
+  else if (m === 'wild' && own.wild) W7.pose(W, own.wild, ((t % 5) / 5) * 0.9, t, 0);
+  else if (m === 'thanks') { // a slow bow, the long arms lowered
+    W7.pose(W, 'idle', 0, t, 0); const k = env(t, 0.2, 0.9, 1.9, 2.7);
+    b.spine.rotation.x += 0.3 * k; b.chest.rotation.x += 0.2 * k; b.neck.rotation.x += 0.35 * k; b.head.rotation.x += 0.2 * k;
+    for (const n of ['r', 'l']) if (b[n + '_upper']) { b[n + '_upper'].rotation.x += -0.3 * k; b[n + '_fore'].rotation.x += -0.2 * k; }
+  } else W7.pose(W, 'idle', 0, t, 0);
+  for (const n of P.boneNames) { const r = b[n].rotation; if (r.x || r.y || r.z) o.r(n, r.x, r.y, r.z); }
+  const bp = W.body.position, brr = W.body.rotation; o.root.x = bp.x; o.root.y = bp.y; o.root.z = bp.z; o.root.rx = brr.x; o.root.ry = brr.y; o.root.rz = brr.z;
 };

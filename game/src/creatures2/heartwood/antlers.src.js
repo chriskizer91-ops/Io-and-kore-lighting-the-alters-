@@ -9,7 +9,7 @@ import { hex, cmix, cmul } from '../common/noise.js';
 const { sin, cos, PI, abs, max, min } = Math;
 
 export const HEAD = [0, 1.3047, 0.4372]; // the Rot-Stag's head bone at rest
-const BASE = s => [s * 0.092, 1.505, 0.424];
+const BASE = s => [s * 0.07, 1.5, 0.43]; // on the skull, clear of the ear roots
 
 export function make(kind = 'red') {
   const parts = [], bones = [B('root', null, [0, 0, 0])];
@@ -27,20 +27,24 @@ export function make(kind = 'red') {
     parts.push(p); return p;
   };
   // a tine leaves the beam at v, heading dir, curving up a little
-  const tine = (beam, v, dir, L, r) => { const p0 = beam.path.at(v).p, d = norm(dir); const p1 = add(p0, mul(d, L * 0.5)), p2 = add(add(p0, mul(d, L)), [0, L * 0.18, 0]); branch('tine' + (tineN++), [add(p0, mul(d, -r * 0.8)), p0, p1, p2], r, r * 0.12, false); };
+  const tine = (beam, v, dir, L, r, up = kind === 'grove' ? 0.18 : 0.45) => { const p0 = beam.path.at(v).p, d = norm(dir); const p1 = add(p0, mul(d, L * 0.5)), p2 = add(add(p0, mul(d, L)), [0, L * up, 0]); branch('tine' + (tineN++), [add(p0, mul(d, -r * 0.8)), p0, p1, p2], r, r * 0.12, false); };
   for (const s of [1, -1]) {
     const b = BASE(s), X = (x, y, z) => add(b, [s * x, y, z]);
     // the burr (coronet) round the base
-    parts.push(loft({ name: 'burr' + s, path: [X(0, -0.01, 0), X(0.004, 0.012, -0.002), X(0.008, 0.032, -0.004)], rad: kind === 'grove' ? 0.05 : 0.036, ends: [0.3, 0.3], bind: 'root', mat: 'horn', lo: [16, 6],
+    // the pedicle: the antler's root, sunk into the skull
+    parts.push(loft({ name: 'pedicle' + s, path: [X(0, -0.08, 0), X(0.002, -0.03, -0.001), X(0.006, 0.02, -0.003)], rad: (kind === 'grove' ? 0.05 : 0.036) * 0.85, ends: [0, 0.3], bind: 'root', mat: 'horn', lo: [14, 6], paint: () => cmix(col.base, hex('#2a2018'), 0.5), veins: false }));
+    parts.push(loft({ name: 'burr' + s, path: [X(0, -0.035, 0), X(0.004, 0.0, -0.002), X(0.008, 0.032, -0.004)], rad: kind === 'grove' ? 0.05 : 0.036, ends: [0.3, 0.3], bind: 'root', mat: 'horn', lo: [16, 6],
       detail: c => 0.006 * sst(0.3, 0.9, n3(c.x * 300, c.y * 300, c.z * 300)), paint: c => cmix(col.base, hex('#2a2018'), 0.4), veins: false }));
     if (kind === 'red') {
-      const beam = branch('beam' + s, [X(0, 0, 0), X(0.1, 0.16, -0.05), X(0.2, 0.36, -0.12), X(0.25, 0.54, -0.09), X(0.24, 0.68, -0.01)], 0.026, 0.009, true);
-      tine(beam, 0.05, [s * 0.15, 0.25, 1], 0.2, 0.014); tine(beam, 0.15, [s * 0.2, 0.3, 1], 0.15, 0.012); tine(beam, 0.46, [s * 0.35, 0.25, 1], 0.17, 0.011);
-      tine(beam, 0.8, [s * 0.4, 0.8, 0.5], 0.13, 0.009); tine(beam, 0.88, [-s * 0.2, 0.7, 0.8], 0.11, 0.008); tine(beam, 0.93, [s * 0.6, 0.6, -0.2], 0.1, 0.007);
+      // a lyre: out, up and in, with brow, bez and trez tines forward and a crown of three
+      const beam = branch('beam' + s, [X(0, -0.08, 0), X(0, 0, 0), X(0.1, 0.12, -0.07), X(0.24, 0.3, -0.15), X(0.31, 0.5, -0.14), X(0.29, 0.68, -0.07), X(0.22, 0.8, -0.01)], 0.032, 0.014, true);
+      tine(beam, 0.1, [s * 0.15, 0.25, 1], 0.26, 0.017); tine(beam, 0.19, [s * 0.2, 0.3, 1], 0.18, 0.014); tine(beam, 0.45, [s * 0.35, 0.25, 1], 0.22, 0.013);
+      tine(beam, 0.84, [s * 0.5, 0.8, 0.3], 0.2, 0.011); tine(beam, 0.9, [-s * 0.4, 0.8, 0.3], 0.17, 0.01); tine(beam, 0.95, [0, 0.8, -0.5], 0.16, 0.009);
     } else if (kind === 'elk') {
-      const beam = branch('beam' + s, [X(0, 0, 0), X(0.12, 0.2, -0.1), X(0.26, 0.45, -0.28), X(0.32, 0.72, -0.42), X(0.3, 0.95, -0.5), X(0.24, 1.08, -0.48)], 0.036, 0.011, true);
-      tine(beam, 0.04, [s * 0.15, 0.2, 1], 0.3, 0.02); tine(beam, 0.11, [s * 0.15, 0.3, 1], 0.28, 0.018); tine(beam, 0.3, [s * 0.25, 0.25, 1], 0.26, 0.016);
-      tine(beam, 0.5, [s * 0.2, 0.15, 1], 0.42, 0.018); tine(beam, 0.7, [s * 0.25, 0.3, 1], 0.3, 0.013); tine(beam, 0.86, [s * 0.3, 0.5, 0.9], 0.2, 0.01);
+      // swept up and back in a long curve; brow and bez low and forward, the long upright 'dagger' tine in the middle
+      const beam = branch('beam' + s, [X(0, -0.08, 0), X(0, 0, 0), X(0.14, 0.16, -0.06), X(0.3, 0.36, -0.22), X(0.38, 0.58, -0.44), X(0.36, 0.78, -0.62), X(0.3, 0.92, -0.74)], 0.04, 0.014, true);
+      tine(beam, 0.1, [s * 0.15, 0.2, 1], 0.34, 0.02); tine(beam, 0.16, [s * 0.15, 0.3, 1], 0.3, 0.018); tine(beam, 0.34, [s * 0.25, 0.3, 1], 0.22, 0.015);
+      tine(beam, 0.55, [s * 0.1, 1, 0.25], 0.42, 0.018); tine(beam, 0.76, [0, 1, -0.2], 0.24, 0.012);
     } else { // the grove: a heavier, branching crown
       const beam = branch('beam' + s, [X(0, 0, 0), X(0.13, 0.2, -0.04), X(0.27, 0.42, -0.12), X(0.36, 0.64, -0.08), X(0.4, 0.86, 0.02), X(0.36, 1.02, 0.08)], 0.04, 0.014, true);
       const forks = [[0.06, [s * 0.15, 0.25, 1], 0.26], [0.2, [s * 0.3, 0.35, 1], 0.22], [0.42, [s * 0.5, 0.35, 0.9], 0.3], [0.6, [s * 0.7, 0.6, 0.2], 0.3], [0.75, [-s * 0.3, 0.7, 0.7], 0.24], [0.86, [s * 0.5, 0.8, -0.4], 0.22], [0.94, [s * 0.2, 1, 0.3], 0.2]];
@@ -56,7 +60,7 @@ export function make(kind = 'red') {
       for (let k = 0; k < 3; k++) {
         const v = [0.55, 0.78, 0.97][k], p = beam.path.at(v).p, H = 0.42 + 0.16 * k * (s > 0 ? 1 : 0.7), lean = [s * (0.08 + 0.05 * k), 1, (k - 1) * 0.15];
         const top = add(p, mul(norm(lean), H));
-        parts.push(loft({ name: `birch${s}_${k}`, path: [add(p, [0, -0.01, 0]), add(p, mul(norm(lean), H * 0.5)), top], rad: v2 => 0.012 * (1 - 0.8 * v2), ends: [0.02, 0.1], bind: 'root', lo: [8, 10],
+        parts.push(loft({ name: `birch${s}_${k}`, path: [add(p, [0, -0.01, 0]), add(p, mul(norm(lean), H * 0.5)), top], rad: v2 => 0.022 * (1 - 0.75 * v2), ends: [0, 0.1], bind: 'root', lo: [8, 10],
           detail: c => 0.0015 * sst(0.6, 0.9, n3(c.a * 80, c.l * 30, 2)), paint: c => { const band = sst(0.62, 0.8, n3(c.a * 30, c.l * 60, 7) * 0.5 + 0.5); return cmix(hex('#ece8df'), hex('#2a2622'), band * 0.85); }, veins: false }));
         for (let j = 0; j < 7; j++) { const q = add(top, [(R() - 0.5) * 0.2, -0.02 - R() * 0.18, (R() - 0.5) * 0.2]); parts.push(blob({ name: `leaf${s}_${k}_${j}`, c: q, r: [0.07 + R() * 0.04, 0.06, 0.07 + R() * 0.04], axis: [R() - 0.5, 1, R() - 0.5], bind: 'root', mat: 'moss', lo: [12, 8],
           detail: c => 0.009 * (cell2(c.a * 90, c.l * 90).d1 - 0.35) + 0.004 * n3(c.x * 200, c.y * 200, c.z * 200), paint: c => cmix(hex('#5e8a2e'), hex('#b8c84a'), sst(0.2, 0.9, c.N[1] * 0.5 + 0.5 + 0.3 * n3(c.x * 80, c.y * 80, c.z * 80))), veins: false, glow: c => 0 })); }

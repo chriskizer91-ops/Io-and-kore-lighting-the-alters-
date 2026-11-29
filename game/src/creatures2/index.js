@@ -23,7 +23,7 @@ const READY = new Map();
 export async function preload(keys, o = {}) {
   for (const k of keys) {
     const e = byKey[k]; if (!e || e.kind !== 'beast' || e.needs || READY.has(k)) continue;
-    if (e.m7) { await loadM7(); const d = e.antlers ? (await e.antlers()).default : null; READY.set(k, { A: d ? await loadBaked(d, o.small) : null, kb: d ? Math.round(JSON.stringify(d).length / 1024) : 0 }); }
+    if (e.m7) { if (e.m7src === 'coven') await (await import('./common/m7x.js')).loadM7x(e.m7); else await loadM7(); const d = e.antlers ? (await e.antlers()).default : null; READY.set(k, { A: d ? await loadBaked(d, o.small) : null, kb: d ? Math.round(JSON.stringify(d).length / 1024) : 0 }); }
     else { const d = (await e.data()).default; READY.set(k, { B: await loadBaked(d, o.small), kb: Math.round(JSON.stringify(d).length / 1024) }); }
   }
 }

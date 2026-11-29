@@ -49,9 +49,9 @@ export function make(kind) {
     P.push(loft({ name: 'post', path: [[0, -0.2, 0], [0, 2.5, 0.02], [0, 5.2, 0]], shape: square(5), rad: table([[0, 0.12], [0.9, 0.1], [1, 0.095]]), ends: [0.01, 0.01], bind: 'root', detail: woodGrain, paint: c => cmul(oak(c), 0.9 + 0.3 * sst(0.7, 1, c.v)) }));
     P.push(loft({ name: 'arm', path: [[0, 4.9, -0.1], [0, 4.92, 0.4], [0, 4.9, 0.95]], shape: square(5), side: [0, 1, 0], rad: [0.07, 0.06], ends: [0.01, 0.01], bind: 'root', detail: woodGrain, paint: oak }));
     P.push(loft({ name: 'brace', path: [[0, 4.3, 0.06], [0, 4.6, 0.4], [0, 4.87, 0.7]], shape: square(5), rad: 0.04, ends: [0.02, 0.02], bind: 'root', detail: woodGrain, paint: oak }));
-    P.push(loft({ name: 'strap', path: [[0.075, 4.86, 0.85], [0.075, 5.0, 0.85], [0, 5.0, 0.85], [-0.075, 5.0, 0.85], [-0.075, 4.86, 0.85]], side: [0, 0, 1], rad: [0.012, 0.004], bind: 'root', mat: 'metal', lo: [6, 14], paint: rust }));
+    P.push(loft({ name: 'strap', path: [[0.075, 4.86, 0.85], [0.075, 4.975, 0.85], [0, 4.975, 0.85], [-0.075, 4.975, 0.85], [-0.075, 4.86, 0.85]], side: [0, 0, 1], rad: [0.012, 0.004], bind: 'root', mat: 'metal', lo: [6, 14], paint: rust }));
     P.push(loft({ name: 'chain', path: [[0, 4.86, 0.88], [0, 4.7, 0.88], [0, 4.55, 0.88]], rad: 0.012, bind: 'root', mat: 'metal', lo: [8, 10], detail: c => 0.006 * (abs(sin(c.l * 70)) - 0.5), paint: rust }));
-    P.push(blob({ name: 'cap', c: [0, 5.22, 0], r: [0.14, 0.05, 0.14], bind: 'root', detail: woodGrain, paint: c => cmix(hex('#2e3a20'), hex('#5a6a30'), 0.5) }));
+    P.push(blob({ name: 'cap', c: [0, 5.17, 0], r: [0.14, 0.05, 0.14], bind: 'root', detail: woodGrain, paint: c => cmix(hex('#2e3a20'), hex('#5a6a30'), 0.5) }));
     return one('Lamp-pole', P, [1024, 1024], 1.6e6, 0.06);
   }
   if (kind === 'handbell') { // a chapel handbell: bronze cup, a turned wooden handle

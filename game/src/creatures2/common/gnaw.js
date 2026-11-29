@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { loadBaked, makeBaked, CLOCK } from './runtime.js';
 import { threadMaterial, tubes, rng } from './threads.js';
 import { makeBeast } from './beast.js';
+import { makeM7Beast } from './m7re.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -80,12 +81,12 @@ export async function buildSnarls(e, o = {}) {
   const S = e.size || 0.32;
   for (let k = 0; k < 2; k++) {
     const thing = await prop(e.things[k]), g = new THREE.Group(); g.position.set(k ? -S * 1.8 : S * 1.8, 0, k ? -S * 0.6 : S * 0.6); me.body.add(g);
-    const tb = thing.B.meta.box, th = tb[4] - tb[1], ts = (e.thingScale || [1, 1])[k];
-    const lines = knot(S * 0.62, 9, S * 0.014, 11 + k * 7, [1, 0.9, 1]);
+    const tb = thing.B.meta.box, th = tb[4] - tb[1], ts = (e.thingScale || [1, 1])[k] * 1.4; // the stolen thing, big enough to see
+    const lines = knot(S * 0.62, 6, S * 0.014, 11 + k * 7, [1, 0.9, 1]);
     const legs = [];
     const T = threadMesh(lines, { hot: 1.3 }); me.U.push(T.U);
     const knotG = new THREE.Group(); knotG.add(T.mesh); knotG.position.y = S * 0.75; g.add(knotG);
-    const core = new THREE.Mesh(new THREE.SphereGeometry(S * 0.1, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff70f0').multiplyScalar(2.2) })); knotG.add(core);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(S * 0.1, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff70f0').multiplyScalar(2.2) })); core.position.set(0, S * 0.12, -S * 0.32); knotG.add(core);
     thing.root.scale.setScalar(ts); thing.root.position.set(0, -th * ts * 0.5 - tb[1] * ts, 0); knotG.add(thing.root);
     for (let j = 0; j < 6; j++) { const a = j / 6 * PI * 2 + 0.3, L = threadLeg(V3(cos(a) * S * 0.25, S * 0.65, sin(a) * S * 0.25), V3(cos(a) * S * 1.15, 0, sin(a) * S * 1.15), S * 0.03, j * 0.17 + k, { hot: 1.2, strands: 1 }); g.add(L.piv); me.U.push(L.U); legs.push({ ...L, a }); }
     // the loose ends drifting up
@@ -157,6 +158,7 @@ export async function buildMirrorling(e, o = {}) {
 export async function buildPoleWalker(e, o = {}) {
   const me = shell(e, { ...o, ringR: 6, moth: 0.2 });
   const pole = await prop('pole'), lamp = await prop('lamp'), hook = await prop('hook');
+  const LIFT = 0.9, H = 0.3 + LIFT; // the pole stands on its three stilts, its foot well off the ground
   const rig = new THREE.Group(); me.body.add(rig); rig.add(pole.root);
   const swing = new THREE.Group(); swing.position.set(0, 4.55, 0.88); rig.add(swing);
   hook.root.position.set(0, -0.12, 0); swing.add(hook.root); lamp.root.scale.setScalar(1.6); lamp.root.position.set(0, -0.12 - 0.5, 0); swing.add(lamp.root);
@@ -164,23 +166,23 @@ export async function buildPoleWalker(e, o = {}) {
   // the knot round the pole's middle, and three stilts
   const K = threadMesh(knot(0.42, 16, 0.022, 21, [1, 1.6, 1]), { hot: 1.3 }); K.mesh.position.y = 2.4; rig.add(K.mesh); me.U.push(K.U);
   const legs = [];
-  for (let j = 0; j < 3; j++) { const a = j / 3 * PI * 2 + PI / 6, L = threadLeg(V3(cos(a) * 0.3, 2.3, sin(a) * 0.3), V3(cos(a) * 1.9, -0.3, sin(a) * 1.9), 0.04, j * 0.21, { hot: 1.2, strands: 3 }); me.body.add(L.piv); me.U.push(L.U); legs.push({ ...L, a }); }
+  for (let j = 0; j < 3; j++) { const a = j / 3 * PI * 2 + PI / 6, L = threadLeg(V3(cos(a) * 0.3, 2.3 + LIFT, sin(a) * 0.3), V3(cos(a) * 2.1, -0.3, sin(a) * 2.1), 0.07, j * 0.21, { hot: 1.2, strands: 5 }); me.body.add(L.piv); me.U.push(L.U); legs.push({ ...L, a }); }
   // threads wound up the pole to the lamp
   const up = []; for (let k = 0; k < 4; k++) { const pts = []; for (let i = 0; i <= 20; i++) { const y = 2.6 + i / 20 * 2.2, a = i * 0.9 + k * 1.6; pts.push(V3(cos(a) * 0.13, y, sin(a) * 0.13)); } up.push({ pts, r0: 0.016, r1: 0.008, seed: k * 0.3, seg: 60 }); }
   const Up = threadMesh(up, { hot: 1.1, wobble: 0.2 }); rig.add(Up.mesh); me.U.push(Up.U);
-  rig.position.y = 0.3;
+  rig.position.y = H;
   const parts = [pole, lamp, hook];
-  me.info = { height: 5.6, tris: parts.reduce((s, p) => s + p.B.meta.tris, 0) + [K, Up].reduce((s, T) => s + T.mesh.geometry.index.count / 3, 0) + legs.reduce((s, l) => s + l.piv.children[0].geometry.index.count / 3, 0), hiTris: parts.reduce((s, p) => s + p.B.meta.hiTris, 0), kb: parts.reduce((s, p) => s + p.kb, 0) };
+  me.info = { height: 5.6 + LIFT, tris: parts.reduce((s, p) => s + p.B.meta.tris, 0) + [K, Up].reduce((s, T) => s + T.mesh.geometry.index.count / 3, 0) + legs.reduce((s, l) => s + l.piv.children[0].geometry.index.count / 3, 0), hiTris: parts.reduce((s, p) => s + p.B.meta.hiTris, 0), kb: parts.reduce((s, p) => s + p.kb, 0) };
   me.look = c => { for (const p of parts) p.U.uCurse.value = c ? 1 : 0; for (const l of legs) l.piv.visible = c; lampLight.color.set(c ? '#c060ff' : '#ffc070'); lampLight.intensity = c ? 6 : 2;
-    if (!c) { rig.rotation.set(-PI / 2 * 0.97, 0, 0.1); rig.position.set(0, 0.15, -2.4); swing.rotation.set(PI / 2 * 0.9, 0, 0); } else { rig.rotation.set(0, 0, 0); rig.position.set(0, 0.3, 0); } };
+    if (!c) { rig.rotation.set(-PI / 2 * 0.97, 0, 0.1); rig.position.set(0, 0.15, -2.4); swing.rotation.set(PI / 2 * 0.9, 0, 0); } else { rig.rotation.set(0, 0, 0); rig.position.set(0, H, 0); } };
   me.update = dt => {
     const ev = me.tick(dt), t = me.t, m = me.move, T = CLOCK.value;
     if (!me.cursed) return ev;
-    let sway = sin(T * 0.8) * 0.03, lean = 0, lampSw = sin(T * 1.3) * 0.15, h = 0.3, step = 0, f = m === 'run' ? 3.2 : 1.6;
-    if (m === 'walk' || m === 'run') { step = 1; h = 0.3 + abs(sin(T * f * PI)) * 0.12; sway = sin(T * f * PI) * 0.06; lampSw = sin(T * f * PI) * 0.35; }
+    let sway = sin(T * 0.8) * 0.03, lean = 0, lampSw = sin(T * 1.3) * 0.15, h = H, step = 0, f = m === 'run' ? 3.2 : 1.6;
+    if (m === 'walk' || m === 'run') { step = 1; h = H + abs(sin(T * f * PI)) * 0.12; sway = sin(T * f * PI) * 0.06; lampSw = sin(T * f * PI) * 0.35; }
     if (m === 'attack') { const c = env(t, 0, 0.35, 0.45, 0.55), s = env(t, 0.45, 0.6, 0.8, 1.15); lean = -0.15 * c + 0.4 * s; lampSw = -0.5 * c + 1.6 * s; }
     if (m === 'flinch') { const k = env(t, 0, 0.06, 0.2, 0.6); lean = -0.15 * k; sway += sin(t * 40) * 0.05 * k; }
-    if (m === 'cutloose') { const fall = sst(0.4, 1.6, t); lean = -PI / 2 * 0.97 * fall * fall; h = 0.3 * (1 - fall) + 0.15 * fall; lampSw = sin(t * 8) * 0.4 * (1 - fall) + fall * 1.4;
+    if (m === 'cutloose') { const fall = sst(0.4, 1.6, t); lean = -PI / 2 * 0.97 * fall * fall; h = H * (1 - fall) + 0.15 * fall; lampSw = sin(t * 8) * 0.4 * (1 - fall) + fall * 1.4;
       for (const p of parts) { p.U.uCurse.value = 1 - sst(0.6, 1.8, t); p.U.uFree.value = env(t, 1.4, 1.8, 2.2, 3.0); } lampLight.color.lerpColors(new THREE.Color('#c060ff'), new THREE.Color('#ffc070'), sst(0.6, 1.8, t)); me.cutFx(t, V3(0, 4, 0.8)); }
     rig.rotation.set(lean, 0, sway); rig.position.set(0, h, m === 'cutloose' ? -2.4 * sst(0.4, 1.6, t) ** 2 : 0); swing.rotation.x = lampSw;
     legs.forEach((l, j) => { const ph = T * f * PI + j * PI * 2 / 3, lift = step ? max(0, sin(ph)) : 0; l.piv.position.y = 2.3 + h - 0.3; l.piv.rotation.set(-lift * 0.25 * sin(l.a) + (m === 'cutloose' ? sst(0.2, 1.2, t) * 0.8 : 0), 0, lift * 0.25 * cos(l.a)); });
@@ -198,9 +200,9 @@ export async function buildChoir(e, o = {}) {
   const mk = (curse) => { const p = makeBaked(B, { glow: '#ffcf70' }); p.U.uCurse.value = curse; const mats = p.mesh.material; const im = new THREE.InstancedMesh(geo, mats, N); im.frustumCulled = false; im.count = 0; return { im, U: p.U }; };
   const dark = mk(1), lit = mk(0); me.body.add(dark.im, lit.im);
   const rr = rng(31), lamps = [];
-  for (let i = 0; i < N; i++) { const tier = i < 12 ? 0 : i < 23 ? 1 : 2, nT = [12, 11, N - 23][tier], a = (i - [0, 12, 23][tier]) / nT * PI * 2 + tier * 0.3, R = [3.3, 2.3, 1.2][tier], hang = [2.4, 3.5, 4.6][tier] + rr() * 0.6; lamps.push({ a, R, hang, free: false, ph: rr() * 6, s: 3.0 + rr() * 0.8 }); }
+  for (let i = 0; i < N; i++) { const tier = i < 12 ? 0 : i < 23 ? 1 : 2, nT = [12, 11, N - 23][tier], a = (i - [0, 12, 23][tier]) / nT * PI * 2 + tier * 0.3, R = [3.3, 2.3, 1.2][tier], hang = [2.4, 3.5, 4.6][tier] + rr() * 0.6; lamps.push({ a, R, hang, free: false, ph: rr() * 6, s: 3.2 * (0.8 + rr() * 0.5) }); }
   const lines = knot(1.3, 16, 0.045, 41, [1, 0.8, 1]);
-  for (let k = 0; k < 9; k++) { const a = k / 9 * PI * 2; lines.push({ pts: [V3(cos(a) * 0.6, 0.3, sin(a) * 0.6), V3(cos(a) * 1.2, 3, sin(a) * 1.2), V3(cos(a) * 0.9, 7, sin(a) * 0.9), V3(cos(a) * 0.5, 12, sin(a) * 0.5)], r0: 0.06, r1: 0.02, seed: k * 0.1, seg: 50 }); }
+  for (let k = 0; k < 9; k++) { const a = k / 9 * PI * 2, w = 1 + (k % 3) * 0.6, b = a + ((k % 2) ? 0.35 : -0.35); lines.push({ pts: [V3(cos(a) * 0.6, 0.3, sin(a) * 0.6), V3(cos(a) * 1.4 * w, 3, sin(a) * 1.4 * w), V3(cos(b) * 2.6 * w, 7 + (k % 4) * 0.6, sin(b) * 2.6 * w), V3(cos(b + 0.2) * 3.8 * w, 11 + (k % 3), sin(b + 0.2) * 3.8 * w)], r0: 0.06, r1: 0.016, seed: k * 0.1, seg: 50 }); } // fanning up and out into the dark
   for (const L of lamps) lines.push({ pts: [V3(cos(L.a) * 0.6, -0.3, sin(L.a) * 0.6), V3(cos(L.a) * L.R * 0.8, -L.hang * 0.4, sin(L.a) * L.R * 0.8), V3(cos(L.a) * L.R, -L.hang + 0.31 * L.s, sin(L.a) * L.R)], r0: 0.035, r1: 0.015, seed: L.ph, seg: 30 });
   const K = threadMesh(lines, { hot: 1.25, wobble: 0.6 }); const hub = new THREE.Group(); hub.position.y = Y; hub.add(K.mesh); me.body.add(hub); me.U.push(K.U);
   const heart = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff60e8').multiplyScalar(2) })); hub.add(heart);
@@ -242,37 +244,41 @@ export async function buildChoir(e, o = {}) {
   return me;
 }
 
-// ------------------------------------------------------------------ the Knell: the town's great bell and its belfry, walked by threads
+// ------------------------------------------------------------------ the Knell: the town's great bell in its fallen belfry, held down by roots of thread (it never walks)
 export async function buildKnell(e, o = {}) {
   const me = shell(e, { ...o, ringR: 14, moth: 0.35 });
   const bell = await prop('bell'), tim = await prop('timbers');
   const frame = new THREE.Group(); me.body.add(frame); frame.add(tim.root);
+  // broken timbers from the belfry's fall, lying half sunk round it
+  const debris = [[0.55, 2.2, [-1.2, 0.04, -2.6]], [0.42, -2.0, [3.6, 0.03, 0.9]]].map(([k, yaw, p]) => { const d = makeBaked(tim.B); d.root.scale.setScalar(k); d.root.rotation.order = 'YXZ'; d.root.rotation.set(-PI / 2 * 0.97, yaw, 0.06); d.root.position.set(...p); me.body.add(d.root); return d; }); // lying flat, tipped over then turned
+  const syncDebris = () => { for (const d of debris) { d.U.uCurse.value = tim.U.uCurse.value; d.U.uFree.value = tim.U.uFree.value; d.U.uHit.value = 0; } };
   const hang = new THREE.Group(); hang.position.set(0, 2.9, 0); frame.add(hang); bell.root.position.set(0, -2.25, 0); hang.add(bell.root);
   const K = threadMesh([...knot(0.7, 10, 0.035, 51, [2.4, 0.5, 0.7]), ...knot(0.45, 6, 0.03, 52, [0.6, 1.8, 0.6]).map(l => ({ ...l, pts: l.pts.map(p => p.clone().add(V3(-1.35, -1.2, 0))) })), ...knot(0.45, 6, 0.03, 53, [0.6, 1.8, 0.6]).map(l => ({ ...l, pts: l.pts.map(p => p.clone().add(V3(1.38, -1.4, 0))) }))], { hot: 1.3 }); K.mesh.position.y = 2.95; frame.add(K.mesh); me.U.push(K.U);
   const wrap = []; for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 24; i++) { const tt = i / 24, a = tt * PI * 2 * 1.5 + k; pts.push(V3(cos(a) * (1.1 - tt * 0.6), 0.6 + tt * 2.4, sin(a) * (1.1 - tt * 0.6))); } wrap.push({ pts, r0: 0.03, r1: 0.016, seed: k * 0.2, seg: 70 }); }
   const Wr = threadMesh(wrap, { hot: 1.2, wobble: 0.3 }); hang.add(Wr.mesh); Wr.mesh.position.y = -2.25; me.U.push(Wr.U);
   const legs = [];
-  for (let j = 0; j < 6; j++) { const a = j / 6 * PI * 2 + PI / 6, L = threadLeg(V3(cos(a) * 1.0, 1.6, sin(a) * 0.6), V3(cos(a) * 3.8, -1.5, sin(a) * 3.2), 0.07, j * 0.19, { hot: 1.2, strands: 3 }); me.body.add(L.piv); me.U.push(L.U); legs.push({ ...L, a }); }
+  for (let j = 0; j < 6; j++) { const a = j / 6 * PI * 2 + PI / 6, L = threadLeg(V3(cos(a) * 0.9, 0.4, sin(a) * 0.5), V3(cos(a) * 3.3, -0.6, sin(a) * 2.7), 0.07, j * 0.19, { hot: 1.2, strands: 3 }); me.body.add(L.piv); me.U.push(L.U); legs.push({ ...L, a }); }
   const ring = ringFx('#c040ff'); me.root.add(ring.mesh);
   const light = new THREE.PointLight('#c050ff', 25, 18, 1.4); light.position.y = 2.2; me.body.add(light);
   me.info = { height: 5.2, tris: bell.B.meta.tris + tim.B.meta.tris + [K, Wr].reduce((s, T) => s + T.mesh.geometry.index.count / 3, 0) + legs.reduce((s, l) => s + l.piv.children[0].geometry.index.count / 3, 0), hiTris: bell.B.meta.hiTris + tim.B.meta.hiTris, kb: bell.kb + tim.kb };
-  me.look = c => { bell.U.uCurse.value = tim.U.uCurse.value = c ? 1 : 0; for (const l of legs) l.piv.visible = c; light.color.set(c ? '#c050ff' : '#ffc070'); light.intensity = c ? 25 : 4;
+  me.info.tris += tim.B.meta.tris * debris.length;
+  me.look = c => { bell.U.uCurse.value = tim.U.uCurse.value = c ? 1 : 0; for (const l of legs) l.piv.visible = c; light.color.set(c ? '#c050ff' : '#ffc070'); light.intensity = c ? 25 : 4; syncDebris();
     if (!c) { frame.position.set(0, 0, 0); frame.rotation.set(0, 0, 0.22); hang.rotation.set(0, 0, 0); hang.position.set(0.4, 2.25, 0.6); hang.rotation.z = -0.22; } else { hang.position.set(0, 2.9, 0); } };
   me.update = dt => {
     const ev = me.tick(dt), t = me.t, m = me.move, T = CLOCK.value;
     if (!me.cursed) return ev;
-    let h = 1.5, sw = sin(T * 0.9) * 0.05, yaw = 0, tilt = 0, step = 0, f = 1.1;
-    if (m === 'walk' || m === 'run') { step = 1; f = m === 'run' ? 2.2 : 1.1; h = 1.5 + abs(sin(T * f * PI)) * 0.15; sw = sin(T * f * PI) * 0.12; }
+    const H0 = 0, LEAN = 0.2; let h = H0, sw = sin(T * 0.9) * 0.05, yaw = 0, tilt = 0, step = 0, f = 1.1; // it stays where its belfry fell, leaning
+    
     if (m === 'toll') { const s = sin(t * PI * 1.4) * env(t, 0, 0.3, 2.2, 2.7); sw = 0.6 * s; const strike = abs(s) > 0.55 ? 1 : 0; ring.set(sst(0.45, 2.6, t), 26, 0.05); bell.U.uHit.value = strike * 0.15 * env(t, 0.3, 0.4, 2.2, 2.7); light.intensity = 25 + strike * 40; }
     else { ring.set(0, 1); bell.U.uHit.value = 0; light.intensity = 25; }
-    if (m === 'attack') { const c = env(t, 0, 0.3, 0.4, 0.5), s = env(t, 0.4, 0.6, 0.8, 1.15); yaw = -0.4 * c + 1.1 * s; tilt = 0.15 * s; }
+    if (m === 'attack') { const c = env(t, 0, 0.3, 0.4, 0.5), s = env(t, 0.4, 0.6, 0.8, 1.15); yaw = -0.25 * c + 0.55 * s; tilt = 0.12 * s; sw = -0.3 * c + 0.7 * s; } // the timbers swing round in place, the bell lashes
     if (m === 'flinch') { const k = env(t, 0, 0.06, 0.2, 0.6); tilt = -0.12 * k; h -= 0.2 * k; }
-    if (m === 'cutloose') { const fall = sst(0.3, 1.5, t); h = 1.5 * (1 - fall * fall); tilt = 0.22 * fall; sw = sin(t * 6) * 0.3 * (1 - fall);
+    if (m === 'cutloose') { const fall = sst(0.3, 1.5, t); h = H0 * (1 - fall * fall); tilt = 0; sw = sin(t * 6) * 0.3 * (1 - fall);
       bell.U.uCurse.value = tim.U.uCurse.value = 1 - sst(0.8, 2.0, t); bell.U.uFree.value = env(t, 1.4, 1.6, 2.0, 3.0); me.cutFx(t, V3(0, 3, 0)); ring.set(0, 1);
       light.color.lerpColors(new THREE.Color('#c050ff'), new THREE.Color('#ffc070'), sst(0.8, 2.0, t)); }
-    frame.position.y = h; frame.rotation.set(tilt, yaw, 0); hang.rotation.x = sw;
-    bell.bones.clapper.rotation.x = -sw * 0.6;
-    legs.forEach((l, j) => { const ph = T * f * PI + j * PI / 3 * 2, lift = step ? max(0, sin(ph)) : 0; l.piv.position.y = 1.6 + h - 1.5; l.piv.rotation.set(-lift * 0.2 * sin(l.a) + (m === 'cutloose' ? sst(0.2, 1.3, t) * 0.7 : 0), (m === 'attack' ? yaw : 0), lift * 0.2 * cos(l.a)); });
+    frame.position.y = h; frame.rotation.set(tilt, yaw, LEAN * (1 - (m === 'cutloose' ? sst(0.3, 1.5, t) : 0)) + (m === 'cutloose' ? 0.22 * sst(0.3, 1.5, t) : 0)); hang.rotation.x = sw;
+    bell.bones.clapper.rotation.x = -sw * 0.6; syncDebris();
+    legs.forEach((l, j) => { const ph = T * f * PI + j * PI / 3 * 2, lift = step ? max(0, sin(ph)) : 0; l.piv.position.y = 0.4 + h - H0; l.piv.rotation.set(-lift * 0.2 * sin(l.a) + (m === 'cutloose' ? sst(0.2, 1.3, t) * 0.7 : 0), (m === 'attack' ? yaw * 0.5 : 0), lift * 0.2 * cos(l.a)); });
     return ev;
   };
   me.setLook(true);
@@ -295,11 +301,11 @@ export async function buildFalseMoon(e, o = {}) {
         float maria = smoothstep(0.45, 0.75, n(q * 0.9 + 3.0)) * 0.5 + smoothstep(0.6, 0.9, n(q * 2.3)) * 0.25;
         float crat = smoothstep(0.08, 0.0, abs(n(q * 5.0) - 0.5)) * 0.25;
         vec3 moon = mix(vec3(0.82, 0.86, 0.95), vec3(0.45, 0.5, 0.66), maria) + crat * 0.3;
-        float rip = sin(r * 40.0 - uTime * 3.0 - uPull * 20.0) * 0.5 + 0.5; moon += vec3(0.4, 0.5, 0.8) * rip * 0.08;
+        float rip = sin(r * 18.0 - uTime * 3.0 - uPull * 20.0) * 0.5 + 0.5; moon += vec3(0.4, 0.5, 0.8) * rip * 0.08;
         float spiral = smoothstep(0.92, 1.0, sin(a * 3.0 + r * 18.0 - uTime * 4.0)) * uPull;
         vec3 col = moon * 1.3 + vec3(0.8, 0.2, 1.0) * spiral * 1.5 + vec3(1.0, 0.9, 1.0) * uHit;
         col = mix(col, vec3(0.95, 0.85, 0.6), uFree * 0.6);
-        float alpha = smoothstep(1.0, 0.94, r) * (0.82 + 0.18 * rip) * (1.0 - uFade);
+        float alpha = smoothstep(1.0, 0.94, r) * (0.94 + 0.06 * rip) * (1.0 - uFade);
         gl_FragColor = vec4(col, alpha); }`,
   }));
   disc.add(face);
@@ -330,5 +336,25 @@ export async function buildFalseMoon(e, o = {}) {
   };
   me.setLook(true);
   if (o.restFlat) up(0);
+  return me;
+}
+
+// ------------------------------------------------------------------ the Rotwarden: armour from the town walls with nobody in it (Chris's M7 model, his own moves)
+export async function buildRotwarden(e, o = {}) {
+  const me = shell(e, { ...o, ringR: 4, moth: 0.25 });
+  const b = await makeM7Beast({ ...e, kind: 'beast', plan: 'm7walker', P: { foe: 'rotwarden' }, threads: 14, threadR: 0.0045, palette: { keep: true } }, o);
+  me.body.add(b.root); me.U.push(b.thr.U); me.info = { ...b.info, note: 'Chris\'s Aethermoor M7 Rotwarden, copied from Coven, with his own moves' };
+  const hold = () => { b.anim.play('cutloose', { restart: true }); for (let i = 0; i < 120; i++) b.anim.update(1 / 30); };
+  me.look = c => { b.thr.mesh.visible = c; b.thr.U.uFade.value = c ? 0 : 1; b.inst.U.uCurse.value = c ? 1 : 0; if (!c) hold(); else if (b.anim.move === 'cutloose') b.anim.play('idle', { restart: true }); };
+  me.play = m => { me.move = m; me.t = 0; if (m === 'cutloose') me.setLook(true, true); b.anim.play(m, { restart: true }); };
+  me.update = dt => {
+    const ev = me.tick(dt), t = me.t;
+    if (!me.cursed) return ev;
+    b.anim.update(dt); b.thr.mesh.visible = true;
+    if (me.move === 'cutloose') { me.cutFx(t, V3(0, 1.6, 0)); b.inst.U.uCurse.value = 1 - sst(1.4, 2.8, t); b.inst.U.uFree.value = env(t, 2.0, 2.4, 2.8, 3.4) * 0.6; }
+    else { b.inst.U.uCurse.value = 1; b.thr.U.uCut.value = 0; b.thr.U.uFade.value = 0; }
+    return ev;
+  };
+  me.setLook(true);
   return me;
 }

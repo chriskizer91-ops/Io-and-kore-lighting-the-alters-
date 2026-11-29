@@ -32,21 +32,21 @@ export const CATALOG = [
     made: 'New (Mirrormere): the size of a hand', wild: 'Settling on a reed, wings flat', calm: 'Darts in swarms: one small spell each. The snarl is a speck.', thanks: 'A loop in the air round the witches',
   },
   {
-    key: 'otter', size: '28 cm tall, 1.2 m with its tail', region: 'mirrormere', kind: 'beast', name: 'Otter', data: () => import('./mirrormere/otter.data.js'),
+    key: 'otter', size: '23 cm tall, 1.2 m with its tail', region: 'mirrormere', kind: 'beast', name: 'Otter', data: () => import('./mirrormere/otter.data.js'),
     plan: 'quad', P: { height: 0.28, stride: 1, walkF: 5, runF: 11, flex: 1.6, attack: 'lunge', thanks: 'stand', wild: 'groom', legLen: 0.12 }, ground: 'shallows', waterY: 0.03, view: { dist: 1.2, y: 0.16 },
     made: 'New (Mirrormere)', wild: 'Grooming its whiskers on the bank', calm: 'Calmed with small spells; it shakes like a wet dog, the snarl is shaken out of its back.', thanks: 'Sits up on its hind legs with its paws together and nods',
   },
   {
     key: 'elkcow', region: 'mirrormere', kind: 'beast', name: 'Lake elk (cow)', m7: 'rotstag', cut: 1.47, scale: 1.3,
-    palette: { back: '#9a7a56', belly: '#4a3626', leg: '#3a2a1c', mane: '#4a3424', rump: '#e0d0a6', spot: '#7a5a3c' }, zones: { legY: 0.62, bellyY: 0.8, rumpZ: -0.58, rumpY: 1.0, maneZ: 0.2, maneY: 1.02, maneTo: 0.42 },
+    palette: { back: '#98805e', belly: '#4a3626', leg: '#3a2a1c', mane: '#4e3a2a', rump: '#d8c8a2', spot: '#7a5a3c', pelt: [0.55, 0.7], normalK: 0.35 }, zones: { legY: 0.66, bellyY: 0.76, rumpZ: -0.62, rumpY: 0.9, rumpTop: 1.25, maneZ: 0.22, maneY: 0.76, maneTo: 9 }, jaw: -0.25,
     plan: 'quad', P: { map: M7, height: 1.6, stride: 0.9, walkF: 3.4, runF: 7, flex: 0.5, attack: 'lunge', thanks: 'bow', wild: 'graze', legLen: 0.75 }, ground: 'shallows', waterY: 0.12, view: { dist: 5.2, y: 1.1 }, focus: [0, 1.15, 0.25], threadR: 0.003,
-    made: 'Recolour of Chris\'s Rot-Stag (M7): antlers and halo cut away, a tan coat with a dark neck and a pale rump', wild: 'Grazing in the shallows', calm: 'The False Moon drags the herd toward the water: calm them before they reach it. Small spells; the snarl comes out of the neck.', thanks: 'Kneels on its forelegs and lowers its head',
+    made: 'Recolour of Chris\'s Rot-Stag (M7): antlers, halo and vines removed, a pale tan body with a dark neck and head, dark legs and a cream rump', wild: 'Grazing in the shallows', calm: 'The False Moon drags the herd toward the water: calm them before they reach it. Small spells; the snarl comes out of the neck.', thanks: 'Kneels on its forelegs and lowers its head',
   },
   {
     key: 'elkbull', region: 'mirrormere', kind: 'beast', name: 'Lake elk (bull)', m7: 'rotstag', cut: 1.47, scale: 1.45, antlers: () => import('./mirrormere/antlers_elk.data.js'),
-    palette: { back: '#8e7050', belly: '#3e2c1e', leg: '#32241a', mane: '#3a2818', rump: '#e2d2aa', spot: '#6a4c30' }, zones: { legY: 0.62, bellyY: 0.8, rumpZ: -0.58, rumpY: 1.0, maneZ: 0.15, maneY: 0.98, maneTo: 0.42 },
+    palette: { back: '#a08660', belly: '#4a3626', leg: '#2e2018', mane: '#33241a', rump: '#dccca6', spot: '#6a4c30', pelt: [0.55, 0.7], normalK: 0.35 }, zones: { legY: 0.66, bellyY: 0.76, rumpZ: -0.62, rumpY: 0.9, rumpTop: 1.25, maneZ: 0.22, maneY: 0.76, maneTo: 9 }, jaw: -0.25,
     plan: 'quad', P: { map: M7, height: 1.8, stride: 0.85, walkF: 3.2, runF: 6.5, flex: 0.5, attack: 'toss', thanks: 'bow', wild: 'graze', legLen: 0.8 }, ground: 'shallows', waterY: 0.12, view: { dist: 6.2, y: 1.4 }, focus: [0, 1.15, 0.25], threadR: 0.003,
-    made: 'Recolour of Chris\'s Rot-Stag (M7) with new great swept-back antlers (baked)', wild: 'Grazing in the shallows', calm: 'It charges antlers first: dodge, then calm it. The snarl comes out of its mane.', thanks: 'Kneels on its forelegs and lowers its antlers to the ground',
+    made: 'Recolour of Chris\'s Rot-Stag (M7), coloured like the cow, with new great swept-back antlers (baked): six points a side and a long upright dagger tine', wild: 'Grazing in the shallows', calm: 'It charges antlers first: dodge, then calm it. The snarl comes out of its mane.', thanks: 'Kneels on its forelegs and lowers its antlers to the ground',
   },
   {
     key: 'snarls_mere', region: 'mirrormere', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (fishing float, lure)', build: G.buildSnarls, things: ['float', 'lure'], thingScale: [2.6, 5], size: 0.34, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'shallows', waterY: 0.03,
@@ -66,7 +66,7 @@ export const CATALOG = [
   },
   {
     key: 'bittern', region: 'bogmire', kind: 'beast', name: 'Bittern', data: () => import('./bogmire/bittern.data.js'),
-    plan: 'bird', P: { legLen: 0.45 }, ground: 'shallows', waterY: 0.06, focus: [0, 0.62, 0.12],
+    plan: 'bird', P: { legLen: 0.36 }, ground: 'shallows', waterY: 0.06, focus: [0, 0.52, 0.12],
     made: 'New (Bogmire Fen): the heron\'s body, shorter and thicker-necked, streaked brown', wild: 'Standing among the reeds, bill to the sky', calm: 'It strikes like the heron: calm it between strikes.', thanks: 'A slow bow with its wings half open',
   },
   {
@@ -96,7 +96,7 @@ export const CATALOG = [
   },
   {
     key: 'bogcap', region: 'bogmire', kind: 'beast', name: 'Bogcap', m7: 'glowcap', scale: 1.4,
-    palette: { kind: 'cap', cap: '#5a5226', belly: '#8e8670', back: '#8e8670', leg: '#8e8670', spot: '#b6c46a', glow: '#9cff7a' }, zones: { capY: 0.5, legY: -9, bellyY: -9 },
+    palette: { kind: 'cap', cap: '#5a5226', belly: '#7a7258', back: '#7a7258', leg: '#7a7258', spot: '#b6c46a', glow: '#9cff7a' }, zones: { capY: 0.5, legY: -9, bellyY: -9 },
     plan: 'cap', P: { height: 1.1 }, ground: 'land', view: { dist: 3.0, y: 0.55 }, focus: [0, 0.45, 0.15], threadR: 0.004, glowCol: '#9cff7a',
     made: 'Recolour of Chris\'s Glowcap (M7): an olive fen cap with pale spots and a marsh-green glow', wild: 'Hopping between peat tussocks', calm: 'It butts with its cap: one or two spells. The snarl comes out of its gills.', thanks: 'A bow and a wave',
   },
@@ -134,25 +134,25 @@ export const CATALOG = [
   },
   {
     key: 'deerhind', region: 'heartwood', kind: 'beast', name: 'Red deer (hind)', m7: 'rotstag', cut: 1.47, scale: 1.0,
-    palette: { back: '#8a4a2a', belly: '#c8a47a', leg: '#5e3a24', mane: '#7a4226', rump: '#e4d0a8', spot: '#6a3a22' }, zones: { legY: 0.62, bellyY: 0.82, rumpZ: -0.58, rumpY: 1.0, maneZ: 0.25, maneY: 1.08, maneTo: 0.42 },
+    palette: { back: '#6a4632', belly: '#8e7254', leg: '#55402e', rump: '#cdb48c', face: '#6e5a4a', spot: '#5a3a26', pelt: [0.55, 0.7], normalK: 0.35 }, zones: { legY: 0.66, bellyY: 0.74, rumpZ: -0.68, rumpY: 0.95, rumpTop: 1.12, maneZ: 9, faceY: 1.12 }, jaw: -0.25,
     plan: 'quad', P: { map: M7, height: 1.3, stride: 1, walkF: 3.6, runF: 8, flex: 0.6, attack: 'lunge', thanks: 'bow', wild: 'graze', legLen: 0.6 }, ground: 'land', view: { dist: 4.0, y: 0.85 }, focus: [0, 1.15, 0.25], threadR: 0.003,
-    made: 'Recolour of Chris\'s Rot-Stag (M7): antlers and halo cut away, red-brown with a pale rump', wild: 'Grazing', calm: 'Every toll of the Knell turns the herd: calm them between tolls. The snarl comes out of the neck.', thanks: 'Kneels on its forelegs and lowers its head',
+    made: 'Recolour of Chris\'s Rot-Stag (M7): antlers, halo and vines removed, red-brown with a greyer face and a buff rump', wild: 'Grazing', calm: 'Every toll of the Knell turns the herd: calm them between tolls. The snarl comes out of the neck.', thanks: 'Kneels on its forelegs and lowers its head',
   },
   {
     key: 'deerstag', region: 'heartwood', kind: 'beast', name: 'Red deer (stag)', m7: 'rotstag', cut: 1.47, scale: 1.1, antlers: () => import('./heartwood/antlers_red.data.js'),
-    palette: { back: '#86462a', belly: '#bf9a70', leg: '#523222', mane: '#4e2c1a', rump: '#e0caa0', spot: '#5e3220' }, zones: { legY: 0.62, bellyY: 0.82, rumpZ: -0.58, rumpY: 1.0, maneZ: 0.18, maneY: 1.0, maneTo: 0.42 },
+    palette: { back: '#664230', belly: '#8e7254', leg: '#4a3424', mane: '#463022', rump: '#cdb48c', face: '#6e5a4a', spot: '#5a3424', pelt: [0.55, 0.7], normalK: 0.35 }, zones: { legY: 0.66, bellyY: 0.74, rumpZ: -0.68, rumpY: 0.95, rumpTop: 1.12, maneZ: 0.2, maneY: 0.8, maneTo: 0.47, faceY: 1.12 }, jaw: -0.25,
     plan: 'quad', P: { map: M7, height: 1.6, stride: 1, walkF: 3.4, runF: 7.5, flex: 0.6, attack: 'toss', thanks: 'bow', wild: 'graze', legLen: 0.65 }, ground: 'land', view: { dist: 4.8, y: 1.1 }, focus: [0, 1.15, 0.25], threadR: 0.003,
-    made: 'Recolour of Chris\'s Rot-Stag (M7) with new plain antlers (baked)', wild: 'Grazing', calm: 'It charges antlers down: dodge, then calm it. The snarl comes out of its dark mane.', thanks: 'Kneels on its forelegs and lowers its antlers',
+    made: 'Recolour of Chris\'s Rot-Stag (M7) with a dark neck mane and new lyre-shaped antlers (baked): brow, bez and trez tines and a crown of three', wild: 'Grazing', calm: 'It charges antlers down: dodge, then calm it. The snarl comes out of its dark mane.', thanks: 'Kneels on its forelegs and lowers its antlers',
   },
   {
     key: 'elderhart', region: 'heartwood', kind: 'beast', great: true, name: 'The Elder Hart', m7: 'rotstag', cut: 1.47, scale: 3.2, antlers: () => import('./heartwood/antlers_grove.data.js'),
-    palette: { back: '#a6a290', belly: '#7e7c68', leg: '#4a4a38', mane: '#5a6440', rump: '#d6d2bc', spot: '#6a7048' }, zones: { legY: 0.62, bellyY: 0.82, rumpZ: -0.58, rumpY: 1.0, maneZ: 0.18, maneY: 1.0, maneTo: 0.42 },
+    palette: { back: '#8a8672', belly: '#6a6854', leg: '#4a4a38', mane: '#5a6440', rump: '#c6c2aa', spot: '#6a7048', pelt: [0.55, 0.7], normalK: 0.35 }, zones: { legY: 0.66, bellyY: 0.76, rumpZ: -0.62, rumpY: 0.95, rumpTop: 1.2, maneZ: 0.18, maneY: 1.0, maneTo: 0.42 }, jaw: -0.25,
     plan: 'quad', P: { map: M7, height: 1.6, stride: 0.8, walkF: 2.4, runF: 5, flex: 0.5, attack: 'toss', thanks: 'bow', wild: 'graze', legLen: 0.6 }, ground: 'land', view: { dist: 15, y: 3.4 }, focus: [0, 1.15, 0.25], threads: 11, threadR: 0.0022, glowCol: '#ffe0a0',
     made: 'Chris\'s Rot-Stag (M7), three times the size, an ancient silver-and-moss coat, new antlers carrying a grove (birches, moss, a nest; baked)', wild: 'Grazing in the belfry\'s clearing; birds come and go from its antlers', calm: 'The great beast: it charges at every toll and is never hurt. Dodge, hold it with Root, calm it. Freed, it is Io\'s spirit: it tramples in a line and roots grow up behind it.', thanks: 'Kneels and lowers its grove to the witches',
   },
   {
     key: 'marten', region: 'heartwood', kind: 'beast', name: 'Pine marten', m7: 'wickstoat', scale: 0.62,
-    palette: { back: '#4a2c1a', belly: '#4a2c1a', leg: '#24160e', bib: '#e6b464', spot: '#3a2214' }, zones: { legY: 0.17, bellyY: 0.2, rumpZ: -9, rumpY: 9, maneZ: 9, maneY: 9, bibZ: 0.45, bibY: 0.4, tailZ: -0.4 },
+    palette: { back: '#4a2c1a', belly: '#4a2c1a', leg: '#24160e', bib: '#e6b464', spot: '#3a2214' }, zones: { legY: 0.17, bellyY: 0.2, rumpZ: -9, rumpY: 9, maneZ: 9, maneY: 9, bibZ: 0.48, bibY: 0.4, bibLow: 0.24, tailZ: -0.4 },
     plan: 'quad', P: { map: M7, height: 0.4, stride: 1.1, walkF: 5, runF: 11, flex: 1.6, attack: 'lunge', thanks: 'stand', standK: 0.55, wild: 'sniff', legLen: 0.12 }, ground: 'land', view: { dist: 2.0, y: 0.22 }, focus: [0, 0.32, 0.35], threadR: 0.004,
     made: 'Recolour of Chris\'s Wickstoat (M7): chocolate brown with a golden bib', wild: 'Sniffing along a fallen trunk', calm: 'Quick and hard to hit: slow it, then calm it. The snarl jumps out of its back.', thanks: 'Sits up and tilts its head',
   },
@@ -161,16 +161,18 @@ export const CATALOG = [
     made: 'The shared snarl round baked chapel things (a handbell, a candlestick)', calm: 'One cut each; the bell rings once as it drops.', note: 'The lore asks to reuse the Altar Workshop\'s handbells here; they are built inside the altar code, so this handbell is baked new. The hub can swap it.',
   },
   {
-    key: 'knell', region: 'heartwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Knell', build: G.buildKnell, moves: ['idle', 'walk', 'run', 'attack', 'toll', 'flinch', 'cutloose'], ground: 'land', view: { dist: 19, y: 3.2, fixed: true },
-    made: 'New: the town\'s great bell (baked from 2.5 million triangles) in its belfry timbers, walked by six thread legs', calm: 'The great Gnaw of the Heartwood. Each toll sends a ring of corruption through the trees (beasts in it turn). Cut the legs, unweave the wrap round the bell, banish it. Cut loose, the bell drops and rings once, warm.', names: { toll: 'Toll' },
+    key: 'knell', region: 'heartwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Knell', build: G.buildKnell, moves: ['idle', 'attack', 'toll', 'flinch', 'cutloose'], ground: 'land', view: { dist: 19, y: 3.2, fixed: true },
+    made: 'New: the town\'s great bell (baked from 2.5 million triangles) in its fallen belfry\'s timbers, held to the ground by six roots of thread; it stays put and tolls', calm: 'The great Gnaw of the Heartwood. It stays in its fallen belfry; each toll sends a ring of corruption through the trees (beasts in it turn). Cut the roots of thread that hold it, unweave the wrap round the bell, banish it. Cut loose, the bell drops and rings once, warm.', names: { toll: 'Toll' },
   },
   {
-    key: 'rotwarden', region: 'heartwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Rotwarden', needs: 'coven', moves: [], ground: 'land',
-    made: 'Reuse of Chris\'s M7 Rotwarden (armour with nobody in it) from Coven of the Moon Faire', calm: 'Kept by name from Coven.', note: 'This session was not allowed to open Coven of the Moon Faire, so the Rotwarden could not be copied in. The hub copies game/battle/models/m7/rotwarden/ into game/src/m7data.js; it then appears here with the threads and both looks (see the report).',
+    key: 'rotwarden', region: 'heartwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Rotwarden', viewK: 1.35, build: G.buildRotwarden, m7: 'rotwarden', m7src: 'coven', ground: 'land',
+    moves: ['idle', 'walk', 'run', 'attack', 'roots', 'hide', 'flinch', 'cutloose'], names: { attack: 'Rootlash', roots: 'Grasping Roots', hide: 'Bark Hide' },
+    made: 'Reuse of Chris\'s Aethermoor M7 Rotwarden (copied from Coven, unchanged) with his own M7 moves, and the Gnaw\'s threads walking it', calm: 'Armour from the town walls with nobody in it. Cut the threads that walk it (blades), unweave the knot: it sinks to its knees and topples, and lies there as empty armour.',
   },
   {
-    key: 'sapwight', region: 'heartwood', kind: 'beast', name: 'Sapwight', needs: 'coven', moves: [], ground: 'land',
-    made: 'Reuse of Chris\'s M7 Sapwight from Coven of the Moon Faire', calm: 'Kept from Coven.', note: 'This session was not allowed to open Coven of the Moon Faire, so the Sapwight could not be copied in. The hub copies game/battle/models/m7/sapwight/ into game/src/m7data.js (see the report).',
+    key: 'sapwight', region: 'heartwood', kind: 'beast', name: 'Sapwight', m7: 'sapwight', m7src: 'coven', palette: { keep: true, glow: '#ffa040' }, glowCol: '#ffa040',
+    plan: 'm7walker', P: { foe: 'sapwight' }, ground: 'land', focus: [0, 1.3, 0.1], threads: 9, threadR: 0.004, names: { attack: 'Grasp', wild: 'Drinking sap' },
+    made: 'Reuse of Chris\'s Aethermoor M7 Sapwight (copied from Coven, unchanged) with its own M7 moves', wild: 'Drinking sap from the old trunks', calm: 'It reaches and grips with its long arms: stay out of reach, calm it with steady spells. It curls up behind its arms, the snarl comes out of its back.', thanks: 'A slow bow, the long arms lowered',
   },
 ];
 export const byKey = Object.fromEntries(CATALOG.map(e => [e.key, e]));

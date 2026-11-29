@@ -80,7 +80,8 @@ export function loft(o) {
   const side = o.side || [1, 0, 0];
   const radF0 = typeof o.rad === 'number' ? (() => [o.rad, o.rad]) : o.rad.length === 2 && typeof o.rad[0] === 'number' ? (() => o.rad) : (v => { const r = o.rad(v); return typeof r === 'number' ? [r, r] : r; });
   // ends: [a, b] rounds the two ends closed over the first a and last b of the length (open tubes can show their inside)
-  const radF = o.ends ? (v => { const r = radF0(v), k = Math.sqrt(sst(0, o.ends[0] || 1e-6, v) * sst(1, 1 - (o.ends[1] || 1e-6), v)); return [r[0] * Math.max(k, o.ends[0] ? 0 : 1) , r[1] * Math.max(k, o.ends[0] ? 0 : 1)]; }) : radF0;
+  // (a 0 leaves that end open: it is hidden inside another part)
+  const radF = o.ends ? (v => { const r = radF0(v), k = (o.ends[0] ? Math.sqrt(sst(0, o.ends[0], v)) : 1) * (o.ends[1] ? Math.sqrt(sst(1, 1 - o.ends[1], v)) : 1); return [r[0] * k, r[1] * k]; }) : radF0;
   const part = { kind: 'loft', ...o, path, length: path.length };
   // frames, precomputed densely
   const NF = 400, F = [];
