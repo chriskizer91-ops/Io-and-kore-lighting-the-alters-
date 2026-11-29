@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Io &amp; Kore: blades test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* the same look as the game's page (game/src/index.html), trimmed to what the test needs */
+:root{--night:#0d0816;--plum:#2a1236;--gold:#f0c97a;--moss:#8fc79a;--rose:#ff8ad6;--ink:#efe6f7;--serif:'Cormorant Garamond',Georgia,serif;--title:'Cinzel Decorative','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font:17px/1.45 var(--serif);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#game canvas{position:fixed;inset:0;display:block}
+.gone{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+/* viewer */
+#viewerUI{position:fixed;inset:0;pointer-events:none;display:none}
+body.viewer #viewerUI{display:block}
+#vCard{position:absolute;left:18px;top:16px;max-width:min(420px,60vw);text-shadow:0 1px 6px #000}
+#vName{font:700 26px var(--title);color:var(--gold)}
+#vWho{font:italic 600 18px var(--serif);color:var(--rose)}
+#vNums{margin-top:8px;font-size:17px}#vNums b{color:var(--gold)}
+#vData{margin-top:6px;font-size:14px;color:#cbbfd8}
+#vList{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto;max-width:96vw}
+#vList button{border-radius:16px;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.6);padding:4px 12px;font-size:14px}
+#vList button.on{background:rgba(240,201,122,.35)}
+/* test clearing hud */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+.who{position:absolute;left:14px;top:12px;width:min(230px,42vw)}
+#who{font:700 22px var(--title);color:var(--gold);letter-spacing:.02em}
+#hud[data-who=kore] #who{color:var(--rose)}
+.meter{height:7px;border-radius:7px;background:rgba(10,4,16,.6);overflow:hidden;margin-top:5px;border:1px solid rgba(255,255,255,.12)}
+#lightFill{height:100%;width:100%;background:linear-gradient(90deg,#f6d48a,#fff4d8)}
+#hourWrap{margin-top:7px}#hourWrap small{font-size:13px;color:#d9c8ef}
+#hourFill{height:100%;width:0;background:linear-gradient(90deg,#8a7cff,#e8e4ff)}
+#hud[data-who=kore] #hourFill{background:linear-gradient(90deg,#7a20c0,#e070ff)}
+#hud.hour #hourWrap small{color:#fff;text-shadow:0 0 8px #c9a0ff}
+.tr{position:absolute;right:14px;top:12px;display:flex;gap:8px;pointer-events:auto}
+.tr button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.55);font-size:13px;font-weight:700}
+#skills{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px}
+.chip{position:relative;overflow:hidden;font-size:13px;padding:3px 12px;border-radius:20px;background:rgba(20,8,30,.6);border:1px solid rgba(255,255,255,.18)}
+#toast{position:fixed;left:50%;bottom:62px;transform:translate(-50%,10px);max-width:86vw;text-align:center;font:italic 600 19px var(--serif);color:#fff3df;text-shadow:0 2px 10px #000;opacity:0;transition:.4s;pointer-events:none;z-index:6}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body.shot #bHour,body.shot #help{display:none}
+#help{position:absolute;left:14px;bottom:14px;font-size:14px;color:#d8cce6;text-shadow:0 1px 4px #000;max-width:46vw}
+/* touch: the game's pad (index.html), plus the Blade button */
+#touch{position:fixed;inset:0;pointer-events:none;z-index:5}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.25);opacity:0;transition:opacity .15s}
+#joy.on{opacity:1}#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(240,201,122,.45)}
+.pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:230px;height:200px;pointer-events:none}
+.pad button{position:absolute;pointer-events:auto;border-radius:50%;border:1.5px solid rgba(240,201,122,.6);background:rgba(30,10,44,.55);font-size:12px;font-weight:700;display:grid;place-items:center}
+.pad button.press{background:rgba(240,201,122,.45)}
+#bCast{right:0;bottom:0;width:92px;height:92px;font-size:15px}
+#bSpec{right:104px;bottom:6px;width:62px;height:62px}
+#bDash{right:72px;bottom:96px;width:56px;height:56px}
+#bJump{right:6px;bottom:108px;width:56px;height:56px}
+#bUlt{right:150px;bottom:86px;width:60px;height:60px;border-color:#f0c97a;color:#f0c97a;font-size:11px}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="viewerUI"><div id="vCard"><div id="vName"></div><div id="vWho"></div><div id="vNums"></div><div id="vData"></div></div><div id="vList"></div></div>
+<div id="hud" class="gone" data-who="io">
+  <div class="who"><div id="who">Io</div><div class="meter"><div id="lightFill"></div></div>
+    <div id="hourWrap"><small>Witching Hour</small><div class="meter"><div id="hourFill"></div></div></div></div>
+  <!-- the game's own top bar (Build, Tris and II do nothing here), plus Hour: the test's way to start the Witching Hour -->
+  <div class="tr"><button id="bHour" aria-label="Start the Witching Hour">Hour</button><button class="dummy" aria-label="Build an altar">Build</button><button id="bSwap" aria-label="Swap witch">Swap</button><button class="dummy" aria-label="Show triangle stats">Tris</button><button class="dummy" aria-label="Pause">II</button></div>
+  <div id="skills"><span class="chip" id="cdSpec">Moonwell</span><span class="chip">Dash</span><span class="chip" id="cdUlt">Lunara</span></div>
+  <div id="help"></div>
+</div>
+<div id="touch" class="gone">
+  <div id="joy"><div id="knob"></div></div>
+  <div class="pad"><button id="bCast">Cast</button><button id="bSpec">Spell</button><button id="bDash">Dash</button><button id="bJump">Jump</button><button id="bUlt">Lunara</button><button id="bBlade" aria-label="Blade: tap to strike, hold for a heavy swing"></button></div>
+</div>
+<div id="toast"></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
