@@ -2,7 +2,43 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 29, 2026
+- **Lore answers** (Chris, 08:37, recorded by the lore session; details in `docs/lore/`):
+  - Only two witches in this game; the Grimoire speaks only of Io and Kore.
+  - An **alternate timeline**, a "multiverse type situation": the same world and universe as his other games, with
+    artistic freedom. (This replaces "same time as Coven".)
+  - The inland sea is **the Hearthsea**. All the altars watch the sky, the stars and the ground lit by them.
+  - The M7 creatures are in the right places; newer creatures are coming in the next few days. The big antlered stag
+    belongs to the Heartwood (the home island already has its beasts).
+  - Not "Io holds on, Kore lets go": they are **yin and yang**. Both do far more damage to the entities that are
+    fought, and **Kore's power is seriously, extremely strong**.
+  - **The ending:** Kore cuts the last thread, steps through the door after the Gnaw's Cold Heart, shuts it from the
+    far side, and walks back out laughing.
+  - No faces: for mystery and easier rendering (no close-ups). An in-story reason is undecided; it would be a cultural
+    given kept by the island's witches.
+  - **The story's start:** the Home Isle's witch community is the last place still keeping watch, and its keepers are
+    getting elderly. Io and Kore, already skilled adult witches, are on a walkabout (a coming-of-age, maturity task:
+    tending the altars of their first home valley) when the Starfall happens. That is why the home valley is the least
+    corrupted and each later region is harder (corrupted for longer). They realise they have to fix the rest of the
+    world.
+- **Story art style (being tested):** an ink-and-watercolour storybook look for the narrative parts, tried as a
+  10-second flipbook (60 frames at 6 a second) of Io and Kore setting up a lesser altar; frames made in ChatGPT,
+  stitched by Claude (`docs/reference/flipbook-lesser-altar-prompts.md`).
+- Chris is moving this game's conversations to a new claude.ai project of their own; the repo holds everything.
+
+## November 28, 2026 (evening)
+- **Lore names** (Chris, 21:51): the entities are **the Gnaw**; the world's fire is **the Heartfire**; the first
+  witches are **the First Coven**; the greatest entity is **the Gnaw's Cold Heart**. The altars went dark when the Gnaw
+  started coming after **the Long Quiet** (the world slowly forgot the stars needed to be watched), then **the
+  Dimming**.
+- **Chapter titles:** I Curse of the Moonwood, II Moonlight in the Mere, III Lamps of the Black Fen, IV The Tolling,
+  V Midnight, VI The Reaping, VII Cliffs of the Wrecklight, VIII Crown of Frost, IX The Third Sun, X The Hourglass,
+  XI The Eleventh Altar.
+- The east coast range is **the Stormwall**. Grey Hat is called **Noi**; his ship's name is never said.
+
 ## November 28, 2026
+- **The two witches build each altar together** (Chris, to the rules session): one XP total, one level and one altar
+  per level, and every piece on it grows both witches. Each keeps her own gear, learning and passives.
 - **The game's name is "Io & Kore: Eleven Altars".** It has chapters: **Chapter I is "Curse of the Moonwood"** (the
   home valley). Each further chapter (region) gets its own chapter title and an opening clip of similar length.
   In the opening film the game title fades in (about 54 s, the in-game part), fades away, then "Chapter I / Curse of

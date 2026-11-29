@@ -4,13 +4,13 @@
 proposals marked **(proposal)**. The old plan doc on claude.ai is out of date; this page replaces it.
 
 ## The story
-- Same time as Coven of the Moon Faire. Only two witches: **Io** (the Herbal Witch: healing, prayers, Lunara) and
+- An alternate timeline of Chris's world (Thareia, Aethermoor), the same world and universe as Coven. Only two witches: **Io** (the Herbal Witch: healing, prayers, Lunara) and
   **Kore** (the Jester: Fate rules, very high light, draws foes onto herself, never misses; Sealed Fate).
 - The home valley is theirs. On a walkabout to learn spells they find a deeper thing that needs investigating, and
   that opens the game.
-- **The entities:** beings from another dimension consuming and corrupting this one, "stealing the fire". Not named
-  yet. (proposal: the fire is the light in living things, which Coven calls a soul; the entities feed on it, which is
-  why beasts go wrong, and calming one gives its light back. Name ideas: the Lightless, the Gnaw, the Unbidden.)
+- **The Gnaw:** beings from another dimension consuming and corrupting this one, stealing **the Heartfire**. Their
+  greatest is the Gnaw's Cold Heart. The whole story, the chapters and the eleven places: `docs/lore/` (start with
+  `docs/lore/README.md`), and every model to build: `docs/assets.md`.
 - Freed beasts make a thank-you gesture, then go back to being wild animals.
 - Any lore from any earlier version or from Coven may be reused or changed (artistic licence).
 

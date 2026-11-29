@@ -26,14 +26,15 @@
 - Hub to-do: redraw the map's outlines when borders are set.
 
 ## Next
+0. Chris is moving this game's conversations to a new claude.ai project. Its knowledge needs only `docs/START-HERE-sessions.md`; everything else is here.
 1. Three sessions start now: `rules`, `regionkit` and `lore` (`docs/slips/`). The Sunday sessions read `lore` first.
 2. Sunday: `edges`, `altars`, `blades`, `airship`, `creatures` start together.
 3. The hub merges each finished branch, tests it in the home valley and reports to Chris with screenshots.
 
 ## Running
-- `slip/rules`: running (started Nov 28).
-- `slip/regionkit`: waiting for its session to start.
-- `slip/lore`: waiting for its session to start.
+- `slip/rules`: running (23 tests on its branch). Tell it: the witches hit the Gnaw very hard, and Kore's power is extremely strong (Chris, Nov 29).
+- `slip/regionkit`: running (Mirrormere playable on its branch).
+- `slip/lore`: **done and merged** into `main` (Nov 29): `docs/lore/`, `docs/assets.md` (168 rows). Its answers are in `docs/decisions.md`; the Grimoire's witches pages now speak only of Io and Kore.
 
 ## Done
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).

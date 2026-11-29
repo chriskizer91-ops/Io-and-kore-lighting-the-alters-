@@ -96,10 +96,10 @@ export const GRIMOIRE = [
     { name: 'The Amberwake', text: 'A band of free crystal drifts across the night. Captains call it the Drift. Lamplighters say the Taper spilled it carrying fire out to light the Vigil. Aether crystal is the same amber stone as an airship\'s sunstone, and starlight charges it.' },
   ] },
   { id: 'coven', title: 'The Coven', entries: [
-    { name: 'Four witches', text: 'The coven is four witches who work together: Io the Herbal Witch, Kore the Jester, Europa the Fox and Callisto the Ranger. Callisto is the moment, Io is healing, Europa is chaos and the fabric of reality, and Kore is the duality of life and death, and infinity. Strongest magic first: Kore, Europa, Io, Callisto.' },
-    { name: 'Io, the Herbal Witch', text: 'The red horned hat, the herbs, strong heals, and summons with a paladin\'s energy. Io\'s magic is asked for, never owned: plants answer because she tends them, and old powers answer because she keeps her vows. She holds on to things. Home, letters, the people she loves.' },
-    { name: 'Kore, the Jester', text: 'The strongest of them. She has been below and walked back out laughing. She sees how every story ends, and as a licensed fool she is the one who may say true things. She had never had anything she could not bear to lose, until Io. Kore lets go.' },
-    { name: 'Io and Kore', text: 'Very close friends, not sisters. Where Io holds on, Kore lets go, and between the two of them most things can be mended.' },
+    { name: 'Two witches', text: 'Io and Kore are witches of the Home Isle, the last place in the world that never stopped keeping watch on the sky. They are on their walkabout: tending the altars of the Moonwood, the first home valley, as every witch of the island does before taking up the watch from the elders.' },
+    { name: 'Io, the Herbal Witch', text: 'The red horned hat, the herbs, strong heals, and summons. Io is the light side: borrowed fire, healing, and Lunara\'s Answer. Plants answer her because she tends them, and old powers answer because she keeps her vows.' },
+    { name: 'Kore, the Jester', text: 'The veil, the horned hood, the bells. Kore is the dark side: the Hollow, fate, the black hole of Sealed Fate. Her power is the kind that could crack the sky, and she laughs while she uses it.' },
+    { name: 'Io and Kore', text: 'Very close friends, not sisters. They are a pair the way light and dark are a pair: neither is the weaker half, and they are strongest together. Gentle with the beasts; against the Gnaw, nothing in the world hits harder.' },
   ] },
   { id: 'moonwood', title: 'The Moonwood', entries: [
     { name: 'The valley', text: 'A walled valley of meadow, glowcap glades and old forest, ringed by mountains you can climb if your legs and your glide are good. A lake lies to the north-west, ringed with lantern willows.' },
