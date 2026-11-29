@@ -3,6 +3,16 @@
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
 ## November 29, 2026
+- **Chris's answers on the merged game** (17:53):
+  - A new Opus session builds a **proper deer body** for the deer, the elk and the Elder Hart (slip `deer`).
+  - The **Blade button** is good where it is (bottom row, left of Spell), and C on a laptop.
+  - The **Witching Hour** starts the way it is built: H on a laptop, tap the Hour meter on a phone.
+  - **Build the three extra blades** (Tide Crescent, Antler Scythe, Noon Crescent) (slip `blades2`).
+  - He runs the **benchmark** on his phone now; on his laptop tomorrow afternoon (Nov 30).
+- **Noi's look** (Chris, via the airship session): a grey coat over his outfit, the wide brim, his face hidden in its
+  shadow.
+- **Great altars are auto-save resting spots** when they get lit, as milestone moments (Chris, via the altars session).
+- **The wind at the edge** (Chris tried it, via the edges session): "The wind feels good." Its numbers stay.
 - **Lore answers** (Chris, 08:37, recorded by the lore session; details in `docs/lore/`):
   - Only two witches in this game; the Grimoire speaks only of Io and Kore.
   - An **alternate timeline**, a "multiverse type situation": the same world and universe as his other games, with

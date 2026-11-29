@@ -4,6 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { World, U, SPIRES, SPAWN, WL, edgeD } from './world.js';
+import { Edges } from './edges/index.js';
 import { makeWitch, animateWitch } from './chars.js';
 import { Particles, Bolts, COL } from './magic.js';
 import { Creatures } from './creatures.js';
@@ -21,6 +22,15 @@ import { MapUI, Grimoire, GRIMOIRE } from './ui.js';
 import { RITES, SPELLS, openRite, riteOpen, loadProgress, saveProgress, chime } from './rites.js';
 import { FieldRites } from './fieldspells.js';
 import { runBench, countLoaded } from './bench.js';
+import * as R from './rules/index.js';
+import { createRestPoints } from './altars2/rest.js';
+import { createLevelUp } from './altars2/levelup.js';
+import { HOME_SITES, HOME_GREAT } from './altars2/sites.js';
+import { Airship } from './airship/index.js';
+import { Blades } from './blades/attacks.js';
+import { bindBladeInput } from './blades/ui.js';
+import { WitchingHour } from './trance/trance.js';
+import { CurtainCall } from './trance/curtain.js';
 
 const $ = s => document.querySelector(s);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -34,11 +44,13 @@ const PRESETS = {
 const NAMES = { io: 'Io', kore: 'Kore' };
 
 let Q, renderer, scene, camera, composer, world, parts, bolts, creatures, spires, star, clock, altars, great, wraiths, bloom, mapUI, grim;
+let blades, hour, curtain; // the blades slip
+let RS = null, rests = null, levelUp = null, airship = null, gotTicket = null; // rules, altars, airship
 const S = { found: new Set(), started: false, paused: false, t: 0, frame: 0, camYaw: 0, camPitch: 0.28, camDist: 6.5, showStats: false, won: false, freedAtWin: 0 };
 const W = {}; // witches by kind
 let player, ally, decoy = null;
 let field = null, progress = { learned: [], kindled: [] }, closeRite = null, riteNear = null;
-const solids = new Solids(); let landmarks = null;
+const solids = new Solids(); let landmarks = null; let edges = null;
 const input = { x: 0, y: 0, jump: false, keys: {} };
 
 function fmt(n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + ' B' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' K' : String(Math.round(n)); }
@@ -46,6 +58,7 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 
 // ---------------------------------------------------------------- boot
 async function start(preset) {
+  gotTicket = await Airship.takeTicket(); // arriving by airship puts the travelling saves back before anything reads them
   Q = PRESETS[preset]; S.preset = preset;
   $('#start').classList.add('gone'); $('#loading').classList.remove('gone');
   const prog = async (msg, f) => { $('#loadMsg').textContent = msg + '…'; $('#loadBar').style.width = Math.round(f * 100) + '%'; await new Promise(r => setTimeout(r, 0)); };
@@ -74,6 +87,8 @@ async function start(preset) {
   altars = new Altars(scene, world, parts);
   await prog('Raising your own altars', 0.93); raiseBuilt();
   landmarks = new Landmarks(scene, world, solids); await landmarks.build(prog); solids.build(); world.stats.world += landmarks.tris;
+  edges = new Edges({ scene, world, U, quality: preset }); await edges.build(prog); world.stats.world += edges.tris;
+  edges.onAirship = yes => toast(yes ? 'You signal the airship.' : 'Not now.', 2400);
   great = new GreatSpells(scene, parts, world);
   wraiths = new Wraiths(scene, world, parts, bolts, spires);
   wraiths.onHint = () => toast('Small spells barely touch a Wraith. Use your great ritual (R or the gold button).', 3600);
@@ -97,6 +112,9 @@ async function start(preset) {
     w.lamp = new THREE.PointLight(k === 'io' ? '#ffd8b0' : '#f0c0ff', 4, 7, 1.5); w.lamp.position.set(0.4, 1.4, 1.6); m.root.add(w.lamp);
   }
   player = W.io; ally = W.kore;
+  blades = new Blades(scene, parts); hour = new WitchingHour(scene); curtain = new CurtainCall(scene, parts, great);
+  for (const w of [W.io, W.kore]) { blades.add(w, { level: 1 }); hour.add(w); }
+  growthSetup(W);
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05);
@@ -189,12 +207,7 @@ async function launchBuild(i, site) {
   const at = db.slots[i].site, h0 = world.h(at.x, at.z), c = Math.cos(at.rot || 0), sn = Math.sin(at.rot || 0);
   S.building = true; S.paused = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (_) { }
   input.keys = {}; input.x = input.y = 0; input.jump = false;
-  if (!bench) bench = createWorkshop({ onExit: () => {
-    S.building = false; S.paused = false; raiseBuilt(); mapUI.refresh && mapUI.refresh();
-    try { const g = localStorage.getItem('eleven-altars.glow'); if (g !== null) setGlow(+g); } catch (_) { }
-    const sl = (altarDB() || freshDB()).slots; const b = BUILT.list.find(b => b.i === bench.lastSlot); if (b) toast(b.name + ' stands here now. It glows on your map.', 3200);
-    clock.update();
-  } });
+  if (!bench) bench = makeBench();
   bench.lastSlot = i;
   await bench.open(i, { key: i + ':' + at.x + ':' + at.z + ':' + (at.rot || 0), groundAt: (x, z) => world.h(at.x + x * c + z * sn, at.z - x * sn + z * c) - h0 });
 }
@@ -211,6 +224,7 @@ function bindInput() {
     if (e.code === 'KeyE') special(player);
     if (e.code === 'KeyR') ultimate(player);
     if (e.code === 'KeyF') cast(player);
+    if (e.code === 'KeyH' && !S.paused) startHour();
     if (e.code === 'KeyT') { if (riteOpen()) { closeRite && closeRite(); } else riteKey(); }
     if (/^Digit[1-6]$/.test(e.code) && !S.paused) pickSpell(+e.code.slice(5) - 1);
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') dash(player);
@@ -269,10 +283,13 @@ function bindInput() {
   $('#bBuild').addEventListener('click', openBuild); $('#pBuild').addEventListener('click', () => { closePause(); openBuild(); }); $('#pickCancel').addEventListener('click', () => { $('#buildPick').classList.add('gone'); S.paused = false; });
   $('#bSwap').addEventListener('click', swap); $('#bStats').addEventListener('click', toggleStats);
   $('#again').addEventListener('click', () => $('#win').classList.add('gone'));
+  $('#hourMeter').addEventListener('click', e => { e.stopPropagation(); startHour(); });
+  bindBladeInput({ press: () => { const t = document.getElementById('air-talk'); if (!S.paused && !S.building && !(t && !t.classList.contains('air-gone'))) blades.press(player); }, release: () => blades.release(player) });
 }
 function look(dx, dy) { S.camYaw -= dx * 0.0042; S.camPitch = Math.max(-0.35, Math.min(1.25, S.camPitch + dy * 0.0035)); }
 function toggleStats() { S.showStats = !S.showStats; $('#stats').classList.toggle('gone', !S.showStats); }
 function swap() {
+  blades.release(player);
   [player, ally] = [ally, player];
   parts.burst(player.pos.clone().add(V3(0, 1, 0)), player.kind === 'io' ? COL.io : COL.kore, 30, 4, 0.35, 0.8);
   updatePortrait(); toast(NAMES[player.kind] + (player.kind === 'io' ? ': Starbolt · Moonwell · Lunara' : ': Jest Sparks · Mirage · Sealed Fate'), 1800);
@@ -315,7 +332,7 @@ function cast(w, forced) {
   if (w.kind === 'io') {
     w.cd.cast = 0.32;
     const d = tgt ? tgt.point().sub(from).normalize() : dir;
-    bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, power: 20, color: COL.io, color2: COL.ioB, target: tgt, owner: w });
+    bolts.fire({ pos: from, dir: d.add(V3(0, 0.15, 0)).normalize(), speed: 34, turn: 9, power: spellPower(w, 'starbolt', tgt, 20), color: COL.io, color2: COL.ioB, target: tgt, owner: w });
   } else {
     w.cd.cast = 0.42;
     const used = []; let t0 = tgt;
@@ -324,7 +341,7 @@ function cast(w, forced) {
       if (t) used.push(t);
       const base = t ? t.point().sub(from).normalize() : dir.clone();
       base.applyAxisAngle(V3(0, 1, 0), k * 0.45).add(V3(0, 0.3, 0)).normalize();
-      bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, power: 8, color: k ? COL.koreB : COL.kore, color2: COL.kore, target: t, owner: w, radius: 0.7 });
+      bolts.fire({ pos: from, dir: base, speed: 26, turn: 6, power: spellPower(w, 'jestSparks', t, 8), color: k ? COL.koreB : COL.kore, color2: COL.kore, target: t, owner: w, radius: 0.7 });
     }
   }
 }
@@ -357,10 +374,10 @@ function ultimate(w) {
   if (!S.started || w.cd.ult > 0 || w.faint > 0 || great.busy(w)) return;
   const tgt = greatTarget(w.pos, 90);
   if (!tgt) { if (w === player) toast('Great rituals answer only the corruption\'s true forms: a Blight Wraith or the Hollow Star.', 3000); return; }
-  great.ritual(w, w.kind, tgt);
+  if (w.kind === 'kore' && hour.active(w)) curtain.cast(w, tgt); else great.ritual(w, w.kind, tgt);
   w.cd.ult = w.kind === 'io' ? 20 : 15;
   const tp = tgt.point(); w.yaw = Math.atan2(tp.x - w.pos.x, tp.z - w.pos.z);
-  if (w === player) toast(w.kind === 'io' ? 'Io prays… Lunara, answer us.' : 'Kore draws the seal… Sealed Fate.', 2200);
+  if (w === player) toast(w.kind === 'io' ? 'Io prays… Lunara, answer us.' : hour.active(w) ? 'Kore takes the stage… Curtain Call.' : 'Kore draws the seal… Sealed Fate.', 2200);
 }
 function dash(w) {
   if (w.cd.dash > 0 || w.faint > 0) return;
@@ -372,7 +389,7 @@ function dash(w) {
 function onFree(freed, c) {
   if (!freed) return;
   toast(`A ${c.S.name} is itself again`, 1600);
-  S.found.add(c.sp);
+  S.found.add(c.sp); deed('calmBeast'); R.witchingFrom(RS, 'calm');
   for (const w of [player, ally]) w.light = Math.min(100, w.light + 12);
 }
 function onSpire(done, s) {
@@ -385,9 +402,9 @@ function onHit(b, t) {
   if (t.mote) { t.mote.life = 0; parts.burst(t.mote.pos, COL.free, 14, 3, 0.3, 0.5); return; }
   if (t.witch) { taint(t.witch, b.power, { x: b.pos.x, z: b.pos.z }); return; }
   if (t === star) { const r = star.hit(b.power * 0.35); if (r === 'unbound') toast('The Hollow Star… remembers it was a star.', 5000); return; }
-  if (t.entity) { wraiths.hit(t, b.power, false); return; }
+  if (t.entity) { if (wraiths.hit(t, b.power, false) === 'banished') deed('cutEntity'); return; }
   if (t.altar) { if (RITES[t.kind]) { if (!S.riteHintT || S.t - S.riteHintT > 6) { S.riteHintT = S.t; toast(`The ${t.name} holds a rite. Walk up to it and press T (or tap Rite).`, 3400); } return; }
-    if (altars.kindle(t)) { toast(`The ${t.name} is kindled. Rest here to restore your light.`, 3200); remember(); } return; }
+    if (altars.kindle(t)) { toast(`The ${t.name} is kindled. Rest here to restore your light.`, 3200); deed('lightAltar'); remember(); } return; }
   if (t.max) { onSpire(spires.hit(t, b.power), t); return; }
   onFree(creatures.hit(t, b.power, b.owner ? b.owner.target : player.target), t);
 }
@@ -396,9 +413,16 @@ function boltTargets(b) {
   if (star.phase === 0) return [...spellTargets(), { alive: () => true, point: () => star.grp.position, radius: 13, shell: true }];
   return spellTargets();
 }
+// the blades slip: what a blade can hit (beasts, the Gnaw, hostile motes), and what a hit does
+function bladeTargets() { return spellTargets().filter(t => !t.altar && !spires.list.includes(t) && t !== star); }
+function bladeHit(t, amount, w, kind) {
+  if (kind === 'entity') { R.witchingFrom(RS, 'thread'); if (wraiths.hit(t, amount, true) === 'banished') { toast(`The ${t.name} is cut loose.`, 3000); deed('cutEntity'); } }
+  else if (kind === 'beast') onFree(creatures.hit(t, amount, w.target), t);
+  else if (kind === 'mote') { t.mote.life = 0; parts.burst(t.mote.pos, COL.free, 14, 3, 0.3, 0.5); }
+}
 function taint(w, dmg, src) {
   if (w.invT > 0 || w.faint > 0 || S.won || S.bench) { parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.free, 10, 3, 0.3, 0.4); return; }
-  w.light -= dmg; w.hurtT = 0.5; w.regenWait = 3;
+  w.light -= hurtPct(w, dmg); w.hurtT = 0.5; w.regenWait = 3;
   const k = V3(w.pos.x - src.x, 0, w.pos.z - src.z).normalize();
   w.knock = k.multiplyScalar(9); w.vy = 4; w.ground = false;
   parts.burst(w.pos.clone().add(V3(0, 1, 0)), COL.curseB, 30, 5, 0.4, 0.7);
@@ -413,6 +437,7 @@ function overwhelm(w) {
   w.faint = 2.2;
   setTimeout(() => {
     const safe = [{ x: SPAWN.x, z: SPAWN.z }, ...spires.list.filter(s => s.cleansed).map(s => ({ x: s.x + 8, z: s.z + 8 })), ...altars.list.filter(a => a.kindled).map(a => ({ x: a.x + 4, z: a.z + 4 })), ...builtPins().map(a => ({ x: a.x + 5, z: a.z + 5 }))];
+    for (const o of rests.list) if (rests.isRaised(o) && rests.isLit(o)) safe.push({ x: o.x + Math.sin(o.rot || 0) * 2.5, z: o.z + Math.cos(o.rot || 0) * 2.5 });
     safe.sort((a, b) => Math.hypot(a.x - w.pos.x, a.z - w.pos.z) - Math.hypot(b.x - w.pos.x, b.z - w.pos.z));
     for (const ww of [player, ally]) { ww.pos.set(safe[0].x + (ww === ally ? -2 : 0), 0, safe[0].z); ww.pos.y = world.h(ww.pos.x, ww.pos.z); ww.light = 100; ww.faint = 0; }
     for (const c of creatures.list) if (c.cursed) { c.state = 'wander'; c.tgt = null; }
@@ -430,18 +455,107 @@ function moveVec() {
   const f = V3(Math.sin(S.camYaw), 0, Math.cos(S.camYaw)), r = V3(-Math.cos(S.camYaw), 0, Math.sin(S.camYaw));
   return f.multiplyScalar(iy).addScaledVector(r, ix);
 }
-function remember() { progress.kindled = altars.list.filter(a => a.kindled).map(a => a.i); saveProgress(progress); }
+// ---------------------------------------------------------------- growth: the rules, the rest altars, the level-up, the airship
+function makeBench() {
+  return createWorkshop({ onExit: () => {
+    S.building = false; S.paused = false; raiseBuilt(); mapUI.refresh && mapUI.refresh();
+    try { const g = localStorage.getItem('eleven-altars.glow'); if (g !== null) setGlow(+g); } catch (_) { }
+    const sl = (altarDB() || freshDB()).slots; const b = BUILT.list.find(b => b.i === bench.lastSlot); if (b) toast(b.name + ' stands here now. It glows on your map.', 3200);
+    clock.update();
+  } });
+}
+const RULES_KEY = 'eleven-altars.rules';
+function saveRules() { if (RS) try { localStorage.setItem(RULES_KEY, JSON.stringify(R.save(RS))); } catch (_) { } }
+function inFight() { return creatures.list.some(c => c.cursed && /chase|windup|attack/.test(c.state)) || wraiths.list.some(w => w.state === 'fight'); }
+function greatSite() { const d = Math.hypot(HOME_GREAT.x, HOME_GREAT.z), k = (d - 24) / d, x = HOME_GREAT.x * k, z = HOME_GREAT.z * k; return { id: HOME_GREAT.id, kind: 'great', x, z, rot: Math.atan2(-x, -z) }; }
+function growthSetup(W) {
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(RULES_KEY) || 'null'); } catch (_) { }
+  RS = R.load(saved).st;
+  rests = createRestPoints({ scene, sites: [...HOME_SITES, greatSite()], region: 'home', groundAt: (x, z) => world.h(x, z), onRest: (o, why) => {
+    for (const w of [W.io, W.kore]) { w.light = 100; w.faint = 0; }
+    for (const k of ['io', 'kore']) { RS.witches[k].light = R.stats(RS, k).light; RS.witches[k].fainted = false; }
+    remember();
+    if (why === 'lit') { toast('The great altar is lit. Light restored, the game is saved.', 4200); if (airship) airship.litAltar(); }
+    else if (why !== 'built') toast('Rested. Light restored, the game is saved.', 2600);
+  } });
+  if (!bench) bench = makeBench();
+  levelUp = createLevelUp(R, () => RS, bench, { inFight, say: t => toast(t, 4200),
+    onBuilt: ({ where, items, level }) => { S.building = S.paused = false; const o = rests.byId(where.id); rests.dress(o, items); rests.rest(o, 'built'); toast(`Level ${level}. The altar stays here, and the game is saved.`, 4200); if (clock) clock.update(); },
+    onCancel: () => { S.building = S.paused = false; if (clock) clock.update(); } });
+  airship = new Airship({ scene, camera, place: 'home', pages: { home: 'eleven-altars.html', mirrormere: 'airship-standin.html' }, witches: W, lead: () => player,
+    ground: (x, z) => world.h(x, z), animate: animateWitch, paused: () => S.paused, toast,
+    draw: () => composer.render(), hold: on => { S.building = on; document.body.classList.toggle('air-scene', on); }, beforeDraw: cam => cameraTail(cam) });
+  if (edges) edges.onAirship = yes => { if (yes) airship.call(player.pos.x, player.pos.z); };
+  try { world.stats.world += rests.tris() + airship.tris; } catch (_) { }
+  if (gotTicket && new URLSearchParams(location.search).get('arrive') === 'home') setTimeout(() => airship.fromTicket(gotTicket), 300);
+}
+// what the loop does for its camera before drawing (the airship draws its own scenes with it)
+function cameraTail(cam) {
+  S.t += 1 / 60; U.uTime.value = S.t; world.sky.position.copy(cam.position); U.uCam.value.copy(cam.position);
+  U.uPlayer.value.copy(player.pos); U.uAlly.value.copy(ally.pos); cam.updateMatrixWorld();
+  pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
+  world.updateTiles(cam, frustum); if (S.frame++ % 10 === 0) world.updateKinds(cam, frustum); renderer.info.reset();
+}
+function deed(name) {
+  if (!RS) return;
+  try { const r = R.award(RS, name); for (const k of ['io', 'kore']) for (const a of (r.learned[k] || [])) toast(`${NAMES[k]} has learned ${(R.D.abilities[a] || {}).name || a}.`, 3200); } catch (_) { }
+  saveRules();
+}
+const foeKey = t => t && t.sp && R.D.foes[t.sp] ? t.sp : 'stag';
+// Spell power from the rules as the witches grow, never below the game's own numbers. Entities keep the game's numbers:
+// Chris (Nov 29) wants both witches to hit them far harder, and the rules' small-spell rule would make them nearly immune.
+function spellPower(w, id, t, fallback) {
+  if (!t || t.entity) { try { return fallback * R.witchingNow(RS, w.kind).spellPower; } catch (_) { return fallback; } }
+  try { const r = R.spellHit(RS, w.kind, id, foeKey(t)); if (!r.ok || !r.hits.length) return fallback; return Math.max(fallback, r.damage / r.hits.length); } catch (_) { return fallback; }
+}
+// light lost to a hit: the rules work it out (altars built make a witch sturdier); the game keeps light as a share of 100
+function hurtPct(w, dmg) {
+  try { const k = w.kind, mx = R.stats(RS, k).light; RS.witches[k].light = Math.max(1, w.light) / 100 * mx; RS.witches[k].fainted = false;
+    const r = R.hurt(RS, k, dmg); return r.taken / mx * 100; } catch (_) { return dmg; }
+}
+function startHour() {
+  if (!RS) return;
+  const r = R.startWitching(RS, player.kind);
+  if (!r.ok) { toast(r.problems[0], 2200); return; }
+  const other = ally.kind; R.startWitching(RS, other); // if hers is full too, it starts with it
+  toast(player.kind === 'io' ? 'The Witching Hour. Io burns bright.' : 'The Witching Hour. Kore takes the stage.', 2600);
+}
+function growthTick(dt) {
+  if (!RS) return;
+  for (const w of [player, ally]) { const k = w.kind; if (w.faint <= 0) { RS.witches[k].light = Math.max(0, w.light) / 100 * R.stats(RS, k).light; RS.witches[k].fainted = false; } }
+  R.tick(RS, dt);
+  for (const w of [player, ally]) { const on = R.witchingNow(RS, w.kind).active; if (on && !hour.active(w)) hour.start(w); else if (!on && hour.active(w)) { hour.stop(w); if (w === player) toast('The Witching Hour passes.', 2000); } }
+  rests.update(dt, S.t); if (!S.building) levelUp.tick();
+  if (S.frame % 120 === 0) saveRules();
+}
+const nearAltar = () => rests ? rests.near(player.pos.x, player.pos.z) : null;
+function altarLabel() {
+  const o = nearAltar(); if (!o || levelUp.busy) return '';
+  if (!rests.isRaised(o)) return 'Raise the altar';
+  if (!rests.isLit(o)) return '';
+  if (levelUp.ready() && !inFight()) return 'Build the altar';
+  return 'Rest';
+}
+function altarAct() {
+  const o = nearAltar(), L = altarLabel(); if (!L) return false;
+  if (L === 'Raise the altar') { rests.raise(o); toast('The altar rises.', 2000); }
+  else if (L === 'Build the altar') { S.building = S.paused = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (_) { } input.keys = {}; input.x = input.y = 0; levelUp.open({ id: o.id, kind: o.kind, region: 'home' }); }
+  else rests.rest(o);
+  updateRiteBtn(true); return true;
+}
+function remember() { progress.kindled = altars.list.filter(a => a.kindled).map(a => a.i); saveProgress(progress); saveRules(); }
 // the nearest unsolved rite altar within reach
 function nearRite() { let best = null, bd = 7.5; for (const a of altars.list) if (RITES[a.kind] && !a.kindled) { const d = Math.hypot(a.x - player.pos.x, a.z - player.pos.z); if (d < bd) { bd = d; best = a; } } return best; }
 function beginRite(a) {
   S.paused = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (_) { }
   closeRite = openRite(a.kind, {
-    onSolve: sp => { altars.kindle(a); if (!progress.learned.includes(sp)) progress.learned.push(sp); S.found.add('rite:' + sp); S.spell = sp; remember(); grim.show && grim.show(grim.cur); },
+    onSolve: sp => { altars.kindle(a); deed('solveRite'); deed('lightAltar'); if (!progress.learned.includes(sp)) progress.learned.push(sp); S.found.add('rite:' + sp); S.spell = sp; remember(); grim.show && grim.show(grim.cur); },
     onLeave: solved => { closeRite = null; S.paused = false; if (solved) { const sp = SPELLS[RITES[a.kind].spell]; toast(`You learned ${sp.name}. ${sp.text} Press T to cast.`, 5200); } updateRiteBtn(true); },
   });
 }
 function riteKey() {
   if (!S.started || S.paused || player.faint > 0) return;
+  if (altarAct()) return;
   const a = nearRite(); if (a) return beginRite(a);
   if (!progress.learned.length) return toast('You know no rites yet. Each of six altars holds a puzzle that teaches one.', 3400);
   if (!progress.learned.includes(S.spell)) S.spell = progress.learned[0];
@@ -451,6 +565,9 @@ function pickSpell(n) { const sp = progress.learned[n]; if (!sp) return; S.spell
 function cycleSpell() { if (progress.learned.length < 2) return; const i = progress.learned.indexOf(S.spell); pickSpell((i + 1) % progress.learned.length); }
 function updateRiteBtn(force) {
   const b = $('#bRite'), c = $('#bRiteNext'); if (!b) return;
+  const act = altarLabel();
+  if (act) { riteNear = 'act:' + act; b.classList.remove('gone'); c.classList.add('gone'); b.textContent = act; b.classList.add('glow'); b.style.opacity = 1;
+    const ch = $('#cdRite'); ch.classList.remove('gone'); ch.classList.add('glow'); ch.textContent = 'T · ' + act; return; }
   const near = nearRite(), key = (near ? 'n' + near.i : '') + '|' + (S.spell || '') + '|' + progress.learned.length;
   if (!force && key === riteNear) { if (S.spell && field) b.style.opacity = field.ready(S.spell) || near ? 1 : 0.45; return; }
   riteNear = key; const has = progress.learned.length > 0;
@@ -477,7 +594,8 @@ function stepWitch(w, dt, want, jumpHeld) {
   const swim = !moon && w.ground && world.h(w.pos.x, w.pos.z) < WL - 0.9; if (swim) v.multiplyScalar(0.6); // deep water: a slow swim, never stuck
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt, sfN = solids.floor(nx, w.pos.y, nz, 0.55, 2.5);
   if (world.h(nx, nz) > WL - 0.9 || w.dashT > 0 || !w.ground || swim || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
-  { const ed = edgeD(w.pos.x, w.pos.z); if (ed > 0.985) { const k = 0.985 / ed; w.pos.x *= k; w.pos.z *= k; } } // the rim's crest is the edge of the world
+  if (edges) edges.step(w, dt, w === player ? want : null); // the edge: on foot the rim, in the air the wind (game/src/edges)
+  else { const ed = edgeD(w.pos.x, w.pos.z); if (ed > 0.985) { const k = 0.985 / ed; w.pos.x *= k; w.pos.z *= k; } }
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // walls and ceilings of towers, islands, the cave
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
@@ -574,6 +692,7 @@ function allyAI(dt) {
       if (a.cd.ult <= 0 && greatTarget(a.pos, 70)) ultimate(a);
       else if (a.kind === 'io' && near >= 2 && a.cd.special <= 0) special(a);
       else if (a.kind === 'kore' && p.light < 45 && a.cd.special <= 0) special(a);
+      else if (Math.hypot(t.point().x - a.pos.x, t.point().z - a.pos.z) < (t.entity ? 5 : 2.6) && !t.mote) { blades.press(a); setTimeout(() => blades.release(a), 60); }
       else cast(a, t);
     } else if (t) cast(a, t);
   }
@@ -586,12 +705,15 @@ function loop() {
   requestAnimationFrame(loop);
   if (S.building) { clock.update(); return; } // the valley rests: nothing is drawn while the workshop is open
   clock.update(); const rawDt = Math.min(S.dtMax || 0.05, clock.getDelta()); const dt = S.paused ? 0 : rawDt;
+  if (airship && airship.update(rawDt)) return; // a landing, a greeting or a take-off is playing
   S.t += dt; S.frame++;
   U.uTime.value = S.t;
   // player
   const want = moveVec().multiplyScalar(7);
   if (player.faint <= 0) stepWitch(player, dt, want, input.jump || input.keys.Space); else stepWitch(player, dt, V3(), false);
   allyAI(dt);
+  blades.update(dt, { targets: bladeTargets, hit: bladeHit, trance: w => hour.active(w), camera });
+  hour.update(dt, camera, innerHeight);
   // decoy
   if (decoy) {
     decoy.t -= dt; decoy.pulse -= dt;
@@ -614,15 +736,18 @@ function loop() {
     great: (t, p) => { if (t === star) { if (star.hit(p) === 'unbound') toast('The Hollow Star… remembers it was a star.', 5000); } else if (t.entity) wraiths.hit(t, p, true); },
     mend: k => { for (const w of [player, ally]) if (w.faint <= 0) w.light = Math.min(100, w.light + k); },
   });
+  curtain.update(dt, camera);
   wraiths.update(dt, S.t, {
     player: ctx.player, targets: ctx.targets, taint: ctx.taint,
     announce: w => toast(`The ${w.name} rises from the corrupted ground!`, 3500),
     banished: w => toast(`The ${w.name} is banished. The Spire's shield falls.`, 3800),
   });
   spires.update(dt, S.t);
-  if (field) { field.update(dt, player); if (S.frame % 10 === 0) updateRiteBtn(); }
+  growthTick(dt);
+  if (field) field.update(dt, player);
+  if (S.frame % 6 === 0) updateRiteBtn();
   if (landmarks) { const ev = landmarks.update(dt, camera.position, player.pos); if (ev === 'library') { toast('You found the Hidden Library, a cave of books and crystals behind the Veilfall.', 4600); mapUI.refresh && mapUI.refresh(); }
-    else { const say = landmarks.discover(player.pos); if (say) toast(say, 3800); } }
+    else { const say = landmarks.discover(player.pos); if (say) { toast(say, 3800); deed('findPlace'); } } }
   for (const b of BUILT.list) { const d = Math.hypot(player.pos.x - b.x, player.pos.z - b.z); b.grp.visible = d < 300; if (d < 120) animateSpins(b.spins, dt, 1); b.light.intensity = d < 70 ? 3 + 0.3 * Math.sin(S.t * 9 + b.i) : 0; }
   altars.update(dt, S.t, player.pos, k => { for (const w of [player, ally]) w.light = Math.min(100, w.light + k * 25); });
   star.update(dt, S.t, ctx);
@@ -639,6 +764,7 @@ function loop() {
   if (S.frame < 3) camera.position.copy(want2); else camera.position.lerp(want2, Math.min(1, dt * 12));
   camera.lookAt(tgt.clone().add(V3(0, 0.2, 0)));
   world.sky.position.copy(camera.position);
+  if (edges) edges.update(dt, player, camera.position);
   U.uCam.value.copy(camera.position); U.uPlayer.value.copy(player.pos); if (ally.faint > 0) U.uAlly.value.set(1e5, 0, 1e5); else U.uAlly.value.copy(ally.pos);
   camera.updateMatrixWorld();
   pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
@@ -652,6 +778,9 @@ function loop() {
 }
 function hud() {
   $('#lightFill').style.width = Math.max(0, player.light) + '%';
+  if (RS) { const n = R.nextLevel(RS), prev = R.xpFor(RS.level), h = R.witchingNow(RS, player.kind);
+    $('#lvl').textContent = 'Level ' + RS.level; $('#xpFill').style.width = Math.min(100, 100 * (RS.xp - prev) / Math.max(1, n.xpNeeded - prev)) + '%';
+    $('#hourFill').style.width = h.gauge + '%'; $('#hourMeter').classList.toggle('full', h.gauge >= 100 && !h.active); $('#hourMeter').classList.toggle('on', h.active); }
   $('#allyFill').style.width = Math.max(0, ally.light) + '%';
   $('#cdSpec').style.setProperty('--p', player.cd.special / (player.kind === 'io' ? 7 : 9));
   $('#cdDash').style.setProperty('--p', player.cd.dash);
@@ -678,6 +807,7 @@ function hud() {
   }
 }
 function win() {
+  setTimeout(() => { const g = rests.byId('great-home'); if (g && !rests.isLit(g)) rests.light(g); setTimeout(() => airship && airship.arrive(), 9000); }, 6000);
   if (S.won) return; S.won = true;
   world.skyMat.uniforms.uFreed.value = 1;
   setTimeout(() => mapUI.refresh(), 9000);
@@ -690,8 +820,8 @@ function win() {
 for (const b of document.querySelectorAll('[data-q]')) b.addEventListener('click', () => start(b.dataset.q));
 $('#suggest').textContent = TOUCH ? 'Phone is a good start on a phone.' : 'Laptop fits most laptops. 10M View is the full benchmark.';
 $('#controlsHint').innerHTML = TOUCH
-  ? 'Left thumb moves · right thumb looks · buttons cast, spell, great spell, dash, jump (hold to glide, tap again in the air to Moonleap) · Build raises an altar'
-  : 'WASD move · mouse look (click to lock) · click cast · right-click / E special · R great spell · Shift dash · Space jump, hold to glide, press again in the air to Moonleap (hold to glide) · Esc pause · Q swap witch · M map · G grimoire · Tab stats · B build an altar';
+  ? 'Left thumb moves · right thumb looks · buttons cast, blade (hold it for a heavy swing), spell, great spell, dash, jump (hold to glide, tap again in the air to Moonleap) · Build raises an altar'
+  : 'WASD move · mouse look (click to lock) · click cast · C blade (hold for a heavy swing) · right-click / E special · R great spell · Shift dash · Space jump, hold to glide, press again in the air to Moonleap (hold to glide) · Esc pause · Q swap witch · M map · G grimoire · Tab stats · B build an altar';
 // test hook: #auto-phone / #auto-laptop / #auto-ultra starts immediately
 if (/^#auto-(phone|laptop|ultra)$/.test(location.hash)) start(location.hash.slice(6));
 // the benchmark: #bench-phone / #bench-laptop / #bench-ultra starts on that setting and runs the route
@@ -699,4 +829,4 @@ function benchRun() { runBench({ S, player, world, renderer, scene, solids, pres
 if (/^#bench-(phone|laptop|ultra)$/.test(location.hash)) { const q = location.hash.slice(7); start(q).then(() => setTimeout(benchRun, 2500)); }
 window.__ult = w => ultimate(w); window.__great = () => great;
 window.__A = () => altars.list; window.__A.kindle = a => altars.kindle(a);
-window.__G = () => ({ S, player, ally, world, creatures, spires, star, camera, U, fps, renderer, look, cast, special, swap, toggleStats, hud, scene, solids, landmarks, altars, input, field, progress: () => progress, riteKey, beginRite, nearRite, pickSpell, updateRiteBtn });
+window.__G = () => ({ bench, RS, R, rests, levelUp, airship, edges, blades, hour, startHour, altarAct, altarLabel, S, player, ally, world, creatures, spires, star, camera, U, fps, renderer, look, cast, special, swap, toggleStats, hud, scene, solids, landmarks, altars, input, field, progress: () => progress, riteKey, beginRite, nearRite, pickSpell, updateRiteBtn });

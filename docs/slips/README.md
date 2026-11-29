@@ -13,6 +13,8 @@ and never on `main`. The hub (Chris's main conversation) merges finished branche
 | `blades.md` | The ritual blades, blade attacks, and how the Witching Hour looks | Sunday | nothing |
 | `airship.md` | Grey Hat, the airship, and travelling between regions | Sunday | nothing |
 | `creatures.md` | Beasts and entities for regions 2 to 4 (Mirrormere, Bogmire Fen, the Heartwood) | Sunday | nothing |
+| `deer.md` | A proper deer body for the deer, the elk and the Elder Hart | Nov 29 evening | `creatures` (merged) |
+| `blades2.md` | The three woven blades: Tide Crescent, Antler Scythe, Noon Crescent | Nov 29 evening | `blades`, `rules` (merged) |
 
 ## How every slip ends
 1. Write a short **Report for the hub** at the top of your slip (on your branch): what was built, screenshots, simple

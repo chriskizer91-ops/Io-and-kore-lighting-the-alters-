@@ -22,7 +22,7 @@ export function createRestPoints({ scene, sites, region = 'home', groundAt = () 
     const lit = { value: 0 };
     const model = s.kind === 'lesser' ? lesserAltar({ region, lit, raised: S.raised[s.id] ? 1 : 0, seed: s.id.length }) : s.kind === 'greatest' ? greatestAltar({ lit }) : greatAltar({ region, lit });
     model.grp.position.set(s.x, groundAt(s.x, s.z), s.z); model.grp.rotation.y = s.rot || 0; scene.add(model.grp);
-    const o = { ...s, region, model, lit, rising: null, pieces: null, reach: s.kind === 'lesser' ? 2.4 : 7.0 };
+    const o = { ...s, region, model, lit, rising: null, pieces: null, reach: s.kind === 'lesser' ? 3.2 : 7.0 };
     if (S.dressed[s.id]) dress(o, S.dressed[s.id], false);
     return o;
   });

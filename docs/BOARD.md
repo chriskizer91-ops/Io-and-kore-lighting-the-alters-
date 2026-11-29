@@ -1,42 +1,42 @@
 # The board
 
-## Hub handoff (November 27, 2026)
-- The game (`game/`, playable at `play/eleven-altars.html`) is the home valley: 2 km, 11 altars (6 with rite
-  puzzles that teach travel spells), the Altar Workshop with 3 build sites, landmarks, freed creatures, saved rites.
-- **The valley is ten-sided** now (rounded decagon, 2 km across, rim crest 970 m from the middle; `edgeD()` in
-  `game/src/world.js`). Every landmark kept its place. Loads in about 11 s in the test browser, no errors.
-- **The map** (`map/aethermoor-map.html`) has the ten-sided valley written into the south-west island at true scale
-  (atlas 420, 2732; 1 atlas pixel = 10 m).
-- **The map is this game's own:** no mist, Coven's names and zone lines hidden; the ten regions drawn as ten-sided
-  outlines with numbered names, the airship's dashed route, an "Io & Kore" pin, and a Regions list that flies to
-  each (`tools/mapedit/map_ui.js`, `map_ui.css`; pictures in `docs/map/`).
-- **Eleven places approved by Chris** (Nov 27, evening) in `docs/regions.md`: ten regions with shapes that fit the
-  land on one triangle budget, plus the Heartisle for the greatest altar. Nature and ruins only; Grey Hat is the one
-  friendly face. The map still shows the first ten-sided proposal: **the hub redraws its outlines** once `regionkit`
-  sets real borders, and fixes the "Io & Kore" pin covering the "1 Home Isle" label when zoomed out.
-- **Budget measured** in the home valley (`docs/design.md`, Budget). Waiting for a benchmark on Chris's laptop and phone.
-- The first ten-sided region proposal is kept for the record (`docs/ten-regions.png`, `docs/regions/`).
-- Chris answered the open questions (all in `docs/decisions.md`). Still open: the entities' name, which more M7
-  creatures come over, the game's final name.
-- The old plan doc on claude.ai is out of date; `docs/design.md` replaces it.
-- **Benchmark built** (pause menu > Benchmark; `#bench-phone` / `#bench-laptop` / `#bench-ultra`; `game/src/bench.js`):
-  7 fixed spots, real frame rate and triangles drawn, "Run all three settings", "Copy results". Stats panel now says
-  drawn now / loaded / whole valley at full detail. Waiting for Chris's numbers from his laptop and phone.
+## Hub handoff (November 29, 2026, evening)
+- **All seven sessions are merged into `main`** (rules, regionkit, lore, edges, altars, blades, airship, creatures) and
+  the game is wired to them. `play/eleven-altars.html` is the merged game.
+- **What is in the game now** (`game/src/main.js`, `game/src/index.html`):
+  - **The rules** (`game/src/rules/`): a level, XP and growth. Deeds give XP: calming a beast, solving a rite,
+    lighting an altar, finding a place, cutting an entity loose. Saved as `eleven-altars.rules`.
+  - **Save altars** (`game/src/altars2/`): 8 lesser altars round the valley ("Raise the altar" with T or the context
+    button, then "Rest": light back, game saved) and the great altar at the observatory, lit when the Hollow Star is
+    banished (rests and saves by itself, Chris's decision). Waking after being overwhelmed goes to the nearest lit one.
+  - **Levelling up is building an altar:** when a level is ready, a chime and a line; at a raised altar the button
+    says "Build the altar" and opens the workshop on that altar; the pieces set there decide what grows; the pieces stay.
+  - **Blades** (`game/src/blades/`): C or the phone's Blade button (tap to strike, hold for a heavy swing).
+  - **The Witching Hour** (`game/src/trance/`, rules gauge): fills from hits, calming and cutting threads; H on a
+    laptop or tap the purple Hour meter under the light bar. Kore's great ritual becomes Curtain Call while it runs.
+  - **The edges** (`game/src/edges/`): the far land past the rim, the wind that pushes back, the airship offer.
+  - **The airship** (`game/src/airship/`): Noi lands at the Moon Circle when the great altar is lit or when called at
+    the edge. "Climb aboard" goes to the stand-in Mirrormere page for now.
+  - HUD: under the light bar, "Level n" with a thin XP line, and the Hour meter. Nothing else added.
+- **Numbers, merged build:** loads in 14 s in the test browser, no errors. The game file grew from 7.8 MB to 13.3 MB
+  (airship 2.5 MB, altars 1.9 MB, blades 1.1 MB). Region creatures stay out of the home build (one file per region).
+- **Spell numbers:** the rules' spell damage is used against beasts, never lower than before. Against the entities the
+  game keeps its own numbers, because the rules' small-spell rule made the witches nearly unable to hurt them, the
+  opposite of Chris's word (both hit the entities far harder, Kore extremely strong). The rules tables need that change.
+- **Chris chose** (Nov 29, 17:53): a new deer body (slip `deer`), the Blade button and C stay, H and the Hour meter
+  stay, build the three woven blades (slip `blades2`). Benchmark: his phone now, his laptop Nov 30 afternoon.
+- **Running:** `slip/deer` and `slip/blades2` (Opus 5.5, high or extra-high), when Chris starts them.
 - Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
-- Hub to-do: redraw the map's outlines when borders are set.
 
-## Next
-0. Chris is moving this game's conversations to a new claude.ai project. Its knowledge needs only `docs/START-HERE-sessions.md`; everything else is here.
-1. Three sessions start now: `rules`, `regionkit` and `lore` (`docs/slips/`). The Sunday sessions read `lore` first.
-2. Sunday: `edges`, `altars`, `blades`, `airship`, `creatures` start together.
-3. The hub merges each finished branch, tests it in the home valley and reports to Chris with screenshots.
-
-## Running
-- `slip/rules`: running (23 tests on its branch). Tell it: the witches hit the Gnaw very hard, and Kore's power is extremely strong (Chris, Nov 29).
-- `slip/regionkit`: running (Mirrormere playable on its branch).
-- `slip/lore`: **done and merged** into `main` (Nov 29): `docs/lore/`, `docs/assets.md` (168 rows). Its answers are in `docs/decisions.md`; the Grimoire's witches pages now speak only of Io and Kore.
+## Next (hub)
+1. Hook the regionkit's Mirrormere page to the airship (its hook 7) so "Climb aboard" lands in the real Mirrormere;
+   then the stand-in page goes. Mirrormere's creatures and altars go into that page, not the home build.
+2. Redraw the map's region outlines from the real borders, and move the "Io & Kore" pin off the "1 Home Isle" label.
+3. Tune the rules tables to Chris's word on entities and Kore's strength (a short slip, or the hub).
+4. Screens still missing: laying learned gear on an altar, and weaving (the rules have `offer` and `weave`).
 
 ## Done
+- Nov 29: all seven sessions merged and wired into the game (above).
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
 - The ten-sided valley, in the game and on the map.
 - The map made this game's own; the eleven places approved.
