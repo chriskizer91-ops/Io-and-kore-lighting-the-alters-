@@ -7,13 +7,22 @@
 //   FORCES  weather and water that push you back on foot: sandstorm, whiteout, current
 // The pieces start as first-pass shapes in the valley's own style (vertex colours, lit like its trees). Each gets its
 // proper very detailed model baked onto it (CLAUDE.md, Models; the bake kit is in bake/, see bake/README.md) before a
-// region ships with it. Baked so far: rockface. A baked piece carries `baked` (its data) and `material(kind)`; its
+// region ships with it. Baked so far: every piece (rockface, ruinwall, seastack, iceblock, thicket briar + drowned, stumps, trunk, deadfall; pinewall is the valley's own pine). A baked piece carries `baked` (its data) and `material(kind)`; its
 // first-pass builder stays as `firstPass` (set `useBake = false` on the piece to see it again).
 import * as THREE from 'three';
 import { B, C, cyl, blob, leaf, pineLODs } from '../geo.js';
 import { rng, noise, fbm } from '../noise.js';
 import { bakedBuild, bakedPieceMaterial } from './bake/baked.js';
 import ROCKFACE from './bake/rockface.baked.js';
+import THICKET_BRIAR from './bake/thicket_briar.baked.js';
+import THICKET_DROWNED from './bake/thicket_drowned.baked.js';
+import STUMPS from './bake/stumps.baked.js';
+import TRUNK from './bake/trunk.baked.js';
+import DEADFALL from './bake/deadfall.baked.js';
+import RUINWALL from './bake/ruinwall.baked.js';
+import SEASTACK from './bake/seastack.baked.js';
+import ICEBLOCK from './bake/iceblock.baked.js';
+import { icePieceMaterial } from './bake/ice_material.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -55,7 +64,11 @@ function bentLimb(b, R, p, dir, len, r0, segs, col, thorns, tcol) {
   return cur;
 }
 export const PIECES = {
-  thicket: { tall: 5, solid: 3.6, build(lod, kind = 'briar', seed = 1) { // a tangle of canes too thick to push through
+  thicket: { tall: 5, solid: 3.6, useBake: true, bakes: { briar: THICKET_BRIAR, drowned: THICKET_DROWNED }, // a tangle of canes too thick to push through (baked: briar and drowned)
+    bakedFor(kind = 'briar') { return this.bakes[kind] || null; }, // one bake per kind; a kind without one keeps its first pass
+    build(lod, kind = 'briar', seed, more) { const D = this.bakedFor(kind); return D ? bakedBuild({ baked: D, useBake: this.useBake, firstPass: (...a) => this.firstPass(...a) }, lod, kind, seed, more) : this.firstPass(lod, kind, seed, more); },
+    material(kind = 'briar') { const D = this.bakedFor(kind); return D ? bakedPieceMaterial({ baked: D, useBake: this.useBake }, kind) : null; },
+    firstPass(lod, kind = 'briar', seed = 1) { // the first-pass stand-in
     const b = new B(), R = rng(seed), briar = kind === 'briar';
     const bark = C(briar ? '#3a1f26' : '#56584c'), tip = C(briar ? '#5a2a30' : '#7a806a'), leafc = briar ? ['#2c4a2e', '#3d5a30', '#4a2a48'] : ['#4a5a3a', '#5a6a48', '#3c4a36'];
     const n = lod ? 10 : 26;
@@ -69,7 +82,10 @@ export const PIECES = {
     }
     return b;
   } },
-  trunk: { tall: 46, solid: 4.2, build(lod, kind, seed = 2) { // an ancient trunk: a column far too broad to climb, flared into buttress roots
+  trunk: { tall: 50, solid: 4.2, wide: 18, baked: TRUNK, useBake: true, // an ancient trunk: a column far too broad to climb, flared into buttress roots (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 2) { // the first-pass stand-in
     const b = new B(), R = rng(seed), H = 46, r0 = 3.4 + R() * 0.8, seg = lod ? 12 : 36, rings = lod ? 8 : 26, ph = R() * 6.283, lean = V((R() - 0.5) * 1.6, 0, (R() - 0.5) * 1.6);
     const bark = C('#2c2228'), barkL = C('#4a3c3c'), moss = C('#2f4a30');
     const at = (t, a) => { // the trunk's surface at height share t, round angle a
@@ -89,7 +105,10 @@ export const PIECES = {
     blob(b, top.add(V(0, 5, 0)), 9, lod ? 1 : 3, C('#1c3328'), 0, 0.15, 0.4, V(1.3, 0.6, 1.3), seed); // the crown, high above
     return b;
   } },
-  ruinwall: { tall: 6, solid: 2.0, wide: 10, build(lod, kind, seed = 3) { // a stretch of old town wall, broken along the top, with ivy
+  ruinwall: { tall: 6, solid: 2.0, wide: 10, low: 3, sink: 1.3, baked: RUINWALL, useBake: true, // a stretch of old town wall, broken along the top, with ivy (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 3) { // the first-pass stand-in
     const b = new B(), R = rng(seed), stone = C('#5a5660'), stoneD = C('#403c48'), ivy = ['#2c4a30', '#3a5a34', '#24402a'];
     const L = 10, rows = 9, bh = 0.62;
     for (let row = 0; row < rows; row++) {
@@ -116,24 +135,36 @@ export const PIECES = {
     }
     return b;
   } },
-  deadfall: { tall: 1.5, solid: 1.2, wide: 11, build(lod, kind, seed = 5) { // a fallen trunk with its root plate up on end
+  deadfall: { tall: 3.2, solid: 1.2, wide: 12, baked: DEADFALL, useBake: true, // a fallen trunk with its root plate up on end (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 5) { // the first-pass stand-in
     const b = new B(), R = rng(seed), bark = C('#3a2e2c');
     cyl(b, V(-5, 0.55, 0), V(5, 0.75, 0.4), 0.6, 0.35, lod ? 6 : 10, bark);
     if (!lod) for (let k = 0; k < 7; k++) { const x = -4 + k * 1.3, p = V(x, 0.7, 0.2); cyl(b, p, p.clone().add(V(R() - 0.5, 0.8 + R(), R() - 0.5)), 0.12, 0.02, 4, bark); }
     blob(b, V(-5.4, 1.4, 0), 1, lod ? 0 : 1, null, 0, 0, 0.35, V(0.6, 2.0, 2.0), seed, (d) => d.x > 0.3 ? C('#3a2a22') : C('#2e3a28'));
     return b;
   } },
-  stumps: { tall: 2.5, solid: 1.0, build(lod, kind, seed = 6) { // drowned stumps standing out of black water
+  stumps: { tall: 3.6, solid: 1.0, wide: 4, baked: STUMPS, useBake: true, // drowned stumps standing out of black water (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 6) { // the first-pass stand-in
     const b = new B(), R = rng(seed);
     for (let k = 0; k < 3; k++) { const p = V((R() - 0.5) * 3, -1.5, (R() - 0.5) * 3), h = 2 + R() * 2.5, r = 0.4 + R() * 0.5; cyl(b, p, p.clone().add(V(0, h, 0)), r, r * 0.7, lod ? 5 : 8, jit(C('#3a3a34'), R), 0, 0, 0, C('#5a5a4a')); }
     return b;
   } },
-  iceblock: { tall: 9, solid: 3.5, build(lod, kind, seed = 7) { // seracs: leaning blocks of blue ice
+  iceblock: { tall: 9.5, solid: 3.5, wide: 10, baked: ICEBLOCK, useBake: true, // seracs: leaning blocks of blue glacier ice, snow-capped (baked; a faint shine)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return icePieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 7) { // the first-pass stand-in
     const b = new B(), R = rng(seed);
     for (let k = 0; k < 3; k++) blob(b, V((R() - 0.5) * 5, 3 + R() * 2, (R() - 0.5) * 5), 1, lod ? 0 : 2, null, 0.08, 0, 0.12, V(1.6 + R(), 3.5 + R() * 2.5, 1.4 + R()), seed + k, (d, nz) => d.y > 0.5 ? C('#e8f0fa') : nz > 0.2 ? C('#9cc4e0') : C('#bcd8ee'));
     return b;
   } },
-  seastack: { tall: 42, solid: 7, build(lod, kind, seed = 8) { // a column of sea rock standing in the surf
+  seastack: { tall: 42, solid: 7, wide: 16, baked: SEASTACK, useBake: true, // a column of layered sea rock standing in the surf (baked)
+    build(lod, kind, seed, more) { return bakedBuild(this, lod, kind, seed, more); },
+    material(kind) { return bakedPieceMaterial(this, kind); },
+    firstPass(lod, kind, seed = 8) { // the first-pass stand-in
     const b = new B();
     blob(b, V(0, 18, 0), 1, lod ? 2 : 6, null, 0, 0, 0.2, V(7, 24, 6), seed, (d, nz) => d.y > 0.85 ? C('#c8ccc4') : Math.sin(d.y * 30 + nz * 3) > 0.4 ? C('#3e3c46') : C('#55525e'));
     return b;

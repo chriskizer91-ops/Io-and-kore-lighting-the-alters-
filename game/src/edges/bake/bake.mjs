@@ -73,8 +73,9 @@ const lo = { near: [], far: [] };
 const uvTol = { near: piece.uvTol?.near ?? 0.06, far: piece.uvTol?.far ?? 0.25 };
 for (const [lod, budget, maxE] of [['near', piece.budget.near, piece.maxEdge?.near ?? 1.6], ['far', piece.budget.far, piece.maxEdge?.far ?? 8]]) {
   parts.forEach((part, i) => {
-    const target = max(lod === 'far' ? 24 : 60, round(budget * area[i] / atot)), g = mid[i], s = L.gridSampler(g, { pos: [g.pos, 3] }), sample = (u, v) => s(u, v).pos;
+    const target = max(part.minTris?.[lod] ?? piece.minTris?.[lod] ?? (lod === 'far' ? 24 : 60), round(budget * area[i] / atot)), g = mid[i], s = L.gridSampler(g, { pos: [g.pos, 3] }), sample = (u, v) => s(u, v).pos;
     let tol = uvTol[lod], m;
+    if (lod === 'far' && part.far === false) { lo[lod][i] = { pos: [], uv: [], nrm: [], idx: [], uvTol: 0 }; return; } // (wood) small parts the far model leaves out
     for (let k = 0; k < 8; k++, tol *= 1.6) { m = simplify(g, { pole0: part.pole0, pole1: part.pole1, target, maxEdge: () => maxE, uvTol: tol, sample }); if (m.idx.length / 3 <= target * 1.03) break; }
     lo[lod][i] = m; m.uvTol = tol;
   });
@@ -105,7 +106,7 @@ parts.forEach((part, pi) => {
       const [u, v] = uvOf(px + ox, py + oy), o = smp(u, v);
       for (let k = 0; k < 3; k++) { sample.p[k] = o.pos[k]; sample.n[k] = o.nrm[k]; }
       const nl = Math.hypot(...sample.n) || 1; for (let k = 0; k < 3; k++) sample.n[k] /= nl;
-      sample.h = o.h[0]; sample.cav = o.cav[0]; sample.crev = o.crev[0]; sample.conv = o.conv[0]; sample.ao = sAO(u, v).ao[0];
+      sample.h = o.h[0]; sample.cav = o.cav[0]; sample.crev = o.crev[0]; sample.conv = o.conv[0]; sample.ao = sAO(u, v).ao[0]; sample.u = u; sample.v = v;
       const P = piece.paint(sample, tex), m = P.moss || 0; r += P.col[0]; gg += P.col[1]; b += P.col[2]; mo += m; ao += sample.ao;
       if (P.over) { o0 += P.over[0] * m; o1 += P.over[1] * m; o2 += P.over[2] * m; }
     }
@@ -148,7 +149,7 @@ timing.maps = (Date.now() - t3) / 1000;
 for (let q = 0; q < N; q++) if (inChart[q] && aoP[q] < 15) { colF[q * 3] = colF[q * 3 + 1] = colF[q * 3 + 2] = 0.04; mossF[q] = 0; mossP[q] = 0; } // never seen
 // colour: set the rock's overall brightness to the valley's (linear luminance of the bare rock), then store as sRGB
 let lum = 0, nl = 0; for (let q = 0; q < N; q++) if (inChart[q] && mossF[q] < 0.15) { lum += 0.2126 * colF[q * 3] + 0.7152 * colF[q * 3 + 1] + 0.0722 * colF[q * 3 + 2]; nl++; }
-const gain = (piece.rockLuminance || 0.1) / (lum / nl); log('colour gain', gain.toFixed(3), 'mean rock luminance before', (lum / nl).toFixed(4));
+const gain = piece.gain ?? (piece.rockLuminance || 0.1) / (lum / nl); log('colour gain', gain.toFixed(3), 'mean rock luminance before', (lum / nl).toFixed(4)); // (wood) piece.gain: paint() gives its colours outright
 const col = new Uint8Array(N * 3); const enc = x => { x = L.clamp(x); return round(255 * (x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055)); };
 // paint() gives the rock's colour (brightness set here) and, laid over it by the moss share, colours set outright
 for (let q = 0; q < N * 3; q++) { const m = mossF[floor(q / 3)]; col[q] = enc(colF[q] * gain * (1 - m) + overF[q] * m); }

@@ -65,3 +65,22 @@ bake's data (the bundler drops it).
 | Bytes | 834 KB in `rockface.baked.js` (maps 565 KB and meshes 60 KB before base64) |
 | Bake time | about a minute on this machine (source 9 s, occlusion 5 s, maps 9 s, the rest simplifying) |
 | Photos | `shared_rock_cliff`, `thorn_rock_mossy`, `wilds_boulder_stone`, `thorn_moss_ground` (Chris's texture packs) |
+
+## Wood pieces (`lib_wood.mjs`)
+Thin, long, bent and branching shapes, each a closed surface with a pole at each end, baked exactly as a radialPart:
+`tubePart` (a limb round a bent centreline through control points: canes, roots, branches, moss strands, a lying log;
+radius along it, a cross-section that may be flattened into a plank or a leaf, round or snapped ragged ends),
+`columnPart` (an upright column: trunks, stumps; radius by angle and height, a ragged broken top round a hollow),
+`discPart` (a thick disc on end: a root plate), and `surfacePart` under them all. `part.at(u, v)` says where on the
+part a grid address is (metres along, angle round, radius), so grain, thorns and bark follow the wood; `alongPhoto`
+lays a photo along a part by its own (u, v). Options the wood pieces use (small additions to `bake.mjs` and `lib.mjs`):
+`displace` and `paint` are also handed u and v; `gain: 1` (paint gives its colours outright, no brightness matching);
+per-part `minTris: { near, far }`; `far: false` leaves a small part out of the far model.
+
+| Piece (source file) | Source | Near | Far | Texels a metre | Bytes | Bake |
+| --- | --- | --- | --- | --- | --- | --- |
+| Briar thicket (`thicket_briar`) | 3,714,336 | 5,094 | 812 | 65 (dome 39) | 840 KB | 32 s |
+| Drowned thicket (`thicket_drowned`) | 3,494,592 | 4,574 | 888 | 95 (brash 57) | 643 KB | 21 s |
+| Drowned stumps (`stumps`) | 3,369,312 | 1,584 | 294 | 74 | 505 KB | 24 s |
+| Ancient trunk (`trunk`) | 3,078,432 | 5,726 | 946 | 21 (above 14 m 9, crown 7) | 579 KB | 22 s |
+| Deadfall (`deadfall`) | 2,833,920 | 2,602 | 406 | 60 | 437 KB | 16 s |

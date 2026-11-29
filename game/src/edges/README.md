@@ -69,10 +69,12 @@ The camera only sees 4 km, so beyond 3 km each point is slid toward the camera a
 the same from where you are, and nothing about the camera has to change.
 
 ## The wall kit, and how each place uses it
-Pieces are first-pass shapes in the valley's own style (vertex colours, lit like its trees), each with a near and a
-far version. **Every piece still needs its proper very detailed model baked onto it before a region ships with it**
-(CLAUDE.md, Models); their places in the recipes stay the same. **Baked so far: the rock face** (grey and red), from
-a 7 million triangle source onto 3,914 triangles near and 592 far (`bake/README.md`); the others follow the same way.
+Every piece is now a proper bake (`bake/`, its README): a very detailed source model of 2.8 to 7 million triangles,
+baked onto a near and a far game model, its maps painted from Chris's texture photos. The first-pass builders are kept
+as `firstPass` on each piece. Numbers (source / near / far triangles): rock face 7.0M / 3,914 / 592 · ruin wall
+2.85M / 3,058 / 562 · sea stack 3.80M / 4,020 / 630 · ice blocks 2.91M / 2,502 / 422 · briar 3.71M / 5,094 / 812 ·
+drowned thicket 3.49M / 4,574 / 888 · drowned stumps 3.37M / 1,584 / 294 · ancient trunk 3.08M / 5,726 / 946 ·
+deadfall 2.83M / 2,602 / 406. Pictures: `shots/models/`.
 
 | Kit part | Kind | What it is |
 | --- | --- | --- |

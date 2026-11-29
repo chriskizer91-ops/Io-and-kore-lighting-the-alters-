@@ -59,8 +59,19 @@ its grass there, and while it runs it thins the haze when you are up on the rim 
 out (README, "Hooks"). If the hub would rather have those inside world.js, they are two short functions to move.
 
 **Left to do, and for Chris**
-- The kit's pieces are first-pass shapes in the valley's style. Each needs its proper very detailed model baked onto
-  it before a region ships with it (CLAUDE.md, Models); `assets.md` section 6 already lists them for edges.
+- **Every wall piece is now a proper model** (Nov 29, afternoon): a very detailed source (2.8 to 7 million
+  triangles) baked onto a near and a far game model, painted from Chris's texture photos (`game/src/edges/bake/`,
+  how to make another: its README). Source / near / far triangles: rock face 7.0M / 3,914 / 592 (and a red tint for
+  the Mesas) · ruin wall 2.85M / 3,058 / 562 · sea stack 3.80M / 4,020 / 630 · ice blocks 2.91M / 2,502 / 422 ·
+  briar 3.71M / 5,094 / 812 · drowned thicket 3.49M / 4,574 / 888 · drowned stumps 3.37M / 1,584 / 294 · ancient
+  trunk 3.08M / 5,726 / 946 · deadfall 2.83M / 2,602 / 406. About 0.4 to 0.8 MB each, carried only by a region that
+  uses it. Pictures: `game/src/edges/shots/models/` (each piece near and far, close, clay, maps, source; each place's
+  sample wall). Sample walls: Bogmire 1.38M triangles, Heartwood 2.46M, Northwood 3.07M (mostly the valley's pines),
+  Stormwall 0.48M, Frostcrown 0.20M, at near detail with no near/far switching yet.
+- For the hub / regionkit, from the samples: the Red Mesas' canyon ledges are only 2–3 m wide, so its rocks perch on
+  sheer edges; the Stormwall's sea stacks stand on the clifftop, not in the sea (their band in `places.js` sits past
+  the land-side cliff); the drowned thicket reads like a reed bed from 90 m or more; `buildWall` uses one version
+  for every piece (near/far switching by distance is still to do); no wet shine on wood or ice beyond a faint glint.
 - Other regions: `make_farland.py` cuts each region's far land from its spot on the map (one command), and
   `places.js` already holds each wall; regionkit's border plugs straight in (`makeRegion({ border })`).
 - Chris tried the wind (Nov 29, afternoon): "The wind feels good." Its three numbers stay as they are (`places.js`

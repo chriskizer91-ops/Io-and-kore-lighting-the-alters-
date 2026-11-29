@@ -76,6 +76,7 @@ export function radialPart(o) {
     const r = 1 / pow(pow(abs(dx / a), p) + pow(abs(dy / b), p) + pow(abs(dz / t), p), 1 / p);
     let x = dx * r, y = dy * r + cy, z = dz * r; const s = clamp((y + sink) / (H + sink)), s13 = pow(s, 1.3);
     x *= 1 - kx * s13; z *= 1 - kz * s13; y += slant * x * s * s * s;
+    if (o.profile) { const k = o.profile(y, s); x *= k; z *= k; } // (stone kit) a width profile by height: a sea stack's notch at the waterline
     if (warp) { const f = 0.22, q = s * 0.7 + 0.3; x += warp * q * noise3(x * f + seed * 7.1, y * f * 0.6, z * f); z += warp * q * noise3(x * f, y * f * 0.6 + seed * 3.3, z * f + 11); y += warp * 0.5 * s * noise3(x * f + 5, y * f, z * f + seed); }
     // fractures: whatever lies past a cut plane is pushed back onto it (straight along the plane's normal, so the
     // surface never folds over itself); an upright split runs only between heights lo and hi, fading at its ends
@@ -138,7 +139,7 @@ export function buildGrid(part, nu, nv, displace, level) {
   for (let j = 0; j < H; j++) { for (let i = 0; i < nu; i++) { const p = part.point(i / nu, j / nv), q = (j * W + i) * 3; pos[q] = p[0]; pos[q + 1] = p[1]; pos[q + 2] = p[2]; } copyCol(pos, j, W, 3); }
   if (!displace) return { nu, nv, W, H, pos, nrm: gridNormals(pos, W, H), h };
   const n0 = gridNormals(pos, W, H);
-  for (let q = 0; q < W * H; q++) { if (q % W === nu) continue; h[q] = displace([pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2]], [n0[q * 3], n0[q * 3 + 1], n0[q * 3 + 2]], level, part); }
+  for (let q = 0; q < W * H; q++) { if (q % W === nu) continue; h[q] = displace([pos[q * 3], pos[q * 3 + 1], pos[q * 3 + 2]], [n0[q * 3], n0[q * 3 + 1], n0[q * 3 + 2]], level, part, (q % W) / nu, floor(q / W) / nv); } // (u, v) last: the grid address (tube parts use it)
   for (const j of [0, H - 1]) { let s = 0; for (let i = 0; i < nu; i++) s += h[j * W + i]; for (let i = 0; i < nu; i++) h[j * W + i] = s / nu; } // poles: one point
   for (let j = 0; j < H; j++) copyCol(h, j, W, 1);
   for (let q = 0; q < W * H; q++) for (let k = 0; k < 3; k++) pos[q * 3 + k] += n0[q * 3 + k] * h[q];
