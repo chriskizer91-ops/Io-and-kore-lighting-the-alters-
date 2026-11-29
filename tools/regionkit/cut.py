@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+# The region cutter: finds a region's natural border on the Aethermoor map and cuts out the map's heights and ground
+# kinds inside it (plus a margin), for the game's region module (game/src/regions/region.js) to make detailed.
+#
+#   python3 tools/regionkit/cut.py mirrormere            (writes game/src/regions/mirrormere.js and tools/regionkit/out/)
+#   python3 tools/regionkit/cut.py mirrormere --reach 700 (try another size; the budget lever)
+#
+# The map (map/aethermoor-map.html) carries two small pictures: the height of each spot and its kind of ground.
+# One data pixel = 4 atlas pixels = 40 m. Height = (R*256+G)/10 - 100 in atlas units of 10 m. Ground kind = R.
+# Local game coordinates: metres from the middle of the cut, +x east, +z north (as in the home valley).
+import argparse, base64, io, json, os, re, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+from skimage import measure
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+MAP = os.path.join(ROOT, 'map', 'aethermoor-map.html')
+KIND = dict(sea=0, river=1, lake=2, pine=3, leafy=4, grass=5, farm=6, fen=7, sand=8, desert=9, mesa=10, rock=11, snow=12)
+DP = 40.0          # metres per data pixel
+WL = 3.0           # the game's water level (game/src/world.js): a region's main water is lifted or lowered to sit here
+PAD = 3            # extra data pixels round the frame, for the smooth (bicubic) upscale
+N8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+
+def load_map(path=MAP):
+    html = open(path, encoding='utf-8').read()
+    def pic(key):
+        m = re.search(key + r': "data:image/png;base64,([A-Za-z0-9+/=]+)"', html)
+        return np.array(Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert('RGB')).astype(np.int32)
+    hp, kp = pic('height'), pic('kinds')
+    H = ((hp[:, :, 0] * 256 + hp[:, :, 1]) / 10.0 - 100.0) * 10.0   # metres
+    return H, kp[:, :, 0].copy()
+
+
+def catchment(h, target):
+    """Every cell whose steepest way downhill ends in `target`: the land that drains into it, bounded by ridge lines."""
+    n0, n1 = h.shape
+    rec = -np.ones(h.size, np.int64)
+    for y in range(1, n0 - 1):
+        for x in range(1, n1 - 1):
+            best, bi = 0.0, -1
+            for dy, dx in N8:
+                s = (h[y, x] - h[y + dy, x + dx]) / (1.4142 if dy and dx else 1.0)
+                if s > best: best, bi = s, (y + dy) * n1 + x + dx
+            rec[y * n1 + x] = bi
+    state = np.zeros(h.size, np.int8); state[target.ravel()] = 1
+    for i in range(h.size):
+        path, j = [], i
+        while state[j] == 0 and rec[j] >= 0: path.append(j); j = rec[j]
+        v = state[j] if state[j] else 2
+        for p in path: state[p] = v
+    return (state == 1).reshape(h.shape)
+
+
+def smooth_mask(m, sigma=1.3, close_px=3):
+    # close narrow notches (a stream's gully cutting into the rim) so the wall reads as one ridge, then round it off
+    disk = np.hypot(*np.mgrid[-close_px:close_px + 1, -close_px:close_px + 1]) <= close_px
+    m = ndimage.binary_closing(np.pad(m, close_px + 1), structure=disk)[close_px + 1:-close_px - 1, close_px + 1:-close_px - 1]
+    f = ndimage.gaussian_filter(m.astype(float), sigma) > 0.5
+    lab, n = ndimage.label(f)
+    if n > 1: f = lab == (np.argmax(np.bincount(lab.ravel())[1:]) + 1)
+    return ndimage.binary_fill_holes(f)
+
+
+def find_region(spec, H, K):
+    """Returns the window (r0, c0), its heights and kinds, the region mask, the heart (lake) mask, and notes."""
+    ax, ay = spec['at']; cy, cx = int(ay // 4), int(ax // 4)
+    W = 90                                                    # a 7.2 km window round the spot
+    r0, c0 = cy - W, cx - W
+    h = H[r0:cy + W + 1, c0:cx + W + 1].copy(); k = K[r0:cy + W + 1, c0:cx + W + 1].copy()
+    method, reach = spec['method'], float(spec.get('reach', 1000))
+    notes = {}
+    if method == 'crater-lake':
+        # the lake nearest the spot, and the land that drains into it: its crater, rimmed by ridge crests
+        lab, n = ndimage.label(k == KIND['lake'])
+        d = ndimage.distance_transform_edt(lab == 0, return_indices=True)[1]
+        heart = lab == lab[d[0][W, W], d[1][W, W]]
+        basin = catchment(h, heart)
+        dshore = ndimage.distance_transform_edt(~heart) * DP
+        region = (basin & (dshore <= reach)) | heart
+        # where the crest stands right on the water, carry the region over it so the wall is never the shore itself
+        region |= (dshore <= float(spec.get('minWall', 120))) & (k != KIND['sea'])
+        notes['basin_km2'] = round(basin.sum() * DP * DP / 1e6, 3)
+    elif method == 'kind-patch':
+        # a stretch of one kind of ground (a fen, a forest, a desert), as far as it runs or `reach` allows
+        kinds = [KIND[s] for s in spec['kinds']]
+        lab, n = ndimage.label(np.isin(k, kinds))
+        heart = lab == lab[W, W]
+        dist = np.hypot(*np.mgrid[-W:W + 1, -W:W + 1]) * DP
+        region = heart & (dist <= reach)
+    else:
+        sys.exit('unknown method ' + method)
+    region = smooth_mask(region)
+    # the region's main water: the crater's lake, or else the biggest lake inside the region (if it has one)
+    if method == 'crater-lake': water = heart
+    else:
+        lab, n = ndimage.label((k == KIND['lake']) & region)
+        water = lab == (np.argmax(np.bincount(lab.ravel())[1:]) + 1) if n else np.zeros_like(region)
+    return r0, c0, h, k, region, water, notes
+
+
+def border_points(region, tol_px=0.35):
+    """The region's outline as points (row, col in window data pixels, pixel centres), simplified to about 14 m."""
+    f = ndimage.gaussian_filter(region.astype(float), 0.8)
+    cs = measure.find_contours(np.pad(f, 1), 0.5)
+    c = max(cs, key=len) - 1.0
+    c = measure.approximate_polygon(c, tolerance=tol_px)
+    if np.allclose(c[0], c[-1]): c = c[:-1]
+    # anticlockwise seen from above with +z north (so the inside is on the left walking along it)
+    x, z = c[:, 1], -c[:, 0]
+    if 0.5 * np.sum(x * np.roll(z, -1) - np.roll(x, -1) * z) < 0: c = c[::-1]
+    return c
+
+
+def bilin(a, r, c):
+    r0 = np.clip(np.floor(r).astype(int), 0, a.shape[0] - 2); c0 = np.clip(np.floor(c).astype(int), 0, a.shape[1] - 2)
+    fr, fc = r - r0, c - c0
+    return a[r0, c0] * (1 - fr) * (1 - fc) + a[r0, c0 + 1] * (1 - fr) * fc + a[r0 + 1, c0] * fr * (1 - fc) + a[r0 + 1, c0 + 1] * fr * fc
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('region'); ap.add_argument('--reach', type=float); ap.add_argument('--map', default=MAP)
+    a = ap.parse_args()
+    specs = json.load(open(os.path.join(HERE, 'regions.json')))
+    spec = dict(specs[a.region]); spec['id'] = a.region
+    if a.reach: spec['reach'] = a.reach
+    H, K = load_map(a.map)
+    r0, c0, h, k, region, heart, notes = find_region(spec, H, K)
+    poly = border_points(region)                               # window data px (row, col)
+
+    # the main water's level on the map; the cut is lifted so it sits at the game's water level (with no water, the
+    # lowest ground inside sits just above it)
+    wl_map = float(np.median(h[heart])) if heart.any() else float(np.percentile(h[region], 3)) - 1.0
+    yoff = WL - wl_map
+
+    # the frame: the border's box plus the margin, made square (the game's ground pictures are square)
+    margin = float(spec.get('margin', 200)) / DP
+    rmin, rmax = poly[:, 0].min() - margin, poly[:, 0].max() + margin
+    cmin, cmax = poly[:, 1].min() - margin, poly[:, 1].max() + margin
+    side = int(np.ceil(max(rmax - rmin, cmax - cmin))) + 1
+    if side % 2: side += 1
+    fr0 = int(round((rmin + rmax) / 2 - side / 2)); fc0 = int(round((cmin + cmax) / 2 - side / 2))
+    # frame centre (atlas pixels) = the local origin
+    axC = (c0 + fc0) * 4 + side * 2.0; ayC = (r0 + fr0) * 4 + side * 2.0
+    SIZE = side * DP
+    # coarse grid: the data pixels covering the frame, plus PAD on every side
+    gr0, gc0, gn = r0 + fr0 - PAD, c0 + fc0 - PAD, side + 2 * PAD
+    Hc = H[gr0:gr0 + gn, gc0:gc0 + gn] + yoff
+    Kc = K[gr0:gr0 + gn, gc0:gc0 + gn]
+    x0 = ((gc0) * 4 + 2 - axC) * 10.0                         # local x of coarse column 0
+    z0 = -((gr0) * 4 + 2 - ayC) * 10.0                        # local z of coarse row 0 (the north-most)
+
+    def to_local(rc):                                         # window data px (row, col) -> local metres
+        ax_ = (c0 + rc[:, 1]) * 4 + 2; ay_ = (r0 + rc[:, 0]) * 4 + 2
+        return np.stack([(ax_ - axC) * 10.0, -(ay_ - ayC) * 10.0], 1), np.stack([ax_, ay_], 1)
+    loc, atl = to_local(poly)
+
+    # numbers that let the cut be checked against the map
+    inside = region
+    lake_px = int((heart & inside).sum())
+    # the ridge: the map's heights along the border (sampled every ~10 m)
+    seg = np.concatenate([poly, poly[:1]])
+    samp = np.concatenate([np.linspace(seg[i], seg[i + 1], max(2, int(np.hypot(*(seg[i + 1] - seg[i])) * 4)), endpoint=False) for i in range(len(poly))])
+    ridge = bilin(h, samp[:, 0], samp[:, 1]) - wl_map
+    stats = dict(
+        area_km2=round(inside.sum() * DP * DP / 1e6, 3), lake_km2_map=round(lake_px * DP * DP / 1e6, 3),
+        ridge_above_lake_m=dict(median=round(float(np.median(ridge)), 1), highest=round(float(ridge.max()), 1), lowest=round(float(ridge.min()), 1)),
+        lake_level_map_m=round(wl_map, 1), border_points=len(loc), frame_m=SIZE, **notes,
+        land_mix={n: round(float(((k == v) & inside).sum()) / inside.sum(), 3) for n, v in KIND.items() if ((k == v) & inside).any()},
+    )
+
+    # where to start: a gentle spot on the shore, the far ridge across the water
+    spawn = None
+    if heart.any() and spec.get('spawn') == 'shore':
+        land = inside & ~heart & (k != KIND['river'])
+        near = ndimage.binary_dilation(heart, iterations=1) & land
+        gy, gx = np.gradient(h, DP); slope = np.hypot(gy, gx)
+        cr, cc = np.argwhere(heart).mean(0)
+        best = None
+        for (r, c) in np.argwhere(near):
+            # gentle, and on the south shore if it can be (the high north ridge across the lake)
+            score = slope[r, c] * 3 + (0 if r > cr else 1.5) + abs(c - cc) / 30
+            if best is None or score < best[0]: best = (score, r, c)
+        _, r, c = best
+        p, _ = to_local(np.array([[r, c]], float)); q, _ = to_local(np.array([[cr, cc]], float))
+        spawn = dict(x=round(float(p[0, 0]), 1), z=round(float(p[0, 1]), 1), lookX=round(float(q[0, 0]), 1), lookZ=round(float(q[0, 1]), 1))
+
+    data = dict(
+        id=spec['id'], n=spec['n'], name=spec['name'], wall=spec['wall'], method=spec['method'], reach=spec.get('reach'),
+        atlas=dict(centre=[round(axC, 1), round(ayC, 1)], metresPerPixel=10),
+        size=SIZE, waterLevelMap=round(wl_map, 2), yOffset=round(yoff, 2),
+        coarse=dict(n=int(gn), step=DP, x0=x0, z0=z0,
+                    h=[int(round(v * 10)) for v in Hc.ravel()],        # decimetres, already lifted to the game's level
+                    k=''.join('0123456789abc'[int(v)] if 0 <= v <= 12 else '0' for v in Kc.ravel())),
+        border=[[round(float(x), 1), round(float(z), 1)] for x, z in loc],
+        borderAtlas=[[round(float(x), 1), round(float(y), 1)] for x, y in atl],
+        spawn=spawn, map=stats,
+        # places kept for later (ruins, the great altar): levelled and cleared by the region module
+        sites=[dict(name=t.get('name', ''), r=float(t.get('r', 30)), x=round((t['at'][0] - axC) * 10.0, 1), z=round(-(t['at'][1] - ayC) * 10.0, 1)) for t in spec.get('sites', [])],
+    )
+    out_js = os.path.join(ROOT, 'game', 'src', 'regions', spec['id'] + '.js')
+    os.makedirs(os.path.dirname(out_js), exist_ok=True)
+    with open(out_js, 'w') as f:
+        f.write('// ' + spec['name'] + ': cut from map/aethermoor-map.html by tools/regionkit/cut.py. Do not edit by hand; cut again.\n')
+        f.write('// coarse.h: heights in decimetres on a 40 m grid (row 0 is the north edge), lifted so the main water sits at\n')
+        f.write('// the game\'s water level; coarse.k: the map\'s ground kind per cell (0 sea 1 river 2 lake 3 pine 4 leafy 5 grass\n')
+        f.write('// 6 farm 7 fen 8 sand 9 desert a mesa b rock c snow); border: the wall, in local metres (+x east, +z north).\n')
+        f.write('export default ' + json.dumps(data, separators=(',', ':')) + ';\n')
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    json.dump(dict(id=spec['id'], n=spec['n'], name=spec['name'], at=spec['at'], borderAtlas=data['borderAtlas'], map=stats),
+              open(os.path.join(HERE, 'out', spec['id'] + '.border.json'), 'w'), indent=1)
+    preview(h, k, region, heart, poly, os.path.join(HERE, 'out', spec['id'] + '-cut.png'), (fr0, fc0, side))
+    print(json.dumps(stats, indent=1))
+    print('wrote', out_js, os.path.getsize(out_js) // 1024, 'KB')
+
+
+def preview(h, k, region, heart, poly, path, frame):
+    COL = {0: (20, 40, 90), 1: (40, 100, 160), 2: (30, 80, 150), 3: (25, 70, 45), 4: (50, 110, 40), 5: (100, 140, 60), 6: (170, 150, 60),
+           7: (70, 90, 50), 8: (210, 200, 150), 9: (200, 160, 100), 10: (170, 90, 55), 11: (120, 120, 128), 12: (235, 240, 255)}
+    img = np.zeros(h.shape + (3,))
+    for kk, c in COL.items(): img[k == kk] = c
+    gy, gx = np.gradient(h, DP)
+    img *= np.clip(0.75 + (-gx + gy) * 0.9, 0.35, 1.4)[..., None]
+    img[~region] *= 0.55
+    S = 6
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((h.shape[1] * S, h.shape[0] * S), Image.NEAREST)
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(im)
+    pts = [((c + 0.5) * S, (r + 0.5) * S) for r, c in poly]
+    d.line(pts + pts[:1], fill=(255, 217, 138), width=3)
+    fr0, fc0, side = frame
+    d.rectangle([fc0 * S, fr0 * S, (fc0 + side) * S, (fr0 + side) * S], outline=(200, 180, 255), width=2)
+    im.save(path)
+
+
+if __name__ == '__main__':
+    main()
