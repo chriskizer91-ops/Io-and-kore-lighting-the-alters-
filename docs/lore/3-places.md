@@ -1,14 +1,16 @@
 # 3. The eleven places
 
-**Status:** written by the lore session (Claude) and reworked the same night (November 28, 2026) with Chris's first
-answers and a full read of Coven's map and star map. The places, their order and their walls are Chris's
+**Status:** written by the lore session (Claude) and reworked twice (the night of November 28 and on November 29, 2026)
+with Chris's answers and a full read of Coven's map and star map. Every great altar watches the same thing: the sky,
+the stars and the ground lit by them (Chris). The places, their order and their walls are Chris's
 (`docs/regions.md`), and so are the chapter titles, "the Gnaw", "the First Coven", "the Stormwall" and Noi.
 Everything else here is a proposal. Spots are atlas pixels on `map/aethermoor-map.html`
 (1 pixel = 10 m). "Near X" spots are things the map already has close by, for `regionkit` to take in if the border
 allows.
 
 How to read each place:
-- **Watches**: the light in the sky its great altar keeps watch on (`1-spine.md`).
+- **Dark for**: how long ago its great altar went dark. The longer, the older and bigger its Gnaw (Chris: each
+  region harder than the last). The years are a proposal.
 - **History** and why it is ruins. **Great altar**: the shared design's own touch here, and its rite (the puzzle).
 - **Great beast**: the one Io can call as a spirit once it is freed (Io's summons; Kore's great ritual stays Sealed
   Fate / Curtain Call). **Beasts**: what is calmed here (M7 = Chris's Aethermoor M7 creatures; see `docs/assets.md`).
@@ -24,17 +26,19 @@ body of night, around a crown of black crystal; they guard.
 ---
 
 ## 1. Home Isle: the Moonwood (Chapter I: Curse of the Moonwood, levels 1 to 5)
-- **Watches:** the far stars (the fixed stars; one of them fell).
-- **History.** An island off the south-west coast with a walled valley in it. The First Coven's practice ground: eleven
-  little altars in one valley, a small copy of the great pattern. Io and Kore's home. Not ruined, only old: the
-  Thimble Cottage and the observatory are the only buildings, both long empty.
+- **Dark for:** never: the island never stopped keeping watch.
+- **History.** An island off the south-west coast, home of the last witches who kept the watch (Chris): a small
+  community, the last line of the First Coven, never seen in the game. Its walled valley, **the Moonwood**, is their
+  first home valley, with eleven little altars in it, a small copy of the great pattern. Tending them is the
+  walkabout, the task by which grown witches come into an important level of maturity. The keepers are elderly now
+  and the watch is thin, which is why the star falls now. The least corrupted place in the game: the Gnaw have only
+  just arrived. Not ruined, only old: the Thimble Cottage and the observatory are its only buildings.
 - **Great altar.** The **Starfall Observatory's star floor** on the Low Mesa: the ten-sided floor with the ten-pointed
   star (Chris's art, `observatory-great-star-floor.png`). Dark until the Hollow Star breaks; then the dais rises out
   of the floor and the arch is lit. Touch: brass orrery rings, lilac blossom, star charts.
   Rite: none of its own; it lights when the valley's eleven are lit and the Star is broken.
-- **Great beast: the Elder Hart.** The oldest Rot-Stag, twice the size of the rest, whose antlers carry a whole grove
-  (birches, moss and a nest). Cursed, it stands at the Rift and charges anything. Freed: Io's first spirit. It
-  tramples in a line and roots grow behind it (Root).
+- **Great beast:** none. The valley already has its beasts (Chris); its big fight is the Hollow Star. Io's first
+  spirit comes from Mirrormere.
 - **Beasts.** Rot-Stag, Thornhound, Wickstoat, Glowcap, Gloam Moth (all in the game now).
 - **The Gnaw.** Small: snarls (wearing a candle stub, a thimble, a spoon from the cottage, a loose star shard).
   Guards: three **Blight Wraiths** at the Ember, Hollow and Tide Spires. Great: **the Hollow Star**, a fallen star the
@@ -49,7 +53,7 @@ body of night, around a crown of black crystal; they guard.
   Sickle, Moonsilver Knife.
 
 ## 2. Mirrormere (Chapter II: Moonlight in the Mere, levels 5 to 9)
-- **Watches:** Auros, the moon. The lake was the moon's mirror; the moon-watchers kept the watch from its shore.
+- **Dark for:** about fifty years (the most recent).
 - **History.** A round lake in a pine-ringed crater, so still it was called the Mirror. A great altar of the First Coven stood on
   the island in the middle; a fishing village and a moon-watchers' lodge stood on the shore. When the altar guttered the
   lake froze earlier every year, the fish went deep, and the village moved away. The lodge's jetties still reach out
@@ -59,8 +63,8 @@ body of night, around a crown of black crystal; they guard.
   Rite: **The Rite of the Still Mere**: turn three standing stones on the shore until their reflections in the lake
   spell the star carved on the dais (a mirror puzzle: what you see in the water is flipped).
 - **Great beast: Stillwater, the Heron Queen.** A grey heron as tall as a pine, with a pearl in her crest. Cursed,
-  she stands in the shallows spearing at shadows. Freed: a spirit that stabs down from above and leaves a ring of
-  still water that slows foes (Tide).
+  she stands in the shallows spearing at shadows. Freed: Io's first spirit. It stabs down from above and leaves a ring
+  of still water that slows foes (Tide).
 - **Beasts.** Grey herons, otters, a lake elk (bull and cows), pike in the shallows, dragonflies the size of hands.
 - **The Gnaw.** Small: snarls wearing old fishing floats and lures; **mirrorlings** (husks that rise out of the lake
   wearing the reflection of a beast on the shore, flipped and wrong-coloured). Great: **the False Moon**, which wears
@@ -73,7 +77,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Heron-Bill Knife, Reed Hat, Mist-Silk Robe, Pearl-Shell Bangle, Drowned Moon Coin.
 
 ## 3. Bogmire Fen (Chapter III: Lamps of the Black Fen, levels 9 to 13)
-- **Watches:** Brasa, the Fire-Eater, the red spark low over the fen at dusk. The fen's lamps were lit to answer it.
+- **Dark for:** about a hundred years.
 - **History.** A wide flat fen of reeds, rivers and black pools. A stilt town stood on the water with lamps on every
   pole (Coven's Bogmire, here a ruin; near (1752, 2512); the fen's dark heart near (1800, 2385)). The fen's great altar
   kept the water warm enough in winter that nothing froze. When it went out the stilts rotted, the town slid into the
@@ -97,7 +101,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Bog Oak Knife, Rush Hat, Peat-Dyed Robe, Eel-Skin Cord (shed skin), Lamp-Hook Charm.
 
 ## 4. The Heartwood (Chapter IV: The Tolling, levels 13 to 17)
-- **Watches:** Saffren, the Outrider, the bright light before dawn and after dusk. The chapel bell rang when it rose.
+- **Dark for:** about a hundred and fifty years.
 - **History.** The mixed old forest in the middle of the west, with small lakes and the ruins of Coven's towns (walled
   town and chapel ruins; Dawnroost's walls are the model). Around it on the map lie Coven's places: Dawnroost to the
   north (1325, 1098), Wickhollow to the south (1348, 1838), the Thornwood toward the fen (1530, 2160), and the **Ember
@@ -108,9 +112,11 @@ body of night, around a crown of black crystal; they guard.
 - **Great altar.** Under the ruined chapel, among the roots of the oldest oak in the world. Touch: **living roots
   through the dais, oak and acorn carving, stained-glass shards in the arch**, the star in gold leaf. Rite: **The Rite
   of the Rings**: a cut trunk's rings have slid out of order; turn them back so the years run from the heart out.
-- **Great beast: the Old Brock.** A badger as big as a cart, grey-muzzled, who has dug under every ruin in the wood.
-  Freed: a spirit that burrows under foes and throws them up (Root).
-- **Beasts.** Red deer, tawny owls, badgers, wild boar, pine martens, Thornhound packs (in the game), Glowcaps, and the
+- **Great beast: the Elder Hart (Chris: the big antlered stag belongs here).** The oldest stag in the world, three
+  times the size of a red deer, whose antlers carry a whole grove (birches, moss and a nest). Cursed, it stands in the
+  fallen belfry's clearing and charges anything at every toll. Freed: a spirit that tramples in a line, with roots
+  growing up behind it (Root).
+- **Beasts.** Red deer, tawny owls, badgers (one old grey one, as big as a cart, digs under every ruin), wild boar, pine martens, Thornhound packs (in the game), Glowcaps, and the
   **Sapwight** (Chris's M7 creature: it suits the old forest).
 - **The Gnaw.** Small: snarls wearing handbells and chapel candlesticks; **Rotwardens** (Chris's M7 creature, kept by
   name: armour from the town walls with nobody in it, walked about by threads). Great: **the Knell**, which wears the
@@ -122,7 +128,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Acorn Knife, Chapel Hood, Oakleaf Robe, Root Bangle, Belfry Clapper (a tiny one, as a charm).
 
 ## 5. Northwood (Chapter V: Midnight, levels 17 to 21)
-- **Watches:** the Vigil, the red star of the night watch. This was the First Coven's school of the watch itself.
+- **Dark for:** about two hundred years.
 - **History.** Deep pine forest so thick it is night at noon. A logging town stood on its south edge (a cluster on the
   map near (990, 728)) and a hunting lodge in the middle. Northwood's altar kept the dark kind: it was where the
   First Coven learned to see without light and to keep the night watch. When it guttered the forest got darker, not warmer, and people stopped going in.
@@ -143,7 +149,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Raven-Feather Hat, Pine-Shadow Robe, Antler Bangle, Owl-Eye Charm, Wolf's-Tooth Sickle (a shed tooth).
 
 ## 6. Harvest Downs (Chapter VI: The Reaping, levels 21 to 25)
-- **Watches:** Pavane, the Hoop-Dancer, the slow ringed giant. The harvest dances were danced to its turning.
+- **Dark for:** about two hundred and fifty years.
 - **History.** A wide vale of farmland in rolling chalk downs, a wide river round it. The richest farms in the north.
   Their altar was the harvest altar: the last sheaf of every year was laid on it. The year it went out, the harvest was
   left standing because nobody had the heart to bring it in, and the farms were left with it. A great white horse is
@@ -164,7 +170,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Poppy Hat, Harvest Robe, Wheat-Plait Bangle, Hagstone (a flint with a hole), Reaper's Sickle.
 
 ## 7. The Stormwall (Chapter VII: Cliffs of the Wrecklight, levels 25 to 29)
-- **Watches:** the Taper, the thin candle that lights the others. The lighthouse was built to answer it.
+- **Dark for:** about three hundred years.
 - **History.** A long, slim band of mountains standing straight out of the sea, over 400 m high within half a
   kilometre of the water. Fishing hamlets in the coves, a lighthouse on a causeway, a cliff road. The altar here kept
   the sea calm; when it guttered the storms came, the boats were lost, and the coves emptied. Near: two towers on the
@@ -186,7 +192,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Sea-Glass Knife, Gull-Wing Hat, Storm Cloak, Barnacle Bangle, Lens Shard.
 
 ## 8. Frostcrown Peaks (Chapter VIII: Crown of Frost, levels 29 to 33)
-- **Watches:** Glaswen, the Straggler, the frozen world. The mountain observatory followed it for years at a time.
+- **Dark for:** about three hundred and fifty years.
 - **History.** The snow peaks of the north-east, 1.8 to 2.6 km high. A stone town on a ledge and a well above it
   (Coven's Misthollow and dead Moonwell, here ruins; near (3500, 735) and (3522, 645)) and a mountain observatory.
   The altar here held the snow line where it belonged; when it guttered the whiteout came down and never lifted, and
@@ -208,7 +214,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Frost Sickle, Fur-Trim Hood, Snowdrift Robe, Rime Bangle, Hoarfrost Bell.
 
 ## 9. Red Mesas (Chapter IX: The Third Sun, levels 33 to 37)
-- **Watches:** the Cresset, the great gold sun. The sun temple greeted it every dawn.
+- **Dark for:** about four hundred years.
 - **History.** Red stone tablelands cut by deep canyons. Cliff dwellings in the canyon walls and a sun temple on the
   highest mesa. The altar here was a sun altar: it kept the Cresset's warmth in the stone at night. When it guttered the
   nights turned bitter cold, the dwellers left, and the temple's great bronze sun disc tarnished. Near: a ten-sided tower
@@ -231,7 +237,7 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Sun-Bronze Knife, Wide Sun Hat, Canyon Robe, Turquoise Bangle, Clay Whistle.
 
 ## 10. Glass Desert (Chapter X: The Hourglass, levels 37 to 41)
-- **Watches:** the Amberwake, the band of free crystal. Caravans steered by it, and its amber is in the desert's glass.
+- **Dark for:** about four hundred and fifty years.
 - **History.** Open desert where long stretches of the dunes are glass. The First Coven burned the first Gnaw here in
   the first war against them, long before the Long Quiet; the sand melted. A caravan town stood at an oasis (a cluster on the map near
   (3560, 2108)). The altar kept the oasis; when it guttered the well dried and the caravans stopped.
@@ -250,9 +256,9 @@ body of night, around a crown of black crystal; they guard.
 - **Gear.** Glass Knife, Veil of Sand (Kore), Desert Robe, Astrolabe Bangle, Hourglass Charm.
 
 ## 11. The Heartisle (Chapter XI: The Eleventh Altar, levels 41 to 45)
-- **Watches:** the whole sky. The eleventh watch keeps the other ten.
+- **Dark for:** about five hundred years: the first to go dark, when the Dimming began (one full round of Auros ago).
 - **History.** The island in the middle of the Hearthsea, the inland sea, open grass, and the ruin of **Hearthstone Keep** inside a
-  ring wall with **ten towers** (the map already builds it that way, at (2340, 1240)). The First Coven's seat. Each of the ten towers faces one of the ten watches. The eleventh
+  ring wall with **ten towers** (the map already builds it that way, at (2340, 1240)). The First Coven's seat. Each of the ten towers faces one of the ten great altars. The eleventh
   altar sits over the Heartfire's own root under the keep. It was the last to go dark, and when it does, everything
   does: that is what the whole game is about.
 - **Great altar: the greatest.** The grandest version of the shared design: a ten-sided dais in the keep's great hall,

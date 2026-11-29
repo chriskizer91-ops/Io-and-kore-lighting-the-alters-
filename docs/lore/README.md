@@ -2,7 +2,9 @@
 
 **Status:** the lore session's proposal (Claude), November 28, 2026, on branch `slip/lore`, reworked the same night
 with Chris's first answers (the Gnaw, the Heartfire, the First Coven, the Gnaw's Cold Heart, the Long Quiet and the
-Dimming, all chapter titles, the Stormwall, Noi) and a full read of Coven's map and star map. What is still open is
+Dimming, all chapter titles, the Stormwall, Noi) and a full read of Coven's map and star map, then again on November
+29 with the rest (an alternate timeline, the Hearthsea, every altar watching the whole sky, the island that kept
+watching, the walkabout, each region harder because dark longer, yin and yang, Kore's ending). What is still open is
 in `for-chris.md`. `docs/decisions.md` is Chris's word and wins over anything here.
 
 Read in this order. Each part is short and meant to be used, not read as a novel.
@@ -40,8 +42,8 @@ Kept from the game: the Moonwood, the Hollow Star, the Spires, the Blight Wraith
 altars, the six rites, the landmarks, the Grimoire's world and spells (`game/src/ui.js`, `rites.js`, `world.js`,
 `layout.js`). Kept from Coven (read only): Thareia, Aethermoor, Auros, the sky's names (the Cresset, the Taper, the Vigil, Brasa,
 Saffren, Pavane, Glaswen, the Amberwake) and that crystal charges from the three stars' light, the aether and sunstone, "a soul
-is a light", Io holds on and Kore lets go, Kore "has been below and walked back out laughing", the Grey Hat who won't fly
+is a light", Kore "has been below and walked back out laughing", the Grey Hat who won't fly
 dark (here Noi), the Hoarmantle and the M7 creatures, the towns (here as ruins: Wickhollow, Dawnroost, Bogmire, Misthollow, the dead Moonwell, Eldergrove, Frostmere, the
 Ember Line), the pale moth of a released light, Hearthstone Keep's ten towers on the map. New here: the Heartfire, the
-First Coven and the watch, the Long Quiet and the Dimming, the Gnaw and their stolen things, the Hearthsea, each altar's
-light in the sky, the ten regions' stories.
+First Coven and the watch, the Long Quiet and the Dimming, the Gnaw and their stolen things, the Hearthsea, the island
+that kept watching and the walkabout, the ten regions' stories.

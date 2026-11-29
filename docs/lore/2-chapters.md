@@ -1,7 +1,11 @@
 # 2. The chapters
 
-**Status:** all eleven chapter titles are Chris's (Chapter I on November 28, the rest the same night). The story lines
-and the clip ideas are still the lore session's proposal.
+**Status:** all eleven chapter titles are Chris's (Chapter I on November 28, the rest the same night), and so are the
+walkabout, the order of difficulty and the ending's big beats (November 29). The rest of the story lines and the clip
+ideas are the lore session's proposal.
+
+The chapters run backwards through the Dimming: each place has been dark longer than the one before, so each is
+harder (Chris). Mirrormere went dark most recently; the Heartisle went dark first.
 
 Every chapter is one place. Each opens with its own clip, about as long as Chapter I's (the in-game part of the
 opening film is about 54 s): the title card "Chapter N / Title" fades in, fades away, and hands off smoothly into
@@ -22,10 +26,12 @@ play. Clips never show a face (shoot from behind, from above, hats and veils in 
 | XI | The Heartisle | **The Eleventh Altar** | 41 to 45 |
 
 ## I. Curse of the Moonwood
-A star falls into Io and Kore's valley and the Moonwood goes black-violet with thorns. Learning their rites at the
-valley's eleven little altars, they unbind the three Spires, break the Hollow Star, and find the First Coven's chart of
-eleven dark great altars under the observatory floor. Noi, the Grey Hat, comes down out of the night to see who lit
-the coast.
+Io and Kore, grown and skilled, are on their walkabout: the island's coming-into-maturity task of tending the altars of
+the first home valley, the Moonwood, while the island's old keepers grow too old to keep the watch alone. Then a star
+falls into the valley, and the Moonwood goes black-violet with thorns. Learning the six rites at the valley's eleven
+little altars, they unbind the three Spires, break the Hollow Star, and find under the observatory floor the chart
+that turns the island's old song into a map: eleven great altars, all dark but their own. Noi, the Grey Hat, comes
+down out of the night to see who lit the coast.
 **Clip:** night over the valley, a falling star drawing a violet scar across the Amberwake; two figures, hat and horned
 hood, watch it land from the Moon Circle, then turn and walk down into the thorned grass.
 
@@ -95,11 +101,12 @@ sky in thin streams, all flowing toward one tall shape on the horizon.
 
 ## XI. The Eleventh Altar
 Ten threads of light cross Aethermoor to the island in the inland sea. Inside the ten-towered ruin of Hearthstone Keep,
-the Gnaw's Cold Heart is coiled round the Heartfire's root. Io holds on; Kore lets go. The last altar is lit,
-and the star shows on the map.
+the Gnaw's Cold Heart, the first of them all, is coiled round the Heartfire's root. Io and Kore, light and dark, tear
+it down together; Kore cuts the last thread, steps through the door after it, shuts it from the far side, and walks
+back out laughing. The last altar is lit, and the star shows on the map.
 **Clip:** from the airship's deck, ten great altars lit across the dark land, each sending a thread of light inward;
 the threads meet over a black island and a ruined keep with ten towers; Noi lowers his spyglass and says nothing.
 
 ## After the end
-Back in the Moonwood. A little table, a candle, two figures from behind. No title card: just the star on the altar
+Back on the Home Isle, the island's new watch. A little table, a candle, two figures from behind, looking up. No title card: just the star on the altar
 cloth, lit.

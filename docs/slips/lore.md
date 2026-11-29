@@ -2,7 +2,8 @@
 
 Branch: `slip/lore` (from `main`)      Written: November 28, 2026 by the hub
 
-**Status: done (November 28, 2026), with a second pass the same night after Chris's first answers. The report for the
+**Status: done (November 28, 2026), with a second pass the same night after Chris's first answers and a third on
+November 29 with the rest. The report for the
 hub is at the bottom of this page.**
 
 ## The job
@@ -159,3 +160,44 @@ the eleven places and Coven's towns marked.
 **Still left for Chris** (`for-chris.md`, "Still open"): when this game is (long after Coven or a branch), the
 Hearthsea, the sky light for each altar, the M7 creatures' places, the Heartwood's great beast, the ending, the
 no-faces reason.
+
+### Third pass, November 29: Chris's remaining answers
+
+**Chris's words (08:37, for the hub to copy into `docs/decisions.md`), in short:**
+- This game is only two witches; the Grimoire should speak only of the two.
+- Lore-wise it is an alternate timeline, "multiverse type situation": the same world and universe, with artistic
+  freedom.
+- The Hearthsea is the inland sea.
+- All the altars watch the sky, the stars and the ground lit by them.
+- The M7 creatures are in the right places; newer creatures are coming in the next few days.
+- The big antlered stag goes back to the Heartwood; the home island already has its beasts.
+- Not "Io holds on, Kore lets go": more like yin and yang. Io and Kore do far more damage to the entities that get
+  fought, and Kore's power should be seriously, extremely strong.
+- Yes to Kore cutting the last thread, stepping through the door after the Cold Heart, shutting it from the far side,
+  and walking back out laughing.
+- No faces: out of the game, for mystery and easier rendering (no close-ups). In the story he isn't sure. A reason
+  would have to be a cultural given, kept by the island's witches, who were still looking up.
+- The island's witch keepers are getting elderly. Io and Kore, already established and skilled adult witches, are on a
+  walkabout: a coming-of-age, maturity task in their witch community, tending the altars of their first home valley.
+  The Starfall happens while they are there, which is why the opening valley is the least corrupted, and why each
+  region is more challenging (it has been happening there longer). Their homeland is the last place still keeping
+  watch, at the edge of the problem, and they realise they have to fix the rest of the world.
+
+**What changed:**
+- `1-spine.md` is rewritten around the island that kept watching, the walkabout, the two witches as yin and yang, and
+  the new ending.
+- The Dimming now starts at the Heartisle (the Cold Heart went there first) and spreads round the ring. Each place
+  says how long it has been dark: Mirrormere about 50 years, up to the Heartisle at about 500 (proposed years).
+- The Glass Desert's first war now explains the watch, and why the Long Quiet happened.
+- The one-light-per-altar table is gone; every altar watches the whole sky.
+- The Elder Hart moves to the Heartwood. The Home Isle has no great beast, and Io's first spirit is Mirrormere's
+  heron. The giant badger becomes an ordinary old badger.
+- The asset list now has 168 rows: the Old Brock is gone, and the sky rows now describe one sky carving for every
+  arch.
+
+**Hooks for the hub:**
+1. Rewrite the Grimoire's "Four witches" page in `game/src/ui.js` (Chris's word).
+2. Copy the answers into `docs/decisions.md`.
+3. Tell the rules session that the witches hit the Gnaw very hard and that Kore's power is extremely strong.
+
+**Still open for Chris:** the in-story reason for no faces (a working idea is in `1-spine.md`).

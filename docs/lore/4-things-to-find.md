@@ -172,7 +172,7 @@ touched, they play a short cut-away scene (no faces: hands, hoods, backs, fireli
 
 | Place | Leaves | Book | Memory crystal |
 | --- | --- | --- | --- |
-| Home Isle | "Ten watches and a heart. Keep them." (under the star floor); "On keeping a face in shadow" (it only says *do*, never *why*) | *The Little Altars* (how to set a table altar) | First Coven practising in the Moonwood |
+| Home Isle | "Ten watches and a heart. Keep them." (under the star floor); "On keeping a face in shadow" (an island custom; the leaf only says *do*, never *why*) | *The Little Altars* (how to set a table altar) | the island's old keepers on their own walkabout, young, tending the same altars |
 | Mirrormere | "The Mirror tells the truth backwards"; a fisher's tally of the last catch | *Moon-Watchers' Log* | the island altar lit, a whole village of lamps on the shore |
 | Bogmire Fen | "The lamps were left lit for whoever came back"; a ferry ticket | (none) | boats leaving at dawn, lamps still burning on the poles |
 | The Heartwood | "When the bell rings by itself, leave"; a chapel hymn with no words | *The Heartwood Chronicle* (the towns, the Long Quiet and the Dimming) | the great bell cast and hung |

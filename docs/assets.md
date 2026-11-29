@@ -13,8 +13,8 @@ Stormwall, 8 Frostcrown, 9 Red Mesas, 10 Glass Desert, 11 Heartisle. *Make*: **r
 detail). *First*: the Sunday session that needs it first (`creatures`, `altars`, `blades`, `airship`, `edges`), or
 "later".
 
-**Counts:** 169 rows (several rows hold a family of small looks). The big new models: 9 great beasts (the Elder Hart
-is a recolour and the Hoarmantle is reused), 10 great Gnaw, the shared great altar and the greatest altar. The biggest
+**Counts:** 168 rows (several rows hold a family of small looks). The big new models: 8 great beasts (the Elder Hart
+is a recolour and the Hoarmantle is reused; the Home Isle has none), 10 great Gnaw, the shared great altar and the greatest altar. The biggest
 savings: **one snarl model** carries every small stolen thing; **beasts reuse** M7 bodies with new colours where they
 fit; **altar pieces** keep the rules' seven kinds and only change looks per region.
 
@@ -41,7 +41,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Bogcap | 3 | recolour of the Glowcap | `glowcap` | small | creatures |
 | Red deer (hind, stag) | 4 | recolour of the Rot-Stag (plain antlers) | `rotstag` | medium | creatures |
 | Tawny owl | 4 | new | | small | creatures |
-| Badger | 4 | new | | small | creatures |
+| Badger (and one old grey one, as big as a cart) | 4 | new | | small | creatures |
 | Wild boar | 4, 5, 6 | new | | medium | creatures |
 | Pine marten | 4, 5 | new (or the Wickstoat, recoloured) | `wickstoat` | small | creatures |
 | Sapwight | 4 | reuse (Chris's M7) | Coven `game/battle/models/m7/sapwight/` | medium | creatures |
@@ -73,10 +73,9 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 ### 1b. Great beasts (one per place; a cursed look and a freed look; freed, each is also Io's spirit, which glows)
 | What | Place | Make | Path | Size | First |
 | --- | --- | --- | --- | --- | --- |
-| The Elder Hart (antlers carrying a grove) | 1 | recolour of the Rot-Stag, twice the size, new antlers | `rotstag` | hero | creatures |
+| The Elder Hart (the great antlered stag, antlers carrying a grove) | 4 | recolour of the Rot-Stag, three times the size, new antlers | `rotstag` | hero | creatures |
 | Stillwater, the Heron Queen | 2 | new (from the heron, much bigger, pearl crest) | | hero | creatures |
 | Old Gulp, the fen toad | 3 | new | | hero | creatures |
-| The Old Brock | 4 | new (from the badger) | | hero | creatures |
 | Nightwing, the great owl | 5 | new | | hero | later |
 | The Chalk Mare | 6 | new (from the wild horse) | | hero | later |
 | Horncliff, the great ram | 7 | new (from the goat) | | hero | later |
@@ -132,7 +131,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Great altar, region touch: celadon, lilies, pearl (2); bog oak, rush-lights, moss (3); roots, acorns, stained glass (4); black pine, owl feathers, amber resin (5); chalk, flint, sheaves, poppies (6); granite, shells, sea glass (7); ice, frosted silver, white heather (8); red sandstone, turquoise, bronze (9); fused glass, brass astrolabes (10) | 2 to 10 | new (swappable parts on the shared design) | | hero | altars (Mirrormere first) |
 | The Home Isle's great altar: the Starfall Observatory's star floor rising as a dais with an arch | 1 | new (on the existing observatory) | `game/src/landmarks.js` (`observatory`) | hero | altars |
 | **The greatest altar**: ten arches meeting in one crown, a piece of each region's touch on each arch | 11 | new | | hero | later |
-| Sky signs on the arches: one sign for each watched light (the far stars, Auros, Brasa, Saffren, the Vigil, Pavane, the Taper, Glaswen, the Cresset, the Amberwake), and all ten on the greatest altar | 1 to 11 | new (ten small carvings) | the star map's looks: Coven `game/maps/sky/thareia-system-star-map.html` | small | altars |
+| The sky on the arches: every great altar's arch opens on the sky, with the whole sky (the suns, the worlds, the Vigil, the Amberwake) carved round it in brass | 1 to 11 | new (one carving, on every great altar) | the star map's looks: Coven `game/maps/sky/thareia-system-star-map.html` | small | altars |
 | The valley's eleven little altars | 1 | reuse | `game/src/altars.js` | medium | in game |
 | The horned skull | all | reuse | `game/src/skull.js`, `skullbake.js`, `skullsrc.js` | small | in game |
 
@@ -212,7 +211,7 @@ fit; **altar pieces** keep the rules' seven kinds and only change looks per regi
 | Glass dunes, sand, sandstorm (wall), dry palms | 10 | new | | medium | edges (sandstorm) |
 | Open grass, ruined causeway, sea currents (wall) | 11 | new | | medium | edges (sea currents) |
 | Straylight pools (warm amber; violet) for any ruin | 2 to 11 | new (effect) | | small | later |
-| The watched light brightening in the sky (one per great altar, on the night it is lit) | 1 to 11 | new (effect on the sky dome) | the star map's looks | (effect) | altars |
+| The great altar's star brightening, and the sky clearing over it, on the night it is lit | 1 to 11 | new (effect) | the star map's looks | (effect) | altars |
 
 ## 7. Props (rite tools, lore finds, small things)
 | What | Place | Make | Path | Size | First |
