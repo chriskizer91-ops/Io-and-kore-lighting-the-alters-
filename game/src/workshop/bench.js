@@ -112,6 +112,7 @@ const TEMPLATE = `<style>
   #loading h1 { font: 600 40px/1 var(--serif); margin: 0 0 8px; color: #f6dfbc; }
   #loading p { color: var(--muted); margin: 0; font-size: 14px; }
   #root.photo #top, #root.photo #tray, #root.photo #sel, #root.photo #carry { display: none !important; }
+  #root.lvl #slotBtn, #root.lvl #cats, #root.lvl #more, #root.lvl #exitBtn, #root.lvl #count { display: none !important; }
   #photoHint { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 12px; color: rgba(243, 230, 214, 0.55); z-index: 5; pointer-events: none; }
 
   @media (max-width: 640px) {
@@ -237,6 +238,9 @@ if (!document.querySelector('link[data-aw-font]')) { const l = document.createEl
 const $ = q => shadow.querySelector(q), uiRoot = $('#root');
 const view = $('#view');
 let gY = cfg.groundAt || clearingY, running = false;
+// level-up mode (see ../altars2/levelup.js): an altar to build on instead of the clearing's free slots, only the pieces
+// the level allows, nothing set on the bare ground. null in the free workshop.
+let mode = null;
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -343,7 +347,7 @@ function buildWorld() {
   }
   // a faint ring marking where the altar can go
   const ring = new THREE.Mesh(new THREE.RingGeometry(AREA - 0.03, AREA, 128).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#e2b86e', transparent: true, opacity: 0.12, depthWrite: false }));
-  ring.position.y = 0.02; wg.add(ring);
+  ring.position.y = 0.02; wg.add(ring); wg.userData.ring = ring;
   return ground;
 }
 
@@ -351,6 +355,7 @@ function buildWorld() {
 // an item is what gets saved: which piece, its options and seed, where it sits and how it is turned
 let items = [], objs = new Map(), uidN = 1;
 const root = new THREE.Group(); scene.add(root);
+const baseRoot = new THREE.Group(); scene.add(baseRoot); // the altar a level-up builds on
 function spawn(it) {
   const G = geometryFor(it.id, it.opts, it.seed), inst = pieceInstance(G, M);
   inst.grp.matrixAutoUpdate = false; itemMatrix(it, inst.grp.matrix); inst.grp.matrixWorldNeedsUpdate = true;
@@ -374,7 +379,7 @@ function undo() { if (!undoStack.length) return; redoStack.push(snap()); items =
 function redo() { if (!redoStack.length) return; undoStack.push(snap()); items = JSON.parse(redoStack.pop()); lastSnap = snap(); deselect(); rebuildAll(); save(); toolsUI(); }
 function store() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || null; } catch { return null; } }
 let DB = store() || { slot: 0, slots: [{ name: 'Altar I', items: [] }, { name: 'Altar II', items: [] }, { name: 'Altar III', items: [] }] };
-function save() { DB.slots[slot].items = items; DB.slot = slot; try { localStorage.setItem(SAVE_KEY, JSON.stringify(DB)); } catch (e) { toast('Could not save: the browser storage is full'); } }
+function save() { if (mode) { mode.items = items; if (mode.onChange) mode.onChange(items); return; } DB.slots[slot].items = items; DB.slot = slot; try { localStorage.setItem(SAVE_KEY, JSON.stringify(DB)); } catch (e) { toast('Could not save: the browser storage is full'); } }
 async function openSlot(i) {
   slot = i; deselect(); stopCarry(); items = JSON.parse(JSON.stringify(DB.slots[i].items || [])); uidN = items.reduce((m, it) => Math.max(m, it.uid + 1), 1);
   undoStack = []; redoStack = []; lastSnap = snap(); $('#slotName').textContent = DB.slots[i].name;
@@ -390,11 +395,11 @@ let ground = null;
 function pick(cx, cy, skipUid = -1, onlyItems = false, want = null) {
   const r = renderer.domElement.getBoundingClientRect(); ptr.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ptr, camera);
-  const list = []; for (const [uid, o] of objs) if (uid !== skipUid) list.push(...o.surfaces); if (!onlyItems) list.push(ground);
+  const list = []; for (const [uid, o] of objs) if (uid !== skipUid) list.push(...o.surfaces); if (mode && mode.base && !onlyItems) list.push(...mode.base.surfaces); if (!onlyItems) list.push(ground);
   let hits = ray.intersectObjects(list, false); if (want) hits = hits.filter(h => want(h.object)); if (!hits.length) return null;
   const h = hits[0], n = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : UP.clone();
   if (n.dot(ray.ray.direction) > 0) n.negate();
-  return { point: h.point.clone(), normal: n, uid: h.object.userData.uid ?? null, ground: !!h.object.userData.ground };
+  return { point: h.point.clone(), normal: n, uid: h.object.userData.uid ?? null, ground: !!h.object.userData.ground, base: !!h.object.userData.base };
 }
 
 // ================================================================= carrying (placing a new piece) and dragging
@@ -413,7 +418,7 @@ function startCarry(id, opts, from) {
   if (def.big) { busy(true); }
   setTimeout(() => {
     const o = spawn(it); o.key = it.id + '|' + optsKey(it.opts) + '|' + it.seed; o.grp.visible = false; busy(false);
-    carry = { it, o, keep: !!def.many, ok: false }; controls.enableRotate = false; controls.enableZoom = false;
+    carry = { it, o, keep: !!def.many && !mode, ok: false }; // a level-up places one piece per tap controls.enableRotate = false; controls.enableZoom = false;
     $('#carry').classList.remove('gone'); carryMsg(`Placing <b>${def.name.toLowerCase()}</b>`); $('#keep').classList.toggle('on', carry.keep);
     for (const el of shadow.querySelectorAll('.th')) el.classList.toggle('on', el.dataset.id === id);
     if (lastPointer) moveCarry(lastPointer.x, lastPointer.y);
@@ -427,7 +432,8 @@ function stopCarry() {
 function placeAt(it, hit) {
   const def = BY_ID[it.id];
   if (!hit) return false;
-  if (Math.hypot(hit.point.x, hit.point.z) > AREA) return false;
+  if (mode) { if (hit.ground || Math.hypot(hit.point.x, hit.point.z) > mode.reach || (mode.allow && !mode.allow(hit))) return false; }
+  else if (Math.hypot(hit.point.x, hit.point.z) > AREA) return false;
   if (def.mount === 'cloth') return placeCloth(it, hit);
   it.p = [hit.point.x, hit.point.y, hit.point.z]; it.n = def.mount === 'wall' ? [hit.normal.x, hit.normal.y, hit.normal.z] : [0, 1, 0];
   return true;
@@ -450,7 +456,7 @@ function moveCarry(cx, cy) {
   const cloth = BY_ID[carry.it.id].mount === 'cloth', hit = pick(cx, cy, carry.it.uid, false, cloth ? isTable : null) || (cloth ? pick(cx, cy, carry.it.uid) : null), ok = placeAt(carry.it, hit); carry.ok = ok;
   carry.o = refresh(carry.it); carry.o.grp.visible = ok;
   showMarker(hit, ok, Math.min(0.6, (carry.o.G.radius || 0.3) * 0.35 * carry.it.size));
-  carryMsg(ok || !hit ? `Placing <b>${BY_ID[carry.it.id].name.toLowerCase()}</b>` : BY_ID[carry.it.id].mount === 'cloth' ? '<b>Runners go on a table top</b>' : '<b>Too far from the altar</b>');
+  carryMsg(ok || !hit ? `Placing <b>${BY_ID[carry.it.id].name.toLowerCase()}</b>` : mode ? '<b>Set it on the altar</b>' : BY_ID[carry.it.id].mount === 'cloth' ? '<b>Runners go on a table top</b>' : '<b>Too far from the altar</b>');
 }
 function dropCarry() {
   if (!carry || !carry.ok) return;
@@ -461,7 +467,7 @@ function dropCarry() {
   const keep = carry.keep, id = it.id, opts = it.opts, last = { ...it };
   carry = null; marker.visible = false; controls.enableRotate = true; controls.enableZoom = true; $('#carry').classList.add('gone');
   if (keep) startCarry(id, BY_ID[id].mount === 'cloth' ? { ...opts } : opts, { size: last.size, lift: last.lift, lean: last.lean, turn: BY_ID[id].many ? undefined : last.turn });
-  else { stopCarry(); select(placed.uid); }
+  else { stopCarry(); if (!mode) select(placed.uid); } // in a level-up the tray stays, ready for the next piece
 }
 
 // ================================================================= selection panel
@@ -570,19 +576,19 @@ function thumbOf(def) {
   thumbScene.remove(inst.grp); THUMBS.set(def.id, url); return url;
 }
 function catsUI() {
-  const box = $('#cats'); box.innerHTML = '';
+  const box = $('#cats'); box.innerHTML = ''; if (mode) return;
   for (const c of CATS) { const b = document.createElement('button'); b.className = 'cat' + (c.id === cat ? ' on' : ''); b.textContent = c.name; b.onclick = () => { cat = c.id; catsUI(); thumbsUI(); $('#tray').classList.remove('small'); }; box.appendChild(b); }
   const h = document.createElement('button'); h.id = 'hideTray'; h.textContent = $('#tray').classList.contains('small') ? 'Show ▴' : 'Hide ▾'; h.onclick = () => { $('#tray').classList.toggle('small'); catsUI(); }; box.appendChild(h);
 }
 let thumbJob = 0;
 async function thumbsUI() {
-  const box = $('#thumbs'); box.innerHTML = ''; const job = ++thumbJob, list = PIECES.filter(p => p.cat === cat), pend = [];
+  const box = $('#thumbs'); box.innerHTML = ''; const job = ++thumbJob, list = mode ? mode.pieces.map(id => BY_ID[id]).filter(Boolean) : PIECES.filter(p => p.cat === cat), pend = [];
   for (const def of list) {
     const b = document.createElement('button'); b.className = 'th'; b.dataset.id = def.id; b.title = def.name;
     const img = document.createElement('img'); img.className = 'pic'; img.alt = '';
     if (THUMBS.has(def.id)) img.src = THUMBS.get(def.id); else { img.classList.add('wait'); pend.push([def, img]); }
-    const sp = document.createElement('span'); sp.textContent = def.name; b.append(img, sp);
-    b.onclick = () => { if (carry && carry.it.id === def.id) stopCarry(); else startCarry(def.id); };
+    const sp = document.createElement('span'); if (mode && mode.label) sp.innerHTML = mode.label(def); else sp.textContent = def.name; b.append(img, sp);
+    b.onclick = () => { if (carry && carry.it.id === def.id) stopCarry(); else startCarry(def.id, mode && mode.opts ? mode.opts(def.id) : undefined); };
     box.appendChild(b);
   }
   for (const [def, img] of pend) { await sleep(def.big ? 60 : 16); if (job !== thumbJob) return; img.src = thumbOf(def); img.classList.remove('wait'); }
@@ -659,6 +665,7 @@ function loop() {
   lit.value += (litTarget - lit.value) * Math.min(1, dt * 3);
   M.skull.userData.glow.value = 0.3 + lit.value * (1.5 + 0.3 * Math.sin(t * 2)); M.painted.emissiveIntensity = 0.16 + 0.5 * lit.value;
   for (const o of objs.values()) if (o.spins.length) animateSpins(o.spins, dt, lit.value);
+  if (mode && mode.tick) mode.tick(dt, t);
   if (lightsDirty) gatherLights();
   CANDLE_LIGHTS.forEach((l, i) => { const s = lightSpots[i]; if (!s) { l.intensity = 0; return; } l.position.copy(s.p); l.intensity = lit.value * Math.min(5, 1.4 + s.n * 0.55) * (0.92 + 0.05 * Math.sin(t * 9 + i * 2) + 0.03 * Math.sin(t * 17 + i)); });
   controls.update(); composer.render();
@@ -667,24 +674,37 @@ function loop() {
 // ================================================================= start
 let builtFor = null, firstOpen = true;
 // open(slot, site): site = { key, groundAt(x, z), name } in the game; nothing when standalone
-async function open(slotIndex = null, site = null) {
+async function open(slotIndex = null, site = null, m = null) {
   host.style.display = ''; running = true; DB = store() || DB; readGlow();
+  mode = m; uiRoot.classList.toggle('lvl', !!mode); $('#brand h1').textContent = mode ? mode.title : 'Altar Workshop';
+  if (mode) { const l = $('#loading'); if (l) l.querySelector('h1').textContent = mode.title; }
+  baseRoot.clear(); if (mode && mode.base) { baseRoot.add(mode.base.grp); for (const s of mode.base.surfaces) s.userData.base = true; }
   $('#exitBtn').classList.toggle('gone', !cfg.onExit);
   const key = site ? site.key : 'clearing';
   if (builtFor !== key) { gY = site ? site.groundAt : (cfg.groundAt || clearingY); if (!firstOpen) busy(true); await frame(); ground = buildWorld(); prepSkull(); builtFor = key; busy(false); }
+  if (worldGrp && worldGrp.userData.ring) worldGrp.userData.ring.visible = !mode;
   if (firstOpen) { catsUI(); $('#loadMsg').textContent = 'Setting out the pieces…'; await frame(); }
-  await openSlot(slotIndex ?? (DB.slot || 0));
-  if (firstOpen) { const l = $('#loading'); if (l) l.remove(); thumbsUI(); if (!items.length) setTimeout(help, 900); firstOpen = false; }
-  camera.position.set(3.2, 2.4, 6.2); controls.target.set(0, 0.9, 0); controls.update();
+  if (mode) { deselect(); stopCarry(); items = JSON.parse(JSON.stringify(mode.items || [])); uidN = items.reduce((mx, it) => Math.max(mx, it.uid + 1), 1); undoStack = []; redoStack = []; lastSnap = snap(); rebuildAll(); toolsUI(); }
+  else await openSlot(slotIndex ?? (DB.slot || 0));
+  catsUI();
+  if (firstOpen) { const l = $('#loading'); if (l) l.remove(); firstOpen = false; if (!mode && !items.length) setTimeout(help, 900); }
+  thumbsUI();
+  if (mode && mode.hint) setTimeout(() => toast(mode.hint, 5200), 500);
+  const cp = mode && mode.camera; camera.position.set(...(cp ? cp.pos : [3.2, 2.4, 6.2])); controls.target.set(...(cp ? cp.target : [0, 0.9, 0])); controls.update();
+  if (mode && mode.onOpen) mode.onOpen(api);
   lastT = performance.now(); requestAnimationFrame(loop);
   window.__W = api.debug;
 }
-function close() { stopCarry(); deselect(); setPhoto(false); closeMenus(); running = false; host.style.display = 'none'; if (cfg.onExit) cfg.onExit(slot); }
+function close() {
+  stopCarry(); deselect(); setPhoto(false); closeMenus(); running = false; host.style.display = 'none';
+  if (mode) { const m = mode; mode = null; baseRoot.clear(); uiRoot.classList.remove('lvl'); for (const uid of [...objs.keys()]) despawn(uid); items = []; if (m.onClose) m.onClose(); return; }
+  if (cfg.onExit) cfg.onExit(slot);
+}
 $('#exitBtn').onclick = () => close();
-const api = { open, close, isOpen: () => running, geometryFor, itemMatrix, BY_ID, store: () => (DB = store() || DB), save: () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(DB)); } catch { } }, db: () => DB,
+const api = { open, close, isOpen: () => running, geometryFor, itemMatrix, BY_ID, mode: () => mode, items: () => items, shadow, ui: uiRoot, camera, controls, setLit, setPhoto, toast, sound, renderer, scene, objs, store: () => (DB = store() || DB), save: () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(DB)); } catch { } }, db: () => DB,
   debug: { drop: null, project: (x, y, z) => { const v = V(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, items: () => items, objs, startCarry, dropCarry, moveCarry, select, setLit, setPhoto, pick, camera, controls, BY_ID, geometryFor, carry: () => carry, commit, openSlot, DB: () => DB, thumbOf, close, shadow } };
 api.debug.drop = (id, opts, x, z, extra = {}) => { const def = BY_ID[id]; const it = { uid: uidN++, id, opts: { ...defaultOpts(def), ...(opts || {}) }, seed: extra.seed ?? rseed(), p: [x, 0, z], n: [0, 1, 0], turn: extra.turn ?? 0, lean: extra.lean ?? 0, lift: extra.lift ?? 0, size: extra.size ?? 1 };
-    const r = new THREE.Raycaster(V(x, 30, z), V(0, -1, 0)); r.firstHitOnly = true; const list = [ground]; for (const o of objs.values()) list.push(...o.surfaces); const h = r.intersectObjects(list, false)[0];
+    const r = new THREE.Raycaster(V(x, 30, z), V(0, -1, 0)); r.firstHitOnly = true; const list = [ground]; for (const o of objs.values()) list.push(...o.surfaces); if (mode && mode.base) list.push(...mode.base.surfaces); const h = r.intersectObjects(list, false)[0];
     if (extra.wall) { const r2 = new THREE.Raycaster(V(x, extra.y, z + 5), V(0, 0, -1)); const h2 = r2.intersectObjects(list, false)[0]; if (!h2) return null; placeAt(it, { point: h2.point, normal: h2.face.normal.clone().transformDirection(h2.object.matrixWorld), uid: h2.object.userData.uid ?? null }); }
     else if (def.mount === 'cloth') { const t = r.intersectObjects(list, false).filter(x => isTable(x.object))[0] || h; if (!placeAt(it, { point: t.point, normal: UP, uid: t.object.userData.uid ?? null })) return null; }
     else { it.p = [h.point.x, h.point.y, h.point.z]; }
