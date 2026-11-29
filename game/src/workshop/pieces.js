@@ -7,6 +7,7 @@
 //   meta          tables say where their top and front edge are, so cloths know how to hang
 import { KIT } from '../altars.js';
 import { lathe, ell, tube, warp, V3 } from '../kit.js';
+import { LEVEL_PIECES } from './levelpieces.js';
 
 const { THREE, block, rock, crescent, star5, wire, placeSkull, candle, glowcap, glowcapCluster, flower, fern, mossOn, vessel, runner, hewn, medallion, board, plinth, oathLamp,
   stoneCol, mix, n3, sst, C, STONE, BASALT, MOSS, MOSS2, GOLD, IRON, MOON, WAX, CAP, ASTONE, SLATE, WARM, BRASS, WALNUT, LEAF, TILE, KINDS, runeRow } = KIT;
@@ -219,6 +220,8 @@ export const PIECES = [
   // whole altars, as one piece each
   ...[['moon', 'Moon Circle'], ['root', 'Rootcradle'], ['stump', 'Hollow Stump'], ['glowcap', 'Glowcap'], ['thorn', 'Thornroot'], ['votive', 'Borrowed Flame'], ['bell', 'Briar Bell'], ['basin', 'Glasswater'], ['loom', "Weaver's"], ['orrery', 'Star Orrery'], ['graft', 'Alderroot']]
     .map(([k, n]) => ({ id: 'whole_' + k, cat: 'ready', name: n + ' altar', altar: k, secs: null, big: true })),
+  // the level-up pieces (levelpieces.js); they show in the free workshop too
+  ...LEVEL_PIECES,
 ];
 export const BY_ID = Object.fromEntries(PIECES.map(p => [p.id, p]));
 // the options a piece starts with: the first value of each list
