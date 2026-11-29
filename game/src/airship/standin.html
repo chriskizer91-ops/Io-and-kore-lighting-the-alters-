@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Io &amp; Kore: Mirrormere (stand-in page)</title>
+<style>
+:root{--serif:'Cormorant Garamond',Georgia,serif;--title:Georgia,serif}
+html,body{margin:0;height:100%;background:#07040c;color:#efe6f7;font:16px/1.4 var(--serif);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;display:block}
+#card{position:fixed;left:12px;top:max(10px,env(safe-area-inset-top));z-index:5;max-width:min(330px,70vw);padding:9px 13px;border-radius:14px;background:rgba(18,10,28,.72);border:1px solid rgba(240,201,122,.35);transition:opacity .6s}
+#card h1{margin:0;font:700 19px var(--title);color:#f0c97a}
+#card .ch{margin:0 0 4px;font-style:italic;color:#e6d6f2;font-size:14px}
+#card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:14px}
+#card dt{color:#b9a9c9}#card dd{margin:0}
+#card.small dl{display:none}
+#card .sum{display:none;font-size:14px;color:#e6d6f2}#card.small .sum{display:block}#card.small .ch{display:none}
+#card{cursor:pointer}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);max-width:86vw;text-align:center;font:italic 600 18px var(--serif);text-shadow:0 1px 6px #000;opacity:0;transition:opacity .4s;z-index:6;pointer-events:none}
+#toast.on{opacity:1}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:none;z-index:4;pointer-events:none}
+#joy.on{display:block}#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(240,201,122,.4)}
+body.air-scene #card,body.air-scene #toast{opacity:0}
+</style></head><body>
+<div id="card"><h1>Mirrormere</h1><p class="ch">Chapter II · Moonlight in the Mere · stand-in page</p><p class="sum" id="sum"></p><dl id="nums"></dl></div>
+<div id="toast"></div><div id="joy"><div id="knob"></div></div>
+<script>/*BUNDLE*/</script></body></html>

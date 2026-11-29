@@ -119,6 +119,69 @@
     $('sheet').hidden = false;
   });
   for (const d of ['phone', 'laptop']) { $('d-' + d).classList.toggle('on', d === detail); $('d-' + d).addEventListener('click', () => { if (d !== detail) location.search = '?detail=' + d + '&at=' + here.id; }); }
+
+  // ---- travel (the airship slip): opened from the game with ?travel=1, the map is where the witches choose where Noi
+  // flies them. Only places already reached, and the next in the story, can be chosen (the game sends them: open=...).
+  // The saves travel after the # (the ticket) and are passed on untouched to the page of the place chosen.
+  const TQ = new URLSearchParams(location.search);
+  if (TQ.get('travel')) (function travel() {
+    const PL = [  // the eleven places, in the story's order (game/src/airship/places.js)
+      ['home', 'Home Isle', 420, 2732, 'eleven-altars.html'], ['mirrormere', 'Mirrormere', 1396, 2452], ['bogmire', 'Bogmire Fen', 1900, 2332],
+      ['heartwood', 'The Heartwood', 1500, 1500], ['northwood', 'Northwood', 1180, 676], ['harvest', 'Harvest Downs', 1900, 244],
+      ['stormwall', 'The Stormwall', 4300, 1750], ['frostcrown', 'Frostcrown Peaks', 3532, 796], ['redmesas', 'Red Mesas', 3916, 1492],
+      ['glass', 'Glass Desert', 3436, 2020], ['heartisle', 'The Heartisle', 2356, 1252]].map(([id, name, x, y, page], i) => ({ id, n: i + 1, name, at: [x, y], page: page || 'region-' + id + '.html' }));
+    const at = PL.find((p) => p.id === TQ.get('at')) || PL[0], open = (TQ.get('open') || at.id).split(','), ticket = location.hash;
+    const pages = {}; for (const kv of (TQ.get('pages') || '').split(',')) { const i = kv.indexOf(':'); if (i > 0) pages[kv.slice(0, i)] = kv.slice(i + 1); }
+    const back = TQ.get('back') || '../play/eleven-altars.html';
+    const pageOf = (p) => { const u = new URL(pages[p.id] || p.page, back); u.searchParams.set('arrive', p.id); u.searchParams.set('from', at.id); return u.href + ticket; };
+    document.title = 'Io and Kore: where to?';
+    const css = document.createElement('style'); css.textContent = `
+      .tv{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;width:min(440px,94vw);max-height:56vh;display:flex;flex-direction:column;
+        background:rgba(14,12,34,.9);border:1px solid rgba(255,217,138,.45);border-radius:18px;padding:12px 12px 10px;color:#f1eeff;font:14px "Atkinson Hyperlegible",system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+      .tv h2{margin:0 0 2px;font:22px "IM Fell English",Georgia,serif;color:#ffd98a;text-align:center}
+      .tv .noi{margin:0 0 8px;text-align:center;font:italic 15px "IM Fell English",Georgia,serif;color:#e7e2ff}
+      .tv .list{overflow:auto;padding-right:2px}
+      .tv .region[disabled]{opacity:.42;cursor:default}
+      .tv .region small.here{color:#c9b6ff}
+      .tv .row{display:flex;gap:8px;margin-top:8px}
+      .tv .row button{flex:1;appearance:none;min-height:46px;border-radius:14px;border:1px solid rgba(255,217,138,.5);background:rgba(40,36,80,.7);color:#fff4dc;font:17px "IM Fell English",Georgia,serif}
+      .tv .row button.go{background:rgba(150,120,40,.6);border-color:#ffd98a}
+      .tv .row button[disabled]{opacity:.4}
+      #move,#hint,#find{display:none!important}`;
+    document.head.appendChild(css);
+    const box = document.createElement('div'); box.className = 'tv';
+    box.innerHTML = '<h2>Where to?</h2><p class="noi">Noi: "Wind\'s fair. Where to?"</p><div class="list"></div><div class="row"><button type="button" class="stay">Stay here</button><button type="button" class="go" disabled>Fly</button></div>';
+    document.body.appendChild(box);
+    let pick = null; const go = box.querySelector('.go'), list = box.querySelector('.list');
+    for (const p of PL) {
+      const ok = open.includes(p.id) && p !== at, b = document.createElement('button'); b.type = 'button'; b.className = 'region'; b.dataset.id = p.id; if (!ok) b.disabled = true;
+      const what = p === at ? '<small class="here">You are here</small>' : ok ? '<small>' + (TQ.get('reached') && TQ.get('reached').split(',').includes(p.id) ? 'Been here' : 'Next in the story') + '</small>' : '<small>Not yet</small>';
+      b.innerHTML = '<i>' + p.n + '</i><span><b>' + p.name + '</b>' + what + '</span>';
+      if (ok) b.addEventListener('click', () => { pick = p; for (const o of list.children) o.classList.toggle('on', o === b); go.disabled = false; go.textContent = 'Fly to ' + p.name; map.flyTo(p.at[0], p.at[1], 1500, undefined, 0, 0.8); });
+      list.appendChild(b);
+    }
+    box.querySelector('.stay').addEventListener('click', () => { location.href = pageOf(at); });
+    // the flight: a little lit ship crosses the map along the airship's route while the view follows her
+    go.addEventListener('click', () => {
+      if (!pick) return; go.disabled = true; box.style.display = 'none'; $('chip').hidden = true;
+      const T = window.THREE, { scene } = map.P, AW = WorldMap.AW, AH = WorldMap.AH, ship = new T.Group();
+      const gold = new T.MeshBasicMaterial({ color: 0xffd98a }), sail = new T.MeshBasicMaterial({ color: 0xfff4dc, side: T.DoubleSide });
+      const hull = new T.Mesh(new T.ConeGeometry(9, 40, 8), gold); hull.rotation.x = Math.PI / 2; ship.add(hull);
+      const s1 = new T.Mesh(new T.PlaneGeometry(26, 30), sail); s1.position.set(0, 20, 2); ship.add(s1);
+      const lamp = new T.Mesh(new T.SphereGeometry(5, 8, 6), new T.MeshBasicMaterial({ color: 0xffc070 })); lamp.position.set(0, 4, 22); ship.add(lamp);
+      ship.scale.setScalar(2.6); scene.add(ship); window.__flight = { to: pick.id, t: 0 };
+      const a = at.at, b = pick.at, L = Math.hypot(b[0] - a[0], b[1] - a[1]), secs = Math.min(9, 4 + L / 900), t0 = performance.now();
+      map.flyTo(b[0], b[1], 1600, secs, 0, 0.8);
+      (function step() {
+        const k = Math.min(1, (performance.now() - t0) / 1000 / secs), e = k * k * (3 - 2 * k), x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e;
+        const lift = 60 + Math.sin(e * Math.PI) * Math.min(220, L * 0.12);
+        ship.position.set(x - AW / 2, Math.max(0, map.heightAt(x, y)) + lift + 40, y - AH / 2); ship.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]);
+        window.__flight.t = k;
+        if (k < 1) requestAnimationFrame(step); else { window.__flight.done = true; window.__flight.url = pageOf(pick); if (!TQ.get('stay')) location.href = window.__flight.url; }
+      })();
+    });
+    window.__travel = { at: at.id, open, pick: (id) => list.querySelector('[data-id="' + id + '"]').click(), fly: () => go.click() };
+  })();
   $('sheet-x').addEventListener('click', () => { $('sheet').hidden = true; });
   $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').hidden = true; });
 })();
