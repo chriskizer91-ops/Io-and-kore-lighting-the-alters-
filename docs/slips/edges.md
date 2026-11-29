@@ -1,5 +1,73 @@
 # edges: where a region ends
 
+## Report for the hub (November 29, 2026, the edges session) — done
+**Play it:** `play/edges-test.html` (the home valley with the edge in it). Fly to the rim (Moonleap, hold jump to
+glide) and keep going. The wall kit's viewer: `game/src/edges/kit-viewer.html` (`#pieces`, `#piece-trunk`,
+`#wall-heartwood`, `#wall-<place>` for any of the eleven). How it all works and how each place uses the kit:
+`game/src/edges/README.md`. Pictures: `game/src/edges/shots/`.
+
+**What was built** (all in `game/src/edges/`; nothing outside it changed except this report and the test page)
+1. **The wind in the air** (`wind.js`): nothing until the rim's upper slope, then a push that grows the further out
+   you go, with slow gusts so you gain a few metres and lose them again. A hard limit sits 581 m past the crest.
+   Out past the crest the wind also holds you up at the crest's height, so you never land outside the valley.
+2. **The wind seen** (`wind.js`, `styles.js`): streaming leaves and lilac petals with mist round the camera at the
+   edge, thicker and faster the harder it blows; a band of streaming mist over the rim, seen from the valley floor.
+   Eight looks for the eleven places (leaves, needles, mist, chaff, spray, snow, dust, sand).
+3. **The far land** (`farland.js`, data cut from the map by `make_farland.py`): the sea, the rest of the island, the
+   islands and the mainland coast to the north-east, from the map's own heights and ground, out to 22 km, fading
+   into the haze. The rim's outer side now falls to the sea as it does on the map. The seam does not show.
+4. **The airship call** (`prompt.js`): pushing outward against the wind for a second brings up one small line,
+   "Call the airship?" with Yes / Not now. It reports the choice (`edges.onAirship`, and an `edges:airship` event).
+5. **The wall kit on foot** (`wallkit.js`, `places.js`): ground shapes (ridge, cliff, canyon, crevasse, deep water,
+   river, downs, shore), pieces (briar and drowned thickets, ancient trunks, ruin walls, rock faces, deadfall,
+   drowned stumps, ice blocks, sea stacks, the valley's pine planted too thick) and on-foot pushes (current,
+   sandstorm, whiteout). All placed by the distance to the border (0 middle, 1 wall), so they follow any shape.
+   `places.js` gives each of the eleven places its wall; every one is shown on a sample region in the viewer.
+
+**Numbers** (push in metres a second; her flight is 15, a dash 26)
+| Where | Push |
+| --- | --- |
+| At the rim's crest | 1.4 |
+| 10% further out (97 m past the crest) | 4.3 |
+| 25% further out (243 m) | 10.6 |
+| 50% further out (485 m) | 25.0 |
+| Hard limit (581 m) | 32, cannot be passed |
+- A hard glide straight out stops **323 m past the crest** (after about 80 s of trying); gliding and dashing every
+  chance stops at **402 m**. Neither reaches the hard limit. (Test: `tests/push_test.py`, counted in game time.)
+- The prompt came up 14 s into a hard glide (10 s with dashes), 110 to 130 m past the crest. On a phone (412 × 915)
+  it is 276 × 44, under the little map; "Yes" and "Not now" were both tapped and reported.
+- **Frame rate** at the rim, looking out (test browser, software drawing, so only the comparison means anything):
+  main build without the edge 4.1 a second; with the edge and far land 3.4; with the edge, far land hidden 3.2.
+  The far land costs no measurable time: 33 thousand triangles (2.58 against 2.54 million drawn). The wind adds
+  5 thousand. Chris's laptop and phone benchmark will give the real numbers.
+
+**Pictures** (`game/src/edges/shots/`): 01 the push chart · 02 the wind from the valley floor · 03 on foot at the
+crest · 04 in the air · 05 the far land from the rim and 06 the same view on the map · 07 looking back at the rim ·
+08 the call on a phone · 09 pushing against the wind with the call up · 10 every place's wall · 11 the ancient trunk ·
+12 the Heartwood's wall.
+
+**Hooks for the hub** (main.js only; the same lines `build-test.mjs` puts in while bundling, `HOOKS` there):
+1. `import { Edges } from './edges/index.js';` with the other imports.
+2. `let edges = null;` beside `let landmarks = null;`.
+3. After the landmarks line in `start()`: `edges = new Edges({ scene, world, U, quality: preset }); await edges.build(prog); world.stats.world += edges.tris;`
+   then `edges.onAirship = yes => { … }` (the airship slip's start; the test page shows a toast).
+4. In `stepWitch`, the line ending `// the rim's crest is the edge of the world` becomes
+   `if (edges) edges.step(w, dt, w === player ? want : null); else { …the old line… }`.
+5. In `loop()`, after `world.sky.position.copy(camera.position);`: `if (edges) edges.update(dt, player, camera.position);`.
+world.js needs no change. At start `Edges` lowers the valley's own ground past the crest under the far land and clears
+its grass there, and while it runs it thins the haze when you are up on the rim or high in the air so you can see
+out (README, "Hooks"). If the hub would rather have those inside world.js, they are two short functions to move.
+
+**Left to do, and for Chris**
+- The kit's pieces are first-pass shapes in the valley's style. Each needs its proper very detailed model baked onto
+  it before a region ships with it (CLAUDE.md, Models); `assets.md` section 6 already lists them for edges.
+- Other regions: `make_farland.py` cuts each region's far land from its spot on the map (one command), and
+  `places.js` already holds each wall; regionkit's border plugs straight in (`makeRegion({ border })`).
+- For Chris: is the wind's strength right? It is three numbers (`places.js` `wind`): where it starts (the rim's
+  upper slope), how hard it gets (32 m/s at the hard limit) and where the hard limit sits (581 m past the crest).
+
+---
+
 Branch: `slip/edges` (from `main`)      Written: November 27, 2026 by the hub
 
 ## The job
