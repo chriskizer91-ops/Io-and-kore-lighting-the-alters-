@@ -2,6 +2,8 @@
 
 Branch: `slip/lore` (from `main`)      Written: November 28, 2026 by the hub
 
+**Status: done (November 28, 2026). The report for the hub is at the bottom of this page.**
+
 ## The job
 Write the lore this game needs, in one place, before the model and region sessions start, so they build the right
 things and nothing has to be changed later. Two outputs: the **lore bible** and the **asset list** (every model the
@@ -49,3 +51,71 @@ sessions need first (`creatures`, `altars`, `blades`, `airship`).
   anything else), each as a short list of options.
 - No contradiction with `docs/decisions.md`. Where you suggest changing something Chris decided, say so plainly and
   leave it as a suggestion.
+
+---
+
+## Report for the hub (November 28, 2026)
+
+**Built** (only in the files this slip owns): the lore bible in `docs/lore/` (eight files: a README, a one-page
+summary for Chris, and the six parts in the slip's order) and the master asset list `docs/assets.md`. About 18,000
+words in all. No game code, no other docs touched.
+
+### What's in it, in numbers
+| Part | File | What it holds |
+| --- | --- | --- |
+| For Chris | `docs/lore/for-chris.md` | the story in six lines; 12 choices only he can make, each with options; 3 suggestions |
+| 1. The spine | `1-spine.md` | the fire, the eleven altars, the entities, the deeper thing, the ending, the no-faces rule (team only), words to use |
+| 2. The chapters | `2-chapters.md` | 11 chapters: title, 2 to 3 lines of story, the opening clip's idea, a level band |
+| 3. The places | `3-places.md` | 11 places, each with history, great altar touch and rite, great beast, beasts, entities, rites needed and taught, landmarks, gear |
+| 4. Things to find | `4-things-to-find.md` | 70 gear pieces (18 home, 52 in the regions) and 5 more weaving recipes; 46 new abilities for the rules tables; altar pieces by the rules' 7 kinds with region looks; lore leaves, books and memory crystals for every place; rite tools |
+| 5. Encounters | `5-encounters.md` | 12 kinds of encounter, and which happen in each place |
+| 6. Grey Hat | `6-grey-hat.md` | who he is, why he helps, how he speaks (sample lines), where he lands, his ship |
+| Asset list | `docs/assets.md` | 166 rows in 8 groups, each reuse / recolour / new, with path, size and the Sunday session that needs it first |
+
+### The calls I made (proposals; Chris's word wins)
+- **The fire** is the Heartfire under the land; every living light is lent from it. The **eleven great altars** sit
+  where it comes closest to the surface (ten round the heart and one in the middle: the ten-pointed star). The first
+  witches (the Kindlers) built them; untended for centuries, they went dark (the Long Cooling), which is why every town
+  is a ruin and why ruins have strange light (stray Heartfire, "straylight").
+- **The entities** (pick: the Unbidden) live below the aether, have no fire, and drink it. **Every entity is a knot of
+  violet and magenta threads round something stolen from this world**, which drops when it is cut loose. This gives
+  each region its own look cheaply: one shared **snarl** model carries every small stolen thing.
+- **Chapter I's deeper thing:** the Moonwood is the Kindlers' practice ground (its eleven little altars copy the great
+  pattern); breaking the Hollow Star lights the observatory's star floor, which shows the chart of the eleven dark
+  great altars; Grey Hat sees the lit valley and lands. **The Home Isle's great altar** is that star floor.
+- **The ending:** at Hearthstone Keep (the map already builds it with ten towers) Io holds on and Kore lets go; Kore
+  steps through after the greatest entity and walks back out laughing (Coven's and the Grimoire's "been below" line).
+- **No faces:** the team-only reason is that a face is where a person's light shows most and the entities hunt by
+  light. Never said in the game. **Grey Hat's face stays in his hat's shadow** (the `airship` slip must keep this).
+- **Gear on the witches:** to keep the models few and the look theirs, hat-slot gear changes only Io's hat band and
+  trim and Kore's hood (veil always down), robes change solid colour and hem only.
+- **Great beasts:** the creatures slip's "great antlered stag" became the Home Isle's Elder Hart (a big Rot-Stag);
+  the Heartwood got the Old Brock. Chris's M7 creatures placed: Sapwight and Rotwarden (Heartwood), Forge-Spark (Red
+  Mesas), Hoarmantle (Frostcrown's great beast). All listed for Chris to confirm.
+- **Travel rites:** each region needs one learned earlier and teaches one new (Reedbreath, Featherfoot, Rootway,
+  Owl's Eye, Thistledown, Ivyhold, Ember-in-Hand, Stonesong, Sandglass; Hearthcall after the end).
+
+### Checked against `docs/decisions.md`
+Nature and ruins only, no townsfolk, Grey Hat the one friendly face, no faces ever, only two witches, no sword
+fighter, Io's crescent knife and Kore's sickle that grows into a scythe, beasts calmed and never killed, freed beasts'
+thank-you, entities from another dimension stealing the fire, not light against dark, levels are altars built
+together, lesser and great altars, ten places plus the Heartisle in Chris's order, regions fit the land, the six
+elements, real time only, nothing copied from Final Fantasy. No contradiction found. One thing in the game disagrees
+with Chris's decisions: the Grimoire's "Four witches" page (`game/src/ui.js`) still describes a coven of four.
+
+### Hooks for the hub
+1. `game/src/ui.js`, the Grimoire's "The Coven" chapter: rewrite "Four witches" so it speaks only of Io and Kore
+   (Chris decided only two witches are in this game). Once Chris picks the names, a "The Fire" chapter and a
+   "Kindler Leaves" chapter can be added from `docs/lore/1-spine.md` and `4-things-to-find.md`.
+2. `docs/decisions.md`: add Chris's answers to `docs/lore/for-chris.md` when he gives them, then drop "(pick)" from
+   the lore files.
+3. The rules tables (`game/src/rules/data/`) can take the new gear, abilities and recipes from `4-things-to-find.md`
+   region by region; the rules slip's own names are all kept.
+
+### Screenshots
+None: this slip is words only. Nothing to screenshot.
+
+### Left for Chris
+The 12 choices in `docs/lore/for-chris.md` (the entities' name, the fire's name, the first witches' name, the
+greatest entity's name, the ten chapter titles, a name for the east coast range, Grey Hat's and his ship's names, the M7
+creatures' places, the Heartwood's great beast, the ending, the no-faces reason).
