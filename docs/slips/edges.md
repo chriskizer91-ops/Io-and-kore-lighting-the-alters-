@@ -63,8 +63,8 @@ out (README, "Hooks"). If the hub would rather have those inside world.js, they 
   it before a region ships with it (CLAUDE.md, Models); `assets.md` section 6 already lists them for edges.
 - Other regions: `make_farland.py` cuts each region's far land from its spot on the map (one command), and
   `places.js` already holds each wall; regionkit's border plugs straight in (`makeRegion({ border })`).
-- For Chris: is the wind's strength right? It is three numbers (`places.js` `wind`): where it starts (the rim's
-  upper slope), how hard it gets (32 m/s at the hard limit) and where the hard limit sits (581 m past the crest).
+- Chris tried the wind (Nov 29, afternoon): "The wind feels good." Its three numbers stay as they are (`places.js`
+  `wind`: starts on the rim's upper slope, 32 m/s at the hard limit, hard limit 581 m past the crest).
 
 ---
 
