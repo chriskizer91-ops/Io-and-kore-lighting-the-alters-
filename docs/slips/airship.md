@@ -4,7 +4,7 @@ Branch: `slip/airship` (from `main`)      Written: November 27, 2026 by the hub
 
 **Status: done (November 29, 2026). The report for the hub is just below.**
 
-## Report for the hub (November 29, 2026, `slip/airship`)
+## Report for the hub (November 29, 2026, `slip/airship`; Noi's grey coat added the same day)
 
 **Done.** Noi flies in and lands, greets the witches, they walk up the plank, the ship lifts away, the map opens with
 the places they may choose, a little ship crosses the map, and the next page opens with the witches flying in, stepping
@@ -18,7 +18,8 @@ or tap "Talk to Noi"). `play/airship-standin.html` (the stand-in Mirrormere page
 Pictures (`tools/tests/airship/shots/`): `00-sheet-the-journey.jpg` is the whole trip on one page. In order: 01 the
 ship coming in over the rim, 02 landed with the plank down, 03-04 Noi greeting the witches, 05-07 boarding and lifting
 away, 08-10 the map with its choices and the flight, 11-13 flying in, stepping off and the progress at Mirrormere,
-14-16 on a phone, 17-18 arriving back home, 19 the models in the viewer at night.
+14-16 on a phone, 17-18 arriving back home, 19 the models in the viewer at night, 20-21 Noi in his grey coat in the
+valley, 22 the coat front, back, walking, waving, and his face in shadow close up (day and night light).
 
 ### The numbers
 | | In the valley before leaving | At Mirrormere (stand-in) after | Back home after |
@@ -33,8 +34,8 @@ XP and level are read from the rules' save, `eleven-altars.rules` (the `rules` s
 name, so this is a proposal). The test seeds it, since the rules aren't in the game yet. Rites and kindled altars are
 the game's own save, from the real valley.
 
-**What the airship adds to a page: 1.76 MB** (the ship 0.91 MB, Noi 0.81 MB, all the code 0.04 MB). Triangles: ship
-29,718, Noi 10,495, landing post 3,844 (44,057 together, only near the landing spot). The ticket is tiny: 555 bytes of
+**What the airship adds to a page: 2.44 MB** (the ship 0.91 MB, Noi 0.81 MB, his coat 0.68 MB, all the code 0.04 MB).
+Triangles: ship 29,718, Noi in his coat 21,295, landing post 3,844 (54,857 together, only near the landing spot). The ticket is tiny: 555 bytes of
 saves, 417 characters in the link.
 
 ### What was built (all in `game/src/airship/`, see its `README.md`)
@@ -45,8 +46,15 @@ saves, 417 characters in the link.
   dim now and brighter with every great altar lit (`litAltar()`); a gentle sway and bob; her flag stirs; a gangplank.
 - **Noi, Coven's Grey Hat**, baked out of Coven's own person kit into this game's three.js (`tools/bake_noi.py`), with
   his moves: stand, fidget, greet with a bow, beckon, nod, wave, laugh, point, talk, walk. **His face is always in the
-  brim's shadow:** the face is painted dark from the jaw up, the brim is a third wider, and his glasses are left off so
-  nothing glints where his eyes are (viewer picture, close-up at night: nothing of a face shows).
+  brim's shadow:** from the jaw up his face takes no light at all (flat dark from every side, even close up in bright
+  light), the brim is half again as wide as Coven's, and his glasses are left off so nothing glints where his eyes are.
+- **His grey coat** (Chris, November 29: "a grey coat over his current outfit"): a long captain's coat, open down the
+  front over his shirt and corset, to mid-calf, full sleeves with turned-back cuffs, a high collar that turns down, five
+  brass buttons, and three mended patches. It is measured off his own clothes so it sits just over them, and it is
+  skinned to his bones, so it moves with him (walking, waving, bowing: pictures 22). Made the models' way: a detailed
+  coat of 2,088,368 triangles (seams, stitching, hems, creases, patches) baked onto the game coat of 11,628 triangles,
+  painted from Chris's "Tent canvas" (Coven's texture pack) turned grey (`tools/make_coat.py`). His puffed shirt
+  sleeves, their lace, and the pouch and scroll at his belt are left off under it, so nothing pokes through.
 - **The landing spot:** a weathered mooring post with iron bands, a ten-pointed star on its cap, rope, and a lamp that
   stays lit. The home valley's is beside the Moon Circle, on the flattest clear ground near it (found by a search:
   `tools/tests/airship/find_spot.py`).
@@ -88,8 +96,8 @@ with `eleven-altars.`.
    `travelRules: { needLit: true }` to the Airship (off for now, as there are no great altars yet).
 
 ### What's left, and what Chris might decide
-- **Noi's look:** this is Coven's Grey Hat as he is (cream shirt, dark corset, red trousers, a grey hat). The lore
-  proposal says "a grey coat and a grey wide hat". Keep him as Coven made him, or give him a grey coat?
+- **Noi's look: decided** (Chris, November 29): a grey coat over his outfit, the wide brim, his face hidden in its
+  shadow. Done, above. For the hub's `docs/decisions.md`.
 - **The landing post** is made in code at modest detail (3,844 triangles), not baked from a million-triangle model:
   it is small and only seen up close at the landing. It can go through the bake pass with the other new props.
 - The stand-in Mirrormere page is only a stand-in (a lake, pines, a jetty): when the regionkit's Mirrormere page

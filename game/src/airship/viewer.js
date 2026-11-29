@@ -21,7 +21,7 @@ const MODELS = {
 let cur = null, yaw = +(q.get('yaw') || 0.6), pitch = +(q.get('pitch') || 0.12), dist = 0;
 function show(name) {
   if (cur) scene.remove(cur.obj); cur = MODELS[name](); scene.add(cur.obj); dist = +(q.get('dist') || cur.dist);
-  if (cur.n && q.get('move')) cur.n.play(q.get('move'));
+  if (cur.n && q.get('move')) { if (q.get('move') === 'walk') cur.n.walk(true); else if (q.get('move') === 'talk') cur.n.talk(true); else cur.n.play(q.get('move')); }
   $('#info').textContent = { noi: 'Noi, the Grey Hat', ship: "Noi's airship (Coven's Skiff)", landing: 'Landing post and lamp' }[name] + ' · ' + Math.round(cur.tris).toLocaleString() + ' triangles';
   for (const b of document.querySelectorAll('#bar button')) b.classList.toggle('on', b.dataset.m === name);
   if (name === 'noi') for (const m of ['greet_bow', 'beckon', 'wave', 'talk']) { /* move buttons below */ }

@@ -1,18 +1,30 @@
 // noi.js: Noi, the Grey Hat, drawn from his baked data (noi-data.js, made by tools/bake_noi.py from Coven's model).
 // He stands, breathes, fidgets, turns to face the witches, greets, beckons, talks and walks. His face is always in the
-// shadow of his hat brim: the face is painted dark under the brim, the brim is a little wider than Coven's, and his
-// glasses are left off, so nothing catches the light where his eyes are.
+// shadow of his hat brim: the face is painted dark under the brim, the brim is half again as wide as Coven's, and his
+// glasses are left off, so nothing catches the light where his eyes are. Over his clothes he wears a long grey coat
+// (coat-data.js, made by tools/make_coat.py to fit him, painted from Chris's tent canvas), skinned to the same bones.
 //
 //   const noi = makeNoi();  scene.add(noi.root);   noi.update(dt) every frame
 //   noi.play('greet_bow')  noi.talk(true|false)  noi.face(x, z)  noi.walk(true|false)
 import * as THREE from 'three';
 import D from './noi-data.js';
+import COAT from './coat-data.js';
 
 const bytes = (s) => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
 // Coven's colours were written as linear values (its older three.js kept them so): read them as they are
 const linear = (h) => new THREE.Color().setRGB(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255, THREE.LinearSRGBColorSpace);
+// under the coat: his puffed shirt sleeves and their lace, and the pouch and scroll at his belt, left off so they never
+// poke through it
+const HIDDEN = ['p_sleeves', 'p_lace', 'p_pouch', 'p_scroll'];
 const ONCE = ['greet_bow', 'wave', 'beckon', 'nod', 'point', 'laugh', 'fidget_look', 'fidget_shift'];
 
+// his face: under the brim it is all shadow. Lit only below the jaw (his neck), by how much the vertex colour lets
+// through; the rest is flat dark whatever light falls on it, from any side.
+function faceShadow() {
+  const m = new THREE.MeshLambertMaterial({ color: 0x8a6a58, vertexColors: true });
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = mix(vec3(0.006, 0.005, 0.005), outgoingLight, smoothstep(0.2, 0.6, vColor.r));\n#include <opaque_fragment>'); };
+  m.customProgramCacheKey = () => 'noi-face'; return m;
+}
 let shared = null;                     // geometry, paint and moves are made once and shared by every copy of him
 function prepare() {
   if (shared) return shared;
@@ -29,7 +41,7 @@ function prepare() {
       // only the outer edge grows: the inner ring still sits snug on the crown
       let cx = 0, cz = 0; for (let i = 0; i < n; i++) { cx += pos[i * 3]; cz += pos[i * 3 + 2]; } cx /= n; cz /= n;
       let r0 = 1e9, r1 = 0; const rr = (i) => Math.hypot(pos[i * 3] - cx, pos[i * 3 + 2] - cz); for (let i = 0; i < n; i++) { r0 = Math.min(r0, rr(i)); r1 = Math.max(r1, rr(i)); }
-      for (let i = 0; i < n; i++) { const r = rr(i), f = (r - r0) / (r1 - r0), k = 1 + f * 0.32 * r1 / Math.max(r, 1e-4); pos[i * 3] = cx + (pos[i * 3] - cx) * k; pos[i * 3 + 2] = cz + (pos[i * 3 + 2] - cz) * k; pos[i * 3 + 1] -= 0.03 * f * f; }
+      for (let i = 0; i < n; i++) { const r = rr(i), f = (r - r0) / (r1 - r0), k = 1 + f * 0.32 * r1 / Math.max(r, 1e-4); pos[i * 3] = cx + (pos[i * 3] - cx) * k; pos[i * 3 + 2] = cz + (pos[i * 3 + 2] - cz) * k; pos[i * 3 + 1] -= 0.04 * f * f; }
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     if (m.uv) { const u16 = new Uint16Array(bytes(m.uv)), uv = new Float32Array(n * 2); for (let i = 0; i < n * 2; i++) { const k = i % 2; uv[i] = m.ulo[k] + u16[i] / 65535 * m.usp[k]; } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
@@ -42,8 +54,7 @@ function prepare() {
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     }
     g.computeBoundingSphere();
-    const mm = m.mat, mat = new THREE.MeshStandardMaterial({ color: linear(mm.color), roughness: mm.rough, metalness: mm.metal, side: mm.side === 2 ? THREE.DoubleSide : THREE.FrontSide, map: mm.map ? tex[mm.map] : null });
-    if (m.name === 'face') { mat.vertexColors = true; mat.roughness = 1; mat.metalness = 0; }
+    const mm = m.mat, mat = m.name === 'face' ? faceShadow() : new THREE.MeshStandardMaterial({ color: linear(mm.color), roughness: mm.rough, metalness: mm.metal, side: mm.side === 2 ? THREE.DoubleSide : THREE.FrontSide, map: mm.map ? tex[mm.map] : null });
     // Coven's paint: most of his clothes read one picture by where each point sits on him (front on its left half,
     // back on its right, blended across his sides), and every surface has a faint sheen at its edges
     if (mm.proj || mm.sheen) mat.onBeforeCompile = (sh) => {
@@ -78,7 +89,20 @@ function prepare() {
     tracks.push(new THREE.VectorKeyframeTrack(D.bones[0].name + '.position', times, c.hips));
     clips[name] = new THREE.AnimationClip(name, (c.frames - 1) / D.fps, tracks);
   }
-  return (shared = { geos, clips });
+  // the coat: one skinned mesh, cloth and brass buttons
+  { const C = COAT, n = C.n, g = new THREE.BufferGeometry(), p16 = new Uint16Array(bytes(C.pos)), n8 = new Int8Array(bytes(C.nor)), u16 = new Uint16Array(bytes(C.uv));
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    for (let i = 0; i < n * 3; i++) { const k = i % 3; pos[i] = C.lo[k] + p16[i] / 65535 * C.span[k]; nor[i] = n8[i] / 127; }
+    for (let i = 0; i < n * 2; i++) uv[i] = u16[i] / 65535;
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(new Uint8Array(bytes(C.si)), 4)); g.setAttribute('skinWeight', new THREE.Uint8BufferAttribute(new Uint8Array(bytes(C.sw)), 4, true));
+    const idx = C.wide ? new Uint32Array(bytes(C.idx)) : new Uint16Array(bytes(C.idx)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.addGroup(0, C.coatCount, 0); g.addGroup(C.coatCount, idx.length - C.coatCount, 1); g.computeBoundingSphere();
+    const pic = (url, srgb) => { const t = new THREE.Texture(), im = new Image(); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; im.onload = () => { t.image = im; t.needsUpdate = true; }; im.src = url; return t; };
+    const cloth = new THREE.MeshStandardMaterial({ map: pic(C.map, true), normalMap: pic(C.normal, false), normalScale: new THREE.Vector2(1, 1), roughness: 0.93, metalness: 0, side: THREE.DoubleSide });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xb08a48, metalness: 0.85, roughness: 0.35 });
+    geos.push({ g, mat: [cloth, brass], m: { name: 'coat', bind: new THREE.Matrix4().identity().toArray() } }); }
+  return (shared = { geos: geos.filter((x) => !HIDDEN.includes(x.m.name)), clips });
 }
 
 export function makeNoi() {
