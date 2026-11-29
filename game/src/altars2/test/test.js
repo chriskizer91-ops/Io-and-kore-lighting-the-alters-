@@ -84,12 +84,17 @@ const loadJ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (
 let RS = R.load(loadJ(KEYS.rules)).st;
 const saveRules = () => { try { localStorage.setItem(KEYS.rules, JSON.stringify(R.save(RS))); } catch (_) { } };
 const SITES = [{ id: 'lesser-1', kind: 'lesser', x: -4, z: 6, rot: 0.35 }, { id: 'lesser-2', kind: 'lesser', x: 7, z: -2, rot: -0.6 }, { id: 'great-home', kind: 'great', x: 0, z: -14, rot: 0 }];
-const rest = createRestPoints({ scene, sites: SITES, region: 'home', groundAt, key: KEYS.rests });
+// resting anywhere (and lighting a great altar, and building an altar) restores both witches' light and saves
+const rest = createRestPoints({ scene, sites: SITES, region: 'home', groundAt, key: KEYS.rests, onRest: (o, why) => {
+  for (const k of ['io', 'kore']) { RS.witches[k].light = R.stats(RS, k).light; RS.witches[k].fainted = false; }
+  saveRules(); hud();
+  toast(why === 'lit' ? 'The great altar is lit. Light restored, the game is saved.' : why === 'built' ? '' : 'Rested. Light restored, the game is saved.');
+} });
 const ws = createWorkshop({});
 let fight = false;
 const lvl = createLevelUp(R, () => RS, ws, {
   inFight: () => fight, say: text => line(text), onLine: L => { lvl.lineFor = L; try { localStorage.setItem(KEYS.line, String(L)); } catch (_) { } hud(); },
-  onBuilt: ({ where, items, level }) => { const o = rest.byId(where.id); rest.dress(o, items); if (o.kind === 'lesser') { rest.rest(o); } saveRules(); hud(); toast(`Level ${level}. The altar stays here.`); },
+  onBuilt: ({ where, items, level }) => { const o = rest.byId(where.id); rest.dress(o, items); rest.rest(o, 'built'); toast(`Level ${level}. The altar stays here. The game is saved.`); },
 });
 lvl.lineFor = +(localStorage.getItem(KEYS.line) || 0);
 
@@ -113,24 +118,23 @@ function hud() {
   $('#fight').classList.toggle('gone', !fight);
   $('[data-a=fight]').textContent = fight ? 'End the fight' : 'Start a fight';
 }
-let near = null;
+let near = null, pendingLight = null;
 function actUI() {
   const o = rest.near(walker.p.x, walker.p.z), b = $('#act'); near = o;
   if (!o || walker.go || lvl.busy) { b.classList.add('gone'); return; }
   let t = '';
   if (!rest.isRaised(o)) t = 'Raise the altar';
+  else if (!rest.isLit(o)) t = '';            // a great altar is lit by its rite (in the test: the Test menu)
   else if (lvl.ready() && !fight) t = 'Build the altar';
-  else if (o.kind === 'lesser') t = 'Rest';
+  else t = 'Rest';
   b.textContent = t; b.classList.toggle('gone', !t);
 }
 $('#act').onclick = () => {
   const o = near; if (!o) return;
   if (!rest.isRaised(o)) { rest.raise(o); toast('The altar rises.'); return; }
+  if (!rest.isLit(o)) return;
   if (lvl.ready() && !fight) { lvl.open({ id: o.id, kind: o.kind, region: o.region }); return; }
-  if (o.kind === 'lesser') {
-    rest.rest(o); for (const k of ['io', 'kore']) { RS.witches[k].light = R.stats(RS, k).light; RS.witches[k].fainted = false; }
-    saveRules(); hud(); toast('Rested. Light restored, the game is saved.');
-  }
+  rest.rest(o);
 };
 $('#menuBtn').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('gone'); };
 addEventListener('pointerdown', e => { if (!e.target.closest('#menu') && e.target.id !== 'menuBtn') $('#menu').classList.add('gone'); }, true);
@@ -140,6 +144,7 @@ for (const btn of document.querySelectorAll('#menu button')) btn.onclick = () =>
   if (a === 'hit') { R.hurt(RS, 'io', 35); R.hurt(RS, 'kore', 50); saveRules(); hud(); }
   if (a === 'fight') { fight = !fight; hud(); }
   if (a.startsWith('go:')) walkTo(+a.slice(3));
+  if (a === 'light') { const g = rest.byId('great-home'); if (rest.isLit(g)) { toast('The great altar is already lit.'); return; } if (hypot(walker.p.x - g.x, walker.p.z - g.z) > 12) walkTo(2); pendingLight = g; }
   if (a === 'look') { location.hash = 'look'; location.reload(); }
   if (a === 'forget') { for (const k of Object.values(KEYS)) localStorage.removeItem(k); location.hash = ''; location.reload(); }
 };
@@ -190,6 +195,7 @@ function loop() {
     if (walker.go) { const g = walker.go; g.t = min(1, g.t + dt / g.dur); const e = g.t < 0.5 ? 2 * g.t * g.t : 1 - Math.pow(-2 * g.t + 2, 2) / 2; walker.p.lerpVectors(g.from, g.to, e);
       const eye = walker.p.clone().add(V(0, groundAt(walker.p.x, walker.p.z) + 1.7, 0)).addScaledVector(g.look.clone().sub(g.to).setY(0).normalize(), -0.4);
       camera.position.lerp(eye, min(1, dt * 4 + e * 0.2)); controls.target.lerp(g.look, min(1, dt * 3 + e * 0.15)); if (g.t >= 1) { walker.go = null; camera.position.copy(eye); controls.target.copy(g.look); } }
+    if (pendingLight && !walker.go) { rest.light(pendingLight); pendingLight = null; }
     rest.update(dt, t); R.tick(RS, dt); lvl.tick(); actUI();
   } else if (lkModel) lkModel.update(dt, t);
   controls.update(); if (bloom.enabled) composer.render(); else renderer.render(scene, camera);

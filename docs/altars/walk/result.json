@@ -1,0 +1,164 @@
+{
+ "saved": {
+  "rules": 2,
+  "rests": {
+   "raised": {
+    "lesser-1": true
+   },
+   "lit": {},
+   "dressed": {
+    "lesser-1": [
+     {
+      "id": "candle",
+      "opts": {
+       "height": "short",
+       "wax": "lilac",
+       "smoke": "off",
+       "dish": "brass"
+      },
+      "seed": 67776,
+      "p": [
+       -0.13243335934900902,
+       0.7200045585632325,
+       0.28232510911949293
+      ],
+      "n": [
+       0,
+       1,
+       0
+      ],
+      "turn": 72.9106844894446,
+      "lean": 0,
+      "lift": 0,
+      "size": 1,
+      "kind": "candle"
+     },
+     {
+      "id": "bottle",
+      "opts": {
+       "color": "violet",
+       "size": "medium"
+      },
+      "seed": 42450,
+      "p": [
+       0.21171105115726752,
+       0.7200045585632323,
+       0.2215937888018027
+      ],
+      "n": [
+       0,
+       1,
+       0
+      ],
+      "turn": -126.24038811889635,
+      "lean": 0,
+      "lift": 0,
+      "size": 1,
+      "kind": "jar"
+     },
+     {
+      "id": "crystal",
+      "opts": {
+       "color": "amethyst",
+       "size": "small"
+      },
+      "seed": 45835,
+      "p": [
+       -0.006698502310702459,
+       0.7238969024510835,
+       0.007123915640495637
+      ],
+      "n": [
+       0,
+       1,
+       0
+      ],
+      "turn": 66.51252956689405,
+      "lean": 0,
+      "lift": 0,
+      "size": 1,
+      "kind": "crystal"
+     },
+     {
+      "id": "herbbundle",
+      "opts": {},
+      "seed": 1296,
+      "p": [
+       0.23413178259538503,
+       0.7227092302840379,
+       -0.07609299601222164
+      ],
+      "n": [
+       0,
+       1,
+       0
+      ],
+      "turn": 0,
+      "lean": 0,
+      "lift": 0,
+      "size": 1,
+      "kind": "herb"
+     }
+    ]
+   },
+   "last": "lesser-1",
+   "saved": 1795984296213
+  }
+ },
+ "afterReload": {
+  "level": 2,
+  "altars": 1,
+  "raised": true,
+  "pieces": 4,
+  "light": 106
+ },
+ "greatLit": {
+  "lit": true,
+  "last": "great-home",
+  "light": [
+   106,
+   146
+  ],
+  "saved": {
+   "great-home": true
+  }
+ },
+ "afterReloadGreat": {
+  "level": 3,
+  "greatLit": true,
+  "last": "great-home",
+  "greatPieces": 5
+ },
+ "final": {
+  "level": 3,
+  "altars": [
+   {
+    "level": 2,
+    "at": "lesser-1",
+    "pieces": [
+     "candle",
+     "jar",
+     "crystal",
+     "herb"
+    ]
+   },
+   {
+    "level": 3,
+    "at": "great-home",
+    "pieces": [
+     "candle",
+     "candle",
+     "crystal",
+     "bone",
+     "moonCharm"
+    ]
+   }
+  ],
+  "light": [
+   106,
+   146
+  ]
+ },
+ "errors": [],
+ "seconds": 400
+}

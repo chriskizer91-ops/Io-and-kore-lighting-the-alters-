@@ -66,11 +66,18 @@ export function greatAltar(o = {}) {
   grp.add(props.grp);
   const lights = candleLights(grp, props.lights, 4, '#ffc6e0', 7);
   const glow = new THREE.PointLight(R.stone.glow, 0, 9, 1.4); glow.position.set(0, meta.topY + 0.6, 0.4); grp.add(glow);
-  const tris = triCount(stone.geometry) + props.tris;
+  const tris = triCount(stone.geometry) + props.tris, sU = stone.material.userData.U;
+  let pulse = 0, pulseLen = 1; // the star floor running gold: 3 s when rested at, 7 s the night it is lit
   return {
     kind: 'great', region: key, grp, lit, mats: M, stone, props, meta, tris, top: { y: meta.topY, r: meta.topR }, floor: { y: fy, r: meta.floorR },
     surfaces: [stone, ...props.inst.surfaces], ready: stoneTextures(GREAT).ready,
-    update(dt, t) { M.skull.userData.glow.value = 0.3 + lit.value * (2.2 + 0.4 * sin(t * 2)); M.painted.emissiveIntensity = 0.16 + 0.5 * lit.value; flicker(lights, lit.value, t); glow.intensity = lit.value * (1.6 + 0.2 * sin(t * 1.3)); animateSpins(props.inst.spins, dt, lit.value); },
+    rest() { pulse = pulseLen = 3; },
+    milestone() { pulse = pulseLen = 7; },
+    update(dt, t) {
+      pulse = max(0, pulse - dt); const k = pulse > 0 ? sin((1 - pulse / pulseLen) * PI) : 0;
+      sU.uGlowGain.value = 0.8 + k * (pulseLen > 5 ? 3.2 : 1.8);
+      M.skull.userData.glow.value = 0.3 + lit.value * (2.2 + 0.4 * sin(t * 2)); M.painted.emissiveIntensity = 0.16 + 0.5 * lit.value; flicker(lights, lit.value, t); glow.intensity = lit.value * (1.6 + 0.2 * sin(t * 1.3)) + k * 4; animateSpins(props.inst.spins, dt, lit.value);
+    },
   };
 }
 
@@ -101,11 +108,13 @@ export function greatestAltar(o = {}) {
   // the sky ring, hung flat under the crown so it is seen from below
   const ringP = propsOf(A => { P.skyRing(A, 0, 0, 0, 2.6, R.stone.metal); }, 78, M); ringP.grp.rotation.x = -PI / 2; ringP.grp.position.set(0, cy - 2.2, 0); grp.add(ringP.grp);
   const lights = candleLights(grp, props.lights, 4, '#ffd8b0', 10);
-  const tris = triCount(stone.geometry) + props.tris + ringP.tris;
+  const tris = triCount(stone.geometry) + props.tris + ringP.tris, sU = stone.material.userData.U;
+  let pulse = 0, pulseLen = 1;
   return {
     kind: 'greatest', region: 'heartisle', grp, lit, mats: M, stone, props, meta, tris, top: { y: gm.topY, r: meta.topR * gm.centreK }, floor: { y: fy, r: meta.floorR * k },
     surfaces: [stone, ...props.inst.surfaces], ready: stoneTextures(GREAT).ready,
-    update(dt, t) { M.skull.userData.glow.value = 0.3 + lit.value * 2.4; flicker(lights, lit.value, t, 1.3); },
+    rest() { pulse = pulseLen = 3; }, milestone() { pulse = pulseLen = 9; },
+    update(dt, t) { pulse = max(0, pulse - dt); const k = pulse > 0 ? sin((1 - pulse / pulseLen) * PI) : 0; sU.uGlowGain.value = 0.8 + k * 3.2; M.skull.userData.glow.value = 0.3 + lit.value * 2.4; flicker(lights, lit.value, t, 1.3); },
   };
 }
 

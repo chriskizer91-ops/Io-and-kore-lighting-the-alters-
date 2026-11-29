@@ -25,6 +25,10 @@ commit 7359fe6, unchanged, 23 tests still pass), because the level-up uses the r
   paths, ten stars and the Amberwake). Your observatory painting is its feel. One design: each region changes its
   stone, its metal and its flowers and adds its own things (Mirrormere: celadon stone, silver, lily basins and pearls;
   Frostcrown: ice and icicles; Red Mesas: red sandstone and turquoise; and so on for all ten).
+- **A great altar stands dark until it is lit** (its rite done: the region's milestone). Lighting it is a moment of
+  its own: the star floor, the lanterns, the candles and the brass sky kindle over a few seconds, the gold runs bright,
+  and it **rests the witches and saves the game by itself** (your call, Nov 29). From then on it is a rest and save
+  point like the lesser altars.
 - **The greatest altar** (the Heartisle) is the grandest version: a dais 1.6 times bigger and ten arches rising from
   its corners to meet in a gold crown, each arch in its own region's stone, each with that region's touch at its foot.
 - **Levelling up:** when a level is ready you hear a chime and see one line, "An altar wants to rise." It waits if a
@@ -42,12 +46,15 @@ commit 7359fe6, unchanged, 23 tests still pass), because the level-up uses the r
   `mirrormere_lesser_night.jpg`, `frostcrown_day_far.jpg`, `redmesas_night_far.jpg`; `greatest_night_far.jpg`, `greatest_day_far.jpg`.
 - **The bake, proved** (`proof/`): `clay_lesser.jpg` and `clay_great.jpg`, each left to right: the detailed model as
   plain clay, the game model wearing the bake (also clay), the game model bare. `*_bake_atlas.jpg`: the baked planes.
-- **The walk-through, recorded** (`walk/walkthrough.mp4`, one minute, and its 17 stills): a new game, raise the
+- **The walk-through, recorded** (`walk/walkthrough.mp4`, a minute and a quarter, and its 21 stills; the great altar
+  going from dark to lit is in `walk/great_altar_lit_sheet.jpg`): a new game, raise the
   altar, earn a level mid-fight (no line), the fight ends (chime and line), build the altar, set four pieces, raise
   it, the growth numbers, back in the clearing with the pieces on it, take a hit, rest and save, **reload: still level
-  2, the altar standing with its 4 pieces, waking at it**; then level 3 built on the great altar's centre stone.
+  2, the altar standing with its 4 pieces, waking at it**; then the great altar, dark, is lit (the milestone: light
+  restored and saved by itself), level 3 is built on its centre stone, and **a second reload keeps it lit, with its 5
+  pieces, waking there**.
 - **Phone** (`phone/`, 390 × 844, touch): the same walk-through (`walkthrough_phone.mp4`) and stills of every
-  level-up step; `phone_level_up_sheet.jpg` puts six side by side. One tray row, one panel, one button.
+  level-up step and the lit great altar; `phone_level_up_sheet.jpg` puts six side by side. One tray row, one panel, one button.
 - `workshop_free_mode.jpg`: the free workshop still works, with the new pieces in it.
 
 ### Numbers
@@ -61,8 +68,9 @@ commit 7359fe6, unchanged, 23 tests still pass), because the level-up uses the r
 
 Phones get half-size textures (as the skull does). Merged into the game, the altars add about 1.9 MB to the file.
 The test page is 4.1 MB. A ten-sided side is one piece of texture used ten times, so every surface is crisp.
-Walk-through checks (`walk/result.json`): rules saved at level 2, after the reload level 2 with 1 altar, raised, 4
-pieces, light 106; final level 3 with both altars recorded; no page errors, desktop or phone.
+Walk-through checks (`walk/result.json`, `phone/result.json`): rules saved at level 2; after the first reload level 2,
+1 altar, raised, 4 pieces, light 106; the great altar lit, saved, light back to full (106 and 146); after the second
+reload level 3, the great altar still lit with its 5 pieces, waking there; no page errors, desktop or phone.
 
 ### How it is made (so it can be redone)
 The stone is described once, chart by chart (`bake/great.js`, `bake/lesser.js`, carving in `bake/stonefx.js`). From it
@@ -80,21 +88,24 @@ Colours come from Chris's art (stone, gold, lilac), the runner from his characte
    Observatory (`HOME_GREAT`): fit it to the observatory's floor in `landmarks.js`, then add it to the sites.
 3. The level-up uses the same workshop as B: create `bench` once up front (today it is made inside `launchBuild`) and
    `const levelUp = createLevelUp(R, () => RS, bench, { inFight: () => /* any foe hunting the witches */, say: t => toast(t, 4200),
-   onBuilt: ({ where, items }) => { S.building = S.paused = false; const o = rests.byId(where.id); rests.dress(o, items); rests.rest(o); remember(); },
+   onBuilt: ({ where, items }) => { S.building = S.paused = false; const o = rests.byId(where.id); rests.dress(o, items); rests.rest(o, 'built'); },
    onCancel: () => { S.building = S.paused = false; } });` In level-up mode the workshop calls these instead of its `onExit`.
+   Give `createRestPoints` an `onRest: (o, why) => { /* both witches' light to full */ remember(); /* rules save */ }`:
+   it runs on every rest, when a great altar is lit (`why === 'lit'`) and when an altar is built (`'built'`).
 4. Each frame (when not building): `rests.update(dt, t); levelUp.tick();`
 5. Near an altar (`const o = rests.near(player.pos.x, player.pos.z)`), the interact key and a phone button say
-   `!rests.isRaised(o) ? 'Raise the altar' : levelUp.ready() ? 'Build the altar' : 'Rest'` and do
+   `!rests.isRaised(o) ? 'Raise the altar' : !rests.isLit(o) ? '' : levelUp.ready() ? 'Build the altar' : 'Rest'` and do
    `rests.raise(o)` / `S.building = S.paused = true; levelUp.open({ id: o.id, kind: o.kind, region: 'home' })` /
-   `rests.rest(o)`, light back to full for both, `remember()` and the rules save. (The test page does exactly this.)
-6. Waking after being overwhelmed (`overwhelm`): add the raised lesser altars to `safe`, `rests.last()` first.
+   `rests.rest(o)` (its `onRest` restores the light and saves). (The test page does exactly this.)
+   When the region's great rite is done: `rests.light(rests.byId('great-home'))`: the milestone, which rests and saves by itself.
+6. Waking after being overwhelmed (`overwhelm`): add the raised lesser altars and the lit great altar to `safe`, `rests.last()` first.
 7. Not done here: walking up the great altar's steps needs its stone in `solids.js`; the grass clearing (`uSites`)
    has three slots, so lesser altar sites keep their grass unless it grows; map pins for raised altars.
    `rests` saves itself under `eleven-altars.rests`.
 
 ### Calls I made (no need to ask Chris unless he disagrees)
-- A level can be built at a lesser or a great altar (the slip's words). Resting and saving happen only at lesser
-  altars; building an altar also counts as a rest there.
+- A level can be built at a lesser or a great altar (the slip's words), once it stands: a lesser altar raised, a great
+  altar lit. Building an altar also counts as a rest there, and saves.
 - One tap places one piece in a level-up, and the tray stays up for the next (fewer taps on a phone).
 - The finer jar is three bottles, the finer crystal the galaxy jar, the bone a tied bundle of small bones (never from a
   freed beast), the skull the small horned skull.
@@ -105,8 +116,9 @@ Colours come from Chris's art (stone, gold, lilac), the runner from his characte
   looks everywhere for now; the rules count kinds, so swapping looks later changes no numbers.
 - Laying learned gear on an altar and weaving (the rules have `offer` and `weave`) have no screen yet.
 
-### For Chris to decide
-- Should the great altars be rest and save points too, or only the lesser ones?
+### Chris decided (Nov 29), for `docs/decisions.md`
+- "Yes the great altars are auto save resting spots when they get lit as milestone moments." Built that way: lighting
+  a great altar rests and saves by itself, and from then on it is a rest point.
 
 ## The job
 Altars are this game's levels and its save points. Build the two new altar kinds and the level-up flow.

@@ -82,9 +82,15 @@ with sync_playwright() as p:
     pg.reload(); until('window.__ready', 300); frames(5)
     after = pg.evaluate("() => ({ level: __T.RS.level, altars: __T.RS.altars.length, raised: __T.rest.isRaised(__T.rest.list[0]), pieces: __T.rest.list[0].pieces ? __T.rest.list[0].pieces.children.length : 0, light: __T.RS.witches.io.light })"); log('after reload', after)
     cap(f"Reloaded: still level {after['level']}, the altar standing with its {after['pieces']} pieces, waking where they rested."); shot('after_reload', 3.5)
-    # ---- 6. a second level, at the great altar
-    menu('level'); until("document.querySelector('#line').classList.contains('on')", 60); pg.evaluate('__T.walkTo(2)'); until('!__T.walking'); frames(3)
-    cap('Level 3 earned. At the great altar: the dais and its arch.'); shot('great_altar', 3)
+    # ---- 6. the great altar: dark until its rite lights it, a milestone that rests and saves by itself
+    menu('hit'); pg.evaluate('__T.walkTo(2)'); until('!__T.walking'); frames(3)
+    cap('The great altar stands dark until its rite is done. Their light is low.'); shot('great_dark', 3)
+    menu('light'); log('lighting the great altar')
+    for k in range(4): time.sleep(1.2); frames(2); cap('Its rite done, the great altar is lit: a milestone.'); shot(f'great_lighting_{k}', 0.8)
+    frames(6); cap('Lit, it rests them and saves by itself. From now on it is a rest point too.'); shot('great_lit_saved', 3.2)
+    lit = pg.evaluate("() => ({ lit: __T.rest.isLit(__T.rest.list[2]), last: __T.rest.state.last, light: [__T.RS.witches.io.light, __T.RS.witches.kore.light], saved: JSON.parse(localStorage.getItem('altars-test.rests')).lit })"); log('lit', lit)
+    menu('level'); until("document.querySelector('#line').classList.contains('on')", 60); frames(3)
+    cap('Level 3 earned, here at the great altar.'); shot('great_altar', 3)
     until("document.querySelector('#act').textContent === 'Build the altar'", 60); tap('#act'); ws_open(); ws_thumbs(); time.sleep(2)
     cap("The great altar's centre stone takes this level's five pieces."); shot('workshop_great', 3)
     for pid, x, z in [('candle', -0.45, 0.35), ('candle', 0.45, 0.35), ('crystal', 0.0, -0.1), ('bones', 0.3, -0.35), ('brasscrescent', -0.3, -0.35)]:
@@ -93,9 +99,12 @@ with sync_playwright() as p:
     tap('#altar-workshop-host #lvlp .go'); until("!!document.querySelector('#altar-workshop-host').shadowRoot.querySelector('#grew')", 120); time.sleep(1.2)
     cap('Level 3: what grew.'); shot('great_growth', 4)
     tap('#altar-workshop-host #grew .done'); until("document.querySelector('#altar-workshop-host').style.display === 'none'"); frames(5)
-    cap(''); shot('great_dressed', 3)
+    cap('Built and saved. The pieces stay on the centre stone.'); shot('great_dressed', 3)
+    pg.reload(); until('window.__ready', 300); frames(6)
+    after2 = pg.evaluate("() => ({ level: __T.RS.level, greatLit: __T.rest.isLit(__T.rest.list[2]), last: __T.rest.state.last, greatPieces: __T.rest.list[2].pieces ? __T.rest.list[2].pieces.children.length : 0 })"); log('after second reload', after2)
+    cap(f"Reloaded again: level {after2['level']}, the great altar still lit with its {after2['greatPieces']} pieces, waking at it."); shot('after_reload_great', 3.5)
     final = pg.evaluate("() => ({ level: __T.RS.level, altars: __T.RS.altars.map(a => ({ level: a.level, at: a.at, pieces: a.pieces.map(p => p.kind) })), light: [__T.RS.witches.io.light, __T.RS.witches.kore.light] })"); log('final', json.dumps(final))
-    json.dump({ 'saved': saved, 'afterReload': after, 'final': final, 'errors': [e for e in errs if 'GL Driver' not in e], 'seconds': round(time.time() - T0) }, open(f'{OUT}/result.json', 'w'), indent=1)
+    json.dump({ 'saved': saved, 'afterReload': after, 'greatLit': lit, 'afterReloadGreat': after2, 'final': final, 'errors': [e for e in errs if 'GL Driver' not in e], 'seconds': round(time.time() - T0) }, open(f'{OUT}/result.json', 'w'), indent=1)
     with open(f'{OUT}/sequence.txt', 'w') as f:
         for path, hold in seq: f.write(f"file '{path}'\nduration {hold}\n")
         f.write(f"file '{seq[-1][0]}'\n")
