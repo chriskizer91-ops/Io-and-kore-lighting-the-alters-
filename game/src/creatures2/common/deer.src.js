@@ -15,16 +15,16 @@ export const HEAD = [0, 1.37, 0.875]; // the head bone (the poll)
 
 // coats: the colours the creatures session chose with Chris (second pass), laid out as a real coat
 const COATS = {
-  red: { back: '#70452e', side: '#7a4d33', belly: '#a8947a', leg: '#5a4232', legLo: '#45332a', neck: '#734c34', face: '#7a6656', muzzle: '#2e2622', rump: '#d6c29c', rumpEdge: '#4a3426', tail: '#c8b08a', earIn: '#e2d6c2', chin: '#cdbfa6' },
+  red: { back: '#5e3c2a', side: '#6a4530', belly: '#9a8a72', leg: '#4e3a2c', legLo: '#3e2e24', neck: '#64432f', face: '#685646', muzzle: '#2a221e', rump: '#d6c29c', rumpEdge: '#4a3426', tail: '#c8b08a', earIn: '#e2d6c2', chin: '#cdbfa6' },
   elk: { back: '#a8916c', side: '#ae9672', belly: '#4e3c2a', leg: '#3a2b1e', legLo: '#2a2018', neck: '#4a3828', face: '#56432f', muzzle: '#1c1612', rump: '#e2d4b0', rumpEdge: '#33261a', tail: '#d8c8a2', earIn: '#d4c8b0', chin: '#6a5844' },
-  hart: { back: '#8e8c7a', side: '#989684', belly: '#706e5c', leg: '#56564a', legLo: '#44443a', neck: '#7a7c66', face: '#8a8676', muzzle: '#2e2c26', rump: '#cecab2', rumpEdge: '#4e4e40', tail: '#c4c0a6', earIn: '#d8d4c0', chin: '#b4b09c', moss: '#5a7a32', mossDark: '#3e5226', lichen: '#bcc092' },
+  hart: { back: '#7e7c6a', side: '#8a8878', belly: '#686654', leg: '#56564a', legLo: '#44443a', neck: '#7a7c66', face: '#8a8676', muzzle: '#2e2c26', rump: '#cecab2', rumpEdge: '#4e4e40', tail: '#c4c0a6', earIn: '#d8d4c0', chin: '#b4b09c', moss: '#56703a', mossDark: '#3a4a28', lichen: '#b4b88e' },
 };
 
 export function make(coatName = 'red', o = {}) {
   const C = Object.fromEntries(Object.entries(COATS[coatName]).map(([k, v]) => [k, hex(v)]));
   const elk = coatName === 'elk', hart = coatName === 'hart', MANE = o.mane ?? 0;
   // ---------------------------------------------------------------- the skeleton (the kit's quad bones)
-  const FU = [0.10, 0.85, 0.505], FL = [0.104, 0.62, 0.445], FF = [0.104, 0.33, 0.455];
+  const FU = [0.088, 0.85, 0.505], FL = [0.095, 0.62, 0.445], FF = [0.1, 0.33, 0.455];
   const BU = [0.10, 0.92, -0.43], BL = [0.118, 0.67, -0.27], BF = [0.106, 0.45, -0.50];
   const EAR = [0.05, 1.445, 0.865];
   const bones = mirrorBones([
@@ -33,7 +33,7 @@ export function make(coatName = 'red', o = {}) {
     B('neck0', 'chest', [0, 1.02, 0.56]), B('neck1', 'neck0', [0, 1.17, 0.69]),
     B('head', 'neck1', HEAD), B('jaw', 'head', [0, 1.29, 0.95]),
     B('ear_l', 'head', EAR),
-    B('tail0', 'hips', [0, 0.99, -0.665]), B('tail1', 'tail0', [0, 0.955, -0.703]), B('tail2', 'tail1', [0, 0.912, -0.72]),
+    B('tail0', 'hips', [0, 0.99, -0.62]), B('tail1', 'tail0', [0, 0.955, -0.658]), B('tail2', 'tail1', [0, 0.912, -0.675]),
     B('l_fu', 'chest', FU), B('l_fl', 'l_fu', FL), B('l_ff', 'l_fl', FF),
     B('l_bu', 'hips', BU), B('l_bl', 'l_bu', BL), B('l_bf', 'l_bl', BF),
   ]);
@@ -46,7 +46,8 @@ export function make(coatName = 'red', o = {}) {
     return 1 + k * (0.5 * (sw(name, c.a * s + w, c.l * sl + 0.6 * w) + sw(name, c.a * s * 0.71 + 3.7 - w, c.l * sl * 0.77 + 1.3 + 0.4 * w)) - 0.62); };
   const strokes = (c, s = 7, k = 0.32) => brush('fur3', c, s, s * 0.55, k); // the Rot-Stag's short stiff strokes
   const longStrokes = (c, s = 4, k = 0.4) => brush('fur4', c, s, s * 0.45, k); // its long hanging strokes
-  const hair = (c, L = 0.0028, k = 1.2) => fur(c, L, k);
+  const hair = (c, L = 0.0028, k = 1.2) => { void k; const a = c.a, l = c.l; // sleek short hair lying along the part, in soft locks
+    return L * 0.45 * (0.55 * n3(a * 1500, l * 110, c.u * 3) + 0.3 * n3(a * 2900, l * 240, 7) + 0.45 * n3(a * 70, l * 9, 3) + 0.2 * n3(a * 220, l * 26, 11)); };
   const coat = (c, part) => {
     const x = abs(c.x), y = c.y, z = c.z, Ny = c.N[1], Nz = c.N[2];
     const g = fbm(c.x * 9, c.y * 9, c.z * 9, 3), g2 = n3(c.x * 30, c.y * 30, c.z * 30);
@@ -58,7 +59,7 @@ export function make(coatName = 'red', o = {}) {
       col = cmix(col, C.belly, 0.22 * sst(0.2, 0.7, -c.N[0] * c.mir) * sst(0.4, 0.75, y));
     }
     // the rump patch round the tail and down the backs of the thighs, with a dark edge
-    const rz = elk ? -0.5 : -0.57, ry0 = elk ? 0.7 : 0.77;
+    const rz = elk ? -0.46 : -0.525, ry0 = elk ? 0.7 : 0.77;
     const rp = sst(rz + 0.05, rz - 0.06, z + 0.04 * g) * sst(ry0 - 0.05, ry0 + 0.06, y + 0.05 * g) * sst(1.13, 1.04, y) * sst(-0.05, -0.45, Nz) * (x < 0.15 + 0.1 * sst(0.92, 0.75, y) ? 1 : 0.4);
     const rpE = sst(rz + 0.13, rz + 0.02, z + 0.04 * g) * sst(ry0 - 0.1, ry0, y) * sst(1.15, 1.0, y) * (1 - rp);
     col = cmix(col, C.rumpEdge, rpE * sst(-0.1, -0.5, Nz) * (elk ? 0.75 : 0.45));
@@ -67,7 +68,7 @@ export function make(coatName = 'red', o = {}) {
     col = cmul(col, 0.96 + 0.08 * g2);
     if (hart) { // silver with moss over the back and neck, lichen on the flanks
       const moss = sst(0.5, 0.95, Ny + 0.35 * fbm(c.x * 6, c.y * 6, c.z * 6, 3)) * (part === 'torso' || part === 'neck' ? 1 : 0.3);
-      col = cmix(col, cmix(C.mossDark, C.moss, sst(-0.3, 0.6, g)), moss * 0.85);
+      col = cmix(col, cmix(C.mossDark, C.moss, sst(-0.3, 0.6, g)), moss * 0.7);
       const ce = cell2(c.x * 14 + c.z * 5, c.y * 14 + c.z * 3), li = sst(0.6, 0.72, ce.d2 - ce.d1 + 0.4 * n3(c.x * 40, c.y * 40, c.z * 40));
       col = cmix(col, C.lichen, li * 0.35 * sst(-0.3, 0.3, Ny));
     }
@@ -77,7 +78,7 @@ export function make(coatName = 'red', o = {}) {
 
   // ---------------------------------------------------------------- torso
   // the top line, the under line and the half width, by z (m): high withers, a level back, the croup, the rump
-  const zs = [-0.71, -0.62, -0.48, -0.32, -0.12, 0.10, 0.28, 0.42, 0.53, 0.63];
+  const zs = [-0.66, -0.575, -0.45, -0.3, -0.11, 0.1, 0.27, 0.41, 0.515, 0.605];
   const top = [0.97, 1.05, 1.10, 1.085, 1.06, 1.07, 1.095, 1.105, 1.07, 0.97];
   const bot = [0.80, 0.755, 0.745, 0.75, 0.68, 0.635, 0.615, 0.635, 0.70, 0.80];
   const hw = [0.1, 0.142, 0.158, 0.16, 0.172, 0.175, 0.16, 0.14, 0.118, 0.07];
@@ -98,14 +99,14 @@ export function make(coatName = 'red', o = {}) {
     },
     off: (v, th) => { const z = tPath.at(v).p[2]; return [0, 0.012 * max(0, sin(th)) ** 8 * sst(0.25, 0.42, z) * sst(0.55, 0.42, z), 0]; }, // the withers
     bind: { near: ['hips', 'spine', 'chest', 'tail0', 'neck0'], pow: 3 },
-    detail: c => hair(c) + 0.0016 * (strokes(c, 7, 1) - 1) + 0.002 * sst(0.3, 0.9, abs(n3(c.x * 14, c.y * 22, c.z * 6))) * sst(-0.4, 0.4, c.N[1]) * sst(-0.3, 0.2, c.z) * sst(0.4, 0.1, c.z),
+    detail: c => hair(c) + 0.0005 * (strokes(c, 7, 1) - 1) + 0.002 * sst(0.3, 0.9, abs(n3(c.x * 14, c.y * 22, c.z * 6))) * sst(-0.4, 0.4, c.N[1]) * sst(-0.3, 0.2, c.z) * sst(0.4, 0.1, c.z),
     paint: P('torso'),
   }));
 
   // ---------------------------------------------------------------- neck: deep and narrow, rising to the head
   // (the mane: thicker all round, deeper at the throat, a fringe hanging from it)
   const nPts = [[0, 0.90, 0.40], [0, 1.02, 0.555], [0, 1.17, 0.69], [0, 1.29, 0.79], [0, 1.375, 0.86]];
-  const nRad = table([[0, 0.12, 0.2], [0.22, 0.108, 0.165], [0.55, 0.08, 0.12], [0.85, 0.068, 0.1], [1, 0.06, 0.088]]);
+  const nRad = table([[0, 0.12, 0.2], [0.22, 0.11, 0.17], [0.55, 0.084, 0.132], [0.85, 0.07, 0.108], [1, 0.062, 0.09]]);
   const maneV = v => sst(0.08, 0.45, v) * sst(1.02, 0.72, v);
   const neck = loft({
     name: 'neck', path: nPts, ends: [0, 0.06], lo: [36, 26],
@@ -113,9 +114,9 @@ export function make(coatName = 'red', o = {}) {
     off: (v, th) => { const s = sin(th), thr = max(0, -s) ** 2; return [0, -thr * (0.012 + 0.05 * MANE * maneV(v)), 0]; },
     shape: (v, th) => 1 - 0.1 * max(0, sin(th)) ** 6 * sst(0.4, 0.9, v) + MANE * 0.05 * maneV(v) * sin(th * 7 + 3 * sin(v * 9)) * max(0, -sin(th)), // the fringe's locks
     bind: [['chest', 0], ['neck0', 0.22], ['neck1', 0.55], ['head', 0.96]], blend: 0.14,
-    detail: c => { const m = sst(0.1, -0.6, c.sn) * maneV(c.v); return hair(c, 0.003 + 0.006 * m, 1.2 - 0.4 * m) + 0.004 * m * (longStrokes(c, 4, 1) - 1); },
+    detail: c => { const m = sst(0.1, -0.6, c.sn) * maneV(c.v); return hair(c, 0.0028 + 0.0035 * m, 1.2) + 0.0015 * m * (longStrokes(c, 4, 1) - 1); },
     paint: c => { const col = coat(c, 'neck'); const m = sst(0.2, -0.7, c.sn) * maneV(c.v);
-      const mc = hart ? cmix(col, cmix(C.mossDark, C.moss, sst(-0.3, 0.5, fbm(c.x * 12, c.y * 12, c.z * 12, 3))), m * 0.7) : col;
+      const mc = hart ? cmix(col, cmix(C.mossDark, C.moss, sst(-0.1, 0.7, fbm(c.x * 12, c.y * 12, c.z * 12, 3))), m * 0.45) : col;
       return cmul(mc, strokes(c) * (1 - m) + longStrokes(c) * m); },
     glow: c => { const all = sst(0.02, 0.2, c.v) * sst(1.0, 0.85, c.v); return all * (0.65 + 0.35 * sst(0.3, -0.6, c.sn)); }, // the mane mask (the stag's dark neck)
   });
@@ -190,21 +191,21 @@ export function make(coatName = 'red', o = {}) {
   for (const s of [1, -1]) {
     const X = p => [s * p[0], p[1], p[2]], side = s > 0 ? 'l_' : 'r_';
     { // front: the shoulder along the chest, the upper arm, the forearm, the knee (carpus), the cannon, the fetlock
-      const pts = [[0.06, 1.0, 0.42], FU, FL, FF, [0.104, 0.14, 0.462], [0.104, 0.105, 0.47], [0.104, 0.05, 0.495]].map(X);
+      const pts = [[0.055, 1.0, 0.42], FU, FL, FF, [0.1, 0.14, 0.462], [0.1, 0.105, 0.47], [0.1, 0.05, 0.495]].map(X);
       const vs = knots(pts), vFU = vs[1], vFL = vs[2], vFF = vs[3], vFet = vs[4];
       const R = vv => {
-        if (vv < vFU) { const t = vv / vFU; return [0.02 + 0.016 * t, 0.055 + 0.045 * t]; }
-        if (vv < vFL) { const t = (vv - vFU) / (vFL - vFU); return [0.036 + 0.01 * t, 0.1 - 0.032 * t]; }
+        if (vv < vFU) { const t = vv / vFU; return [0.02 + 0.012 * t, 0.055 + 0.045 * t]; }
+        if (vv < vFL) { const t = (vv - vFU) / (vFL - vFU); return [0.032 + 0.014 * t, 0.1 - 0.032 * t]; }
         if (vv < vFF) { const t = (vv - vFL) / (vFF - vFL); return [0.046 - 0.02 * t * t, 0.066 - 0.034 * t]; }
         if (vv < vFet) { const t = (vv - vFF) / (vFet - vFF), knee = sst(0.15, 0, t); return [0.017 + 0.012 * knee, 0.021 + 0.012 * knee]; }
-        const t = (vv - vFet) / (1 - vFet); return [0.019 + 0.006 * sin(PI * min(1, t * 1.6)), 0.023 + 0.007 * sin(PI * min(1, t * 1.6))];
+        const t = (vv - vFet) / (1 - vFet), f = sin(PI * min(1, t * 1.6)); return [0.017 + 0.008 * f, 0.022 + 0.008 * f];
       };
       parts.push(loft({ name: 'legF' + s, path: pts, mir: s, minU: 14, ends: [0.05, 0], rad: R,
         bind: [['chest', 0], [side + 'fu', vFU * 0.7], [side + 'fl', vFL], [side + 'ff', vFF - 0.01]], blend: 0.05,
-        detail: c => hair(c, 0.0024 * (1 - 0.5 * sst(vFF, vFet, c.v)), 1.3) + 0.0012 * (strokes(c, 8, 1) - 1) * sst(vFF, vFL, c.v),
+        detail: c => hair(c, 0.0024 * (1 - 0.5 * sst(vFF, vFet, c.v)), 1.3) + 0.0004 * (strokes(c, 8, 1) - 1) * sst(vFF, vFL, c.v),
         paint: P('legF') }));
-      hoof(X([0.104, 0.05, 0.495]), side + 'ff', 0.03, 0.068);
-      dewclaws(X([0.104, 0.1, 0.45]), side + 'ff');
+      hoof(X([0.1, 0.05, 0.495]), side + 'ff', 0.03, 0.068);
+      dewclaws(X([0.1, 0.1, 0.45]), side + 'ff');
     }
     { // back: the haunch, the thigh to the stifle, the gaskin to the hock (its point behind), the cannon, the fetlock
       const pts = [[0.06, 1.02, -0.43], BU, BL, BF, [0.106, 0.145, -0.468], [0.106, 0.105, -0.462], [0.106, 0.05, -0.44]].map(X);
@@ -214,19 +215,19 @@ export function make(coatName = 'red', o = {}) {
         if (vv < vBL) { const t = (vv - vBU) / (vBL - vBU); return [0.044 + 0.012 * t, 0.17 - 0.06 * t]; }
         if (vv < vBF) { const t = (vv - vBL) / (vBF - vBL); return [0.056 - 0.034 * t, 0.11 - 0.07 * pow(t, 0.8)]; }
         if (vv < vFet) { const t = (vv - vBF) / (vFet - vBF), hk = sst(0.18, 0, t); return [0.017 + 0.008 * hk, 0.022 + 0.016 * hk]; }
-        const t = (vv - vFet) / (1 - vFet); return [0.019 + 0.006 * sin(PI * min(1, t * 1.6)), 0.023 + 0.007 * sin(PI * min(1, t * 1.6))];
+        const t = (vv - vFet) / (1 - vFet), f = sin(PI * min(1, t * 1.6)); return [0.017 + 0.008 * f, 0.022 + 0.008 * f];
       };
       parts.push(loft({ name: 'legB' + s, path: pts, mir: s, minU: 14, ends: [0.05, 0], rad: R,
         off: (vv, th) => { const back = max(0, -sin(th)); return [0, -(back ** 3) * 0.028 * sst(vBL, vBF - 0.02, vv) * sst(vBF + 0.03, vBF - 0.005, vv), 0]; }, // the hamstring to the point of the hock
         bind: [['hips', 0], [side + 'bu', vBU * 0.8], [side + 'bl', vBL], [side + 'bf', vBF - 0.005]], blend: 0.05,
-        detail: c => hair(c, 0.0026 * (1 - 0.5 * sst(vBF, vFet, c.v)), 1.3) + 0.0012 * (strokes(c, 8, 1) - 1) * sst(vBF, vBL, c.v),
+        detail: c => hair(c, 0.0026 * (1 - 0.5 * sst(vBF, vFet, c.v)), 1.3) + 0.0004 * (strokes(c, 8, 1) - 1) * sst(vBF, vBL, c.v),
         paint: P('legB') }));
       hoof(X([0.106, 0.05, -0.44]), side + 'bf', 0.029, 0.064);
       dewclaws(X([0.106, 0.1, -0.475]), side + 'bf');
     }
   }
   // ---------------------------------------------------------------- tail: short, hanging over the rump patch
-  parts.push(loft({ name: 'tail', path: [[0, 1.0, -0.62], [0, 0.99, -0.67], [0, 0.955, -0.703], [0, 0.91, -0.715], [0, 0.875, -0.714]], seam: PI / 2,
+  parts.push(loft({ name: 'tail', path: [[0, 1.0, -0.575], [0, 0.99, -0.625], [0, 0.955, -0.658], [0, 0.91, -0.67], [0, 0.875, -0.669]], seam: PI / 2,
     rad: table([[0, 0.032, 0.032], [0.25, 0.036, 0.022], [0.7, 0.03, 0.017], [1, 0.012, 0.008]]), ends: [0, 0.2], lo: [12, 10],
     bind: [['hips', 0], ['tail0', 0.2], ['tail1', 0.5], ['tail2', 0.8]],
     detail: c => hair(c, 0.004, 1), paint: c => cmul(cmix(C.tail, hex('#3a2a1e'), sst(0.3, 0.9, c.sn) * (elk ? 0.2 : 0.7)), strokes(c, 10, 0.25)) }));
@@ -246,7 +247,7 @@ export function make(coatName = 'red', o = {}) {
   }
   return {
     name: { red: 'Deer body (red deer coat)', elk: 'Deer body (lake elk coat)', hart: 'Deer body (the Elder Hart\'s coat)' }[coatName], bones, parts,
-    atlas: [1024, 1024], edge: o.edge ?? 0.017, hiTris: 1.5e6, veinK: 9, aoDist: 0.35,
+    atlas: [1024, 1024], edge: o.edge ?? 0.017, hiTris: 1.5e6, veinK: 9, aoDist: 0.35, cavK: 0.1, // a sleek coat: shallow creases
   };
 }
 // arc-length fraction at each control point (to bind the legs to the right bones at the right joints)

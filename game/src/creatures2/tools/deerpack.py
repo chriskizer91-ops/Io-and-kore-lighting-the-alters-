@@ -28,7 +28,7 @@ cov = pl(d0, 'cov'); sizes = {}
 meta = {**meta, 'key': 'deer', 'name': 'Deer body', 'glow': False, 'coats': COATS}
 out = {'meta': meta, 'coats': {}}
 for c in COATS: out['coats'][c], sizes['alb_' + c] = webp(dilate(pl(f'{BAKE}/deer_{c}', 'alb', 3), cov), 80, 'RGB')
-for n, q in (('nx', 84), ('ny', 84), ('ao', 74), ('vein', 70)): out[n], sizes[n] = webp(dilate(pl(d0, n), cov), q, 'L')
+for n, q in (('nx', 80), ('ny', 80), ('ao', 64), ('vein', 58)): out[n], sizes[n] = webp(dilate(pl(d0, n), cov), q, 'L')
 out['mane'], sizes['mane'] = webp(dilate(pl(d0, 'glow'), cov), 60, 'L')
 for n, f in (('pos', 'pos.u16'), ('nrm', 'nrm.i8'), ('uv', 'uv.u16'), ('ji', 'ji.u8'), ('jw', 'jw.u8'), ('idx', 'idx.bin')):
     b = open(f'{d0}/{f}', 'rb').read(); sizes[n] = len(b); out[n] = base64.b64encode(b).decode()
