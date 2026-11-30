@@ -3,33 +3,33 @@
   "phone": {
    "region": "stormwall",
    "preset": "phone",
-   "load": 28.2,
+   "load": 26.5,
    "rows": [
     {
      "name": "Start, on the shingle",
      "x": 12,
      "z": -1496,
-     "fps": 3,
+     "fps": 4,
      "low": 3,
-     "drawn": 1338105,
-     "draws": 383
+     "drawn": 1336373,
+     "draws": 384
     },
     {
      "name": "Swimming in the cove",
      "x": -28,
      "z": -1221,
      "fps": 4,
-     "low": 3,
-     "drawn": 865103,
+     "low": 4,
+     "drawn": 866415,
      "draws": 337
     },
     {
      "name": "On the headland",
      "x": -24,
      "z": 792,
-     "fps": 3,
+     "fps": 4,
      "low": 3,
-     "drawn": 1292482,
+     "drawn": 1288389,
      "draws": 315
     },
     {
@@ -38,8 +38,8 @@
      "z": -946,
      "fps": 6,
      "low": 5,
-     "drawn": 656895,
-     "draws": 60
+     "drawn": 664741,
+     "draws": 61
     },
     {
      "name": "High on the cliffs, looking in",
@@ -47,7 +47,7 @@
      "z": -372,
      "fps": 3,
      "low": 3,
-     "drawn": 1288297,
+     "drawn": 1287315,
      "draws": 283
     },
     {
@@ -64,15 +64,15 @@
      "x": -104,
      "z": -688,
      "fps": 5,
-     "low": 4,
-     "drawn": 826076,
+     "low": 5,
+     "drawn": 825563,
      "draws": 246
     }
    ],
    "loaded": 844998,
-   "whole": 448429929,
+   "whole": 448279295,
    "stats": {
-    "world": 448429929.3412668,
+    "world": 448279295.3412668,
     "per": {
      "oak": 0,
      "birch": 230,
@@ -86,14 +86,14 @@
      "shroom": 8374,
      "lily": 1991,
      "reed": 12478,
-     "seacliff": 417,
+     "seacliff": 376,
      "shingle": 159,
      "stack": 7
     },
     "grassBlades": 75125266.93139479,
     "flowers": 2228371.585536605,
     "terrain": 18849800,
-    "props": 17020196.00000001,
+    "props": 16869562.00000001,
     "trees": 697,
     "wall": 19087818
    },
@@ -138,7 +138,7 @@
   "laptop": {
    "region": "stormwall",
    "preset": "laptop",
-   "load": 27.5,
+   "load": 27.2,
    "rows": [
     {
      "name": "Start, on the shingle",
@@ -146,8 +146,8 @@
      "z": -1496,
      "fps": 2,
      "low": 1,
-     "drawn": 2893212,
-     "draws": 400
+     "drawn": 2888462,
+     "draws": 401
     },
     {
      "name": "Swimming in the cove",
@@ -155,16 +155,16 @@
      "z": -1221,
      "fps": 3,
      "low": 2,
-     "drawn": 895754,
-     "draws": 351
+     "drawn": 893352,
+     "draws": 350
     },
     {
      "name": "On the headland",
      "x": -24,
      "z": 792,
      "fps": 2,
-     "low": 1,
-     "drawn": 2484554,
+     "low": 2,
+     "drawn": 2479358,
      "draws": 334
     },
     {
@@ -173,7 +173,7 @@
      "z": -946,
      "fps": 4,
      "low": 3,
-     "drawn": 745752,
+     "drawn": 739340,
      "draws": 78
     },
     {
@@ -182,8 +182,8 @@
      "z": -372,
      "fps": 2,
      "low": 1,
-     "drawn": 2724742,
-     "draws": 298
+     "drawn": 2724112,
+     "draws": 297
     },
     {
      "name": "The wall, up close",
@@ -199,15 +199,15 @@
      "x": -104,
      "z": -688,
      "fps": 3,
-     "low": 2,
-     "drawn": 1129397,
-     "draws": 255
+     "low": 3,
+     "drawn": 1139876,
+     "draws": 256
     }
    ],
-   "loaded": 900513,
-   "whole": 1034720168,
+   "loaded": 899885,
+   "whole": 1034569534,
    "stats": {
-    "world": 1034720168.0110205,
+    "world": 1034569534.0110205,
     "per": {
      "oak": 0,
      "birch": 230,
@@ -221,14 +221,14 @@
      "shroom": 8374,
      "lily": 1991,
      "reed": 12478,
-     "seacliff": 417,
+     "seacliff": 376,
      "shingle": 159,
      "stack": 7
     },
     "grassBlades": 187813167.32848698,
     "flowers": 4456743.17107321,
     "terrain": 18849800,
-    "props": 22024952.000000022,
+    "props": 21874318.000000022,
     "trees": 697,
     "wall": 19087818
    },
@@ -273,7 +273,7 @@
   "ultra": {
    "region": "stormwall",
    "preset": "ultra",
-   "load": 30.1,
+   "load": 28.0,
    "rows": [
     {
      "name": "Start, on the shingle",
@@ -281,7 +281,7 @@
      "z": -1496,
      "fps": 1,
      "low": 1,
-     "drawn": 5818056,
+     "drawn": 5802362,
      "draws": 404
     },
     {
@@ -290,8 +290,8 @@
      "z": -1221,
      "fps": 3,
      "low": 2,
-     "drawn": 966297,
-     "draws": 356
+     "drawn": 967679,
+     "draws": 355
     },
     {
      "name": "On the headland",
@@ -299,8 +299,8 @@
      "z": 792,
      "fps": 1,
      "low": 1,
-     "drawn": 4414378,
-     "draws": 334
+     "drawn": 4410604,
+     "draws": 333
     },
     {
      "name": "Across the cove, looking back",
@@ -308,8 +308,8 @@
      "z": -946,
      "fps": 3,
      "low": 3,
-     "drawn": 1332628,
-     "draws": 79
+     "drawn": 1340846,
+     "draws": 80
     },
     {
      "name": "High on the cliffs, looking in",
@@ -317,7 +317,7 @@
      "z": -372,
      "fps": 1,
      "low": 1,
-     "drawn": 5460505,
+     "drawn": 5454601,
      "draws": 303
     },
     {
@@ -334,15 +334,15 @@
      "x": -104,
      "z": -688,
      "fps": 2,
-     "low": 2,
-     "drawn": 2305860,
+     "low": 1,
+     "drawn": 2304548,
      "draws": 256
     }
    ],
-   "loaded": 965417,
-   "whole": 1709856171,
+   "loaded": 964105,
+   "whole": 1709705537,
    "stats": {
-    "world": 1709856170.98623,
+    "world": 1709705536.98623,
     "per": {
      "oak": 0,
      "birch": 230,
@@ -356,14 +356,14 @@
      "shroom": 8374,
      "lily": 1991,
      "reed": 12478,
-     "seacliff": 417,
+     "seacliff": 376,
      "shingle": 159,
      "stack": 7
     },
     "grassBlades": 317837667.78667027,
     "flowers": 6685114.756609815,
     "terrain": 18849800,
-    "props": 29191248.000000097,
+    "props": 29040614.000000097,
     "trees": 697,
     "wall": 19087818
    },

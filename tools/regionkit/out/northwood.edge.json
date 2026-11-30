@@ -2,29 +2,29 @@
  "foot": [
   {
    "at": 0.1,
-   "held_m_in_from_border": 38.3,
+   "held_m_in_from_border": 37.9,
+   "where": "In the wind off the wall",
+   "after_6s_walking_in": 80
+  },
+  {
+   "at": 0.43,
+   "held_m_in_from_border": 37,
    "where": "In the wind off the wall",
    "after_6s_walking_in": 44
   },
   {
-   "at": 0.43,
-   "held_m_in_from_border": 37.1,
-   "where": "In the wind off the wall",
-   "after_6s_walking_in": 74
-  },
-  {
    "at": 0.76,
-   "held_m_in_from_border": 39.3,
+   "held_m_in_from_border": 37.5,
    "where": "In the wind off the wall",
-   "after_6s_walking_in": 81
+   "after_6s_walking_in": 51
   }
  ],
  "air": [
   {
    "at": 0.25,
-   "furthest_past_border_m": -98,
+   "furthest_past_border_m": 259,
    "landed_outside": false,
-   "airship_prompt_after_s": null
+   "airship_prompt_after_s": 18.9
   }
  ],
  "numbers": {
@@ -36,6 +36,6 @@
   "out50": 25,
   "farTris": 15360,
   "windTris": 3448,
-  "wallTris": 39729938
+  "wallTris": 13080254
  }
 }
