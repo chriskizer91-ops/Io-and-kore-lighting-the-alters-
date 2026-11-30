@@ -27,6 +27,8 @@
   stay, build the three woven blades (slip `blades2`). Benchmark: his phone now, his laptop Nov 30 afternoon.
 - **Running:** `slip/deer` and `slip/blades2` (Opus 5.5, high or extra-high), when Chris starts them.
 - Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
+- Play-test page for Chris's phone (the merged game; the airship can't fly from it, the map isn't on it): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
+- Screenshots of the merge: `docs/merge/`.
 
 ## Next (hub)
 1. Hook the regionkit's Mirrormere page to the airship (its hook 7) so "Climb aboard" lands in the real Mirrormere;
