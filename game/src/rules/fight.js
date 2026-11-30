@@ -10,6 +10,9 @@ export function seeded(seed = 1) {
 }
 const roll = (rng, max) => Math.floor((rng || Math.random)() * (max + 1));
 const foeOf = f => { if (typeof f !== 'string') return f; const o = D.foes[f]; if (!o) throw new Error(`No foe called "${f}"`); return o; };
+// How much harder she hits the Gnaw (entities): her 'vsGnaw' in witches.json, 'spells' (great rituals too) or 'blades'.
+// Chris (Nov 29): both witches do far more damage to the entities, and Kore's power is seriously, extremely strong.
+export function vsGnaw(who, foe, kind = 'spells') { const f = foeOf(foe); return f.kind === 'entity' ? (D.witches[who].vsGnaw?.[kind] ?? 1) : 1; }
 
 // ---- elements: how much of a hit lands on someone with these affinities. boost = the attacker's gear boost.
 export function elementMult(element, aff = {}, boosted = false) {
@@ -83,7 +86,7 @@ export function spellHit(st, who, id, foe, { rng } = {}) {
   if (hasStatus(st, who, 'silenced')) return { ok: false, problems: [`${D.witches[who].name} is silenced.`] };
   const used = castAs(st, who, id), a = abilityOf(used), f = foeOf(foe), s = stats(st, who), w = witch(st, who);
   if (a.kind !== 'spell' && a.kind !== 'great') return { ok: false, problems: [`${a.name} is not a spell that hits.`] };
-  let mult = witchingNow(st, who).spellPower;
+  let mult = witchingNow(st, who).spellPower * vsGnaw(who, f, 'spells');
   if (a.kind === 'spell' && f.smallSpells != null) mult *= f.smallSpells;
   const boosted = elementsOf(st, who).boost.includes(a.element), hits = [];
   for (let i = 0; i < (a.count || 1); i++)
@@ -118,7 +121,7 @@ export function bladeHit(st, who, foe, { move = 'quick', rng, element } = {}) {
   let strength = s.strength;
   if (w.light < s.light * 0.25) for (const v of passiveEffect(st, who, 'lowLightStrength')) strength = Math.floor(strength * (1 + v / 100));
   const el = element || g?.element || null;
-  const r = twoStep({ power: g ? g.attack : D.tuning.blade.bareHands, defence: f.guard || 0, stat: strength, level: st.level, mult: m.mult, element: el, aff: f.elements, boosted: elementsOf(st, who).boost.includes(el), rng });
+  const r = twoStep({ power: g ? g.attack : D.tuning.blade.bareHands, defence: f.guard || 0, stat: strength, level: st.level, mult: m.mult * vsGnaw(who, f, 'blades'), element: el, aff: f.elements, boosted: elementsOf(st, who).boost.includes(el), rng });
   const out = { ok: true, hit: true, damage: r.damage, element: el };
   if (g?.sleeping && (m.wakes || hasPassiveEffect(st, who, 'wakeBlade')) && R() < g.sleeping.chance)
     out.status = { id: g.sleeping.status, seconds: statusSeconds(st, g.sleeping.status, { byWho: who }) };
@@ -135,7 +138,7 @@ export function comboStrike(st, ioSpell, foe, { move = 'quick', rng } = {}) {
   const opt = comboOptions(st).find(o => o.ability === ioSpell);
   if (!opt) return { ok: false, problems: ['Io cannot lend that element right now.'] };
   const w = witch(st, 'kore'), s = stats(st, 'kore'), f = foeOf(foe), g = w.worn.blade ? D.gear[w.worn.blade] : null, m = D.tuning.blade[move];
-  const r = twoStep({ power: (g ? g.attack : D.tuning.blade.bareHands) + opt.power, defence: f.guard || 0, stat: s.strength, level: st.level, mult: m.mult, element: opt.element, aff: f.elements, boosted: elementsOf(st, 'kore').boost.includes(opt.element), rng });
+  const r = twoStep({ power: (g ? g.attack : D.tuning.blade.bareHands) + opt.power, defence: f.guard || 0, stat: s.strength, level: st.level, mult: m.mult * vsGnaw('kore', f, 'blades'), element: opt.element, aff: f.elements, boosted: elementsOf(st, 'kore').boost.includes(opt.element), rng });
   return { ok: true, hit: true, damage: r.damage, element: opt.element };
 }
 
@@ -146,8 +149,22 @@ export function hurt(st, who, dmg, { element } = {}) {
   if (em < 0) return { taken: 0, healed: mend(st, who, Math.round(dmg * -em)), fainted: false };
   const soft = D.tuning.hurt.guardSoftness, taken = Math.min(w.light, Math.round(dmg * em * soft / (soft + s.guard)));
   w.light -= taken; fill(st, who, taken / s.light * D.tuning.witching.hitScale);
-  if (w.light <= 0) { w.light = 0; w.fainted = true; w.status = {}; }
-  return { taken, healed: 0, fainted: w.fainted };
+  const out = { taken, healed: 0, fainted: false };
+  if (w.light <= 0) { w.light = 0; w.fainted = out.fainted = true; w.status = {}; out.kindred = kindred(st, who); }
+  return out;
+}
+// Kindred (passive): when one witch faints, the other's Witching Hour fills by 'kindredHour' points (50 = by half).
+// Returns { other: points added } for each witch it woke, or undefined.
+function kindred(st, fallen) {
+  let out;
+  for (const k of WHO) {
+    if (k === fallen || isDown(st, k)) continue;
+    const w = witch(st, k); if (w.witching.active) continue;
+    const pts = passiveEffect(st, k, 'kindredHour').reduce((a, b) => Math.max(a, b), 0); if (!pts) continue;
+    const before = w.witching.gauge; w.witching.gauge = Math.min(100, before + pts);
+    (out = out || {})[k] = w.witching.gauge - before;
+  }
+  return out;
 }
 export function revive(st, who, share = 0.6) {
   const w = witch(st, who); w.fainted = false; w.light = Math.max(1, Math.round(stats(st, who).light * share)); return w.light;
@@ -168,4 +185,23 @@ export function tick(st, dt) {
     }
     if (!isDown(st, k)) for (const v of passiveEffect(st, k, 'regen')) mend(st, k, v * dt);
   }
+}
+
+// ---- for the game (main.js): the rules' numbers, never below the game's own
+// One bolt of a small spell (Starbolt, one of Jest Sparks' three) on a foe, never below the game's own number.
+export function boltPower(st, who, id, foe, gameNumber) {
+  try { const r = spellHit(st, who, id, foe); if (!r.ok || !r.hits.length) return gameNumber; return Math.max(gameNumber, r.damage / r.hits.length); }
+  catch (_) { return gameNumber; }
+}
+// The game's great rituals deal their damage over time (Sealed Fate 58 a second, Lunara 30 a beam). This is how much
+// to scale those numbers so the whole ritual deals the rules' number (castAs: Curtain Call in the Witching Hour).
+// gameTotal: about what one ritual dealt before (Lunara 450, Sealed Fate 270). Never below 1.
+export function greatScale(st, who, foe, gameTotal) {
+  try { const id = who === 'io' ? 'lunara' : 'sealedFate', r = spellHit(st, who, id, foe, { rng: () => 0.5 }); return r.ok ? Math.max(1, r.damage / gameTotal) : 1; }
+  catch (_) { return 1; }
+}
+// A blade hit's scale on a foe (rules' quick strike over the game's stand-in quick strike), never below 1.
+export function bladeScale(st, who, foe, gameQuick) {
+  try { const r = bladeHit(st, who, foe, { rng: () => 0.5 }); return r.ok && r.hit ? Math.max(1, r.damage / gameQuick) : 1; }
+  catch (_) { return 1; }
 }
