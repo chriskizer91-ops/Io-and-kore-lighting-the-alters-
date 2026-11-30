@@ -24,10 +24,9 @@
 - **Merge notes:** the two creatures blocks are both kept at the end of `creatures2/catalog.js` and `defs.js`. The gear
   hooks were applied with chapter2's new great-ritual line (`/tmp` copy of `src/gear/hooks.py`; the lines are in main.js).
   The trip test now lays Mirrormere's own pieces (lily-pad jar, pearls).
-- **For Chris to decide** (from the reports): small spells on the Gnaw in full, or weak so blades and great rituals
-  matter most (gear); the False Moon in three parts (blades for the rim, spells for the spokes, a great ritual for the
-  heart) as the pattern for every great Gnaw (chapter2); Bogmire's very dark water (lands); the hinds and cows rearing
-  to strike (deer). The rest of the reports' choices were sensible defaults and stand unless he says otherwise.
+- **Chris decided** (Nov 30, `docs/decisions.md`): small spells stay weak on the Gnaw (blades and great rituals are
+  required); every great Gnaw is fought in the False Moon's three parts; Bogmire's black water stays; the hinds and
+  cows keep rearing to strike.
 - Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
 - Play-test page for Chris's phone (the home valley): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
 

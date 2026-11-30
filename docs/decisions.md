@@ -2,6 +2,15 @@
 
 Newest first. Chris's words, written down by the hub. A decision here beats anything older, anywhere.
 
+## November 30, 2026
+- **Small spells on the Gnaw** (Chris, 06:44): "keep them that way so blades and big spells are required but the small
+  spells can still be used on them." Small spells barely scratch the Gnaw (the game's entity code scales them down); blades
+  and great rituals are what cut the Gnaw loose. The rules' bigger numbers for the witches against the Gnaw stand.
+- **Every place's great Gnaw is fought like the False Moon** (Chris): three parts. Blades for its outer threads (the rim),
+  spells for its middle (the spokes), a great ritual for its heart.
+- **Bogmire's black water is good** as it is (Chris).
+- **Female deer and elk rear up and strike** with their forefeet when they attack: keep it (Chris).
+
 ## November 29, 2026
 - **Chris's answers on the merged game** (17:53):
   - A new Opus session builds a **proper deer body** for the deer, the elk and the Elder Hart (slip `deer`).
