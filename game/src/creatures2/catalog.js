@@ -171,3 +171,163 @@ export const CATALOG = [
   },
 ];
 export const byKey = Object.fromEntries(CATALOG.map(e => [e.key, e]));
+
+// ================================================================== slip creatures5 (November 29, 2026): one block.
+// 5. Northwood (Chapter V: Midnight), 6. Harvest Downs (VI: The Reaping), 7. the Stormwall (VII: Cliffs of the Wrecklight).
+// Its new moves are in common/plans5.js (birds, the seal, the crab, the four-legged kit's new moves), its Gnaw in
+// common/gnaw5.js. Rows are added to CATALOG and byKey here, so nothing above this block changes.
+import './common/plans5.js';
+import { makePineWolf } from './common/m7wolf5.js';
+import * as G5 from './common/gnaw5.js';
+Object.assign(REGIONS, { northwood: 'Northwood', harvest: 'Harvest Downs', stormwall: 'The Stormwall' });
+Object.assign(MOVE_NAMES, { fade: 'Fade into the dark', still: 'Stand still', reap: 'Reap', sweep: 'Sweep the beam', drag: 'Drag' });
+const C5 = [
+  // ------------------------------------------------------------------ 5. Northwood
+  {
+    key: 'lynx', region: 'northwood', kind: 'beast', name: 'Lynx', data: () => import('./northwood/lynx.data.js'),
+    plan: 'quad5', P: { height: 0.62, stride: 1.0, walkF: 3.8, runF: 9, flex: 1.0, attack: 'pounce', thanks: 'sit', wild: 'wash', legLen: 0.3 }, ground: 'land', focus: [0, 0.55, 0.3], threadR: 0.004,
+    made: 'New (Northwood)', wild: 'Washing a forepaw and wiping its face', calm: 'It pounces out of the dark between the trunks: dodge the leap, then calm it while it turns. The snarl comes out of its ruff.', thanks: 'Sits, dips its head and slowly closes its eyes',
+  },
+  {
+    key: 'pinewolf', region: 'northwood', kind: 'm7cut', build: makePineWolf, name: 'Pine wolf', m7: 'thornhound', scale: 1.22,
+    palette: { back: '#57544e', belly: '#c4bcac', leg: '#8e877a', mane: '#45423d', rump: '#77716a', spot: '#4a4743', bib: '#cfc8b8', face: '#a39c8e', pelt: [0.82, 0.3], normalK: 0.45 }, zones: { legY: 0.3, bellyY: 0.44, rumpZ: -0.42, rumpY: 0.5, maneZ: 0.14, maneY: 0.6, bibZ: 0.3, bibY: 0.53, bibLow: 0.36, faceZ: 0.42, faceY: 0.6 },
+    plan: 'quad5', P: { map: { neck0: 'neck_base', neck1: 'neck', tail0: 'tail_root', tail1: 'tail1', tail2: 'tail2', l_fu: 'fl_upper', l_fl: 'fl_lower', l_ff: 'fl_foot', r_fu: 'fr_upper', r_fl: 'fr_lower', r_ff: 'fr_foot', l_bu: 'bl_upper', l_bl: 'bl_lower', l_bf: 'bl_foot', r_bu: 'br_upper', r_bl: 'br_lower', r_bf: 'br_foot' }, height: 0.62, stride: 1.0, walkF: 4.2, runF: 9.5, flex: 1.0, attack: 'lunge', thanks: 'bow', wild: 'sniff', legLen: 0.3 },
+    ground: 'land', focus: [0, 0.6, 0.3], threadR: 0.004,
+    made: 'Recolour of Chris\'s Thornhound (M7): grey, a dark saddle, a pale face and legs, the thorns cut away (on a copy: the home valley\'s Thornhound keeps them)', wild: 'Nose down on a trail between the pines', calm: 'The pack comes all at once, out of the dark: keep the light up, calm them one by one. The snarl comes out of the scruff.', thanks: 'A low bow, tail wagging, then a nudge of the nose',
+  },
+  {
+    key: 'raven', region: 'northwood', kind: 'beast', name: 'Raven', data: () => import('./northwood/raven.data.js'),
+    plan: 'perch', P: { fold: [-1.72, 0.9, 1.5708, 0, 0, 0], foldP: [0.026, 0.0, 0.0], size: 0.62, flyH: 0.45, beat: 2.6, walkF: 5, attack: 'swoop', wild: 'peck', thanks: 'bow' }, ground: 'land', focus: [0, 0.22, 0.12], threadR: 0.005, viewK: 0.55, names: { run: 'Fly' },
+    made: 'New (Northwood)', wild: 'Walking the forest floor, turning things over with its bill', calm: 'They come out of the dark in a tumbling pair: dodge the swoop, calm each as it turns. The snarl comes out from under a wing.', thanks: 'A slow bow, the wings opened a little like a cloak',
+  },
+  {
+    key: 'nightwing', region: 'northwood', kind: 'beast', great: true, name: 'Nightwing, the great owl', data: () => import('./northwood/nightwing.data.js'), scale: 7,
+    plan: 'perch', P: { fold: [-1.66, 0.85, 1.5708, 0, 0, 0], foldP: [0.05, 0.0, 0.0], foldS: [0.75, 0.5], size: 0.68, flyH: 0.35, beat: 1.6, hop: true, attack: 'swoop', wild: 'watch', thanks: 'spread' }, ground: 'land', focus: [0, 0.32, 0.12], threads: 12, threadR: 0.0026, glowCol: '#e8f0ff', viewK: 0.55, names: { walk: 'Hop', run: 'Fly' },
+    made: 'New (Northwood): a great grey owl, her wings wider than the great altar\'s arch', wild: 'Perched at the frozen waterfall, turning her great head', calm: 'The great beast: she sweeps silently out of the dark and is never hurt. Dodge the swoop, hold her, calm her. Freed, she is Io\'s spirit: she sweeps through the Gnaw without a sound and blinds them for a moment.', thanks: 'Opens her wings like a cloak and bows her great head',
+  },
+  {
+    key: 'boar_north', region: 'northwood', kind: 'beast', name: 'Wild boar', data: () => import('./heartwood/boar.data.js'),
+    plan: 'quad', P: { height: 1.0, stride: 0.75, walkF: 3.8, runF: 9, flex: 0.4, bound: false, attack: 'toss', thanks: 'bow', wild: 'root', legLen: 0.4 }, ground: 'land', view: { dist: 3.2, y: 0.55 },
+    made: 'Reuse of the Heartwood\'s wild boar (the same model and file)', wild: 'Rooting in the needles', calm: 'It charges with its head low: sidestep, then spells. The snarl comes out of its mane.', thanks: 'Kneels on its front legs, snorts, a bow of the head',
+  },
+  {
+    key: 'marten_north', region: 'northwood', kind: 'beast', name: 'Pine marten', m7: 'wickstoat', scale: 0.62,
+    palette: { back: '#4a2c1a', belly: '#4a2c1a', leg: '#24160e', bib: '#e6b464', spot: '#3a2214' }, zones: { legY: 0.17, bellyY: 0.2, rumpZ: -9, rumpY: 9, maneZ: 9, maneY: 9, bibZ: 0.48, bibY: 0.4, bibLow: 0.24, tailZ: -0.4 },
+    plan: 'quad', P: { map: M7, height: 0.4, stride: 1.1, walkF: 5, runF: 11, flex: 1.6, attack: 'lunge', thanks: 'stand', standK: 0.55, wild: 'sniff', legLen: 0.12 }, ground: 'land', view: { dist: 2.0, y: 0.22 }, focus: [0, 0.32, 0.35], threadR: 0.004,
+    made: 'Reuse of the Heartwood\'s pine marten (Chris\'s Wickstoat, recoloured)', wild: 'Running along a fallen pine', calm: 'Quick and hard to hit: slow it, then calm it. The snarl jumps out of its back.', thanks: 'Sits up and tilts its head',
+  },
+  {
+    key: 'snarls_north', region: 'northwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (shed antler, old bone)', build: G5.buildSnarls5, things: ['antler', 'bone'], thingScale: [1.0, 1.25], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
+    made: 'The shared snarl (threads, in code) round baked stolen things: a shed antler, an old bone', calm: 'They wait in the dark between the trunks: Owl\'s Eye shows them. One cut each; the bone or the antler drops, ordinary, and a pale moth rises.',
+  },
+  {
+    key: 'barecrown', region: 'northwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Bare Crown', build: G5.buildBareCrown, moves: ['idle', 'walk', 'run', 'attack', 'fade', 'flinch', 'cutloose'], ground: 'land', view: { dist: 20, y: 3.2, fixed: true },
+    made: 'New: the antlers of an elk that died before the First Coven came (baked from 3.2 million triangles), far too wide for any living elk, carried on an elk drawn in threads', calm: 'The great Gnaw of Northwood. First it is glimpsed between the trunks (it fades into the dark), then it hunts the witches. Cut its legs of thread, unweave the knot where its heart would be, banish it in the ring of the oldest pines. Cut loose, the antlers fall and lie in the needles, only bone.', names: { attack: 'Sweep the crown' },
+  },
+  // ------------------------------------------------------------------ 6. Harvest Downs
+  {
+    key: 'goat', region: 'harvest', kind: 'beast', name: 'Feral goat', data: () => import('./harvest/goat.data.js'),
+    plan: 'quad5', P: { height: 0.72, stride: 0.9, walkF: 4.2, runF: 9, flex: 0.5, bound: true, attack: 'butt', thanks: 'bow', wild: 'browse', legLen: 0.35 }, ground: 'land', focus: [0, 0.7, 0.4], threadR: 0.004,
+    made: 'New (Harvest Downs): gone wild from the ruined farms', wild: 'Rearing up to browse a hedge', calm: 'It rears and butts: step aside as it comes down, then calm it. The snarl comes out of its beard.', thanks: 'Bows, its front knees folding, and bleats once',
+  },
+  {
+    key: 'crow', region: 'harvest', kind: 'beast', name: 'Crow', data: () => import('./harvest/crow.data.js'),
+    plan: 'perch', P: { fold: [-1.72, 0.9, 1.5708, 0, 0, 0], foldP: [0.026, 0.0, 0.0], size: 0.48, flyH: 0.45, beat: 3, walkF: 6, attack: 'peck', wild: 'peck', thanks: 'bow' }, ground: 'land', focus: [0, 0.18, 0.1], threadR: 0.005, viewK: 0.55, names: { run: 'Fly' },
+    made: 'Recolour of the raven (one bird): smaller, a slimmer bill, a square tail, a green-blue sheen', wild: 'Pecking in the stubble', calm: 'They mob the witches from the stubble: one or two small spells each.', thanks: 'A quick bow and a caw',
+  },
+  {
+    key: 'rook', region: 'harvest', kind: 'beast', name: 'Rook', data: () => import('./harvest/rook.data.js'),
+    plan: 'perch', P: { fold: [-1.72, 0.9, 1.5708, 0, 0, 0], foldP: [0.026, 0.0, 0.0], size: 0.46, flyH: 0.45, beat: 3, walkF: 6, attack: 'peck', wild: 'peck', thanks: 'bow' }, ground: 'land', focus: [0, 0.18, 0.1], threadR: 0.005, viewK: 0.55, names: { run: 'Fly' },
+    made: 'Recolour of the raven (one bird): the crow\'s size, a pointed bill with a bare grey face, baggy thighs', wild: 'Probing the ploughland for grubs', calm: 'They come in a noisy flock: one or two small spells each.', thanks: 'A quick bow and a caw',
+  },
+  {
+    key: 'hare', size: '33 cm at the hips, 60 cm long', region: 'harvest', kind: 'beast', name: 'Brown hare', data: () => import('./harvest/hare.data.js'),
+    plan: 'quad5', P: { height: 0.33, stride: 1.2, walkF: 5, runF: 11, flex: 1.4, bound: true, attack: 'box', thanks: 'stand', standK: 0.8, wild: 'graze', graze: 0.7, legLen: 0.14 }, ground: 'land', focus: [0, 0.28, 0.2], threadR: 0.004,
+    made: 'New (Harvest Downs)', wild: 'Nibbling in the stubble, ears turning', calm: 'It stands up and boxes: step back from the paws, calm it with small spells. The snarl comes out from between its ears.', thanks: 'Sits up tall, ears up, and twitches its nose',
+  },
+  {
+    key: 'harvestmouse', size: '6 cm, 14 cm with its tail', region: 'harvest', kind: 'beast', name: 'Harvest mouse', data: () => import('./harvest/harvestmouse.data.js'),
+    plan: 'quad5', P: { height: 0.034, stride: 1.2, walkF: 9, runF: 18, flex: 1.6, bound: true, attack: 'lunge', thanks: 'stand', wild: 'groom', legLen: 0.012 }, ground: 'land', focus: [0, 0.03, 0.02], threads: 4, threadR: 0.006,
+    made: 'New (Harvest Downs): they come in swarms', wild: 'Washing its face on a stalk', calm: 'One small spell each; a swarm swirls round the witches\' feet. The snarl is a speck.', thanks: 'Sits up, paws together, a quick nod',
+  },
+  {
+    key: 'horse', region: 'harvest', kind: 'beast', name: 'Wild horse', data: () => import('./harvest/horse.data.js'),
+    plan: 'quad5', P: { height: 1.45, stride: 0.85, walkF: 2.8, runF: 5.6, flex: 0.35, bound: true, attack: 'buck', thanks: 'bow', wild: 'graze', graze: { n0: 1.35, n1: 0.35, h: -0.2, pitch: 0.1, drop: 0.02, splay: 0.12 }, legLen: 0.8 }, ground: 'land', focus: [0, 1.4, 0.8], threadR: 0.003,
+    made: 'New (Harvest Downs): a dun pony of the downs with the old wild marks', wild: 'Grazing the downs, tail swishing', calm: 'The herd runs at the witches together: dodge the kicks, calm them one by one. The snarl comes out of the mane.', thanks: 'Bows, one foreleg folded, the head low',
+  },
+  {
+    key: 'chalkmare', region: 'harvest', kind: 'beast', great: true, name: 'The Chalk Mare', data: () => import('./harvest/chalkmare.data.js'), scale: 2.4,
+    plan: 'quad5', P: { height: 1.45, stride: 0.8, walkF: 2.2, runF: 4.6, flex: 0.35, bound: true, attack: 'strike', thanks: 'bow', wild: 'graze', graze: { n0: 1.35, n1: 0.35, h: -0.2, pitch: 0.1, drop: 0.02, splay: 0.12 }, legLen: 0.8 }, ground: 'land', focus: [0, 1.4, 0.8], threads: 12, threadR: 0.0018, glowCol: '#fff4dc',
+    made: 'New (Harvest Downs), from the wild horse: chalk-white dappled with flint-grey, a long silver mane and tail; the hill figure is cut in her shape', wild: 'On the skyline of the highest down, grazing', calm: 'The great beast: first she is a white shape on the skyline, then the chase. She rears and strikes and is never hurt: dodge, hold her, calm her. Freed, she is Io\'s spirit: she gallops through the Gnaw in a straight line, faster than anything.', thanks: 'Bows, one foreleg folded, her mane to the grass',
+  },
+  {
+    key: 'harvestmice', size: 'seven mice', region: 'harvest', kind: 'swarm', name: 'Harvest mice (a swarm)', build: G5.buildSwarm, of: 'harvestmouse', count: 7, ground: 'land', viewK: 0.7,
+    made: 'The harvest mouse, seven of them, from a light copy of its model (5,000 triangles each)', wild: 'Climbing the stalks, washing their faces', calm: 'A swarm swirls round the witches\' feet: one small spell each, or one wide one for them all.', thanks: 'They sit up, paws together, and scatter into the stubble',
+  },
+  {
+    key: 'boar_harvest', region: 'harvest', kind: 'beast', name: 'Wild boar', data: () => import('./heartwood/boar.data.js'),
+    plan: 'quad', P: { height: 1.0, stride: 0.75, walkF: 3.8, runF: 9, flex: 0.4, bound: false, attack: 'toss', thanks: 'bow', wild: 'root', legLen: 0.4 }, ground: 'land', view: { dist: 3.2, y: 0.55 },
+    made: 'Reuse of the Heartwood\'s wild boar (the same model and file)', wild: 'Rooting in the uncut field', calm: 'It charges with its head low: sidestep, then spells. The snarl comes out of its mane.', thanks: 'Kneels on its front legs, snorts, a bow of the head',
+  },
+  {
+    key: 'snarls_harvest', region: 'harvest', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (rusted sickle, weathervane)', build: G5.buildSnarls5, things: ['sickle', 'vane'], thingScale: [1.45, 0.75], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
+    made: 'The shared snarl round baked farm things: a rusted sickle, a weathervane\'s cockerel', calm: 'One cut each; the sickle drops in the stubble, the vane turns once and stops.',
+  },
+  {
+    key: 'scarecrow', region: 'harvest', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Scarecrow (husk)', build: G5.buildScarecrow, moves: ['idle', 'walk', 'run', 'attack', 'still', 'flinch', 'cutloose'], ground: 'land', view: { dist: 7.5, y: 1.4, fixed: true }, names: { attack: 'Lash' },
+    made: 'New: a scarecrow (baked: a coat on a cross of poles, a sack head tied at the neck with no face on it, a straw hat) walked about on three legs of thread', calm: 'It moves only when not watched; look at it and it stands still on its pole. Cut the legs of thread, unweave the knot in its chest: it topples, and it is only a scarecrow.',
+  },
+  {
+    key: 'gleaner', region: 'harvest', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Gleaner', build: G5.buildGleaner, scarecrows: 9, moves: ['idle', 'walk', 'run', 'attack', 'reap', 'flinch', 'cutloose'], ground: 'land', view: { dist: 26, y: 3.5, fixed: true }, names: { attack: 'Swing' },
+    made: 'New: every scarecrow in the vale at once (one baked scarecrow, 13 times) lashed into a giant, the windmill\'s sails on its back (baked), a blade of six sickles, dragging the millstone (baked)', calm: 'The great Gnaw of Harvest Downs, in the uncut field. It reaps (a full turn of its blade, a ring of corruption); Kore answers in kind. Cut the threads that hold the scarecrows, the arm, the tether; unweave the heart; banish it. Cut loose, the scarecrows tumble into the stubble and the sails stop.',
+  },
+  // ------------------------------------------------------------------ 7. The Stormwall
+  {
+    key: 'gull', region: 'stormwall', kind: 'beast', name: 'Gull', data: () => import('./stormwall/gull.data.js'),
+    plan: 'perch', P: { fold: [-1.74, 0.8, 1.5708, 0, 0, 0], foldP: [0.03, 0.0, 0.0], foldS: [0.85, 0.55], size: 0.6, flyH: 0.45, beat: 2.4, walkF: 5, attack: 'dive', wild: 'call', thanks: 'bow' }, ground: 'stone', focus: [0, 0.24, 0.12], threadR: 0.005, viewK: 0.55, names: { run: 'Fly' },
+    made: 'New (the Stormwall)', wild: 'Standing on a rock, throwing its head back to call', calm: 'They fly into the Wrecklight\'s beam: calm them in the air with small spells as they dive.', thanks: 'A bow, then it throws back its head and calls',
+  },
+  {
+    key: 'puffin', region: 'stormwall', kind: 'beast', name: 'Puffin', data: () => import('./stormwall/puffin.data.js'),
+    plan: 'perch', P: { fold: [-1.6, 0.6, 1.5708, 0, 0, 0], foldP: [0.022, 0.0, 0.0], foldS: [0.9, 0.6], size: 0.3, flyH: 0.6, beat: 7, walkF: 7, attack: 'peck', wild: 'preen', thanks: 'bow' }, ground: 'stone', focus: [0, 0.13, 0.06], threadR: 0.006, viewK: 0.6, names: { run: 'Fly' },
+    made: 'New (the Stormwall)', wild: 'Standing on a grassy ledge, preening', calm: 'They whirr past in lines: one small spell each.', thanks: 'A quick bob and a bow',
+  },
+  {
+    key: 'seaeagle', region: 'stormwall', kind: 'beast', name: 'Sea eagle', data: () => import('./stormwall/seaeagle.data.js'),
+    plan: 'perch', P: { fold: [-1.7, 0.95, 1.5708, 0, 0, 0], foldP: [0.045, 0.0, 0.0], foldS: [0.75, 0.45], size: 0.86, flyH: 0.35, beat: 1.6, walkF: 4, attack: 'swoop', wild: 'watch', thanks: 'spread' }, ground: 'stone', focus: [0, 0.34, 0.15], threadR: 0.004, viewK: 0.5, names: { run: 'Fly' },
+    made: 'New (the Stormwall)', wild: 'On a sea stack, watching the water', calm: 'It stoops from high over the cliffs talons first: dodge the stoop, calm it as it climbs again.', thanks: 'Spreads its great wings and bows',
+  },
+  {
+    key: 'seal', size: '1.9 m long', region: 'stormwall', kind: 'beast', name: 'Grey seal', data: () => import('./stormwall/seal.data.js'),
+    plan: 'seal', P: { len: 1.9 }, ground: 'shallows', waterY: 0.02, focus: [0, 0.3, 0.6], threadR: 0.003, names: { walk: 'Galumph', run: 'Hurry' },
+    made: 'New (the Stormwall)', wild: 'Basking on the rocks in a banana curve; now and then a scratch with a flipper', calm: 'It rears and snaps on the wet rocks: keep out of reach, calm it with steady spells. The snarl comes out of its neck.', thanks: 'Rolls on its side and waves a flipper',
+  },
+  {
+    key: 'crab', size: '10 cm across the shell, 20 cm across the legs', region: 'stormwall', kind: 'beast', name: 'Shore crab', data: () => import('./stormwall/crab.data.js'),
+    plan: 'crab', P: { width: 0.09 }, ground: 'stone', focus: [0, 0.03, 0.02], threads: 4, threadR: 0.008, names: { walk: 'Scuttle', run: 'Dash' },
+    made: 'New (the Stormwall)', wild: 'Picking at the rock with its claws and feeding', calm: 'They come sideways in dozens across the shingle: one small spell each; mind the claws.', thanks: 'Raises both claws and clicks them twice',
+  },
+  {
+    key: 'cliffgoat', region: 'stormwall', kind: 'beast', name: 'Cliff goat', data: () => import('./stormwall/cliffgoat.data.js'),
+    plan: 'quad5', P: { height: 0.72, stride: 0.9, walkF: 4.2, runF: 9, flex: 0.5, bound: true, attack: 'butt', thanks: 'bow', wild: 'browse', legLen: 0.35 }, ground: 'stone', focus: [0, 0.7, 0.4], threadR: 0.004,
+    made: 'Recolour of the feral goat (Harvest Downs\' body, a long cream coat, black horns and hooves)', wild: 'Reaching up for the thrift on a ledge', calm: 'It butts from above on the cliff road: keep off the edge, then calm it.', thanks: 'Bows, its front knees folding',
+  },
+  {
+    key: 'horncliff', region: 'stormwall', kind: 'beast', great: true, name: 'Horncliff, the great ram', data: () => import('./stormwall/horncliff.data.js'), scale: 3.4,
+    plan: 'quad5', P: { height: 0.72, stride: 0.8, walkF: 2.6, runF: 6, flex: 0.4, bound: true, attack: 'butt', thanks: 'kneel', wild: 'graze', legLen: 0.35 }, ground: 'stone', focus: [0, 0.75, 0.45], threads: 12, threadR: 0.0024, glowCol: '#ffe2a8',
+    made: 'New (the Stormwall), from the goat body: heavier, short-coated, old and grizzled, lichen on him, horns that curl three times', wild: 'Standing on his ledge, grazing the thrift', calm: 'The great beast: he rears and butts, and the cliff shakes. Never hurt: dodge, hold him, calm him. Freed, he is Io\'s spirit: he charges and knocks the Gnaw off their feet.', thanks: 'Kneels on his forelegs and lowers his great horns',
+  },
+  {
+    key: 'snarls_storm', region: 'stormwall', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (fishing net, cork float)', build: G5.buildSnarls5, things: ['net', 'cork'], thingScale: [0.9, 2.3], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'stone',
+    made: 'The shared snarl round baked things from the coves: a bundle of old net, a cork float on its rope', calm: 'One cut each; the net slumps on the rock, the cork rolls into a pool.',
+  },
+  {
+    key: 'anchorhusk', region: 'stormwall', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Anchor husk', build: G5.buildAnchorHusk, moves: ['idle', 'walk', 'run', 'attack', 'drag', 'flinch', 'cutloose'], ground: 'stone', view: { dist: 8, y: 1.3, fixed: true }, names: { attack: 'Swing' },
+    made: 'New: a rusted fisherman\'s anchor and its chain (both baked), dragged up the cliff road on four legs of thread', calm: 'It swings its anchor like a hammer and drags itself at the witches. Cut the four legs of thread, unweave the knot round the shank: it falls on its side, only an anchor.',
+  },
+  {
+    key: 'wrecklight', region: 'stormwall', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Wrecklight', build: G5.buildWrecklight, birds: 12, moves: ['idle', 'walk', 'run', 'attack', 'sweep', 'flinch', 'cutloose'], ground: 'stone', view: { dist: 24, y: 3.6, fixed: true }, names: { walk: 'Turn', run: 'Turn fast', attack: 'Lash the beam' },
+    made: 'New: the lighthouse\'s great lens (baked from 2.2 million triangles) on a tower of threads, a violet beam turning; the seabirds wheel into it (a light copy of the gull, 12 times, as one batch)', calm: 'The great Gnaw of the Stormwall, at the top of the lighthouse. The beam sweeps; every seabird flies into it (calm them in the air). Cut the tower\'s threads, unweave the knot round the light, banish it. Cut loose, the light turns gold and goes out, the lens settles in its frame, and the birds scatter.',
+  },
+];
+CATALOG.push(...C5); for (const e of C5) byKey[e.key] = e;
