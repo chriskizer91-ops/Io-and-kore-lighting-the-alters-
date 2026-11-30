@@ -1,0 +1,82 @@
+{
+ "ring_on_foot": 48.4,
+ "ring_in_the_air": [
+  48.4,
+  17,
+  "out"
+ ],
+ "gnaw": {
+  "warden": {
+   "hp": 150,
+   "afterFiveSpells": 120,
+   "bladeCutsToFree": 3,
+   "cut": true
+  },
+  "snarls": {
+   "hp": 28,
+   "spellsToFree": 2
+  }
+ },
+ "hollow_updraft_heights": [
+  34,
+  35,
+  35,
+  34,
+  35,
+  35,
+  35,
+  34,
+  35,
+  35,
+  34,
+  35,
+  35,
+  34
+ ],
+ "acorn_knife_found": true,
+ "bridge": {
+  "heightOverWater": [
+   3.7,
+   3.9,
+   4.1,
+   4.8,
+   5.7,
+   6.4,
+   6.7,
+   8.1,
+   8.2,
+   8.2,
+   8.1,
+   8,
+   7.9,
+   7.7,
+   7.5,
+   7.3
+  ],
+  "end": 0,
+  "rootBangleFound": true
+ },
+ "lakes": {
+  "3": {
+   "surface": 3,
+   "witchFeet": 2.1,
+   "bed": -0.7
+  },
+  "15": {
+   "surface": 15,
+   "witchFeet": 14.1,
+   "bed": 11.9
+  },
+  "-8": {
+   "surface": -8,
+   "witchFeet": -8.9,
+   "bed": -12.2
+  },
+  "-14": {
+   "surface": -14,
+   "witchFeet": -14.9,
+   "bed": -17.3
+  }
+ },
+ "errors": []
+}

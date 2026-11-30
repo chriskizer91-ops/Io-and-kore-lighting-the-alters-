@@ -5,7 +5,10 @@
 //   list, hit(c, power, from), update(dt, t, ctx), setFree(c), freedCount, activeCount, spawn(...)
 // Models are made the first time a beast comes near (a few a frame), so a page never builds what nobody sees.
 // The chapter adds what its land does: pull(x, z, k, dt) drags cursed beasts toward a point (the False Moon's Pull),
-// onWater(c) is called when a cursed land beast is dragged to the water's edge.
+// onWater(c) is called when a cursed land beast is dragged to the water's edge. A land with water at several levels
+// (the Heartwood's lakes) hands in wlAt(x, z); a place that walls part of itself off hands in fence(c, x, z) (true: the
+// beast may not step to x, z). A place may hand in its own kinds (o.kinds, the same shape as KINDS below), so each
+// place's table stays its own (the Heartwood's: chapter/heartwood/kinds.js).
 import * as THREE from 'three';
 import { preload, makeNow, CLOCK } from '../creatures2/index.js';
 import { COL } from '../magic.js';
@@ -27,13 +30,13 @@ export const KINDS = {
 export class Beasts {
   // o: { scene, world, parts, WL, preset, keys (the place's creatures2 keys), small (half-size textures on a phone) }
   constructor(o) {
-    Object.assign(this, o); this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
+    Object.assign(this, o); this.wlAt = o.wlAt || null; this.fence = o.fence || null; this.kinds = o.kinds || null; this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
     this.maxBuild = 2; this.made = 0;
   }
   async load(keys) { await preload(keys, { small: this.preset === 'phone' }); }
   // a beast at (x, z); not built until it first comes near
   spawn(sp, x, z, cursed = true, home) {
-    const S = KINDS[sp]; if (!S) return null;                 // the valley's Gloam Moth and others don't live here
+    const S = (this.kinds && this.kinds[sp]) || KINDS[sp]; if (!S) return null;   // the valley's Gloam Moth and others don't live here
     const W = this.world, c = {
       sp, S, x, z, y: W.h(x, z), yaw: Math.random() * 6.28, speed: 0, state: cursed ? 'wander' : 'peace', curse: cursed ? S.curse : 0, cursed, great: !!S.great,
       home: home || { x, z }, tgt: null, t: Math.random() * 3, gait: Math.random() * 6, wt: null, hitT: 0, barT: 0, flyH: 1.2 + Math.random() * 1.8, model: null, move: null, root: null,
@@ -76,9 +79,11 @@ export class Beasts {
     return false;
   }
   los(a, b) { const W = this.world; for (let k = 1; k < 10; k++) { const t = k / 10; if (W.h(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t) > a.y + (b.y - a.y) * t) return false; } return true; }
+  // the still water's level here (one level, WL, unless the land has several)
+  wl(x, z) { return this.wlAt ? this.wlAt(x, z) : this.WL; }
   // where a beast of this kind may stand
   ok(S, x, z) {
-    const h = this.world.h(x, z), WL = this.WL, g = S.ground;
+    const h = this.world.h(x, z), WL = this.wl(x, z), g = S.ground;
     if (this.world.wallDist(x, z) < 70) return false;
     if (g === 'land') return h > WL - 0.25;
     if (g === 'shore') return h > WL - 1.1;
@@ -86,7 +91,7 @@ export class Beasts {
     return true;
   }
   update(dt, time, ctx) {
-    const W = this.world, P = this.parts, cam = ctx.camera, pp = ctx.player.pos, WL = this.WL;
+    const W = this.world, P = this.parts, cam = ctx.camera, pp = ctx.player.pos;
     for (const c of this.list) c.d = Math.hypot(c.x - pp.x, c.z - pp.z);
     const near = this.list.filter(c => c.d < (c.great ? 240 : 170)).sort((a, b) => a.d - b.d).slice(0, ctx.maxCreatures);
     for (const c of this.list) c.active = false;
@@ -154,11 +159,11 @@ export class Beasts {
       c.speed += (want - c.speed) * Math.min(1, dt * (c.state === 'attack' ? 10 : 4));
       let nx = c.x + Math.sin(c.yaw) * c.speed * dt, nz = c.z + Math.cos(c.yaw) * c.speed * dt;
       if (pullV) { nx += pullV.x * dt; nz += pullV.z * dt; }
-      if (this.ok(S, nx, nz)) { c.x = nx; c.z = nz; }
+      if (this.ok(S, nx, nz) && !(this.fence && this.fence(c, nx, nz))) { c.x = nx; c.z = nz; }
       else { if (pullV && S.ground === 'land' && this.onWater && !c.atWaterT) { c.atWaterT = 6; this.onWater(c); } c.yaw += 4.5 * dt; c.t = Math.min(c.t, 0.2); c.wt = null; }
       if (c.atWaterT) c.atWaterT = Math.max(0, c.atWaterT - dt);
       if (S.ground !== 'fly' && S.ground !== 'water') { const p = { x: c.x, z: c.z }; W.collide(p, S.R * 0.6); c.x = p.x; c.z = p.z; }
-      const gh = W.h(c.x, c.z);
+      const gh = W.h(c.x, c.z), WL = this.wl(c.x, c.z);
       if (S.ground === 'fly') {
         let fh = c.flyH + Math.sin(time * 1.3 + c.gait) * 0.4;
         if (c.state === 'attack' && tg) fh = Math.max(0.8, (tg.y - Math.max(gh, WL)) + 1.2);

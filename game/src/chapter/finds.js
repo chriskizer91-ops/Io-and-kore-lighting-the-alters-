@@ -7,7 +7,7 @@ import { COL } from '../magic.js';
 
 const KIND = { gear: [1.0, 0.85, 0.5], leaf: [0.85, 0.95, 1.0], book: [0.95, 0.8, 1.0], crystal: [1.0, 0.75, 0.4] };
 export class Finds {
-  // o: { scene, parts, world, WL, save (ChapterSave), R, rules() (the rules' state), lines, deed, list: [{ id, kind, name, x, z, y?, under?, when?(), gear?, say, text }] }
+  // o: { scene, parts, world, WL, wlAt?(x, z), save (ChapterSave), R, rules() (the rules' state), lines, deed, list: [{ id, kind, name, x, z, y?, under?, when?(), gear?, say, text }] }
   constructor(o) {
     Object.assign(this, o); this.items = o.list.map(f => ({ ...f, taken: this.save.found('find:' + f.id) }));
     const g = new THREE.SphereGeometry(0.22, 12, 8);
@@ -20,7 +20,7 @@ export class Finds {
     s.gear = (s.gear || []).filter(id => { if (this.R.D.gear && this.R.D.gear[id]) { try { this.R.addGear(RS, id); return false; } catch (_) { } } return true; });
     this.save.save();
   }
-  y(f) { return f.y ?? (f.under ? this.world.h(f.x, f.z) + 0.9 : Math.max(this.world.h(f.x, f.z), this.WL) + 1.2); }
+  y(f) { return f.y ?? (f.under ? this.world.h(f.x, f.z) + 0.9 : Math.max(this.world.h(f.x, f.z), this.wlAt ? this.wlAt(f.x, f.z) : this.WL) + 1.2); }
   update(dt, t, player, diving) {
     for (const f of this.items) {
       const ready = !f.taken && (!f.when || f.when()), d = Math.hypot(player.pos.x - f.x, player.pos.z - f.z);

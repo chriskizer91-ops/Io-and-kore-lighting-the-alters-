@@ -14,7 +14,8 @@ export const PLACES = [
   { id: 'mirrormere', n: 2, chapter: 'II', title: 'Moonlight in the Mere', name: 'Mirrormere', atlas: [1396, 2452], page: 'chapter-mirrormere.html', built: true,
     land: 'by the lodge jetty', spot: null /* set by the chapter from the land: game/src/chapter/mirrormere/sites.js */ },
   { id: 'bogmire', n: 3, chapter: 'III', title: 'Lamps of the Black Fen', name: 'Bogmire Fen', atlas: [1900, 2332], page: 'region-bogmire.html', land: 'on the peat island' },
-  { id: 'heartwood', n: 4, chapter: 'IV', title: 'The Tolling', name: 'The Heartwood', atlas: [1500, 1500], page: 'region-heartwood.html', land: 'at a green lake' },
+  { id: 'heartwood', n: 4, chapter: 'IV', title: 'The Tolling', name: 'The Heartwood', atlas: [1500, 1500], page: 'chapter-heartwood.html', built: true,
+    land: 'at a green lake', spot: null /* set by the chapter from the land: game/src/chapter/heartwood/sites.js */ },
   { id: 'northwood', n: 5, chapter: 'V', title: 'Midnight', name: 'Northwood', atlas: [1180, 676], page: 'region-northwood.html', land: 'on the ridge where the trees stop' },
   { id: 'harvest', n: 6, chapter: 'VI', title: 'The Reaping', name: 'Harvest Downs', atlas: [1900, 244], page: 'region-harvest.html', land: 'in a fallow field' },
   { id: 'stormwall', n: 7, chapter: 'VII', title: 'Cliffs of the Wrecklight', name: 'The Stormwall', atlas: [4300, 1750], page: 'region-stormwall.html', land: 'on the causeway at low tide' },
@@ -31,7 +32,9 @@ export const placeById = (id) => PLACES.find((p) => p.id === id) || null;
 export function choosable(travel, o = {}) {
   const reached = new Set(travel.reached || ['home']);
   let furthest = 0; PLACES.forEach((p, i) => { if (reached.has(p.id)) furthest = Math.max(furthest, i); });
-  const next = PLACES[furthest + 1];
+  // the next one: the earliest place in the story not yet reached whose page is built (a place still being made is
+  // passed over until its page exists, and offered again then: chapter4, so the Heartwood opens before Bogmire's page)
+  const next = PLACES.find(p => !reached.has(p.id) && p.built);
   const lit = new Set(travel.lit || []), nextOpen = !o.needLit || lit.has(PLACES[furthest].id);
   return PLACES.filter((p, i) => (reached.has(p.id) || (p === next && nextOpen)) && p.built).map((p) => p.id);
 }
@@ -47,6 +50,7 @@ export const LINES = {
     home: ['Home ground. Smells like rain.'],
     mirrormere: ['That lake\'s got one moon too many. I\'d not look at it long.'],
     bogmire: ['I don\'t fly low over a fen at night. Not for anyone.'],
+    heartwood: ['Trees that size shouldn\'t be. Bell\'s been going since we crossed the ridge.'],
     northwood: ['That\'s the Vigil. Old saying: keep it. Never knew what it meant.'],
     harvest: ['Corn smells like my grandmother\'s.'],
     stormwall: ['Causeway\'s dry. I want us gone before the tide turns.'],

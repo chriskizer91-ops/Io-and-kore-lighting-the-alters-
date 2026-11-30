@@ -45,3 +45,17 @@ node build.mjs mirrormere --play     # one chapter, also copied to play/chapter-
 3. `build.mjs`: add the place to `CHAPTERS` (which creature folders it carries). `airship/places.js`: its `page`
    (`chapter-<place>.html`) and `built: true`.
 4. `node build.mjs <place> --play`, then `tests/journey.py`-style pictures and the benchmark (`#bench-phone`).
+
+## What the Heartwood added to the shared parts (chapter4)
+- **Water at several levels.** A chapter may hand `main.js` `ch.wlAt(x, z)` (the Heartwood's four green lakes stand at
+  four heights): swimming, the ground a witch stands on, the camera and the rest altars' "under water" check use it.
+  `Beasts`, `Gnaw` and `Finds` take `wlAt` too, and the benchmark parks each stop at its own lake's surface. Without
+  it, everything is one level (`WL`), as before.
+- **A place's own tables.** `new Beasts({ kinds })` and `new Gnaw({ kinds })` take a place's own beasts and small Gnaw
+  (same shape as `KINDS` and `SMALL`), so each place keeps its numbers in its own folder (`heartwood/kinds.js`).
+  Small Gnaw may have `spellK` / `bladeK` (how much a small spell or a blade bites) and `armour` (a Rotwarden: it hides
+  behind its bark when hurt, and sends grasping roots up under a witch at range).
+- **Fences.** `fence(c, x, z)` on `Beasts` and `fence(g, x, z)` on `Gnaw` keep them on their side of a wall the place
+  draws (the ring of the oldest trees round the Heartwood's belfry).
+- `G.field()` (main.js) hands a chapter the valley's field rites, so it can see one being cast (Vinecall at the high
+  root arch).
