@@ -15,6 +15,12 @@ and never on `main`. The hub (Chris's main conversation) merges finished branche
 | `creatures.md` | Beasts and entities for regions 2 to 4 (Mirrormere, Bogmire Fen, the Heartwood) | Sunday | nothing |
 | `deer.md` | A proper deer body for the deer, the elk and the Elder Hart | Nov 29 evening | `creatures` (merged) |
 | `blades2.md` | The three woven blades: Tide Crescent, Antler Scythe, Noon Crescent | Nov 29 evening | `blades`, `rules` (merged) |
+| `chapter2.md` | Chapter II playable at Mirrormere, and the chapter page every later place reuses (owns `main.js` this round) | Round 2 | everything merged |
+| `lands.md` | Bogmire Fen and the Heartwood cut from the map, with their walls, far land and ground cover | Round 2 | `regionkit`, `edges` |
+| `creatures5.md` | Every creature for Northwood, Harvest Downs and the Stormwall | Round 2 | `creatures`, `deer` |
+| `creatures8.md` | Every creature for Frostcrown, the Red Mesas and the Glass Desert | Round 2 | `creatures`, `deer` |
+| `gear.md` | Gear, offering and weaving screens; the rules' fighting numbers to Chris's word; bangles and charms | Round 2 | `rules`, `blades2` |
+| `props.md` | Rite props for places 3 to 11, statues of the First Coven, altar looks by place, the Mesas' ruins | Round 2 | nothing |
 
 ## How every slip ends
 1. Write a short **Report for the hub** at the top of your slip (on your branch): what was built, screenshots, simple

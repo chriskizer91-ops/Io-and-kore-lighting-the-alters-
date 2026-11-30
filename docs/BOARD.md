@@ -33,12 +33,18 @@
 - Play-test page for Chris's phone (the merged game; the airship can't fly from it, the map isn't on it): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
 - Screenshots of the merge: `docs/merge/`.
 
+## Running (round 2, Nov 29 evening; six sessions)
+`chapter2` (owns `main.js` and `build.mjs` until merged), `lands`, `creatures5`, `creatures8`, `gear`, `props`.
+Their slips say what each owns. While `chapter2` runs, the hub does not edit `main.js`.
+Chris asked whether these could run as sub-agents of the hub: no for this round. This machine has 2 cores and 7 GB;
+six model bakes and browser tests would crawl here and stop with the hub. Separate sessions each get their own machine.
+
 ## Next (hub)
-1. Hook the regionkit's Mirrormere page to the airship (its hook 7) so "Climb aboard" lands in the real Mirrormere;
-   then the stand-in page goes. Mirrormere's creatures and altars go into that page, not the home build.
-2. Redraw the map's region outlines from the real borders, and move the "Io & Kore" pin off the "1 Home Isle" label.
-3. Tune the rules tables to Chris's word on entities and Kore's strength (a short slip, or the hub).
-4. Screens still missing: laying learned gear on an altar, and weaving (the rules have `offer` and `weave`).
+1. Merge round 2 as each finishes; the two creatures branches both add a block to `creatures2/catalog.js` and `defs.js`.
+2. Redraw the map's region outlines from the real borders (Mirrormere now; Bogmire and the Heartwood from `lands`),
+   and move the "Io & Kore" pin off the "1 Home Isle" label.
+3. Round 3 (after round 2): the last six lands, the Heartisle with the greatest altar, the Cold Heart and the ending,
+   the storybook scenes; then a round of fixing and balance.
 
 ## Done
 - Nov 29: all seven sessions merged and wired into the game (above).
