@@ -37,8 +37,8 @@ export default {
   },
   // the fen's ground is reed and sedge more than grass: less of the valley's grass, the reed beds stand in for it
   grassK: (w, x, z) => 1 - 0.5 * Math.min(1, w.fen + w.lake + w.river),
-  treeK: 0.35,                       // the fen is open: a few willows, birches and alders on the hummocks
-  species(world, x, z, sp, w, sd, R) { return sd < 30 ? 'willow' : R() < 0.5 ? 'birch' : 'willow'; },
+  treeK: 0.22,                       // the fen is open: a few birches on the hummocks, the odd willow by the water
+  species(world, x, z, sp, w, sd, R) { return sd < 25 && R() < 0.25 ? 'willow' : 'birch'; },
   lilyK: 1.2, reedK: 0.7,                // the valley's small reeds and lilies, between the fen's own stands
   kinds: Q => fenKinds(Q),
   scatter: (world, K, R, f) => fenScatter(world, K, R, f),
@@ -47,5 +47,5 @@ export default {
     const sd = world.shoreAt(p.x, p.z);
     return sd < -2 ? 'In the black water' : sd < 4 ? 'At the water\'s edge' : 'On the peat';
   },
-  bench: { forest: 'Reed beds', crest: 'A peat hummock, looking in', lake: 'Wading the channels', shore: 'Across the channels, looking back' },
+  bench: { spawn: 'Start, on the peat', air: 'In the air over the fen', forest: 'Reed beds', crest: 'A peat hummock, looking in', lake: 'Wading the channels', shore: 'Across the channels, looking back' },
 };

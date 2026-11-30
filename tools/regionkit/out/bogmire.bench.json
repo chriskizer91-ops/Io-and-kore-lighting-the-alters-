@@ -1,0 +1,413 @@
+{
+ "region": {
+  "phone": {
+   "region": "bogmire",
+   "preset": "phone",
+   "load": 15.7,
+   "rows": [
+    {
+     "name": "Start, on the peat",
+     "x": -372,
+     "z": -300,
+     "fps": 5,
+     "low": 4,
+     "drawn": 1341988,
+     "draws": 198
+    },
+    {
+     "name": "Wading the channels",
+     "x": 406,
+     "z": -469,
+     "fps": 5,
+     "low": 4,
+     "drawn": 1297027,
+     "draws": 137
+    },
+    {
+     "name": "Reed beds",
+     "x": -960,
+     "z": -312,
+     "fps": 5,
+     "low": 4,
+     "drawn": 1242227,
+     "draws": 271
+    },
+    {
+     "name": "Across the channels, looking back",
+     "x": 1184,
+     "z": -638,
+     "fps": 4,
+     "low": 4,
+     "drawn": 1272861,
+     "draws": 297
+    },
+    {
+     "name": "A peat hummock, looking in",
+     "x": -1032,
+     "z": -1068,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1082123,
+     "draws": 314
+    },
+    {
+     "name": "The wall, up close",
+     "x": -1074,
+     "z": -1116,
+     "fps": 3,
+     "low": 2,
+     "drawn": 942413,
+     "draws": 69
+    },
+    {
+     "name": "In the air over the fen",
+     "x": -280,
+     "z": -320,
+     "fps": 6,
+     "low": 5,
+     "drawn": 845518,
+     "draws": 128
+    }
+   ],
+   "loaded": 862710,
+   "whole": 436835386,
+   "stats": {
+    "world": 436835386.29174745,
+    "per": {
+     "oak": 0,
+     "birch": 3278,
+     "willow": 92,
+     "pine": 0,
+     "cap": 0,
+     "rock": 1609,
+     "bush": 2161,
+     "crystal": 336,
+     "fern": 31977,
+     "shroom": 8973,
+     "lily": 5951,
+     "reed": 24519,
+     "reedbed": 44813,
+     "bulrush": 2646,
+     "peatbank": 305,
+     "lilypads": 9641
+    },
+    "grassBlades": 48024770.50200798,
+    "flowers": 996063.7227134369,
+    "terrain": 12063872,
+    "props": 115931488.00000003,
+    "trees": 3370,
+    "wall": 60728856
+   },
+   "sizeM": 3840,
+   "check": {
+    "lakeKm2": 2.5359376460227696,
+    "ridgeMedian": -8.997635622025317,
+    "ridgeHighest": -8.783654260488227,
+    "ridgeLowest": -9.21133262294395,
+    "shapeRms": 8.891380101500326,
+    "areaKm2": 6.881344
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "thicket",
+      "kind": "drowned",
+      "n": 11676,
+      "near": 4574,
+      "far": 888
+     },
+     {
+      "piece": "stumps",
+      "kind": "",
+      "n": 4623,
+      "near": 1584,
+      "far": 294
+     }
+    ],
+    "wallTris": 60728856
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "bogmire",
+   "preset": "laptop",
+   "load": 16.7,
+   "rows": [
+    {
+     "name": "Start, on the peat",
+     "x": -372,
+     "z": -300,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3221870,
+     "draws": 211
+    },
+    {
+     "name": "Wading the channels",
+     "x": 406,
+     "z": -469,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3295386,
+     "draws": 154
+    },
+    {
+     "name": "Reed beds",
+     "x": -960,
+     "z": -312,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2777032,
+     "draws": 287
+    },
+    {
+     "name": "Across the channels, looking back",
+     "x": 1184,
+     "z": -638,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2209177,
+     "draws": 315
+    },
+    {
+     "name": "A peat hummock, looking in",
+     "x": -1032,
+     "z": -1068,
+     "fps": 2,
+     "low": 1,
+     "drawn": 1764600,
+     "draws": 332
+    },
+    {
+     "name": "The wall, up close",
+     "x": -1074,
+     "z": -1116,
+     "fps": 1,
+     "low": 1,
+     "drawn": 961434,
+     "draws": 82
+    },
+    {
+     "name": "In the air over the fen",
+     "x": -280,
+     "z": -320,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1268952,
+     "draws": 149
+    }
+   ],
+   "loaded": 1045461,
+   "whole": 838554747,
+   "stats": {
+    "world": 838554746.8385148,
+    "per": {
+     "oak": 0,
+     "birch": 3278,
+     "willow": 92,
+     "pine": 0,
+     "cap": 0,
+     "rock": 1609,
+     "bush": 2161,
+     "crystal": 336,
+     "fern": 31977,
+     "shroom": 8973,
+     "lily": 5951,
+     "reed": 24519,
+     "reedbed": 44813,
+     "bulrush": 2646,
+     "peatbank": 305,
+     "lilypads": 9641
+    },
+    "grassBlades": 120061926.25501996,
+    "flowers": 1992127.4454268739,
+    "terrain": 12063872,
+    "props": 149477552.00000006,
+    "trees": 3370,
+    "wall": 60728856
+   },
+   "sizeM": 3840,
+   "check": {
+    "lakeKm2": 2.5359376460227696,
+    "ridgeMedian": -8.997635622025317,
+    "ridgeHighest": -8.783654260488227,
+    "ridgeLowest": -9.21133262294395,
+    "shapeRms": 8.891380101500326,
+    "areaKm2": 6.881344
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "thicket",
+      "kind": "drowned",
+      "n": 11676,
+      "near": 4574,
+      "far": 888
+     },
+     {
+      "piece": "stumps",
+      "kind": "",
+      "n": 4623,
+      "near": 1584,
+      "far": 294
+     }
+    ],
+    "wallTris": 60728856
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "bogmire",
+   "preset": "ultra",
+   "load": 17.2,
+   "rows": [
+    {
+     "name": "Start, on the peat",
+     "x": -372,
+     "z": -300,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7593472,
+     "draws": 214
+    },
+    {
+     "name": "Wading the channels",
+     "x": 406,
+     "z": -469,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7820037,
+     "draws": 156
+    },
+    {
+     "name": "Reed beds",
+     "x": -960,
+     "z": -312,
+     "fps": 1,
+     "low": 1,
+     "drawn": 6980879,
+     "draws": 293
+    },
+    {
+     "name": "Across the channels, looking back",
+     "x": 1184,
+     "z": -638,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3881516,
+     "draws": 318
+    },
+    {
+     "name": "A peat hummock, looking in",
+     "x": -1032,
+     "z": -1068,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3558547,
+     "draws": 337
+    },
+    {
+     "name": "The wall, up close",
+     "x": -1074,
+     "z": -1116,
+     "fps": 1,
+     "low": 1,
+     "drawn": 980335,
+     "draws": 82
+    },
+    {
+     "name": "In the air over the fen",
+     "x": -280,
+     "z": -320,
+     "fps": 3,
+     "low": 2,
+     "drawn": 2557150,
+     "draws": 151
+    }
+   ],
+   "loaded": 1407539,
+   "whole": 1314038330,
+   "stats": {
+    "world": 1314038330.1183681,
+    "per": {
+     "oak": 0,
+     "birch": 3278,
+     "willow": 92,
+     "pine": 0,
+     "cap": 0,
+     "rock": 1609,
+     "bush": 2161,
+     "crystal": 336,
+     "fern": 31977,
+     "shroom": 8973,
+     "lily": 5951,
+     "reed": 24519,
+     "reedbed": 44813,
+     "bulrush": 2646,
+     "peatbank": 305,
+     "lilypads": 9641
+    },
+    "grassBlades": 203181721.35464916,
+    "flowers": 2988191.168140311,
+    "terrain": 12063872,
+    "props": 201373417.99999985,
+    "trees": 3370,
+    "wall": 60728856
+   },
+   "sizeM": 3840,
+   "check": {
+    "lakeKm2": 2.5359376460227696,
+    "ridgeMedian": -8.997635622025317,
+    "ridgeHighest": -8.783654260488227,
+    "ridgeLowest": -9.21133262294395,
+    "shapeRms": 8.891380101500326,
+    "areaKm2": 6.881344
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "thicket",
+      "kind": "drowned",
+      "n": 11676,
+      "near": 4574,
+      "far": 888
+     },
+     {
+      "piece": "stumps",
+      "kind": "",
+      "n": 4623,
+      "near": 1584,
+      "far": 294
+     }
+    ],
+    "wallTris": 60728856
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

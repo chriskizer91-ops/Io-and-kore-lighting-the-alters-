@@ -1,0 +1,431 @@
+{
+ "region": {
+  "phone": {
+   "region": "heartwood",
+   "preset": "phone",
+   "load": 11.0,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 520,
+     "z": 576,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1264201,
+     "draws": 166
+    },
+    {
+     "name": "Swimming in a green lake",
+     "x": -76,
+     "z": 411,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1619640,
+     "draws": 132
+    },
+    {
+     "name": "Deep old forest",
+     "x": 160,
+     "z": -224,
+     "fps": 4,
+     "low": 4,
+     "drawn": 1328381,
+     "draws": 143
+    },
+    {
+     "name": "Across the lake, looking back",
+     "x": -671,
+     "z": 246,
+     "fps": 4,
+     "low": 3,
+     "drawn": 897223,
+     "draws": 98
+    },
+    {
+     "name": "High ground, looking in",
+     "x": 160,
+     "z": 1072,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1449713,
+     "draws": 207
+    },
+    {
+     "name": "The wall, up close",
+     "x": 160,
+     "z": 1138,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1520729,
+     "draws": 75
+    },
+    {
+     "name": "In the air over the lakes",
+     "x": 0,
+     "z": 432,
+     "fps": 5,
+     "low": 4,
+     "drawn": 817925,
+     "draws": 99
+    }
+   ],
+   "loaded": 850154,
+   "whole": 446703301,
+   "stats": {
+    "world": 446703301.2014695,
+    "per": {
+     "oak": 5341,
+     "birch": 6579,
+     "willow": 146,
+     "pine": 28385,
+     "cap": 188,
+     "rock": 3973,
+     "bush": 431,
+     "crystal": 393,
+     "fern": 57870,
+     "shroom": 10263,
+     "lily": 1483,
+     "reed": 7223,
+     "ruinhouse": 13,
+     "ruinroof": 6,
+     "townwall": 24
+    },
+    "grassBlades": 34593771.71280477,
+    "flowers": 260230.32968070306,
+    "terrain": 6415362,
+    "props": 131886510,
+    "trees": 40639,
+    "wall": 133331920
+   },
+   "sizeM": 2800,
+   "check": {
+    "lakeKm2": 0.7047414004073348,
+    "ridgeMedian": 206.07977619153883,
+    "ridgeHighest": 334.12454078348907,
+    "ridgeLowest": -48.5,
+    "shapeRms": 6.338073902367315,
+    "areaKm2": 3.086336
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "trunk",
+      "kind": "",
+      "n": 4736,
+      "near": 5726,
+      "far": 946
+     },
+     {
+      "piece": "thicket",
+      "kind": "briar",
+      "n": 20233,
+      "near": 5094,
+      "far": 812
+     },
+     {
+      "piece": "ruinwall",
+      "kind": "",
+      "n": 1029,
+      "near": 3058,
+      "far": 562
+     }
+    ],
+    "wallTris": 133331920
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "heartwood",
+   "preset": "laptop",
+   "load": 11.2,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 520,
+     "z": 576,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2706852,
+     "draws": 185
+    },
+    {
+     "name": "Swimming in a green lake",
+     "x": -76,
+     "z": 411,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4981590,
+     "draws": 149
+    },
+    {
+     "name": "Deep old forest",
+     "x": 160,
+     "z": -224,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3441097,
+     "draws": 161
+    },
+    {
+     "name": "Across the lake, looking back",
+     "x": -671,
+     "z": 246,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1437006,
+     "draws": 117
+    },
+    {
+     "name": "High ground, looking in",
+     "x": 160,
+     "z": 1072,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3431789,
+     "draws": 225
+    },
+    {
+     "name": "The wall, up close",
+     "x": 160,
+     "z": 1138,
+     "fps": 1,
+     "low": 1,
+     "drawn": 2699942,
+     "draws": 86
+    },
+    {
+     "name": "In the air over the lakes",
+     "x": 0,
+     "z": 432,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1392947,
+     "draws": 118
+    }
+   ],
+   "loaded": 1356289,
+   "whole": 867199488,
+   "stats": {
+    "world": 867199487.6849508,
+    "per": {
+     "oak": 5341,
+     "birch": 6579,
+     "willow": 146,
+     "pine": 28385,
+     "cap": 188,
+     "rock": 3973,
+     "bush": 431,
+     "crystal": 393,
+     "fern": 57870,
+     "shroom": 10263,
+     "lily": 1483,
+     "reed": 7223,
+     "ruinhouse": 13,
+     "ruinroof": 6,
+     "townwall": 24
+    },
+    "grassBlades": 86484429.28201193,
+    "flowers": 520460.6593614061,
+    "terrain": 6415362,
+    "props": 290828557.99999994,
+    "trees": 40639,
+    "wall": 133331920
+   },
+   "sizeM": 2800,
+   "check": {
+    "lakeKm2": 0.7047414004073348,
+    "ridgeMedian": 206.07977619153883,
+    "ridgeHighest": 334.12454078348907,
+    "ridgeLowest": -48.5,
+    "shapeRms": 6.338073902367315,
+    "areaKm2": 3.086336
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "trunk",
+      "kind": "",
+      "n": 4736,
+      "near": 5726,
+      "far": 946
+     },
+     {
+      "piece": "thicket",
+      "kind": "briar",
+      "n": 20233,
+      "near": 5094,
+      "far": 812
+     },
+     {
+      "piece": "ruinwall",
+      "kind": "",
+      "n": 1029,
+      "near": 3058,
+      "far": 562
+     }
+    ],
+    "wallTris": 133331920
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "heartwood",
+   "preset": "ultra",
+   "load": 11.9,
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "x": 520,
+     "z": 576,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5239900,
+     "draws": 190
+    },
+    {
+     "name": "Swimming in a green lake",
+     "x": -76,
+     "z": 411,
+     "fps": 1,
+     "low": 0,
+     "drawn": 12549453,
+     "draws": 150
+    },
+    {
+     "name": "Deep old forest",
+     "x": 160,
+     "z": -224,
+     "fps": 1,
+     "low": 1,
+     "drawn": 8200839,
+     "draws": 165
+    },
+    {
+     "name": "Across the lake, looking back",
+     "x": -671,
+     "z": 246,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1880548,
+     "draws": 120
+    },
+    {
+     "name": "High ground, looking in",
+     "x": 160,
+     "z": 1072,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7540453,
+     "draws": 228
+    },
+    {
+     "name": "The wall, up close",
+     "x": 160,
+     "z": 1138,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5121744,
+     "draws": 85
+    },
+    {
+     "name": "In the air over the lakes",
+     "x": 0,
+     "z": 432,
+     "fps": 2,
+     "low": 1,
+     "drawn": 2948128,
+     "draws": 119
+    }
+   ],
+   "loaded": 1938647,
+   "whole": 1420665323,
+   "stats": {
+    "world": 1420665322.606284,
+    "per": {
+     "oak": 5341,
+     "birch": 6579,
+     "willow": 146,
+     "pine": 28385,
+     "cap": 188,
+     "rock": 3973,
+     "bush": 431,
+     "crystal": 393,
+     "fern": 57870,
+     "shroom": 10263,
+     "lily": 1483,
+     "reed": 7223,
+     "ruinhouse": 13,
+     "ruinroof": 6,
+     "townwall": 24
+    },
+    "grassBlades": 146358264.93878943,
+    "flowers": 780690.9890421092,
+    "terrain": 6415362,
+    "props": 542823140,
+    "trees": 40639,
+    "wall": 133331920
+   },
+   "sizeM": 2800,
+   "check": {
+    "lakeKm2": 0.7047414004073348,
+    "ridgeMedian": 206.07977619153883,
+    "ridgeHighest": 334.12454078348907,
+    "ridgeLowest": -48.5,
+    "shapeRms": 6.338073902367315,
+    "areaKm2": 3.086336
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "trunk",
+      "kind": "",
+      "n": 4736,
+      "near": 5726,
+      "far": 946
+     },
+     {
+      "piece": "thicket",
+      "kind": "briar",
+      "n": 20233,
+      "near": 5094,
+      "far": 812
+     },
+     {
+      "piece": "ruinwall",
+      "kind": "",
+      "n": 1029,
+      "near": 3058,
+      "far": 562
+     }
+    ],
+    "wallTris": 133331920
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

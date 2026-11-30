@@ -113,7 +113,10 @@ export class RegionEdge {
       const meshes = geos.map(g => { const m = new THREE.InstancedMesh(g, mat, Math.max(1, list.length)); m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); group.add(m); return m; });
       const mats = new Float32Array(list.length * 16), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3();
       list.forEach(([x, y, z, r, k], i) => { q.setFromAxisAngle(up, r); s.setScalar(k * ks); m4.compose(p.set(x, y, z), q, s); m4.toArray(mats, i * 16); });
-      const kind = { piece: L.piece, kind: L.kind || '', list, mats, meshes, tris: geos.map(g => g.userData.tris), r: (P.wide || P.tall || 8) * ks, near: NEAR, far: FAR, solid: (P.solid || 0) * ks };
+      // near and far by the piece's size: a 10 m thicket goes to its far model sooner, and out of sight sooner, than a
+      // 46 m trunk (at night a small piece is half lost in the haze by then anyway)
+      const r = (P.wide || P.tall || 8) * ks;
+      const kind = { piece: L.piece, kind: L.kind || '', list, mats, meshes, tris: geos.map(g => g.userData.tris), r, near: Math.min(NEAR, r * 12), far: Math.min(FAR, r * 45), solid: (P.solid || 0) * ks };
       this.wallKinds.push(kind); all += list.length * kind.tris[0];
       this.wallItems.push({ piece: L.piece, kind: L.kind || '', n: list.length, near: kind.tris[0], far: kind.tris[1] });
     });

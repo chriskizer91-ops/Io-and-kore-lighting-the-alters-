@@ -180,8 +180,8 @@ export class RegionWorld extends World {
       { name: NM.forest || 'Deep forest', x: forest.x, z: forest.z, look: [mid.x, mid.z], pitch: 0.2 },
       { name: NM.shore || 'Far shore, looking back', x: fx, z: fz, look: [sp.x, sp.z], pitch: 0.22 },
       { name: NM.crest || 'Ridge top, looking in', x: crest.x, z: crest.z, look: [mid.x, mid.z], pitch: 0.3 },
-      { name: 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
-      { name: 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
+      { name: NM.wall || 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
+      { name: NM.air || 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
     ];
   }
 

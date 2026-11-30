@@ -34,5 +34,5 @@ export default {
     for (const t of world.sites) if (Math.hypot(p.x - t.x, p.z - t.z) < t.r + 10) return t.name;
     return sd < 18 ? 'On a lake shore' : 'Under the old trees';
   },
-  bench: { forest: 'Deep old forest', crest: 'High ground, looking in', lake: 'Swimming in a green lake', shore: 'Across the lake, looking back' },
+  bench: { air: 'In the air over the lakes', forest: 'Deep old forest', crest: 'High ground, looking in', lake: 'Swimming in a green lake', shore: 'Across the lake, looking back' },
 };

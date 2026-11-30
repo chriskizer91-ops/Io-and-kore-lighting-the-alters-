@@ -165,6 +165,15 @@ function pack(list) {
   // outward winding: the signed volume must come out positive
   let vol = 0; for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, d = I[t + 2] * 3; vol += P[a] * (P[b + 1] * P[d + 2] - P[b + 2] * P[d + 1]) - P[a + 1] * (P[b] * P[d + 2] - P[b + 2] * P[d]) + P[a + 2] * (P[b] * P[d + 1] - P[b + 1] * P[d]); }
   if (vol < 0) for (let t = 0; t < I.length; t += 3) { const x = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = x; }
+  // (kits) a vertex whose direction came out empty or broken (a pole on a very thin blade): the mean of its triangles'
+  // directions instead, so no vertex reaches the game without one (an empty one turns the screen black under bloom)
+  { const acc = new Float64Array(NR.length);
+    for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, d = I[t + 2] * 3, e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[d] - P[a], P[d + 1] - P[a + 1], P[d + 2] - P[a + 2]];
+      const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; for (const v of [a, b, d]) for (let k = 0; k < 3; k++) acc[v + k] += n[k]; }
+    let fixed = 0;
+    for (let v = 0; v < NR.length; v += 3) { const l = Math.hypot(NR[v], NR[v + 1], NR[v + 2]); if (l > 0.5 && isFinite(l)) continue;
+      const m = Math.hypot(acc[v], acc[v + 1], acc[v + 2]) || 1; NR[v] = acc[v] / m; NR[v + 1] = acc[v + 1] / m; NR[v + 2] = acc[v + 2] / m; if (!(Math.hypot(NR[v], NR[v + 1], NR[v + 2]) > 0.5)) { NR[v] = 0; NR[v + 1] = 1; NR[v + 2] = 0; } fixed++; }
+    if (fixed) log('directions repaired', fixed); }
   return { pos: new Float32Array(P), uv: new Float32Array(UV), nrm: new Float32Array(NR), idx: new Uint32Array(I), flipped: vol < 0 };
 }
 const near = pack(lo.near), far = pack(lo.far);

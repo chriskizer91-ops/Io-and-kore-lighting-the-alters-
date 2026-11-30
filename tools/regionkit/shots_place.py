@@ -18,11 +18,21 @@ SETUP = """(() => { const R = __R(), W = R.world, st = R.stops(), mid = W.middle
   const wall = st[5], toMid = (x, z) => Math.atan2(mid.x - x, mid.z - z), out = (x, z) => Math.atan2(x - mid.x, z - mid.z);
   // a spot 30 m in from the wall, on the side nearest the spawn (looking back in from it)
   let best = null; for (const [x, z] of W.D.border) { const d = Math.hypot(x - sp.x, z - sp.z); if (!best || d < best.d) best = { x, z, d }; }
-  const bx = best.x + (mid.x - best.x) * 0.06, bz = best.z + (mid.z - best.z) * 0.06;
+  // the wall's band: from where its first pieces stand (places.js 'from') to the border; a spot just inside it (looking
+  // out at the wall) and one a little further in (looking back into the region)
+  const band = Math.max(20, ...E.reg.walls.filter(L => L.piece).map(L => (1 - L.from) * W.deep));
+  const at = want => { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const t = (lo + hi) / 2, x = best.x + (mid.x - best.x) * t, z = best.z + (mid.z - best.z) * t; if (W.wallDist(x, z) < want) lo = t; else hi = t; } const t = (lo + hi) / 2; return [best.x + (mid.x - best.x) * t, best.z + (mid.z - best.z) * t]; };
+  // a clear spot (no tree within 9 m) for the pictures at the wall, near the spawn's side
+  const trees = ['oak', 'birch', 'pine', 'willow', 'cap'].flatMap(n => W.kinds[n] ? W.kinds[n].items : []);
+  const crowd = (x, z, r) => trees.reduce((c, it) => c + (Math.abs(it[0] - x) < r && Math.abs(it[2] - z) < r ? 1 : 0), 0);
+  let pick = null; const BP = W.D.border, i0 = BP.findIndex(q => q[0] === best.x && q[1] === best.z);
+  for (let k = -12; k <= 12; k++) { const q = BP[(i0 + k + BP.length) % BP.length], o = { x: q[0], z: q[1] }, save = best; best = o; const [x, z] = at(band + 9); best = save; const c = crowd(x, z, 9) + (W.slopeAt(x, z) > 0.45 || W.shoreAt(x, z) < 15 ? 99 : 0); if (!pick || c < pick.c) pick = { c, x, z, q: o }; }
+  const [wx, wz] = [pick.x, pick.z]; best = pick.q; const [bx, bz] = at(band + 35);
   const V = {
     foot: { at: [sp.x, sp.z], yaw: sp.yaw ?? toMid(sp.x, sp.z), pitch: 0.12, dist: 6.5 },
     air: { cam: [sp.x + (sp.x - mid.x) * 0.35, W.h(sp.x, sp.z) + 160, sp.z + (sp.z - mid.z) * 0.35], look: [mid.x, W.wlAt(mid.x, mid.z), mid.z] },
-    wall: { at: [wall.x, wall.z], yaw: out(wall.x, wall.z), pitch: 0.1, dist: 6 },
+    wall: { at: [wx, wz], yaw: out(wx, wz), pitch: 0.2, dist: 8 },
+    wallIn: { at: [wall.x, wall.z], yaw: out(wall.x, wall.z), pitch: 0.1, dist: 6 },
     back: { at: [bx, bz], yaw: toMid(bx, bz), pitch: 0.16, dist: 6.5 },
     wallAir: { cam: [mid.x + (best.x - mid.x) * 0.82, W.h(best.x, best.z) + 70, mid.z + (best.z - mid.z) * 0.82], look: [best.x + (best.x - mid.x) * 0.4, W.h(best.x, best.z), best.z + (best.z - mid.z) * 0.4] },
   };

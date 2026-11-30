@@ -46,7 +46,7 @@ function displace(p, n, level, part, u, v) {
   return A.r * (0.04 * cos(A.a * 6) + 0.02 * noise3(A.s * 60, A.a, part.seed));
 }
 
-const PAD = [0.035, 0.07, 0.03], PAD_L = [0.06, 0.1, 0.045], UNDER = [0.08, 0.03, 0.04], OLD = [0.12, 0.08, 0.035], PETAL = [0.55, 0.52, 0.5], PETAL_T = [0.62, 0.45, 0.55], HEART = [0.5, 0.33, 0.05];
+const PAD = [0.035, 0.07, 0.03], PAD_L = [0.06, 0.1, 0.045], UNDER = [0.08, 0.03, 0.04], OLD = [0.12, 0.08, 0.035], PETAL = [0.3, 0.29, 0.28], PETAL_T = [0.34, 0.25, 0.31], HEART = [0.3, 0.2, 0.03];
 const _c = [0, 0, 0];
 const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 function paint(s, T) {
