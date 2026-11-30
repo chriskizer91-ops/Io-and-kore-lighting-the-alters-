@@ -16,3 +16,15 @@ the witches' own colours in `game/src/chars.js`. Each colour below was measured 
 | Leather | Kore's belt (thread-table art) | #422321 | #241112 | #743530 | Io's sheath, Kore's grip and strap |
 | Leather | Kore's pouch | #3e2420 | #1e1110 | #59362e | darker leather, tooling |
 | Moon | the moon (star-stone art) | #363e52 | #1f2637 | #5b6176 | the cool shadow in Io's moon-silver steel |
+
+## The woven blades (`woven.js`)
+Each woven blade takes its colours from the two pieces it is woven from, so it reads as the child of both:
+- **Tide Crescent:** the Heron-Bill Knife's grey-blue steel (#7a8ea6, from #8a98a8) and its pearl dots, the moon-silver
+  of Io's first knife on the bolster and ferrule; the Pearl-Shell Bangle as mother-of-pearl (cream #e4dde6 with pink
+  #efd2de, blue #b8c6de and green sheen) on the guard and the grip's scales, bound in sea-blue thread (#24466e).
+- **Antler Scythe:** the Wolf's-Tooth Scythe's smoke-dark steel (#34303a, a shade lighter than its #222024) with its
+  teeth and chevrons; the Antler Bangle as shed elk antler (grey-brown #a8927a, grooves #4e3c2c, polished tips
+  #f4ecdc); Northwood's black pine (#171214) with amber resin (#e08a26), from the Northwood altar's own touch; Kore's
+  red thread (`PAL.thread`) on the lashings.
+- **Noon Crescent:** the Sun-Bronze Knife's bronze (#c08a40), turquoise (#3ab0a8) and red leather (#7a3024); the
+  Glass Knife's clear glass (#dbe7f2 to white) as the cutting edge and its sand cord (#b8986a) round the grip.
