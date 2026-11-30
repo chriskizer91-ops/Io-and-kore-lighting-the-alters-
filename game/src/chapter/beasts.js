@@ -6,6 +6,8 @@
 // Models are made the first time a beast comes near (a few a frame), so a page never builds what nobody sees.
 // The chapter adds what its land does: pull(x, z, k, dt) drags cursed beasts toward a point (the False Moon's Pull),
 // onWater(c) is called when a cursed land beast is dragged to the water's edge.
+// A place may bring its own kinds (o.kinds, the same shape as KINDS; Bogmire's in chapter/bogmire/kinds.js) and its
+// water may lie at several levels (world.wlAt, the regionkit's fen); with one level (Mirrormere) nothing changes.
 import * as THREE from 'three';
 import { preload, makeNow, CLOCK } from '../creatures2/index.js';
 import { COL } from '../magic.js';
@@ -25,15 +27,15 @@ export const KINDS = {
 };
 
 export class Beasts {
-  // o: { scene, world, parts, WL, preset, keys (the place's creatures2 keys), small (half-size textures on a phone) }
+  // o: { scene, world, parts, WL, preset, keys (the place's creatures2 keys), small (half-size textures on a phone), kinds }
   constructor(o) {
-    Object.assign(this, o); this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
+    Object.assign(this, o); this.K = o.kinds ? { ...KINDS, ...o.kinds } : KINDS; this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
     this.maxBuild = 2; this.made = 0;
   }
   async load(keys) { await preload(keys, { small: this.preset === 'phone' }); }
   // a beast at (x, z); not built until it first comes near
   spawn(sp, x, z, cursed = true, home) {
-    const S = KINDS[sp]; if (!S) return null;                 // the valley's Gloam Moth and others don't live here
+    const S = this.K[sp]; if (!S) return null;                // the valley's Gloam Moth and others don't live here
     const W = this.world, c = {
       sp, S, x, z, y: W.h(x, z), yaw: Math.random() * 6.28, speed: 0, state: cursed ? 'wander' : 'peace', curse: cursed ? S.curse : 0, cursed, great: !!S.great,
       home: home || { x, z }, tgt: null, t: Math.random() * 3, gait: Math.random() * 6, wt: null, hitT: 0, barT: 0, flyH: 1.2 + Math.random() * 1.8, model: null, move: null, root: null,
@@ -76,17 +78,20 @@ export class Beasts {
     return false;
   }
   los(a, b) { const W = this.world; for (let k = 1; k < 10; k++) { const t = k / 10; if (W.h(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t) > a.y + (b.y - a.y) * t) return false; } return true; }
+  // the still water's level here (one level in Mirrormere; the fen's channels at several)
+  wl(x, z) { return this.world.wlAt ? this.world.wlAt(x, z) : this.WL; }
   // where a beast of this kind may stand
   ok(S, x, z) {
-    const h = this.world.h(x, z), WL = this.WL, g = S.ground;
     if (this.world.wallDist(x, z) < 70) return false;
+    if (this.keepOut && this.keepOut(x, z, S)) return false;      // a place's own no-go ground (Bogmire: the thickets round the dark heart)
+    const h = this.world.h(x, z), WL = this.wl(x, z), g = S.ground;
     if (g === 'land') return h > WL - 0.25;
     if (g === 'shore') return h > WL - 1.1;
     if (g === 'water') return h < WL - 0.7 && this.world.shoreAt(x, z) > -40;
     return true;
   }
   update(dt, time, ctx) {
-    const W = this.world, P = this.parts, cam = ctx.camera, pp = ctx.player.pos, WL = this.WL;
+    const W = this.world, P = this.parts, cam = ctx.camera, pp = ctx.player.pos;
     for (const c of this.list) c.d = Math.hypot(c.x - pp.x, c.z - pp.z);
     const near = this.list.filter(c => c.d < (c.great ? 240 : 170)).sort((a, b) => a.d - b.d).slice(0, ctx.maxCreatures);
     for (const c of this.list) c.active = false;
@@ -158,7 +163,7 @@ export class Beasts {
       else { if (pullV && S.ground === 'land' && this.onWater && !c.atWaterT) { c.atWaterT = 6; this.onWater(c); } c.yaw += 4.5 * dt; c.t = Math.min(c.t, 0.2); c.wt = null; }
       if (c.atWaterT) c.atWaterT = Math.max(0, c.atWaterT - dt);
       if (S.ground !== 'fly' && S.ground !== 'water') { const p = { x: c.x, z: c.z }; W.collide(p, S.R * 0.6); c.x = p.x; c.z = p.z; }
-      const gh = W.h(c.x, c.z);
+      const gh = W.h(c.x, c.z), WL = this.wl(c.x, c.z);
       if (S.ground === 'fly') {
         let fh = c.flyH + Math.sin(time * 1.3 + c.gait) * 0.4;
         if (c.state === 'attack' && tg) fh = Math.max(0.8, (tg.y - Math.max(gh, WL)) + 1.2);

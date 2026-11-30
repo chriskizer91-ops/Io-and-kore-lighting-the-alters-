@@ -35,13 +35,28 @@ node build.mjs mirrormere --play     # one chapter, also copied to play/chapter-
 | `rite.js` | The rite panel, in the valley's look. |
 | `finds.js` | Things to find: gear, Coven leaves, books, memory crystals. |
 | `land.js` | Clearing trees and rocks from where the chapter puts things. |
+| `placeedge.js` | For a region with a place file (Bogmire, the Heartwood): the region builder's own edge (its wall kit on foot, the wind, the far land, the call) with the chapter's under-water fog and the wall's near/far switching. |
 | `tests/` | Playwright scripts: `journey.py` (the whole chapter, home and back), `tour.py`, `load.py`, `home_same.py` (the home valley before and after), `viewer_shots.py`. |
+
+## Water at several levels, and the travelling rites (Chapter III)
+- A fen's channels lie at several levels (`world.wlAt(x, z)`). `beasts.js`, `gnaw.js`, `finds.js` and `bench.js` use the
+  water's own level there (one level, as in Mirrormere, gives the same numbers as before). A place may bring its own beast
+  kinds (`new Beasts({ kinds })`), its own small Gnaw (`new Gnaw({ small })`) and ground they may not enter (`keepOut`).
+- **Reedbreath and Featherfoot travel** (`game/src/rites.js` `TRAVELLING`, `game/src/fieldspells.js`): a chapter's rite
+  writes what it taught into its own save (`learned`); on every page `loadProgress()` gathers them into the witches' rites,
+  and the field rites cast them anywhere (`TRAVEL`: the breath, how far under the water they are, Featherfoot's time). A
+  chapter whose `spell()` returns nothing for them lets the field rites cast them (Bogmire); Mirrormere still casts its
+  own copy of Reedbreath (chapter3's report lists the lines the hub may remove). A place's soft ground reads
+  `TRAVEL.feather` (Bogmire's mire; later snow crust and soft sand).
 
 ## Making the next chapter (Bogmire Fen, the Heartwood, ...)
 1. The land: the regionkit's page for it (`lands` slip) and its far land (`edges/make_farland.py <atlas x> <y>` into
-   `chapter/<place>/farland_data.js`).
+   `chapter/<place>/farland_data.js`). A region with a place file (Bogmire) brings its own far land and wall: make the
+   world with the place (`new RegionWorld(scene, Q, DATA, PLACE)`) and the edge with `PlaceEdges` (`bogmire/index.js`).
 2. `chapter/<place>/index.js`: copy Mirrormere's and change what the place does (its beasts' keys, its great Gnaw, its
    rite and finds, its lines). `sites.js` finds its places from the land.
-3. `build.mjs`: add the place to `CHAPTERS` (which creature folders it carries). `airship/places.js`: its `page`
-   (`chapter-<place>.html`) and `built: true`.
-4. `node build.mjs <place> --play`, then `tests/journey.py`-style pictures and the benchmark (`#bench-phone`).
+3. `build.mjs`: add the place to `CHAPTERS` (which creature folders it carries; `m7: ['glowcap']` carries only the M7
+   creatures it uses, `deer: false` leaves the deer body out). `airship/places.js`: its `page` (`chapter-<place>.html`)
+   and `built: true`.
+4. `node build.mjs <place> --play`, then `tests/journey.py`-style pictures (`tests/journey3.py` for Bogmire) and the
+   benchmark (`#bench-phone`).

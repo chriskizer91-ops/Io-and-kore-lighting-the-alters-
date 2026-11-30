@@ -13,6 +13,7 @@ const SRC = path.resolve('src');
 // the chapters that have a page, and which places' creature data each one carries
 const CHAPTERS = {
   mirrormere: { creatures: ['mirrormere'], m7: false },
+  bogmire: { creatures: ['bogmire'], m7: ['glowcap'], deer: false },   // the bogcaps are Chris's Glowcap (M7), recoloured; no deer here
 };
 const args = process.argv.slice(2), play = args.includes('--play'), only = args.filter(a => !a.startsWith('--'));
 const want = only.length ? only : ['home', ...Object.keys(CHAPTERS)];
@@ -24,6 +25,10 @@ function placePlugin(id) {
     setup(b) {
       b.onLoad({ filter: /[\\/]chapter[\\/]current\.js$/ }, () => stub(`export { CHAPTER } from './chapter/${id}/index.js';`));
       if (!C.m7) b.onLoad({ filter: /[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
+      // only the M7 creatures this page uses (a list), the rest of Chris's M7 data left out
+      if (Array.isArray(C.m7)) b.onLoad({ filter: /[\\/]src[\\/]m7data\.js$/ }, a => { const t = fs.readFileSync(a.path, 'utf8'), all = JSON.parse(t.slice(t.indexOf('export default') + 14).trim().replace(/;\s*$/, ''));
+        return stub('export default ' + JSON.stringify(Object.fromEntries(C.m7.map(k => [k, all[k]]))) + ';'); });
+      if (C.deer === false) b.onLoad({ filter: /[\\/]creatures2[\\/]common[\\/]deer\.data\.js$/ }, () => stub('export default null;'));
       b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));
       b.onLoad({ filter: /[\\/]creatures2[\\/](mirrormere|bogmire|heartwood|northwood|harvest|stormwall|frostcrown|mesas|glass|desert|heartisle)[\\/][^\\/]+\.data\.js$/ }, a => {
         const region = a.path.split(/[\\/]/).slice(-2)[0];

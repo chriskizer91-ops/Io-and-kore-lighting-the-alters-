@@ -9,7 +9,20 @@ export const SPELLS = {
   threadbridge: { name: 'Threadbridge', short: 'Bridge', text: 'A silver bridge spins out ahead of you and holds for a little while.' },
   starfold: { name: 'Starfold', short: 'Fold', text: 'Fold a few steps of space and appear ahead. Twice in the air.' },
   vinecall: { name: 'Vinecall', short: 'Vine', text: 'A vine bursts up beneath you and throws you skyward. Once in the air.' },
+  // the travelling rites: taught by a chapter's great altar rite, then cast in every place (fieldspells.js)
+  reedbreath: { name: 'Reedbreath', short: 'Breath', text: 'For a while you breathe under water: sink to the bottom and walk the lake bed; jump to rise.' },
+  featherfoot: { name: 'Featherfoot', short: 'Feather', text: 'For a while mud, mire, snow crust and soft sand bear you: you walk on them and never sink.' },
 };
+// Rites taught in the chapters that go with the witches everywhere once learned: Reedbreath (Mirrormere's standing
+// stones), Featherfoot (Bogmire's rush-lights). A chapter keeps what it taught in its own save (`eleven-altars.chapters`,
+// its `learned`); loadProgress() gathers them into the witches' learned rites on every page, so the home valley and
+// every chapter can cast them.
+export const TRAVELLING = ['reedbreath', 'featherfoot'];
+export function travellingLearned() {
+  let all = {}; try { all = JSON.parse(localStorage.getItem('eleven-altars.chapters')) || {}; } catch (_) { }
+  const out = new Set(); for (const c of Object.values(all)) for (const sp of (c && c.learned) || []) if (TRAVELLING.includes(sp)) out.add(sp);
+  return TRAVELLING.filter(sp => out.has(sp));
+}
 export const RITES = {
   votive: { spell: 'lantern', title: 'The Rite of Borrowed Flame', intro: 'Light the oath-lamps in the order the triptych shows.' },
   bell: { spell: 'windcall', title: 'The Rite of the Briar Bell', intro: 'Listen to the bells, then ring their song back.' },
@@ -19,7 +32,11 @@ export const RITES = {
   graft: { spell: 'vinecall', title: 'The Alderroot Rite', intro: 'Turn the grafts until every root points up. Each graft turns its neighbours too.' },
 };
 const SAVE = 'eleven-altars.progress';
-export function loadProgress() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch (_) { return {}; } }
+export function loadProgress() {
+  let p = {}; try { p = JSON.parse(localStorage.getItem(SAVE)) || {}; } catch (_) { }
+  const tr = travellingLearned(); if (tr.length) p.learned = [...new Set([...(p.learned || []), ...tr])];   // with the travelling rites
+  return p;
+}
 export function saveProgress(p) { try { localStorage.setItem(SAVE, JSON.stringify(p)); } catch (_) { } }
 
 // ---------------------------------------------------------------- sound: soft synthesised bells and chimes

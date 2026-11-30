@@ -1,11 +1,21 @@
-// Field rites: the six spells the altar puzzles teach. Each has its own look in the world and a short cooldown.
+// Field rites: the six spells the altar puzzles teach, and the travelling rites the chapters teach (Reedbreath from
+// Mirrormere, Featherfoot from Bogmire Fen), which work in every place once learned. Each has its own look in the world
+// and a short cooldown.
 import * as THREE from 'three';
 import { COL } from './magic.js';
 import { SPELLS, chime } from './rites.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const SILVER = [0.85, 0.92, 1.0], MOON = [0.7, 0.85, 1.0], LEAF = [0.55, 1.0, 0.45], WIND = [0.8, 1.0, 0.95], STAR = [0.85, 0.75, 1.0];
-const CD = { lantern: 6, windcall: 14, moonstep: 30, threadbridge: 16, starfold: 3, vinecall: 9 };
+const SILVER = [0.85, 0.92, 1.0], MOON = [0.7, 0.85, 1.0], LEAF = [0.55, 1.0, 0.45], WIND = [0.8, 1.0, 0.95], STAR = [0.85, 0.75, 1.0], FEATHERC = [1.0, 0.95, 0.82];
+const CD = { lantern: 6, windcall: 14, moonstep: 30, threadbridge: 16, starfold: 3, vinecall: 9, reedbreath: 55, featherfoot: 50 };
+const BREATH = 40, FEATHER = 40;
+// The travelling rites' state, shared with the chapter that is playing (it is made before the field rites):
+//   breath  seconds of Reedbreath left; sink: how far below swimming depth the witches are (they walk the bottom)
+//   feather seconds of Featherfoot left (a chapter's soft ground asks it: Bogmire's mire, later snow crust and sand)
+//   veil    false when a chapter draws its own under-water look (Mirrormere and Bogmire do, by the camera)
+export const TRAVEL = { breath: 0, sink: 0, feather: 0, veil: true, tint: null };
+// the still water's level at (x, z): one level (the valley, Mirrormere) or the region's own (the fen's channels)
+const wlAt = (W, WL, x, z) => (W.wlAt ? W.wlAt(x, z) : WL);
 
 export class FieldRites {
   constructor({ scene, world, solids, landmarks, parts, altars, WL }) {
@@ -74,12 +84,44 @@ export class FieldRites {
     return null;
   }
 
+  // ------------------------------------------------ Reedbreath: breathe under water; over deep water they sink and walk the bottom
+  reedbreath(w) {
+    TRAVEL.breath = BREATH; chime(294, 2.2, 0.05); chime(440, 2.6, 0.04);
+    this.parts.ring(w.pos.clone().add(V3(0, 0.3, 0)), [0.6, 0.95, 0.9], 50, 0.5, 4, 0.4, 1.0);
+    return `Reedbreath: for ${BREATH} seconds the water lets you breathe. Swim out over deep water and you will sink; jump to rise.`;
+  }
+  // ------------------------------------------------ Featherfoot: mud, mire, snow crust and soft sand bear you
+  featherfoot(w) {
+    TRAVEL.feather = FEATHER; chime(587, 1.8, 0.05); chime(880, 2.2, 0.035);
+    this.parts.ring(w.pos.clone().add(V3(0, 0.1, 0)), FEATHERC, 60, 0.6, 5, 0.4, 1.1);
+    return `Featherfoot: for ${FEATHER} seconds mud and mire bear you like dry ground.`;
+  }
+  // the floor she swims at: a chapter or the valley hands in its own (swimming depth); Reedbreath lowers it
+  swimFloor(w, def) { return def - TRAVEL.sink; }
+  camFloor(def) { return TRAVEL.sink > 0.4 ? -1e9 : def; }
+  diving() { return TRAVEL.sink > 1; }
+
   // the player's feet: the floor Moonstep gives (or -inf)
   waterFloor() { return this.moon > 0 ? this.WL + 0.02 : -1e9; }
   update(dt, w) {
     for (const k in this.cd) this.cd[k] = Math.max(0, this.cd[k] - dt);
     if (w.ground) { this.foldsLeft = 2; this.vineUsed = false; }
     const P = this.parts;
+    // Reedbreath: over deep water she sinks and walks the bottom; holding jump she rises; when it ends she floats up
+    if (TRAVEL.breath > 0) {
+      TRAVEL.breath -= dt; const W = this.world, L = wlAt(W, this.WL, w.pos.x, w.pos.z), bed = W.h(w.pos.x, w.pos.z), room = Math.max(0, L - 0.9 - bed - 0.2);
+      if (room > 0.5) TRAVEL.sink = Math.min(room, Math.max(0, TRAVEL.sink + (w.jumpLatch ? -3 : 2.2) * dt));
+      else TRAVEL.sink = Math.max(0, Math.min(room, TRAVEL.sink - 3 * dt));
+      if (TRAVEL.breath <= 0 && this.onSay) this.onSay('Reedbreath fades. Up you come.', 2200);
+      if (TRAVEL.sink > 0.5 && Math.random() < dt * 10) P.emit(w.pos.x, w.pos.y + 1.6, w.pos.z, (Math.random() - 0.5) * 0.4, 2, (Math.random() - 0.5) * 0.4, [0.7, 0.95, 1.0], 0.18, 1.4, 0.2);
+    } else TRAVEL.sink = Math.max(0, TRAVEL.sink - 4 * dt);
+    // under the water, where no chapter draws its own look: a green-blue veil while her head is under
+    if (TRAVEL.veil && (TRAVEL.sink > 0 || this.veilOn)) { const on = w.pos.y + 1.5 < wlAt(this.world, this.WL, w.pos.x, w.pos.z) - 0.1; if (on !== this.veilOn) { this.veilOn = on; veil(on, TRAVEL.tint); } }
+    // Featherfoot: a faint light at her feet while it lasts
+    if (TRAVEL.feather > 0) {
+      TRAVEL.feather -= dt; if (TRAVEL.feather <= 0 && this.onSay) this.onSay('Featherfoot fades. The ground is only ground again.', 2400);
+      if (w.ground && (w.speed || 0) > 0.5 && Math.random() < dt * 24) P.emit(w.pos.x + (Math.random() - 0.5) * 0.5, w.pos.y + 0.08, w.pos.z + (Math.random() - 0.5) * 0.5, 0, 0.5, 0, FEATHERC, 0.3, 0.9, 0.6);
+    }
     // lantern wisps drifting along the trail
     if (this.trail) { const T = this.trail; T.t -= dt; if (T.t <= 0) this.trail = null;
       else { T.head = (T.head || 0) + dt * 22; // a bright head runs along the trail again and again, leaving lanterns behind it
@@ -107,4 +149,12 @@ export class FieldRites {
     if (this.vine) { const v = this.vine; v.t -= dt; if (v.t <= 0) this.vine = null;
       else for (let k = 0; k < 6; k++) { const hgt = (1.4 - v.t) * 22 * Math.random(), a = hgt * 0.9; P.emit(v.x + Math.cos(a) * 0.5, v.y0 + hgt, v.z + Math.sin(a) * 0.5, 0, 0.5, 0, Math.random() < 0.3 ? COL.heal : LEAF, 0.4, 1.4, 1, -2); } }
   }
+}
+
+// the under-water veil (as Mirrormere's): deep green-blue, or a chapter's own tint (Bogmire's peat-brown water)
+function veil(on, tint) {
+  let el = document.getElementById('underwater');
+  if (!el) { if (!on) return; el = document.createElement('div'); el.id = 'underwater'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .5s'; document.body.appendChild(el); }
+  if (on) el.style.background = tint || 'radial-gradient(120% 90% at 50% 10%,rgba(60,140,140,.28),rgba(8,40,52,.62))';
+  el.style.opacity = on ? 1 : 0;
 }

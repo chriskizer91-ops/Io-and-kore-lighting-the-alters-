@@ -93,7 +93,7 @@ async function start(preset) {
   GRIMOIRE.push({ id: 'rites', title: 'Rites', entries: Object.entries(RITES).map(([k, r]) => { const a = altars.list.find(o => o.kind === k);
     return { name: SPELLS[r.spell].name, key: 'rite:' + r.spell, seal: 'learned', text: SPELLS[r.spell].text + ' Cast it with T, or the rite button.', note: `Not yet learned. Its puzzle waits at the ${a ? a.name : (ch ? 'altar in the home valley' : 'altar')}.` }; }) });
   if (ch) ch.grimoire(GRIMOIRE, S.found);
-  field = new FieldRites({ scene, world, solids, landmarks, parts, altars, WL });
+  field = new FieldRites({ scene, world, solids, landmarks, parts, altars, WL }); field.onSay = toast;
   grim = new Grimoire(S.found);
   world.stats.world += altars.tris;
   const SP = ch ? ch.spawn : SPAWN;
@@ -601,7 +601,7 @@ function beginRite(a) {
   });
 }
 // the rites the witches know: the valley's six, and on a chapter page that place's own (they travel in the chapter's save)
-const riteList = () => ch ? [...progress.learned, ...ch.learned()] : progress.learned;
+const riteList = () => ch ? [...new Set([...progress.learned, ...ch.learned()])] : progress.learned;
 const riteInfo = sp => SPELLS[sp] || (ch && ch.spell(sp));
 function riteKey() {
   if (!S.started || S.paused || player.faint > 0) return;
@@ -635,6 +635,7 @@ function updateRiteBtn(force) {
   b.classList.toggle('glow', !!near);
   const chip = $('#cdRite'); chip.classList.toggle('gone', !near && !has); chip.classList.toggle('glow', !!near); chip.textContent = near ? 'T · Rite' : has ? 'T · ' + b.textContent + (L.length > 1 ? '  (1–' + L.length + ')' : '') : '';
 }
+const wlAt = (x, z) => (ch && world.wlAt ? world.wlAt(x, z) : WL);   // still water at several levels (Bogmire's fen); one level elsewhere
 function stepWitch(w, dt, want, jumpHeld) {
   for (const k in w.cd) w.cd[k] = Math.max(0, w.cd[k] - dt);
   w.invT -= dt; w.hurtT -= dt; w.regenWait = (w.regenWait || 0) - dt;
@@ -650,15 +651,15 @@ function stepWitch(w, dt, want, jumpHeld) {
   if (w.dashT > 0) { w.dashT -= dt; v = w.dashDir.clone().multiplyScalar(w.soar ? 26 : 19); if (w.soar) w.flyV = v.clone().multiplyScalar(0.8); if (Math.random() < 0.8) parts.emit(w.pos.x, w.pos.y + 1, w.pos.z, 0, 0.5, 0, w.kind === 'io' ? COL.ioB : COL.koreB, 0.5, 0.4); }
   if (w.knock) { v.add(w.knock); w.knock.multiplyScalar(Math.exp(-dt * 6)); if (w.knock.length() < 0.2) w.knock = null; }
   const moon = w === player && field && field.moon > 0;
-  const swim = !moon && w.ground && world.h(w.pos.x, w.pos.z) < WL - 0.9; if (swim) v.multiplyScalar(0.6); // deep water: a slow swim, never stuck
+  const swim = !moon && w.ground && world.h(w.pos.x, w.pos.z) < wlAt(w.pos.x, w.pos.z) - 0.9; if (swim) v.multiplyScalar(0.6); // deep water: a slow swim, never stuck
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt, sfN = solids.floor(nx, w.pos.y, nz, 0.55, 2.5);
-  if (world.h(nx, nz) > WL - 0.9 || w.dashT > 0 || !w.ground || swim || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
+  if (world.h(nx, nz) > wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || (sfN !== null && sfN > WL - 0.9)) { w.pos.x = nx; w.pos.z = nz; }
   if (edges) edges.step(w, dt, w === player ? want : null); // the edge: on foot the rim, in the air the wind (game/src/edges)
   else { const ed = edgeD(w.pos.x, w.pos.z); if (ed > 0.985) { const k = 0.985 / ed; w.pos.x *= k; w.pos.z *= k; } }
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // walls and ceilings of towers, islands, the cave
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
-  const g = Math.max(world.h(w.pos.x, w.pos.z), ch ? ch.swimFloor(w, WL - 0.9) : WL - 0.9, sf ?? -1e9, moon ? field.waterFloor() : -1e9); // a chapter's rite may take her under (Reedbreath)
+  const g = Math.max(world.h(w.pos.x, w.pos.z), ch ? ch.swimFloor(w, WL - 0.9) : field.swimFloor(w, WL - 0.9), sf ?? -1e9, moon ? field.waterFloor() : -1e9); // Reedbreath may take her under
   // updraft wells: the wind lifts her, and she can Moonleap again from the top
   const up = landmarks && landmarks.updraft(w.pos);
   if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
@@ -819,7 +820,7 @@ function loop() {
   const fov = 62 + S.flyCam * 10; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   const cp = Math.cos(S.camPitch), off = V3(-Math.sin(S.camYaw) * cp, Math.sin(S.camPitch), -Math.cos(S.camYaw) * cp).multiplyScalar(S.camDist + S.flyCam * 4);
   const want2 = tgt.clone().add(off);
-  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, ch ? ch.camFloor(WL + 0.4) : WL + 0.4);
+  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, ch ? ch.camFloor(WL + 0.4) : field.camFloor(WL + 0.4));
   { const cf = solids.clear(tgt, want2); if (cf < 1) want2.lerpVectors(tgt, want2, Math.max(0.12, cf));
     for (let i = 1; i <= 12; i++) { const t = i / 12, px = tgt.x + (want2.x - tgt.x) * t, py = tgt.y + (want2.y - tgt.y) * t, pz = tgt.z + (want2.z - tgt.z) * t; if (py < world.h(px, pz) + 0.25) { want2.lerpVectors(tgt, want2, Math.max(0.15, (i - 1) / 12)); break; } } }
   if (S.frame < 3) camera.position.copy(want2); else camera.position.lerp(want2, Math.min(1, dt * 12));

@@ -19,13 +19,15 @@ const SMALL = {
 };
 
 export class Gnaw {
-  // o: { scene, world, parts, bolts, WL }
-  constructor(o) { Object.assign(this, o); this.list = []; this.cut = 0; this.onCut = null; this.pending = 0; }
+  // o: { scene, world, parts, bolts, WL, small (a place's own small Gnaw, the same shape as SMALL: Bogmire's snarls and
+  // pole-walkers) }. On water at several levels (world.wlAt, the fen) a Gnaw keeps to its own channel's surface.
+  constructor(o) { Object.assign(this, o); this.SM = o.small ? { ...SMALL, ...o.small } : SMALL; this.list = []; this.cut = 0; this.onCut = null; this.pending = 0; }
+  wl(x, z) { return this.world.wlAt ? this.world.wlAt(x, z) : this.WL; }
   guarding() { return false; }
   inFight() { return this.list.some(g => g.state === 'fight' || (g.state === 'hunt' && g.tgt)); }
   // a small Gnaw at (x, z); its model loads in the background (the place has preloaded its things)
   async spawn(key, x, z, o = {}) {
-    const S = SMALL[key], W = this.world;
+    const S = this.SM[key], W = this.world;
     const g = { entity: true, small: true, key, S, name: S.name, pos: V3(x, W.h(x, z), z), yaw: Math.random() * 6.28, hp: S.hp, max: S.hp, radius: S.radius, state: o.rise ? 'emerge' : 'idle',
       home: { x, z }, t: o.rise ? 0 : Math.random() * 3, tgt: null, cd: 1, wt: null, model: null, root: new THREE.Group(), speed: 0, move: null, hitT: 0 };
     g.alive = () => g.state === 'hunt' || g.state === 'idle';
@@ -80,11 +82,11 @@ export class Gnaw {
         if (face !== null) { const dd = ((face - g.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; g.yaw += Math.max(-dt * 5, Math.min(dt * 5, dd)); }
         g.speed += (want - g.speed) * Math.min(1, dt * 6);
         const nx = g.pos.x + Math.sin(g.yaw) * g.speed * dt, nz = g.pos.z + Math.cos(g.yaw) * g.speed * dt;
-        if (W.wallDist(nx, nz) > 60) { g.pos.x = nx; g.pos.z = nz; }
+        if (W.wallDist(nx, nz) > 60 && (!this.keepOut || !this.keepOut(nx, nz))) { g.pos.x = nx; g.pos.z = nz; }
         if (Math.random() < dt * 10) P.emit(g.pos.x + (Math.random() - 0.5), g.pos.y + S.top, g.pos.z + (Math.random() - 0.5), 0, 0.8, 0, Math.random() < 0.5 ? COL.curse : COL.curseB, 0.3, 1.1, 0.5);
         if (!g.atk && g.flinchT <= 0) this.play(g, g.speed > S.run * 0.5 ? 'run' : g.speed > 0.3 ? 'walk' : 'idle');
       }
-      g.pos.y = Math.max(W.h(g.pos.x, g.pos.z), this.WL - 0.05);
+      g.pos.y = Math.max(W.h(g.pos.x, g.pos.z), this.wl(g.pos.x, g.pos.z) - (S.wade || 0.05));
       g.root.position.copy(g.pos); g.root.rotation.y = g.yaw;
       g.model.update(dt);
     }
