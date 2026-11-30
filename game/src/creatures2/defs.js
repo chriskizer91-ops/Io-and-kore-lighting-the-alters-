@@ -99,4 +99,50 @@ Object.assign(DEFS, {
   anchor: { region: 'stormwall', make: () => props5.make('anchor') },
   chain: { region: 'stormwall', make: () => props5.make('chain') },
   lens: { region: 'stormwall', make: () => props5.make('lens') },
+// ---------------------------------------------------------------- slip creatures8 (November 29, 2026): Frostcrown Peaks,
+// the Red Mesas and the Glass Desert. One block, added at the end; its imports sit here too (imports are hoisted).
+import * as hare8 from './frostcrown/hare.src.js';
+import * as lynx8 from './frostcrown/lynx.src.js';
+import * as goat8 from './frostcrown/goat.src.js';
+import * as fennec8 from './desert/fennec.src.js';
+import * as oryx8 from './desert/oryx.src.js';
+import * as fowl8 from './frostcrown/fowl.src.js';
+import * as snake8 from './mesas/snake.src.js';
+import * as lizard8 from './mesas/lizard.src.js';
+import * as tortoise8 from './mesas/tortoise.src.js';
+import * as scorpion8 from './desert/scorpion.src.js';
+import * as whale8 from './desert/whale.src.js';
+import * as moth8 from './desert/moth.src.js';
+import * as fprops8 from './frostcrown/props.src.js';
+import * as mprops8 from './mesas/props.src.js';
+import * as dprops8 from './desert/props.src.js';
+Object.assign(DEFS, {
+  snowhare: { region: 'frostcrown', make: () => hare8.make('snow') },
+  jackrabbit: { region: 'mesas', make: () => hare8.make('jack') },
+  snowlynx: { region: 'frostcrown', make: () => lynx8.make() },
+  snowgoat: { region: 'frostcrown', make: () => goat8.make('mountain') },
+  bighorn: { region: 'mesas', make: () => goat8.make('bighorn') },
+  fennec: { region: 'desert', make: () => fennec8.make() },
+  oryx: { region: 'desert', make: () => oryx8.make() },
+  ptarmigan: { region: 'frostcrown', make: () => fowl8.make('ptarmigan') },
+  vulture: { region: 'mesas', make: () => fowl8.make('vulture') },
+  rattlesnake: { region: 'mesas', make: () => snake8.make('rattle') },
+  viper: { region: 'desert', make: () => snake8.make('viper') },
+  lizard: { region: 'mesas', make: () => lizard8.make() },
+  shellback: { region: 'mesas', make: () => tortoise8.make() },
+  scorpion: { region: 'desert', make: () => scorpion8.make() },
+  sounding: { region: 'desert', make: () => whale8.make() },
+  desertmoth: { region: 'desert', make: () => moth8.make() },
+  // the stolen things the Gnaw wear
+  icicle: { region: 'frostcrown', make: () => fprops8.make('icicle') },
+  frozenbell: { region: 'frostcrown', make: () => fprops8.make('frozenbell') },
+  orrery: { region: 'frostcrown', make: () => fprops8.make('orrery') },
+  pot: { region: 'mesas', make: () => mprops8.make('pot') },
+  jar: { region: 'mesas', make: () => mprops8.make('jar') },
+  mirror: { region: 'mesas', make: () => mprops8.make('mirror') },
+  sundisc: { region: 'mesas', make: () => mprops8.make('sundisc') },
+  shard: { region: 'desert', make: () => dprops8.make('shard') },
+  bottle: { region: 'desert', make: () => dprops8.make('bottle') },
+  hglass: { region: 'desert', make: () => dprops8.make('hglass') },
+  greatglass: { region: 'desert', make: () => dprops8.make('greatglass') },
 });

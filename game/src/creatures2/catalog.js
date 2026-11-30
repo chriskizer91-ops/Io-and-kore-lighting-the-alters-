@@ -331,3 +331,159 @@ const C5 = [
   },
 ];
 CATALOG.push(...C5); for (const e of C5) byKey[e.key] = e;
+// ---------------------------------------------------------------- slip creatures8 (November 29, 2026): every creature of
+// Frostcrown Peaks (8), the Red Mesas (9) and the Glass Desert (10). One block, added at the end; its imports sit here
+// too (imports are hoisted). Its plans and moves are added to common/anim.js's tables by common/plans8.js.
+import './common/plans8.js';
+import * as G8 from './common/gnaw8.js';
+Object.assign(REGIONS, { frostcrown: 'Frostcrown Peaks', mesas: 'The Red Mesas', desert: 'The Glass Desert' });
+for (const [k, v] of Object.entries({ glint: 'Glint', breath: 'Winter Breath', shake: 'Shake the Mantle', flare: 'Flare', rattle: 'Rattle', sound: 'Sound', freeze: 'Freeze', flash: 'Flash', gnaw: 'Gnaw the light', turn: 'Turn', spirit: 'Called', shell: 'Shell' })) if (!(k in MOVE_NAMES)) MOVE_NAMES[k] = v;
+const GN = { lookNames: ['The Gnaw', 'Cut loose'], ground: 'land' }, SP = { kind: 'spirit', lookNames: ['Io\'s spirit', 'Io\'s spirit'], moves: ['idle', 'spirit'], ground: 'land', build: G8.buildSpirit };
+const C8 = [
+  // ------------------------------------------------------------------ 8. Frostcrown Peaks
+  {
+    key: 'snowhare', region: 'frostcrown', kind: 'beast', name: 'Snow hare', data: () => import('./frostcrown/snowhare.data.js'),
+    plan: 'quad', P: { height: 0.3, stride: 1.2, walkF: 5, runF: 8.5, flex: 1.4, attack: 'strike', thanks: 'stand', standK: 0.65, wild: 'groom', legLen: 0.12 }, ground: 'land', focus: [0, 0.2, 0.08], threadR: 0.004,
+    made: 'New (Frostcrown Peaks)', wild: 'Washing its face in the snow', calm: 'It boxes, up on its hind legs: step back, one or two small spells. The snarl hops out of its back.', thanks: 'Sits up on its hind legs, paws together, and twitches its nose', names: { attack: 'Box' },
+  },
+  {
+    key: 'snowlynx', region: 'frostcrown', kind: 'beast', name: 'Snow lynx', data: () => import('./frostcrown/snowlynx.data.js'),
+    plan: 'quad', P: { height: 0.55, stride: 1.0, walkF: 3.4, runF: 8, flex: 1.0, attack: 'lunge', thanks: 'nuzzle', wild: 'sniff', legLen: 0.24 }, ground: 'land', focus: [0, 0.5, 0.2], threadR: 0.0035,
+    made: 'New (Frostcrown Peaks)', wild: 'Nose to the snow, following a hare\'s trail', calm: 'It stalks in the whiteout and pounces: dodge the pounce, then calm it with steady spells. The snarl comes out of its ruff.', thanks: 'A slow nod, its ears turned to the witches, and it rubs its cheek on the snow', names: { attack: 'Pounce' },
+  },
+  {
+    key: 'snowgoat', region: 'frostcrown', kind: 'beast', name: 'Mountain goat', data: () => import('./frostcrown/snowgoat.data.js'),
+    plan: 'quad', P: { height: 1.1, stride: 0.85, walkF: 3.2, runF: 7, flex: 0.5, attack: 'toss', thanks: 'kneel', wild: 'graze', graze: { n0: 1.55, n1: 0.25, h: -0.45, pitch: 0.12, drop: 0.03, splay: 0.1 }, legLen: 0.5 }, ground: 'land', focus: [0, 0.98, 0.66], threadR: 0.003,
+    made: 'New (Frostcrown Peaks): the deer session\'s body made into a goat (shorter legs, a hump, a deep barrel, long-haired trousers), its shaggy coat painted with the Hoarmantle\'s own hanging strokes', wild: 'Grazing the lichen between the rocks', calm: 'They come down the ledges in a line, horns low: sidestep the hook, then calm them one by one. The snarl comes out of its beard.', thanks: 'Kneels on its forelegs and lowers its horns', names: { attack: 'Hook' },
+  },
+  {
+    key: 'ptarmigan', size: '29 cm tall, 0.7 m across the wings', region: 'frostcrown', kind: 'beast', name: 'Ptarmigan', data: () => import('./frostcrown/ptarmigan.data.js'),
+    plan: 'fowl', P: { fold: [-1.45, 0.15, 1.5, 0.3, 0.25, 0] }, ground: 'land', focus: [0, 0.17, 0.05], threads: 5, threadR: 0.005, names: { run: 'Fly', attack: 'Peck' },
+    made: 'New (Frostcrown Peaks)', wild: 'Pecking for buds in the snow, scratching with a feathered foot', calm: 'They burst up whirring from under the snow: one small spell each as they land. The snarl is a speck under a wing.', thanks: 'Fans its tail, a bow and a bob of the head',
+  },
+  {
+    key: 'snowstoat', region: 'frostcrown', kind: 'beast', name: 'Snow Wickstoat', data: () => import('./frostcrown/snowstoat.data.js'), scale: 1.7,
+    plan: 'm7stoat', P: { boneNames: ['hips', 'spine', 'chest', 'neck_base', 'neck', 'head', 'tail_root', 'tail', 'fl_blade', 'fl_upper', 'fl_lower', 'fl_paw', 'fr_blade', 'fr_upper', 'fr_lower', 'fr_paw', 'bl_haunch', 'bl_upper', 'bl_lower', 'bl_paw', 'br_haunch', 'br_upper', 'br_lower', 'br_paw', 'tail2', 'tail3', 'tail4'], H: 0.61 }, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'calmed', 'thanks', 'wild', 'glint'], ground: 'land', focus: [0, 0.42, 0.25], threads: 7, threadR: 0.004, glowCol: '#ffb84a',
+    names: { walk: 'Bound', run: 'Bound fast', attack: 'Pinch', wild: 'Stealing lights', glint: 'Glint' },
+    made: 'Reuse of Chris\'s Wickstoat (this game\'s own copy in game/src/m7data.js, the same model as Coven\'s white high-snow stoat) with Coven\'s nine clear ice spines and the spark in each (Coven\'s peak creatures), copied unchanged into this game\'s baked format; Chris\'s own moves', wild: 'Stealing small lights: it skitters to a lamp, and each spark it takes lights one of its spines', calm: 'It pinches and skitters in a darting S, hard to hit; up on its hind legs it flashes every lit spine (Glint): look away, then calm it. Freed, its stolen sparks drift home.', thanks: 'Up on its hind legs, a soft look at the witches and a dip of the head',
+  },
+  {
+    key: 'hoarmantle', size: '6.2 m tall', region: 'frostcrown', kind: 'beast', great: true, name: 'The Hoarmantle', data: () => import('./frostcrown/hoarmantle.data.js'), scale: 3,
+    plan: 'm7ox', P: { boneNames: ['hips', 'spine', 'chest', 'neck_base', 'neck', 'head', 'fl_blade', 'fl_upper', 'fl_lower', 'fl_paw', 'fr_blade', 'fr_upper', 'fr_lower', 'fr_paw', 'bl_haunch', 'bl_upper', 'bl_lower', 'bl_paw', 'br_haunch', 'br_upper', 'br_lower', 'br_paw'], H: 2.05, dur: { attack: 2.6 } }, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'calmed', 'thanks', 'wild', 'breath', 'shake'], ground: 'land', focus: [0, 1.5, 0.6], threads: 14, threadR: 0.0022, glowCol: '#d8f0ff',
+    names: { attack: 'Trample', breath: 'Winter Breath', shake: 'Shake the Mantle' }, view: { yaw: 0.85, pitch: 0.12 }, shot: { attack: 1.75, breath: 1.5 },
+    made: 'Reuse of Chris\'s Hoarmantle (Coven\'s great ox of the peaks, from his sheet: model, painting and the face from the sheet), copied unchanged into this game\'s baked format, three times the size; Chris\'s own moves (their names are still Coven\'s stand-ins)', wild: 'Browsing the frozen moss by the road, its breath smoking; now and then it shakes the snow from its mantle', calm: 'The great beast: it stands in the road and tramples, breathes the cold over everything, and shakes icicles down, never hurt. Hold off the cold with Ember-in-Hand, dodge the charge, calm it. Freed, it is Io\'s spirit: it stamps and drops an avalanche of snow on foes (Tide).', thanks: 'Lowers its great head and horns to the witches, slowly',
+  },
+  {
+    key: 'snarls_frost', region: 'frostcrown', kind: 'gnaw', ...GN, name: 'Snarls (icicles, a frozen bell)', build: G8.buildSnarls8, things: ['icicle', 'frozenbell'], thingScale: [1.1, 1.5], size: 0.34, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'],
+    made: 'The shared snarl (threads, in code) round baked stolen things from the ice town: a hand of icicles from its eaves, a little house-bell sheathed in ice', calm: 'One cut or one small spell each. Its threads fall back into the cold, the icicles or the bell drop, ordinary, and a pale moth rises.',
+  },
+  {
+    key: 'rimewraith', region: 'frostcrown', kind: 'gnaw', ...GN, name: 'Rime wraith', build: G8.buildRimeWraith, moves: ['rise', 'idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], view: { dist: 21, y: 3.6, fixed: true }, names: { attack: 'Slam' },
+    made: 'Recolour of the Blight Wraith (game/src/entity.js, copied, unchanged there): the same body of the curse, in rime and frost, a crown of ice, rooted by the Gnaw\'s threads; snow wheels round it', calm: 'It guards the crevasse bridges in the whiteout. Small spells barely touch it: hold off the cold with Ember-in-Hand, cut the threads that root it, banish it with the great rituals. Cut loose, it fades into the snow and its crown lies there, only icicles.',
+  },
+  {
+    key: 'rimeorrery', region: 'frostcrown', kind: 'gnaw', ...GN, great: true, name: 'The Rime Orrery', build: G8.buildRimeOrrery, moves: ['rise', 'idle', 'walk', 'run', 'attack', 'freeze', 'flinch', 'cutloose'], view: { dist: 30, y: 6.2, fixed: true }, names: { attack: 'Ring lash', freeze: 'Freeze' },
+    made: 'New: the mountain observatory\'s great orrery (baked from 2.4 million triangles: three rings of frosted silver in rime and icicles, a brass sun), turning over the town in a wheel of whiteout, its threads hanging to the ground', calm: 'The great Gnaw of Frostcrown. It turns in the whiteout over the ice town: its rings lash and fling icicles; when it Freezes, the rings stop and a ring of frost runs out over the snow. Thaw its rings in the right order with Ember-in-Hand (the Rite of the Frozen Rings, in a fight), cut the threads that bind them, banish it. Cut loose, it falls into the snow, the rime melts, and it is only an orrery.',
+  },
+  { key: 'hoarmantle_spirit', region: 'frostcrown', ...SP, name: 'The Hoarmantle, Io\'s spirit', of: 'hoarmantle', does: 'avalanche', spiritMove: 'attack', glowCol: '#e2f2ff', names: { spirit: 'Called: the avalanche' }, view: { yaw: 0.9, pitch: 0.18 },
+    made: 'The Hoarmantle freed, lit from within: Io\'s spirit', calm: 'Io calls it: it stamps, and an avalanche of snow comes down on her foes (Tide).' },
+  // ------------------------------------------------------------------ 9. The Red Mesas
+  {
+    key: 'jackrabbit', region: 'mesas', kind: 'beast', name: 'Jackrabbit', data: () => import('./mesas/jackrabbit.data.js'),
+    plan: 'quad', P: { height: 0.3, stride: 1.3, walkF: 5, runF: 9.5, flex: 1.5, attack: 'strike', thanks: 'stand', standK: 0.65, wild: 'groom', legLen: 0.12 }, ground: 'land', focus: [0, 0.2, 0.08], threadR: 0.004,
+    made: 'Recolour of the snow hare (Frostcrown): agouti grey-brown, the long black-tipped ears of the desert, a black-topped tail', wild: 'Sitting still in the shade of a rock, ears up', calm: 'It zigzags and boxes: wait for it to stop, then a small spell. The snarl hops out of its back.', thanks: 'Sits up, paws together, its long ears turning toward the witches', names: { attack: 'Box' },
+  },
+  {
+    key: 'bighorn', region: 'mesas', kind: 'beast', name: 'Bighorn sheep', data: () => import('./mesas/bighorn.data.js'),
+    plan: 'quad', P: { height: 1.2, stride: 0.9, walkF: 3.3, runF: 7.2, flex: 0.5, attack: 'toss', thanks: 'kneel', wild: 'graze', graze: { n0: 1.55, n1: 0.25, h: -0.45, pitch: 0.12, drop: 0.03, splay: 0.1 }, legLen: 0.55 }, ground: 'land', focus: [0, 1.06, 0.66], threadR: 0.003,
+    made: 'Recolour of the mountain goat (Frostcrown): a sleek brown coat, a white rump and muzzle, and the great curled horns', wild: 'Grazing the dry grass on the ledges', calm: 'It backs off, then charges and butts: dodge, and calm it before it turns. The snarl comes out between its horns.', thanks: 'Kneels and lowers its curled horns', names: { attack: 'Butt' },
+  },
+  {
+    key: 'vulture', size: '64 cm tall, 2.1 m across the wings', region: 'mesas', kind: 'beast', name: 'Vulture', data: () => import('./mesas/vulture.data.js'),
+    plan: 'raptor', P: { fold: [-1.4, 0.2, 1.5, 0.35, 0.3, 0] }, ground: 'land', focus: [0, 0.4, 0.12], threads: 6, threadR: 0.004, names: { walk: 'Hop', run: 'Soar', attack: 'Lunge' },
+    made: 'New (the Red Mesas)', wild: 'Sunning on a ledge, its wings held wide open to the morning', calm: 'They circle where the mirror husks flash, then drop on the witches: dodge the lunge, calm it as it lands. The snarl comes out of its ruff.', thanks: 'Opens its wings like a cloak and bows its bare red head',
+  },
+  {
+    key: 'rattlesnake', size: '1.15 m long', region: 'mesas', kind: 'beast', name: 'Rattlesnake', data: () => import('./mesas/rattlesnake.data.js'),
+    plan: 'snake', P: { R: 0.032, len: 1.15 }, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'calmed', 'thanks', 'wild', 'rattle'], ground: 'land', focus: [0, 0.05, 0.25], threads: 6, threadR: 0.0035,
+    names: { walk: 'Slither', run: 'Slither fast', attack: 'Strike', rattle: 'Rattle' }, view: { yaw: 0.6, pitch: 0.35 },
+    made: 'New (the Red Mesas): one snake, painted two ways (the sand viper is the other)', wild: 'Basking in a loose coil on the warm rock, tasting the air', calm: 'It rattles first: step back, then calm it before it strikes. The snarl slides out of its jaws.', thanks: 'Lifts its head, sways once each way, and bows to the sand',
+  },
+  {
+    key: 'lizard', size: '39 cm long', region: 'mesas', kind: 'beast', name: 'Collared lizard', data: () => import('./mesas/lizard.data.js'), scale: 1.3,
+    plan: 'lizard', P: {}, ground: 'land', focus: [0, 0.03, 0.05], threads: 5, threadR: 0.006, names: { run: 'Sprint', attack: 'Bite' },
+    made: 'New (the Red Mesas)', wild: 'Basking flat on a warm rock, then a run of push-ups and a look round', calm: 'It sprints on its hind legs and bites: one small spell as it stops. The snarl wriggles out from its collar.', thanks: 'Push-ups: a run of quick bobs on its forelegs, then a long look at the witches',
+  },
+  {
+    key: 'shellback', size: '6 m tall, 7.6 m long', region: 'mesas', kind: 'beast', great: true, name: 'Old Shellback, the mesa tortoise', data: () => import('./mesas/shellback.data.js'), scale: 3.8,
+    plan: 'tortoise', P: {}, ground: 'land', focus: [0, 0.95, 0.6], threads: 12, threadR: 0.0022, glowCol: '#ffe2a8',
+    made: 'New (the Red Mesas): a tortoise as old as the mesas, its shell a small mesa of red sandstone with flowers and prickly pear on top', wild: 'Grazing the desert flowers on the plain, slow as the shadows', calm: 'The great beast: it rears and stamps (the ground shakes), and draws into its shell when hit, so it is never hurt. Dodge the stamp, hold it with Root, calm it when it comes out. Freed, it is Io\'s spirit: it sets its shell over both witches as a shield for a while.', thanks: 'A slow nod and a slow blink, its beak lowered to the witches',
+  },
+  {
+    key: 'forgespark', region: 'mesas', kind: 'beast', name: 'Forge-Spark', data: () => import('./mesas/forgespark.data.js'), scale: 1.5,
+    plan: 'm7spark', P: { boneNames: ['ground', 'body', 'top', 'r_fist', 'l_fist'], H: 0.49 }, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'calmed', 'thanks', 'wild', 'flare'], ground: 'land', focus: [0, 0.35, 0.05], threads: 6, threadR: 0.006, glowCol: '#ffa040',
+    names: { walk: 'Drift', run: 'Lure', attack: 'Singe', wild: 'Drifting', flare: 'Flare' },
+    made: 'Reuse of Chris\'s Aethermoor M7 Forge-Spark (copied unchanged from Coven into this game\'s baked format, at Coven\'s 0.75 m), with its own M7 moves', wild: 'Drifting along the canyon at dusk, bobbing away and back', calm: 'A living spark of heat: it darts in to singe and flares white-hot. Tide cools it; then small spells. Calmed, it gutters low and lights again, warm and gold.', thanks: 'It dips low before the witches, its flame bowing',
+  },
+  {
+    key: 'snarls_mesa', region: 'mesas', kind: 'gnaw', ...GN, name: 'Snarls (painted clay pots)', build: G8.buildSnarls8, things: ['pot', 'jar'], thingScale: [1.5, 1.25], size: 0.34, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], lie: [0.5, 0.95],
+    made: 'The shared snarl round baked stolen things from the cliff dwellings: a painted pot, a tall water jar with ten-pointed stars', calm: 'They hide in the dwellings\' pots: Toll pulls them out. One cut each; the pot drops and rolls, ordinary, and a pale moth rises.',
+  },
+  {
+    key: 'mirrorhusk', region: 'mesas', kind: 'gnaw', ...GN, name: 'Mirror husk', build: G8.buildMirrorHusk, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], view: { dist: 9.5, y: 1.7, fixed: true }, names: { attack: 'Flash' },
+    made: 'New: a husk holding up three of the sun temple\'s bronze mirrors (one baked mirror) on arms of thread, on three thread legs', calm: 'They stand on the cliffs and flash the suns into the witches\' eyes (and the vultures circle where they flash). Turn from the flash, cut the three legs and it topples; cut the knot and the mirrors fall, only bronze.',
+  },
+  {
+    key: 'thirdsun', region: 'mesas', kind: 'gnaw', ...GN, great: true, name: 'The Third Sun', build: G8.buildThirdSun, moves: ['rise', 'idle', 'walk', 'run', 'attack', 'gnaw', 'flinch', 'cutloose'], view: { dist: 34, y: 7.0, fixed: true }, names: { attack: 'Flare', gnaw: 'Gnaw the light' },
+    made: 'New: the temple\'s great bronze sun disc (baked from 2.2 million triangles: rays, the ten-pointed star and the rings of the sky cast in it; no face), hung too low beside the suns, its threads trailing to the ground', calm: 'The great Gnaw of the Red Mesas. It hangs beside the Cresset and the Taper and gnaws their light before it reaches the ground; it flares and lashes the temple mesa. Climb to it on Stonesong steps, cut the threads it hangs by, unweave the wrap round its rim, banish it. Cut loose, it falls on the mesa, tarnished, and the day is warm again.',
+  },
+  { key: 'shellback_spirit', region: 'mesas', ...SP, name: 'Old Shellback, Io\'s spirit', of: 'shellback', does: 'shield', spiritMove: 'shell', glowCol: '#ffe6b0', names: { spirit: 'Called: the shield' },
+    made: 'Old Shellback freed, lit from within: Io\'s spirit', calm: 'Io calls it: it sets its shell over both witches as a shield for a while (Root).' },
+  // ------------------------------------------------------------------ 10. The Glass Desert
+  {
+    key: 'fennec', region: 'desert', kind: 'beast', name: 'Fennec fox', data: () => import('./desert/fennec.data.js'),
+    plan: 'quad', P: { height: 0.2, stride: 1.1, walkF: 5.5, runF: 11, flex: 1.3, attack: 'lunge', thanks: 'stand', standK: 0.65, wild: 'dig', legLen: 0.08 }, ground: 'land', focus: [0, 0.17, 0.08], threadR: 0.004,
+    made: 'New (the Glass Desert)', wild: 'Digging in the sand, its great ears turning', calm: 'Quick, and it hears every step: stand still, let it come, then one small spell. The snarl jumps out of its back.', thanks: 'Sits up, ears forward, and tilts its head', names: { attack: 'Nip' },
+  },
+  {
+    key: 'oryx', region: 'desert', kind: 'beast', name: 'Oryx', data: () => import('./desert/oryx.data.js'),
+    plan: 'quad', P: { height: 1.35, stride: 1, walkF: 3.4, runF: 7.5, flex: 0.6, attack: 'toss', thanks: 'kneel', wild: 'graze', graze: { n0: 1.55, n1: 0.25, h: -0.45, pitch: 0.12, drop: 0.03, splay: 0.1 }, legLen: 0.62 }, ground: 'land', focus: [0, 1.15, 0.66], threadR: 0.003,
+    made: 'New (the Glass Desert): the deer session\'s body made into an oryx (a long tufted tail, long straight horns), painted white with its dark marks', wild: 'Grazing the dry grass at the edge of the glass', calm: 'A herd runs together; one lowers its long horns and stabs: dodge, then calm it. The snarl comes out of the dark band on its throat.', thanks: 'Kneels and lowers its long horns to the sand', names: { attack: 'Horn' },
+  },
+  {
+    key: 'viper', size: '62 cm long', region: 'desert', kind: 'beast', name: 'Sand viper', data: () => import('./desert/viper.data.js'),
+    plan: 'snake', P: { viper: true, R: 0.03, len: 0.62 }, ground: 'land', focus: [0, 0.05, 0.12], threads: 5, threadR: 0.004, names: { walk: 'Sidewind', run: 'Sidewind fast', attack: 'Strike' }, view: { yaw: 0.6, pitch: 0.35 },
+    made: 'Recolour of the rattlesnake (the Red Mesas): shorter and stout, pale sand with soft blotches, a horn over each eye, no rattle', wild: 'Shuffling into the sand until only its eyes and horns show', calm: 'It waits under the sand: Owl\'s Eye shows it. Step round its strike, then one or two spells. The snarl slides out of its jaws.', thanks: 'Lifts its head, sways, and bows to the sand',
+  },
+  {
+    key: 'scorpion', size: '45 cm long, 24 cm tall', region: 'desert', kind: 'beast', name: 'Glass scorpion', data: () => import('./desert/scorpion.data.js'), scale: 1.8,
+    plan: 'scorpion', P: { len: 1 }, ground: 'land', focus: [0, 0.035, 0.03], threads: 6, threadR: 0.006, names: { attack: 'Sting' },
+    made: 'New (the Glass Desert): pale and see-through, the amber gut and the dark sting showing inside', wild: 'Stilting on its toes in the night air, pincers clacking', calm: 'It grabs with its pincers and stings over its head: keep out of reach, one or two spells. The snarl shows through its glass before it is pulled out.', thanks: 'Raises its pincers together, opens them, and lowers them slowly',
+  },
+  {
+    key: 'desertmoth', size: '0.9 m across the wings', region: 'desert', kind: 'beast', name: 'Desert moth', data: () => import('./desert/desertmoth.data.js'),
+    plan: 'insect', P: { moth: true, fly: 0.8, perch: 0.62, k: 0.55 }, ground: 'land', focus: [0, 0, 0.04], threads: 5, threadR: 0.004, glowCol: '#cfe6ff', names: { walk: 'Fly', run: 'Dart' },
+    made: 'Recolour of the Gloam Moth\'s shape (the marsh lantern\'s rebuild): sand and ash wings with glassy blue eye-spots, a lantern of moonlight', wild: 'Settling on a glass dune that still holds the day\'s warmth', calm: 'They swarm the witches\' light: one small spell each. The snarl is a speck of violet.', thanks: 'Circles the witches once, its eye-spots catching the moon',
+  },
+  {
+    key: 'sounding', size: '19 m long', region: 'desert', kind: 'beast', great: true, name: 'Old Sounding, the sand whale', data: () => import('./desert/sounding.data.js'), scale: 3.2,
+    plan: 'whale', P: { sink: 0.72, dur: { attack: 3.0, calmed: 4.4, thanks: 3.8 } }, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'calmed', 'thanks', 'wild', 'sound'], ground: 'land', focus: [0, 1.2, 1.4], threads: 14, threadR: 0.0016, glowCol: '#d8ecff',
+    names: { walk: 'Swim the sand', run: 'Run the dunes', attack: 'Breach', wild: 'Sounding', sound: 'Sound' }, view: { yaw: 0.75, pitch: 0.22 }, shot: { attack: 1.05, wild: 3.0, sound: 2.0 },
+    made: 'New (the Glass Desert): a whale that swims under the dunes, its skin scoured to the colours of dune shadow, beads of desert glass grown on its back', wild: 'Sounding at night: its head lifts out of the sand and it sings', calm: 'The great beast: it swims under the sand and breaches under the witches, never hurt. Owl\'s Eye shows where it will rise; dodge the breach, slow it with Sandglass, calm it while it lies on the sand. Freed, it is Io\'s spirit: it rises out of the ground under foes and swallows their threads.', thanks: 'Rises, rolls to show a long pale flipper and waves it, and sounds once',
+  },
+  {
+    key: 'snarls_glass', region: 'desert', kind: 'gnaw', ...GN, name: 'Snarls (desert glass, a caravan bottle)', build: G8.buildSnarls8, things: ['shard', 'bottle'], thingScale: [1.5, 1.7], size: 0.34, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'],
+    made: 'The shared snarl round baked stolen things: a shard of the desert\'s fused glass, a broken blue caravan bottle', calm: 'They ring like the glass fields when they move: one cut each. The glass drops into the sand, ordinary, and a pale moth rises.',
+  },
+  {
+    key: 'hourglasshusk', region: 'desert', kind: 'gnaw', ...GN, name: 'Hourglass husk', build: G8.buildHourglassHusk, moves: ['idle', 'walk', 'run', 'attack', 'turn', 'flinch', 'cutloose'], view: { dist: 8.5, y: 1.4, fixed: true }, names: { turn: 'Turn' },
+    made: 'New: a husk wearing a broken caravan hourglass (baked: brass, glass, sand) on five legs of thread; inside it the sand runs up', calm: 'It turns itself over, and for a moment everything near it runs slow. Cut its five legs, then the knot: the hourglass drops on its side and the sand runs down, the right way.',
+  },
+  {
+    key: 'hourglass', region: 'desert', kind: 'gnaw', ...GN, great: true, name: 'The Hourglass', build: G8.buildHourglass, moves: ['rise', 'idle', 'attack', 'turn', 'flinch', 'cutloose'], view: { dist: 38, y: 7.5, fixed: true }, names: { attack: 'Sand lash', turn: 'Turn' },
+    made: 'New: a ruined hourglass as tall as a tower (baked from 2.5 million triangles: stone ends, brass-banded columns, one cracked bulb), wrapped in threads; round it the sand falls upward', calm: 'The great Gnaw of the Glass Desert. Round it the sand falls up and time runs wrong; when it Turns over, everything slows and the witches must use Sandglass to keep pace. Cut its roots and the wrap, banish it. Cut loose, it stands still and the sand falls down again.',
+  },
+  { key: 'sounding_spirit', region: 'desert', ...SP, name: 'Old Sounding, Io\'s spirit', of: 'sounding', does: 'swallow', spiritMove: 'attack', glowCol: '#d8ecff', names: { spirit: 'Called: up from the sand' }, view: { yaw: 0.75, pitch: 0.22 },
+    made: 'Old Sounding freed, lit from within: Io\'s spirit', calm: 'Io calls it: it rises out of the ground under her foes and swallows their threads (Gale and Root).' },
+];
+CATALOG.push(...C8); for (const e of C8) byKey[e.key] = e;
