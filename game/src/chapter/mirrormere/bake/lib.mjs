@@ -191,11 +191,21 @@ export function packCharts(parts, AW, AH, pad = 6) {
   const all = parts.length <= 7 ? perms(parts.map((p, i) => i)) : [parts.map((p, i) => i).sort((x, y) => parts[y].vLen - parts[x].vLen)];
   let best = null, bestK = 0;
   for (const order of all) { let lo = 1, hi = 4096; for (let it = 0; it < 30; it++) { const k = (lo + hi) / 2; if (shelf(order, k)) lo = k; else hi = k; } if (lo > bestK) { bestK = lo; best = order; } }
+  if (parts.length > 7) return packEven(parts, AW, AH, pad, shelf, best, bestK); // (Mirrormere's copy: many parts keep one density)
   const rows = shelf(best, bestK), rects = [], sy = (AH - rows.length * 2 * pad) / rows.reduce((s, r) => s + r.h, 0);
   let y = pad;
   for (const r of rows) { const hh = floor(r.h * sy), sx = (AW - r.items.length * 2 * pad) / r.items.reduce((s, it) => s + it.w, 0); let x = pad;
     for (const it of r.items) { const w = floor(it.w * sx); rects[it.i] = { x, y, w, h: hh }; x += w + 2 * pad; } y += hh + 2 * pad; }
   return { rects, texelsPerMetre: bestK * sy };
+}
+
+// (Mirrormere's copy) many parts: tallest first, every chart at the same texels a metre (no row stretched more than another)
+function packEven(parts, AW, AH, pad, shelf, order0, k0) {
+  const order = parts.map((p, i) => i).sort((a, b) => parts[b].vLen - parts[a].vLen || parts[b].uLen - parts[a].uLen);
+  let lo = 1, hi = 4096; for (let it = 0; it < 34; it++) { const k = (lo + hi) / 2; if (shelf(order, k)) lo = k; else hi = k; }
+  const rows = shelf(order, lo), rects = []; let y = pad;
+  for (const r of rows) { let x = pad; for (const it of r.items) { rects[it.i] = { x: Math.floor(x), y: Math.floor(y), w: Math.max(4, Math.floor(it.w)), h: Math.max(4, Math.floor(it.h)) }; x += it.w + 2 * pad; } y += r.h + 2 * pad; }
+  return { rects, texelsPerMetre: lo };
 }
 
 // ------------------------------------------------------------------ occlusion
