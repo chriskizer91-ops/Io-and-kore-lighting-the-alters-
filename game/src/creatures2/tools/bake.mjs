@@ -119,6 +119,14 @@ for (const key of keys) {
     (groups[p.mat || 'skin'] = groups[p.mat || 'skin'] || []).push(pi);
   }
   log(key, 'baked', texels, 'texels');
+  // ---------------------------------------------------------------- a morph (the same game model in a second shape)
+  let M2 = null;
+  if (DEFS[key].morph) {
+    const alt = DEFS[key].morph(); alt.key = key + '_morph'; alt.atlas = [256, 256]; alt.pad = 1; alt.hiTris = 1; // only its game model is used
+    M2 = buildCreature(alt);
+    M.parts.forEach((q, i) => { if (M2.parts[i].lo.pos.length !== q.lo.pos.length) throw new Error(`${key}: morph part ${q.part.name} has another grid`); });
+  }
+  const mor = [];
   // ---------------- pack the game mesh, grouped by material
   const pos = [], nrm = [], uv = [], ji = [], jw = [], idx = [], grp = [];
   for (const [mat, list] of Object.entries(groups)) {
@@ -127,6 +135,7 @@ for (const key of keys) {
       const q = M.parts[pi], lo = q.lo, c = q.part.chart, base = pos.length / 3, W = lo.W;
       for (let i = 0; i < lo.W * lo.H; i++) {
         pos.push(lo.pos[i * 3], lo.pos[i * 3 + 1], lo.pos[i * 3 + 2]); nrm.push(lo.nrm[i * 3], lo.nrm[i * 3 + 1], lo.nrm[i * 3 + 2]);
+        if (M2) { const l2 = M2.parts[pi].lo.pos; for (let k = 0; k < 3; k++) mor.push(l2[i * 3 + k] - lo.pos[i * 3 + k]); }
         const u = (i % W) / lo.nu, v = floor(i / W) / lo.nv; uv.push((c.x + u * c.w) / AW, 1 - (c.y + v * c.h) / AH);
         for (let k = 0; k < 4; k++) { ji.push(lo.skin.ji[i * 4 + k]); jw.push(lo.skin.jw[i * 4 + k]); }
       }
@@ -147,11 +156,16 @@ for (const key of keys) {
   const Wf = (n, a) => fs.writeFileSync(`${dir}/${n}`, Buffer.from(a.buffer, a.byteOffset, a.byteLength));
   Wf('alb.raw', alb); Wf('nx.raw', nx); Wf('ny.raw', ny); Wf('ao.raw', ao); Wf('vein.raw', vein); Wf('glow.raw', glow); Wf('cov.raw', cov);
   Wf('pos.u16', P16); Wf('nrm.i8', N8); Wf('uv.u16', UV16); Wf('ji.u8', JI); Wf('jw.u8', JW); Wf('idx.bin', I);
+  if (M2) { // the morph as signed bytes, one scale for all
+    let mx = 1e-6; for (const d of mor) mx = max(mx, abs(d));
+    const D8 = new Int8Array(mor.length); for (let i = 0; i < mor.length; i++) D8[i] = round(127 * mor[i] / mx);
+    Wf('morph.i8', D8); var morphMeta = { scale: mx / 127, max: mx };
+  }
   let glowAny = false; for (let i = 0; i < NP; i += 3) if (glow[i]) { glowAny = true; break; }
   const meta = {
     key, region: DEFS[key].region, name: def.name, atlas: [AW, AH], verts: nV, tris: idx.length / 3, hiTris: M.hiTris, box, index: nV < 65536 ? 16 : 32,
     bones: M.bones.map(b => ({ name: b.name, parent: b.parent, head: b.head.map(x => +x.toFixed(5)) })), groups: grp, glow: glowAny,
-    height: box[4], parts: M.parts.map(q => ({ name: q.part.name, lo: q.lo.tris, hi: q.hi.tris, chart: q.part.chart })),
+    height: box[4], morph: M2 ? morphMeta : undefined, parts: M.parts.map(q => ({ name: q.part.name, lo: q.lo.tris, hi: q.hi.tris, chart: q.part.chart })),
   };
   fs.writeFileSync(`${dir}/meta.json`, JSON.stringify(meta));
   if (WANT_HI) { // the source model for the clay pictures

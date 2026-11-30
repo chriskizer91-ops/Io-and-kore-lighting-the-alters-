@@ -15,6 +15,7 @@ CUTS = {
   'fur':   ('wickstoat', 'color', (342, 420, 408, 880)),   # the Wickstoat's back: long painted strokes
   'fur2':  ('wickstoat', 'color', (188, 455, 268, 600)),   # its flank: softer, curling strokes
   'fur3':  ('rotstag', 'color', (244, 528, 316, 648)),     # the Rot-Stag's coat: short stiff strokes
+  'fur4':  ('rotstag', 'color', (338, 545, 388, 690)),     # the Rot-Stag's long hanging strokes (the deer's manes)
   'bark':  ('thornhound', 'color', (128, 300, 176, 420)),  # the Thornhound's bark-like coat
   'cap':   ('glowcap', 'color', (1160//3, 0, 512, 60)),         # the Glowcap's cap top: soft blots
   'skin':  ('glowcap', 'color', (40, 425, 96, 485)),      # the Glowcap's cap skin: smooth mottling
