@@ -217,7 +217,7 @@ const C5 = [
     made: 'Reuse of the Heartwood\'s pine marten (Chris\'s Wickstoat, recoloured)', wild: 'Running along a fallen pine', calm: 'Quick and hard to hit: slow it, then calm it. The snarl jumps out of its back.', thanks: 'Sits up and tilts its head',
   },
   {
-    key: 'snarls_north', region: 'northwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (shed antler, old bone)', build: G5.buildSnarls5, things: ['antler', 'bone'], thingScale: [0.45, 0.7], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
+    key: 'snarls_north', region: 'northwood', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (shed antler, old bone)', build: G5.buildSnarls5, things: ['antler', 'bone'], thingScale: [1.0, 1.25], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
     made: 'The shared snarl (threads, in code) round baked stolen things: a shed antler, an old bone', calm: 'They wait in the dark between the trunks: Owl\'s Eye shows them. One cut each; the bone or the antler drops, ordinary, and a pale moth rises.',
   },
   {
@@ -270,7 +270,7 @@ const C5 = [
     made: 'Reuse of the Heartwood\'s wild boar (the same model and file)', wild: 'Rooting in the uncut field', calm: 'It charges with its head low: sidestep, then spells. The snarl comes out of its mane.', thanks: 'Kneels on its front legs, snorts, a bow of the head',
   },
   {
-    key: 'snarls_harvest', region: 'harvest', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (rusted sickle, weathervane)', build: G5.buildSnarls5, things: ['sickle', 'vane'], thingScale: [0.8, 0.4], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
+    key: 'snarls_harvest', region: 'harvest', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (rusted sickle, weathervane)', build: G5.buildSnarls5, things: ['sickle', 'vane'], thingScale: [1.45, 0.75], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'land',
     made: 'The shared snarl round baked farm things: a rusted sickle, a weathervane\'s cockerel', calm: 'One cut each; the sickle drops in the stubble, the vane turns once and stops.',
   },
   {
@@ -318,7 +318,7 @@ const C5 = [
     made: 'New (the Stormwall), from the goat body: heavier, short-coated, old and grizzled, lichen on him, horns that curl three times', wild: 'Standing on his ledge, grazing the thrift', calm: 'The great beast: he rears and butts, and the cliff shakes. Never hurt: dodge, hold him, calm him. Freed, he is Io\'s spirit: he charges and knocks the Gnaw off their feet.', thanks: 'Kneels on his forelegs and lowers his great horns',
   },
   {
-    key: 'snarls_storm', region: 'stormwall', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (fishing net, cork float)', build: G5.buildSnarls5, things: ['net', 'cork'], thingScale: [0.7, 1.0], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'stone',
+    key: 'snarls_storm', region: 'stormwall', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], name: 'Snarls (fishing net, cork float)', build: G5.buildSnarls5, things: ['net', 'cork'], thingScale: [0.9, 2.3], size: 0.36, moves: ['idle', 'walk', 'run', 'attack', 'flinch', 'cutloose'], ground: 'stone',
     made: 'The shared snarl round baked things from the coves: a bundle of old net, a cork float on its rope', calm: 'One cut each; the net slumps on the rock, the cork rolls into a pool.',
   },
   {

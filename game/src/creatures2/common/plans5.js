@@ -189,8 +189,8 @@ PLANS.quad5 = (o, m, t, P, st) => {
   }
   if (m === 'thanks' && P.thanks === 'sit') { // sits down, slowly closes its eyes and dips its head (a cat's thank-you)
     const sit = env(t, 0.2, 0.8, 2.3, 2.9), blink = env(t, 1.1, 1.3, 1.6, 1.8);
-    o.r('hips', -0.55 * sit, 0, 0); for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 0.9 * sit, 0, 0); o.r(l + 'l', -1.4 * sit, 0, 0); o.r(l + 'f', 0.7 * sit, 0, 0); }
-    for (const l of ['l_f', 'r_f']) o.r(l + 'u', 0.3 * sit, 0, 0); o.root.y = -0.22 * sit * H;
+    o.r('hips', -0.38 * sit, 0, 0); for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 1.05 * sit, 0, 0); o.r(l + 'l', -1.75 * sit, 0, 0); o.r(l + 'f', 0.95 * sit, 0, 0); }
+    for (const l of ['l_f', 'r_f']) { o.r(l + 'u', 0.32 * sit, 0, 0); o.r(l + 'l', 0.05 * sit, 0, 0); } o.root.y = -0.2 * sit * H; o.root.z = -0.08 * sit * H;
     o.r('neck0', 0.35 * sit, 0, 0); o.r('head', 0.15 * sit + 0.35 * blink, 0, 0.15 * blink); ears(0.1 * sit); o.r('tail0', -0.4 * sit, 0, 0); o.r('tail1', 0, 0.3 * sit, 0);
     return;
   }
