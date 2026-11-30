@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Io &amp; Kore: gear test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* the same look as the game's page (game/src/index.html), trimmed to what the test needs */
+:root{--night:#0d0816;--plum:#2a1236;--gold:#f0c97a;--moss:#8fc79a;--rose:#ff8ad6;--ink:#efe6f7;--serif:'Cormorant Garamond',Georgia,serif;--title:'Cinzel Decorative','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font:17px/1.45 var(--serif);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#game canvas{position:fixed;inset:0;display:block}
+.gone{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+/* the game's pause menu (index.html), so the Gear button sits where it will in the game */
+#pause{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(8,4,14,.55);padding:20px}
+#pause .panel{width:min(380px,90vw);background:rgba(26,12,38,.94);border:1px solid rgba(240,201,122,.45);border-radius:18px;padding:22px 22px 18px;text-align:center}
+#pause h2{font:700 28px var(--title);color:var(--gold);margin:0 0 16px}
+#pause .hint{margin:6px 0 14px;font-size:14px;color:#c9bad8}
+.prow{display:flex;gap:10px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
+.prow button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(240,201,122,.45);background:rgba(42,18,54,.8);color:var(--ink);font-weight:700}
+#resume{min-height:48px;padding:0 30px;border-radius:24px;border:1px solid var(--gold);background:rgba(60,26,80,.9);color:var(--gold);font-weight:700}
+/* test bar: open the altar sheet, reset the test state */
+#tbar{position:fixed;left:10px;top:10px;z-index:5;display:flex;gap:8px;flex-wrap:wrap}
+#tbar button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(240,201,122,.45);background:rgba(20,8,30,.7);font-weight:700}
+body.shot #tbar{display:none}
+/* viewer */
+#viewerUI{position:fixed;inset:0;pointer-events:none;display:none}
+body.viewer #viewerUI{display:block}
+#vCard{position:absolute;left:18px;top:16px;max-width:min(440px,70vw);text-shadow:0 1px 6px #000}
+#vName{font:700 26px var(--title);color:var(--gold)}
+#vWho{font:italic 600 18px var(--serif);color:var(--rose)}
+#vNums{margin-top:8px;font-size:17px}#vNums b{color:var(--gold)}
+#vData{margin-top:6px;font-size:14px;color:#cbbfd8}
+#vList{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto;max-width:96vw}
+#vList button{border-radius:16px;border:1px solid rgba(240,201,122,.5);background:rgba(20,8,30,.6);padding:4px 12px;font-size:14px}
+#vList button.on{background:rgba(240,201,122,.35)}
+body.shot #vList{display:none}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="tbar" class="gone"><button id="tPause">Pause menu</button><button id="tAltar">Rest at an altar</button><button id="tReset">Reset the test</button></div>
+<section id="pause" class="gone"><div class="panel">
+  <h2>Paused</h2>
+  <p class="hint">The game's pause menu, trimmed. The Gear button is added by the gear module.</p>
+  <div class="prow"><button id="pMap">Map</button><button id="pBook">Grimoire</button><button id="pBuild">Build</button></div>
+  <div class="prow"><button id="pBench">Benchmark</button></div>
+  <button id="resume">Resume</button></div></section>
+<div id="viewerUI"><div id="vCard"><div id="vName"></div><div id="vWho"></div><div id="vNums"></div><div id="vData"></div></div><div id="vList"></div></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
