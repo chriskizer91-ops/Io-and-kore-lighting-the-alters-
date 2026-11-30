@@ -1,8 +1,49 @@
+// Builds the game: one page per place, each with only its own data (one game, many places).
+//   node build.mjs              the home valley -> dist/index.html, and every chapter page -> dist/chapter-<place>.html
+//   node build.mjs home         only the home valley
+//   node build.mjs mirrormere   only that chapter's page
+//   add --play to also copy them into ../play/ (eleven-altars.html, chapter-<place>.html)
+// A chapter page is main.js with game/src/chapter/current.js swapped for that chapter's module, and with what it never
+// uses left out (the valley's M7 creatures and far land, other places' creatures), so it stays as small as it can.
 import * as esbuild from 'esbuild';
 import fs from 'fs';
-const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none' });
-const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-const html = fs.readFileSync('src/index.html', 'utf8').split('/*BUNDLE*/').join(js);
-fs.mkdirSync('dist', { recursive: true });
-fs.writeFileSync('dist/index.html', html);
-console.log('built', (html.length / 1024).toFixed(0), 'KB');
+import path from 'path';
+
+const SRC = path.resolve('src');
+// the chapters that have a page, and which places' creature data each one carries
+const CHAPTERS = {
+  mirrormere: { creatures: ['mirrormere'], m7: false },
+};
+const args = process.argv.slice(2), play = args.includes('--play'), only = args.filter(a => !a.startsWith('--'));
+const want = only.length ? only : ['home', ...Object.keys(CHAPTERS)];
+
+function placePlugin(id) {
+  const C = CHAPTERS[id], stub = (contents) => ({ contents, loader: 'js', resolveDir: SRC });
+  return {
+    name: 'place',
+    setup(b) {
+      b.onLoad({ filter: /[\\/]chapter[\\/]current\.js$/ }, () => stub(`export { CHAPTER } from './chapter/${id}/index.js';`));
+      if (!C.m7) b.onLoad({ filter: /[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
+      b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));
+      b.onLoad({ filter: /[\\/]creatures2[\\/](mirrormere|bogmire|heartwood|northwood|harvest|stormwall|frostcrown|mesas|glass|heartisle)[\\/][^\\/]+\.data\.js$/ }, a => {
+        const region = a.path.split(/[\\/]/).slice(-2)[0];
+        return C.creatures.includes(region) ? undefined : stub('export default null;');
+      });
+    },
+  };
+}
+
+async function build(id) {
+  const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'none',
+    plugins: id === 'home' ? [] : [placePlugin(id)] });
+  const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+  let html = fs.readFileSync('src/index.html', 'utf8');
+  if (id !== 'home') html = (await import(`./src/chapter/${id}/page.mjs`)).page(html);
+  html = html.split('/*BUNDLE*/').join(js);
+  fs.mkdirSync('dist', { recursive: true });
+  const name = id === 'home' ? 'index.html' : `chapter-${id}.html`;
+  fs.writeFileSync('dist/' + name, html);
+  if (play) fs.copyFileSync('dist/' + name, '../play/' + (id === 'home' ? 'eleven-altars.html' : name));
+  console.log('built', name, (html.length / 1024).toFixed(0), 'KB');
+}
+for (const id of want) await build(id);
