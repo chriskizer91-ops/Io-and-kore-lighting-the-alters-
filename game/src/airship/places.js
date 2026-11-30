@@ -1,14 +1,18 @@
 // places.js: the eleven places the airship flies between, in the story's order (docs/regions.md, docs/lore/), where
 // each one's landing spot is, and which page each one is. One page per place keeps phones fast.
 //
-// Landing spots are in the place's own metres (x east, z south, as each page builds its land) with the way Noi's ship
-// faces when she comes down (yaw: 0 = bow to +z). Only the home valley's is set from the real land; the others are the
-// lore's landing places, to be set by each region's session when its page exists (`land` says where, in words).
+// Landing spots are in the place's own metres (as each page builds its land: the home valley x east, z south; a region
+// cut by the regionkit x east, z north) with the way Noi's ship faces when she comes down (yaw: 0 = bow to +z). The
+// home valley's and Mirrormere's are set from the real land; the others are the lore's landing places, to be set when
+// each place's chapter page exists (`land` says where, in words).
+// `built`: the place has its page (play/<page>). Only those can be flown to; the rest show "Not yet" on the map. When a
+// chapter page is made (game/build.mjs <place>), set its `page` to chapter-<place>.html and `built: true` here.
 
 export const PLACES = [
-  { id: 'home', n: 1, chapter: 'I', title: 'Curse of the Moonwood', name: 'Home Isle', atlas: [420, 2732], page: 'eleven-altars.html',
+  { id: 'home', n: 1, chapter: 'I', title: 'Curse of the Moonwood', name: 'Home Isle', atlas: [420, 2732], page: 'eleven-altars.html', built: true,
     land: 'by the Moon Circle', spot: { x: 9.7, z: -525, yaw: 0 } },
-  { id: 'mirrormere', n: 2, chapter: 'II', title: 'Moonlight in the Mere', name: 'Mirrormere', atlas: [1396, 2452], page: 'region-mirrormere.html', land: 'on the lodge jetty' },
+  { id: 'mirrormere', n: 2, chapter: 'II', title: 'Moonlight in the Mere', name: 'Mirrormere', atlas: [1396, 2452], page: 'chapter-mirrormere.html', built: true,
+    land: 'by the lodge jetty', spot: null /* set by the chapter from the land: game/src/chapter/mirrormere/sites.js */ },
   { id: 'bogmire', n: 3, chapter: 'III', title: 'Lamps of the Black Fen', name: 'Bogmire Fen', atlas: [1900, 2332], page: 'region-bogmire.html', land: 'on the peat island' },
   { id: 'heartwood', n: 4, chapter: 'IV', title: 'The Tolling', name: 'The Heartwood', atlas: [1500, 1500], page: 'region-heartwood.html', land: 'at a green lake' },
   { id: 'northwood', n: 5, chapter: 'V', title: 'Midnight', name: 'Northwood', atlas: [1180, 676], page: 'region-northwood.html', land: 'on the ridge where the trees stop' },
@@ -29,7 +33,7 @@ export function choosable(travel, o = {}) {
   let furthest = 0; PLACES.forEach((p, i) => { if (reached.has(p.id)) furthest = Math.max(furthest, i); });
   const next = PLACES[furthest + 1];
   const lit = new Set(travel.lit || []), nextOpen = !o.needLit || lit.has(PLACES[furthest].id);
-  return PLACES.filter((p, i) => reached.has(p.id) || (p === next && nextOpen)).map((p) => p.id);
+  return PLACES.filter((p, i) => (reached.has(p.id) || (p === next && nextOpen)) && p.built).map((p) => p.id);
 }
 
 // What Noi says (his lines are from docs/lore/6-grey-hat.md; never more than two at a time)
