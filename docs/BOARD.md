@@ -25,7 +25,10 @@
   opposite of Chris's word (both hit the entities far harder, Kore extremely strong). The rules tables need that change.
 - **Chris chose** (Nov 29, 17:53): a new deer body (slip `deer`), the Blade button and C stay, H and the Hour meter
   stay, build the three woven blades (slip `blades2`). Benchmark: his phone now, his laptop Nov 30 afternoon.
-- **Running:** `slip/deer` and `slip/blades2` (Opus 5.5, high or extra-high), when Chris starts them.
+- **`deer` and `blades2` merged** (Nov 29, evening): one new deer body for the red deer, the lake elk and the Elder
+  Hart (region creatures, so not in the home build); the three woven blades in the blades kit and the rules' gear and
+  weaving tables (rules tests 23 passed, weaving check 13 passed). Game file 13.6 MB, loads with no errors. For Chris:
+  the hind's and cow's new attack (they rear and strike with their forefeet): keep it?
 - Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
 - Play-test page for Chris's phone (the merged game; the airship can't fly from it, the map isn't on it): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
 - Screenshots of the merge: `docs/merge/`.
