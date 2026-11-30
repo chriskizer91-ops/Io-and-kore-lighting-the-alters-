@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Creatures of Frostcrown, the Red Mesas and the Glass Desert · Io &amp; Kore: Eleven Altars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a naturalist's plate in a witch's grimoire: quiet, precise, the creature is the page
+   COLOUR and TYPE: the game's plum night, moss and candle gold; Cinzel Decorative for the name, Cormorant Garamond for the rest
+   LAYOUT: the creature owns the middle; the name at the top, the look and the moves at the bottom, everything else folded away */
+:root{--night:#0d0816;--plum:#2a1236;--gold:#f0c97a;--moss:#8fc79a;--rose:#ff8ad6;--ink:#efe6f7;--dim:#bfb0cf;
+  --serif:'Cormorant Garamond',Georgia,serif;--title:'Cinzel Decorative','Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--night);color:var(--ink);font:17px/1.4 var(--serif);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+canvas{position:fixed;inset:0;display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.gone{display:none!important}
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+#who{flex:1;text-align:left;padding:4px 6px;border-radius:12px}
+#who b{display:block;font:700 clamp(19px,4.6vw,26px)/1.15 var(--title);color:var(--gold);text-shadow:0 1px 10px #000a;text-wrap:balance}
+#who span{font-size:15px;color:var(--dim);text-shadow:0 1px 6px #000}
+#who b::after{content:" ▾";font:700 15px var(--serif);color:var(--dim)}
+.ic{width:44px;height:44px;border-radius:50%;background:rgba(20,10,30,.55);border:1px solid rgba(240,201,122,.35);display:grid;place-items:center;font-size:20px;backdrop-filter:blur(4px)}
+.ic:focus-visible,#who:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--gold)}
+#bottom{position:fixed;left:0;right:0;bottom:0;padding:0 0 max(10px,env(safe-area-inset-bottom));pointer-events:none}
+#bottom>*{pointer-events:auto}
+.seg{display:flex;width:max-content;margin:0 auto 8px;border-radius:999px;border:1px solid rgba(240,201,122,.45);background:rgba(20,10,30,.6);overflow:hidden;backdrop-filter:blur(4px)}
+.seg button{padding:7px 16px;min-height:40px;font-weight:700;color:var(--dim)}
+.seg button[aria-pressed=true]{background:rgba(120,40,150,.6);color:#fff}
+.seg button[data-look=free][aria-pressed=true]{background:rgba(180,140,60,.55)}
+#moves{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 4px;scrollbar-width:none;justify-content:safe center}
+#moves::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;background:rgba(20,10,30,.6);border:1px solid rgba(255,255,255,.16);white-space:nowrap;backdrop-filter:blur(4px)}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+/* sheets */
+.sheet{position:fixed;inset:auto 0 0 0;max-height:78vh;overflow:auto;background:linear-gradient(#1c0f28f2,#0d0816f7);border-top:1px solid rgba(240,201,122,.35);border-radius:18px 18px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom));z-index:10}
+@media (min-width:820px){.sheet{inset:12px auto 12px 12px;width:380px;max-height:none;border-radius:18px;border:1px solid rgba(240,201,122,.35)}}
+.sheet h2{font:700 20px var(--title);color:var(--gold);margin:4px 0 10px}
+.sheet h3{font:700 16px var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--moss);margin:14px 0 6px}
+.close{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.07);font-size:20px}
+.list button{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;padding:9px 10px;border-radius:10px;gap:10px}
+.list button:hover,.list button[aria-current=true]{background:rgba(240,201,122,.1)}
+.list button[aria-current=true] b{color:var(--gold)}
+.list small{color:var(--dim);font-size:14px;flex:none}
+.list .gnaw b{color:#f0b8ff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+dt{color:var(--dim)} dd{margin:0}
+.note{color:var(--dim);font-style:italic;margin:10px 0 0}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-style:italic;color:var(--dim);pointer-events:none;max-width:80vw}
+</style>
+</head>
+<body>
+<div id="top">
+  <button id="who" aria-label="Choose a creature"><b id="name">…</b><span id="sub"></span></button>
+  <button class="ic" id="light" aria-label="Day or night" title="Day or night">☾</button>
+  <button class="ic" id="info" aria-label="About this creature" title="About this creature">i</button>
+</div>
+<div id="bottom">
+  <div class="seg" role="group" aria-label="Look"><button data-look="cursed" aria-pressed="true">Corrupted</button><button data-look="free" aria-pressed="false">Freed</button></div>
+  <div id="moves" role="group" aria-label="Moves"></div>
+</div>
+<div id="msg">Waking the creatures…</div>
+<div class="sheet gone" id="listSheet" role="dialog" aria-label="Creatures"><button class="close" data-close aria-label="Close">×</button><h2>Creatures</h2><div class="list" id="list"></div></div>
+<div class="sheet gone" id="infoSheet" role="dialog" aria-label="About this creature"><button class="close" data-close aria-label="Close">×</button><h2 id="iName"></h2><dl id="iStats"></dl><p class="note" id="iNote"></p></div>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
