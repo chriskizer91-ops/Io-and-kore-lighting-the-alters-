@@ -42,25 +42,27 @@ export const PLACES = {
     id: 'northwood', n: 5, name: 'Northwood', spot: [1180, 676], style: 'needles', foot: 0.985,
     walls: [
       { shape: 'ridge', from: 0.9, to: 1.0, height: 60 },
-      { piece: 'pinewall', from: 0.86, to: 1.0, every: 2.6, note: 'trees too thick to pass' },
-      { piece: 'deadfall', from: 0.88, to: 1.0, every: 6 },
+      { piece: 'pinewall', from: 0.94, to: 1.0, every: 2.6, note: 'trees too thick to pass (band set by the lands5 session for the cut wood: about 60 m)' },
+      { piece: 'deadfall', from: 0.93, to: 1.0, every: 9 },
     ],
   },
   harvest: {
     id: 'harvest', n: 6, name: 'Harvest Downs', spot: [1900, 244], style: 'chaff', foot: 0.99,
     walls: [
       { shape: 'river', from: 0.9, to: 0.97, depth: 5, note: 'a wide river round the vale' },
-      { shape: 'downs', from: 0.95, to: 1.0, height: 90, note: 'the high chalk downs beyond it' },
+      { shape: 'downs', from: 0.97, to: 1.2, height: 110, note: 'the high chalk downs beyond it, rising from the far bank' },
       { force: 'current', from: 0.9, to: 0.97, push: 4, along: true, note: 'the river carries you along and back to your bank' },
     ],
   },
   stormwall: {
     id: 'stormwall', n: 7, name: 'The Stormwall', spot: [4300, 1750], style: 'spray', foot: 0.985,
+    // `side`: a layer for one side of the border only (the land side or the sea side; the region's place file says
+    // which is which, game/src/regions/places/stormwall.js)
     walls: [
-      { shape: 'cliff', from: 0.93, to: 1.0, height: 260, note: 'sheer cliffs and peaks on the land side' },
-      { piece: 'rockface', from: 0.94, to: 1.0, every: 8 },
-      { piece: 'seastack', from: 1.0, to: 1.08, every: 40, note: 'the sea side: stacks and surf' },
-      { force: 'current', from: 0.97, to: 1.05, push: 5, note: 'the surf throws you back onto the shingle' },
+      { shape: 'cliff', side: 'land', from: 0.88, to: 1.0, height: 260, note: 'sheer cliffs and peaks on the land side, up to the headlands\' own height' },
+      { piece: 'rockface', side: 'land', from: 0.9, to: 0.99, every: 9 },
+      { piece: 'seastack', side: 'sea', from: 0.99, to: 1.08, every: 34, note: 'the sea side: stacks and surf' },
+      { force: 'current', side: 'sea', from: 0.94, to: 1.05, push: 5, note: 'the surf throws you back onto the shingle' },
     ],
   },
   frostcrown: {

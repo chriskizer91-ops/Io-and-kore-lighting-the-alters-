@@ -90,7 +90,9 @@ export class RegionEdge {
         // settle onto the wanted distance from the wall (a bay's far side can be nearer than the walk thinks)
         for (let it = 0; it < 3; it++) { const e = 2, wd = world.wallDist(x, z), gx = (world.wallDist(x + e, z) - world.wallDist(x - e, z)) / (2 * e), gz = (world.wallDist(x, z + e) - world.wallDist(x, z - e)) / (2 * e), g2 = gx * gx + gz * gz || 1; const err = o - wd; x += gx * err / g2; z += gz * err / g2; }
         const kk = key(x, z);
-        if (Math.abs(world.wallDist(x, z) - o) < L.every && !taken.has(kk)) { taken.add(kk); out.push([x, 0, z, Math.atan2(nx, nz) + (R() - 0.5) * 0.5, 0.8 + R() * 0.45]); }
+        // a piece for one side only (`side`: the Stormwall's sea stacks on the sea side, rock faces on the land side)
+        const skip = L.side && this.o.place.side && this.o.place.side(world, x, z, L.side) < 0.5;
+        if (!skip && Math.abs(world.wallDist(x, z) - o) < L.every && !taken.has(kk)) { taken.add(kk); out.push([x, 0, z, Math.atan2(nx, nz) + (R() - 0.5) * 0.5, 0.8 + R() * 0.45]); }
         s += L.every * (1 + o / Math.max(200, deep));
       }
     }

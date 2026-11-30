@@ -53,6 +53,26 @@ EXTRA = {
     return { town: { at: [fx, fz], yaw: Math.atan2(h.x - fx, h.z - fz), pitch: 0.18, dist: 7 },
       townAir: { cam: [t.x - 70, W.h(t.x, t.z) + 45, t.z - 60], look: [t.x, W.h(t.x, t.z) + 3, t.z] },
       chapel: { cam: [c.x + 22, W.h(c.x, c.z) + 7, c.z - 18], look: [c.x, W.h(c.x, c.z) + 4, c.z] } }; })()""",
+  # lands5: Northwood, Harvest Downs, the Stormwall
+  'northwood': """(() => { const W = __R().world, K = W.kinds, sp = W.SPAWN; const near = (k, x, z) => { let b = null; for (const it of K[k].items) { const d = Math.hypot(it[0] - x, it[2] - z); if (!b || d < b.d) b = { it, d }; } return b.it; };
+    const f = near('fallenpine', sp.x + 40, sp.z + 40), c = W._clear[1];
+    return { fallen: { cam: [f[0] + 9 * Math.sin(f[3] + 1.2), f[1] + 3.2, f[2] + 9 * Math.cos(f[3] + 1.2)], look: [f[0], f[1] + 0.6, f[2]] },
+      clearing: { at: [c.x - c.r * 0.6, c.z], yaw: Math.PI / 2, pitch: 0.15, dist: 7 },
+      deep: { at: [W.middle.x + W.deep * 0.4, W.middle.z], yaw: -Math.PI / 2, pitch: 0.1, dist: 6 } }; })()""",
+  'harvest': """(() => { const W = __R().world, F = W.farm, m = F.mills[0], b = F.barns[0], K = W.kinds, sp = W.SPAWN;
+    const near = (k, x, z) => { let q = null; for (const it of K[k].items) { const d = Math.hypot(it[0] - x, it[2] - z); if (!q || d < q.d) q = { it, d }; } return q.it; };
+    const wh = near('wheat', sp.x + 30, sp.z), co = near('corn', sp.x, sp.z), hg = near('hedgerow', sp.x, sp.z);
+    return { mill: { cam: [m.x + 6, W.h(m.x, m.z) + 5, m.z - 26], look: [m.x, W.h(m.x, m.z) + 8, m.z] },
+      barn: { cam: [b.x - Math.cos(b.rot) * 24 + Math.sin(b.rot) * 10, b.y + 5, b.z + Math.sin(b.rot) * 24 + Math.cos(b.rot) * 10], look: [b.x, b.y + 4, b.z] },
+      wheat: { cam: [wh[0] + 6, wh[1] + 1.6, wh[2] + 6], look: [wh[0], wh[1] + 0.6, wh[2]] },
+      corn: { cam: [co[0] + 7, co[1] + 1.8, co[2] + 7], look: [co[0], co[1] + 1.2, co[2]] },
+      hedge: { cam: [hg[0] + 9 * Math.sin(-hg[3]), hg[1] + 2.5, hg[2] + 9 * Math.cos(-hg[3])], look: [hg[0], hg[1] + 1.2, hg[2]] },
+      farmAir: { cam: [b.x - 70, b.y + 50, b.z - 60], look: [b.x, b.y, b.z] } }; })()""",
+  'stormwall': """(() => { const W = __R().world, K = W.kinds, sp = W.SPAWN; const near = (k, x, z) => { let b = null; for (const it of K[k].items) { const d = Math.hypot(it[0] - x, it[2] - z); if (!b || d < b.d) b = { it, d }; } return b.it; };
+    const sh = near('shingle', sp.x, sp.z), cl = near('seacliff', sp.x, sp.z), st = near('stack', sp.x, sp.z);
+    const fr = (it, r, up) => [it[0] - Math.sin(it[3]) * r, it[1] + up, it[2] - Math.cos(it[3]) * r];
+    return { shingle: { cam: fr(sh, 7, 2.2), look: [sh[0], sh[1] + 0.4, sh[2]] }, cliff: { cam: fr(cl, 38, 9), look: [cl[0], cl[1] + 12, cl[2]] },
+      stack: { cam: [st[0] + 55, W.WL + 22, st[2] + 40], look: [st[0], W.WL + 10, st[2]] } }; })()""",
 }
 def jpg(png, name):
     Image.open(png).convert('RGB').save(os.path.join(OUT, name + '.jpg'), quality=86); os.remove(png)

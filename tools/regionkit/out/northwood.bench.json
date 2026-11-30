@@ -1,0 +1,383 @@
+{
+ "region": {
+  "phone": {
+   "region": "northwood",
+   "preset": "phone",
+   "load": 11.2,
+   "rows": [
+    {
+     "name": "Start, under the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1451627,
+     "draws": 120
+    },
+    {
+     "name": "A charcoal clearing",
+     "x": 96,
+     "z": 160,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1466449,
+     "draws": 126
+    },
+    {
+     "name": "Deep pines",
+     "x": 656,
+     "z": 224,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1482157,
+     "draws": 164
+    },
+    {
+     "name": "Across the wood, looking back",
+     "x": 992,
+     "z": -176,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1477797,
+     "draws": 191
+    },
+    {
+     "name": "Up on the ridge, looking in",
+     "x": 344,
+     "z": -796,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1864834,
+     "draws": 79
+    },
+    {
+     "name": "The wall, up close",
+     "x": 356,
+     "z": -820,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1336531,
+     "draws": 78
+    },
+    {
+     "name": "In the air over the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1063582,
+     "draws": 115
+    }
+   ],
+   "loaded": 1081946,
+   "whole": 436975605,
+   "stats": {
+    "world": 436975605.26809275,
+    "per": {
+     "oak": 0,
+     "birch": 3476,
+     "willow": 0,
+     "pine": 190373,
+     "cap": 0,
+     "rock": 12244,
+     "bush": 406,
+     "crystal": 408,
+     "fern": 110552,
+     "shroom": 17739,
+     "lily": 0,
+     "reed": 0,
+     "fallenpine": 2545
+    },
+    "grassBlades": 29590145.85404403,
+    "flowers": 136553.49973407542,
+    "terrain": 6048242,
+    "props": 242135460,
+    "trees": 193849,
+    "wall": 39729938
+   },
+   "sizeM": 2720,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 102.37751037169761,
+    "ridgeHighest": 253.31971078487368,
+    "ridgeLowest": 36.09772465566367,
+    "shapeRms": 9.730694961095432,
+    "areaKm2": 3.729472
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "deadfall",
+      "kind": "",
+      "n": 15269,
+      "near": 2602,
+      "far": 406
+     }
+    ],
+    "wallTris": 39729938
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "northwood",
+   "preset": "laptop",
+   "load": 14.0,
+   "rows": [
+    {
+     "name": "Start, under the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4644980,
+     "draws": 139
+    },
+    {
+     "name": "A charcoal clearing",
+     "x": 96,
+     "z": 160,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5070574,
+     "draws": 139
+    },
+    {
+     "name": "Deep pines",
+     "x": 656,
+     "z": 224,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4004949,
+     "draws": 180
+    },
+    {
+     "name": "Across the wood, looking back",
+     "x": 992,
+     "z": -176,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3903594,
+     "draws": 206
+    },
+    {
+     "name": "Up on the ridge, looking in",
+     "x": 344,
+     "z": -796,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4059880,
+     "draws": 93
+    },
+    {
+     "name": "The wall, up close",
+     "x": 356,
+     "z": -820,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3185066,
+     "draws": 92
+    },
+    {
+     "name": "In the air over the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3008285,
+     "draws": 132
+    }
+   ],
+   "loaded": 2580465,
+   "whole": 959097503,
+   "stats": {
+    "world": 959097503.1712956,
+    "per": {
+     "oak": 0,
+     "birch": 3476,
+     "willow": 0,
+     "pine": 190373,
+     "cap": 0,
+     "rock": 12244,
+     "bush": 406,
+     "crystal": 408,
+     "fern": 110552,
+     "shroom": 17739,
+     "lily": 0,
+     "reed": 0,
+     "fallenpine": 2545
+    },
+    "grassBlades": 73975364.63511008,
+    "flowers": 273106.99946815084,
+    "terrain": 6048242,
+    "props": 541219828,
+    "trees": 193849,
+    "wall": 39729938
+   },
+   "sizeM": 2720,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 102.37751037169761,
+    "ridgeHighest": 253.31971078487368,
+    "ridgeLowest": 36.09772465566367,
+    "shapeRms": 9.730694961095432,
+    "areaKm2": 3.729472
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "deadfall",
+      "kind": "",
+      "n": 15269,
+      "near": 2602,
+      "far": 406
+     }
+    ],
+    "wallTris": 39729938
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "northwood",
+   "preset": "ultra",
+   "load": 16.9,
+   "rows": [
+    {
+     "name": "Start, under the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 1,
+     "low": 1,
+     "drawn": 9606506,
+     "draws": 141
+    },
+    {
+     "name": "A charcoal clearing",
+     "x": 96,
+     "z": 160,
+     "fps": 1,
+     "low": 1,
+     "drawn": 10026872,
+     "draws": 139
+    },
+    {
+     "name": "Deep pines",
+     "x": 656,
+     "z": 224,
+     "fps": 1,
+     "low": 0,
+     "drawn": 10842478,
+     "draws": 181
+    },
+    {
+     "name": "Across the wood, looking back",
+     "x": 992,
+     "z": -176,
+     "fps": 1,
+     "low": 0,
+     "drawn": 9990976,
+     "draws": 206
+    },
+    {
+     "name": "Up on the ridge, looking in",
+     "x": 344,
+     "z": -796,
+     "fps": 0,
+     "low": 0,
+     "drawn": 11369044,
+     "draws": 96
+    },
+    {
+     "name": "The wall, up close",
+     "x": 356,
+     "z": -820,
+     "fps": 1,
+     "low": 0,
+     "drawn": 6582441,
+     "draws": 89
+    },
+    {
+     "name": "In the air over the pines",
+     "x": -88,
+     "z": 16,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5463686,
+     "draws": 131
+    }
+   ],
+   "loaded": 2937413,
+   "whole": 1691402065,
+   "stats": {
+    "world": 1691402065.0599337,
+    "per": {
+     "oak": 0,
+     "birch": 3476,
+     "willow": 0,
+     "pine": 190373,
+     "cap": 0,
+     "rock": 12244,
+     "bush": 406,
+     "crystal": 408,
+     "fern": 110552,
+     "shroom": 17739,
+     "lily": 0,
+     "reed": 0,
+     "fallenpine": 2545
+    },
+    "grassBlades": 125189078.6132632,
+    "flowers": 409660.49920222623,
+    "terrain": 6048242,
+    "props": 1016343159.9999999,
+    "trees": 193849,
+    "wall": 39729938
+   },
+   "sizeM": 2720,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 102.37751037169761,
+    "ridgeHighest": 253.31971078487368,
+    "ridgeLowest": 36.09772465566367,
+    "shapeRms": 9.730694961095432,
+    "areaKm2": 3.729472
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "deadfall",
+      "kind": "",
+      "n": 15269,
+      "near": 2602,
+      "far": 406
+     }
+    ],
+    "wallTris": 39729938
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

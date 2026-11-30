@@ -1,0 +1,380 @@
+{
+ "region": {
+  "phone": {
+   "region": "harvest",
+   "preset": "phone",
+   "load": 20.3,
+   "rows": [
+    {
+     "name": "Start, in the fields",
+     "x": -360,
+     "z": -32,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1272987,
+     "draws": 146
+    },
+    {
+     "name": "The great barn",
+     "x": -500,
+     "z": -50,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1069599,
+     "draws": 171
+    },
+    {
+     "name": "The windmill",
+     "x": 210,
+     "z": 22,
+     "fps": 4,
+     "low": 4,
+     "drawn": 1115146,
+     "draws": 135
+    },
+    {
+     "name": "Across the vale, looking back",
+     "x": 1152,
+     "z": 320,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1279682,
+     "draws": 230
+    },
+    {
+     "name": "Up on the downs, looking in",
+     "x": 352,
+     "z": -248,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1232499,
+     "draws": 165
+    },
+    {
+     "name": "The river, up close",
+     "x": 394,
+     "z": -296,
+     "fps": 5,
+     "low": 4,
+     "drawn": 744959,
+     "draws": 105
+    },
+    {
+     "name": "In the air over the vale",
+     "x": -360,
+     "z": -32,
+     "fps": 5,
+     "low": 4,
+     "drawn": 757411,
+     "draws": 165
+    }
+   ],
+   "loaded": 776664,
+   "whole": 431837814,
+   "stats": {
+    "world": 431837813.70112455,
+    "per": {
+     "oak": 2877,
+     "birch": 1009,
+     "willow": 34,
+     "pine": 0,
+     "cap": 0,
+     "rock": 3215,
+     "bush": 1680,
+     "crystal": 351,
+     "fern": 17733,
+     "shroom": 5541,
+     "lily": 1643,
+     "reed": 12072,
+     "wheat": 31134,
+     "corn": 16660,
+     "hedgerow": 2731,
+     "barn": 2,
+     "windmill": 1,
+     "farmhouse": 4,
+     "farmroof": 2,
+     "yardwall": 28
+    },
+    "grassBlades": 50404788.51442759,
+    "flowers": 1995408.391123322,
+    "terrain": 7558272,
+    "props": 156273524.00000003,
+    "trees": 3920,
+    "wall": 0
+   },
+   "sizeM": 3040,
+   "check": {
+    "lakeKm2": 0.3416358888380836,
+    "ridgeMedian": 20.473374187573043,
+    "ridgeHighest": 71.73771229496154,
+    "ridgeLowest": -11.833771276450399,
+    "shapeRms": 7.354534075518581,
+    "areaKm2": 3.102912
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "harvest",
+   "preset": "laptop",
+   "load": 19.0,
+   "rows": [
+    {
+     "name": "Start, in the fields",
+     "x": -360,
+     "z": -32,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3379310,
+     "draws": 164
+    },
+    {
+     "name": "The great barn",
+     "x": -500,
+     "z": -50,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2604316,
+     "draws": 188
+    },
+    {
+     "name": "The windmill",
+     "x": 210,
+     "z": 22,
+     "fps": 2,
+     "low": 1,
+     "drawn": 2987154,
+     "draws": 154
+    },
+    {
+     "name": "Across the vale, looking back",
+     "x": 1152,
+     "z": 320,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3256704,
+     "draws": 250
+    },
+    {
+     "name": "Up on the downs, looking in",
+     "x": 352,
+     "z": -248,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3234894,
+     "draws": 184
+    },
+    {
+     "name": "The river, up close",
+     "x": 394,
+     "z": -296,
+     "fps": 3,
+     "low": 2,
+     "drawn": 890564,
+     "draws": 122
+    },
+    {
+     "name": "In the air over the vale",
+     "x": -360,
+     "z": -32,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1212423,
+     "draws": 179
+    }
+   ],
+   "loaded": 869131,
+   "whole": 867803939,
+   "stats": {
+    "world": 867803938.688318,
+    "per": {
+     "oak": 2877,
+     "birch": 1009,
+     "willow": 34,
+     "pine": 0,
+     "cap": 0,
+     "rock": 3215,
+     "bush": 1680,
+     "crystal": 351,
+     "fern": 17733,
+     "shroom": 5541,
+     "lily": 1643,
+     "reed": 12072,
+     "wheat": 31134,
+     "corn": 16660,
+     "hedgerow": 2731,
+     "barn": 2,
+     "windmill": 1,
+     "farmhouse": 4,
+     "farmroof": 2,
+     "yardwall": 28
+    },
+    "grassBlades": 126011971.28606896,
+    "flowers": 3990816.782246644,
+    "terrain": 7558272,
+    "props": 198221460.00000003,
+    "trees": 3920,
+    "wall": 0
+   },
+   "sizeM": 3040,
+   "check": {
+    "lakeKm2": 0.3416358888380836,
+    "ridgeMedian": 20.473374187573043,
+    "ridgeHighest": 71.73771229496154,
+    "ridgeLowest": -11.833771276450399,
+    "shapeRms": 7.354534075518581,
+    "areaKm2": 3.102912
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "harvest",
+   "preset": "ultra",
+   "load": 20.5,
+   "rows": [
+    {
+     "name": "Start, in the fields",
+     "x": -360,
+     "z": -32,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7947584,
+     "draws": 170
+    },
+    {
+     "name": "The great barn",
+     "x": -500,
+     "z": -50,
+     "fps": 1,
+     "low": 1,
+     "drawn": 6075338,
+     "draws": 195
+    },
+    {
+     "name": "The windmill",
+     "x": 210,
+     "z": 22,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7178124,
+     "draws": 160
+    },
+    {
+     "name": "Across the vale, looking back",
+     "x": 1152,
+     "z": 320,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7574758,
+     "draws": 251
+    },
+    {
+     "name": "Up on the downs, looking in",
+     "x": 352,
+     "z": -248,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7659380,
+     "draws": 190
+    },
+    {
+     "name": "The river, up close",
+     "x": 394,
+     "z": -296,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1216448,
+     "draws": 122
+    },
+    {
+     "name": "In the air over the vale",
+     "x": -360,
+     "z": -32,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3330342,
+     "draws": 178
+    }
+   ],
+   "loaded": 976067,
+   "whole": 1386118555,
+   "stats": {
+    "world": 1386118555.0383124,
+    "per": {
+     "oak": 2877,
+     "birch": 1009,
+     "willow": 34,
+     "pine": 0,
+     "cap": 0,
+     "rock": 3215,
+     "bush": 1680,
+     "crystal": 351,
+     "fern": 17733,
+     "shroom": 5541,
+     "lily": 1643,
+     "reed": 12072,
+     "wheat": 31134,
+     "corn": 16660,
+     "hedgerow": 2731,
+     "barn": 2,
+     "windmill": 1,
+     "farmhouse": 4,
+     "farmroof": 2,
+     "yardwall": 28
+    },
+    "grassBlades": 213251028.33027056,
+    "flowers": 5986225.1733699655,
+    "terrain": 7558272,
+    "props": 264357291.99999994,
+    "trees": 3920,
+    "wall": 0
+   },
+   "sizeM": 3040,
+   "check": {
+    "lakeKm2": 0.3416358888380836,
+    "ridgeMedian": 20.473374187573043,
+    "ridgeHighest": 71.73771229496154,
+    "ridgeLowest": -11.833771276450399,
+    "shapeRms": 7.354534075518581,
+    "areaKm2": 3.102912
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

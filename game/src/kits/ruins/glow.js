@@ -8,13 +8,13 @@ import * as THREE from 'three';
 import { U } from '../../world.js';
 import { WINDOWS } from './layout.mjs';
 
-export function windowGlow(houses) {
+export function windowGlow(houses, windows = WINDOWS) {   // windows: another building's openings (Harvest Downs' barn)
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
   g.setIndex([0, 1, 2, 0, 2, 3]);
-  const n = houses.length * WINDOWS.length, M = new Float32Array(n * 16), C = new Float32Array(n * 4), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const n = houses.length * windows.length, M = new Float32Array(n * 16), C = new Float32Array(n * 4), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   let k = 0;
-  for (const h of houses) for (const w of WINDOWS) {
+  for (const h of houses) for (const w of windows) {
     // the window's frame in the house, turned with the house: the sheet faces along the wall's normal
     const ca = Math.cos(h.rot), sa = Math.sin(h.rot), lx = w.c[0] * h.s, lz = w.c[2] * h.s;
     p.set(h.x + lx * ca + lz * sa, h.y + w.c[1] * h.s, h.z - lx * sa + lz * ca);
