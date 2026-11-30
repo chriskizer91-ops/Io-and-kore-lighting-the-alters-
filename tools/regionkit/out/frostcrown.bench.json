@@ -1,0 +1,389 @@
+{
+ "region": {
+  "phone": {
+   "region": "frostcrown",
+   "preset": "phone",
+   "load": 16.6,
+   "rows": [
+    {
+     "name": "Start, on the snowfield",
+     "x": -100,
+     "z": 248,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1144881,
+     "draws": 156
+    },
+    {
+     "name": "The ice town",
+     "x": -280,
+     "z": 580,
+     "fps": 5,
+     "low": 4,
+     "drawn": 916735,
+     "draws": 104
+    },
+    {
+     "name": "The deep snowfield",
+     "x": 96,
+     "z": -8,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1231167,
+     "draws": 147
+    },
+    {
+     "name": "Across the snow, looking back",
+     "x": 913,
+     "z": -1075,
+     "fps": 4,
+     "low": 3,
+     "drawn": 926608,
+     "draws": 262
+    },
+    {
+     "name": "High on the peaks, looking in",
+     "x": 1304,
+     "z": 40,
+     "fps": 4,
+     "low": 4,
+     "drawn": 1219904,
+     "draws": 265
+    },
+    {
+     "name": "The wall, up close",
+     "x": -634,
+     "z": 1304,
+     "fps": 4,
+     "low": 4,
+     "drawn": 747145,
+     "draws": 66
+    },
+    {
+     "name": "In the air over the peaks",
+     "x": 96,
+     "z": -8,
+     "fps": 4,
+     "low": 3,
+     "drawn": 811230,
+     "draws": 168
+    }
+   ],
+   "loaded": 833656,
+   "whole": 415128062,
+   "stats": {
+    "world": 415128061.80015266,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "snowdrift": 1617,
+     "icewall": 503,
+     "crevasse": 3248
+    },
+    "grassBlades": 73747982.76003054,
+    "flowers": 0,
+    "terrain": 9680000,
+    "props": 14353986,
+    "trees": 0,
+    "wall": 22335354
+   },
+   "sizeM": 3440,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 660.854613119128,
+    "ridgeHighest": 1154.2544668356193,
+    "ridgeLowest": 190.77143935373223,
+    "shapeRms": 5.012740929540332,
+    "areaKm2": 7.035328
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "iceblock",
+      "kind": "",
+      "n": 8927,
+      "near": 2502,
+      "far": 422
+     }
+    ],
+    "wallTris": 22335354
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "frostcrown",
+   "preset": "laptop",
+   "load": 16.9,
+   "rows": [
+    {
+     "name": "Start, on the snowfield",
+     "x": -100,
+     "z": 248,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3011576,
+     "draws": 170
+    },
+    {
+     "name": "The ice town",
+     "x": -280,
+     "z": 580,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1879823,
+     "draws": 117
+    },
+    {
+     "name": "The deep snowfield",
+     "x": 96,
+     "z": -8,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3167772,
+     "draws": 161
+    },
+    {
+     "name": "Across the snow, looking back",
+     "x": 913,
+     "z": -1075,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1079762,
+     "draws": 277
+    },
+    {
+     "name": "High on the peaks, looking in",
+     "x": 1304,
+     "z": 40,
+     "fps": 3,
+     "low": 2,
+     "drawn": 2126794,
+     "draws": 280
+    },
+    {
+     "name": "The wall, up close",
+     "x": -634,
+     "z": 1304,
+     "fps": 2,
+     "low": 2,
+     "drawn": 918337,
+     "draws": 79
+    },
+    {
+     "name": "In the air over the peaks",
+     "x": 96,
+     "z": -8,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1195243,
+     "draws": 180
+    }
+   ],
+   "loaded": 940739,
+   "whole": 968256941,
+   "stats": {
+    "world": 968256940.5003818,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "snowdrift": 1617,
+     "icewall": 503,
+     "crevasse": 3248
+    },
+    "grassBlades": 184369956.90007636,
+    "flowers": 0,
+    "terrain": 9680000,
+    "props": 14353986,
+    "trees": 0,
+    "wall": 22335354
+   },
+   "sizeM": 3440,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 660.854613119128,
+    "ridgeHighest": 1154.2544668356193,
+    "ridgeLowest": 190.77143935373223,
+    "shapeRms": 5.012740929540332,
+    "areaKm2": 7.035328
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "iceblock",
+      "kind": "",
+      "n": 8927,
+      "near": 2502,
+      "far": 422
+     }
+    ],
+    "wallTris": 22335354
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "frostcrown",
+   "preset": "ultra",
+   "load": 18.6,
+   "rows": [
+    {
+     "name": "Start, on the snowfield",
+     "x": -100,
+     "z": 248,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7093506,
+     "draws": 170
+    },
+    {
+     "name": "The ice town",
+     "x": -280,
+     "z": 580,
+     "fps": 2,
+     "low": 1,
+     "drawn": 4127196,
+     "draws": 119
+    },
+    {
+     "name": "The deep snowfield",
+     "x": 96,
+     "z": -8,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7307381,
+     "draws": 161
+    },
+    {
+     "name": "Across the snow, looking back",
+     "x": 913,
+     "z": -1075,
+     "fps": 2,
+     "low": 1,
+     "drawn": 1244898,
+     "draws": 278
+    },
+    {
+     "name": "High on the peaks, looking in",
+     "x": 1304,
+     "z": 40,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3917798,
+     "draws": 280
+    },
+    {
+     "name": "The wall, up close",
+     "x": -634,
+     "z": 1304,
+     "fps": 1,
+     "low": 1,
+     "drawn": 1244792,
+     "draws": 79
+    },
+    {
+     "name": "In the air over the peaks",
+     "x": 96,
+     "z": -8,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3169386,
+     "draws": 177
+    }
+   ],
+   "loaded": 1106929,
+   "whole": 1606480869,
+   "stats": {
+    "world": 1606480869.4621844,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "snowdrift": 1617,
+     "icewall": 503,
+     "crevasse": 3248
+    },
+    "grassBlades": 312010696.2924369,
+    "flowers": 0,
+    "terrain": 9680000,
+    "props": 14353986,
+    "trees": 0,
+    "wall": 22335354
+   },
+   "sizeM": 3440,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 660.854613119128,
+    "ridgeHighest": 1154.2544668356193,
+    "ridgeLowest": 190.77143935373223,
+    "shapeRms": 5.012740929540332,
+    "areaKm2": 7.035328
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "iceblock",
+      "kind": "",
+      "n": 8927,
+      "near": 2502,
+      "far": 422
+     }
+    ],
+    "wallTris": 22335354
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

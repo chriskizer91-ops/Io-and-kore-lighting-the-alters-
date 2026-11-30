@@ -163,6 +163,7 @@ export class RegionWorld extends World {
 
   // seven fixed spots for the benchmark, found from the land itself (the valley's are in game/src/bench.js)
   benchStops() {
+    if (this.place && this.place.benchStops) return this.place.benchStops(this);   // (lands8) a place with no lake names its own seven
     const W = this, sp = W.SPAWN, mid = W.middle, H = W.HALF;
     const pick = (score, step = 24) => { let best = null; for (let z = -H; z < H; z += step) for (let x = -H; x < H; x += step) { const s = score(x, z); if (s !== null && (!best || s > best.s)) best = { s, x, z }; } return best; };
     const forest = pick((x, z) => { const e = W.edgeD(x, z); return e > 0.35 && e < 0.8 && W.shoreAt(x, z) > 40 ? W.b(x, z, 1) * 2 - Math.abs(e - 0.6) : null; });
@@ -238,6 +239,7 @@ export class RegionWorld extends World {
     this.makeSky(); this.makeTerrain(); this.makeWater(); this.makeFireflies();
     await progress('Sowing grass', 0.55);
     this.makeGrass();
+    if (this.place && this.place.grassLook) this.place.grassLook(this);   // (lands8) the place's own ground cover look (frost, dry tufts)
     await progress('Growing the forest', 0.6);
     await this.makeKinds(progress);
     this.count();
@@ -269,6 +271,9 @@ export class RegionWorld extends World {
     for (const t of this.sites) { const k = 1 - smooth(t.r, t.r + 25, Math.hypot(x - t.x, z - t.z)); if (k > 0) h = h * (1 - k) + (t.h + fbm(x * 0.1, z * 0.1, 2) * 0.15) * k; }
     if (isSea) return Math.min(h, this.seaLevel - 1.5);
     const L = this.wlAt(x, z), P = this.place;
+    // a dry place (the snowfield, the mesas, the desert: no still water anywhere): no banks and no floor at the water
+    // line, the place's own ground on the map's shape (lands8)
+    if (P && P.dry) return P.ground ? P.ground(this, x, z, h, L, sd, w, slope) : h;
     // the lake: a bowl deepening from the shore, a gentle bank rising out of it (a fen's channels are shallower, and its
     // deep water at the wall deeper: `bowl` from the place)
     if (sd < 0) { const d = -sd, B = P && P.bowl ? P.bowl(this, x, z, d) : null; if (B !== null && B !== undefined) return L - B; return L - Math.min(12, 0.35 + d * 0.085 + d * d * 0.0003) + fbm(x * 0.06, z * 0.06, 2) * 0.35 * smooth(2, 12, d); }
@@ -291,6 +296,7 @@ export class RegionWorld extends World {
     const L = this.wlAt(x, z), dry = smooth(L + 0.2, L + 1.0, h) * (isSea ? 0 : 1);
     const lush = 0.75 + 0.25 * noise(x * 0.02, z * 0.02);
     let kindG = w.grass + w.farm * 0.9 + w.leafy * 0.85 + w.pine * 0.55 + w.fen * 0.75 + w.river * 0.7 + w.sand * 0.15 + w.desert * 0.05 + w.mesa * 0.1;
+    if (this.place && this.place.grassKind) kindG = this.place.grassKind(w, x, z, h, slope);   // (lands8) a place's own ground cover where the valley's has none (snow, sand, mesa)
     if (this.place && this.place.grassK) kindG *= this.place.grassK(w, x, z);   // a place may grow less grass (the fen: reeds instead)
     const shoreBare = sd >= 0 ? smooth(1.2, 5, sd) : 0;
     let out = smooth(-45, 0, wd);                          // past the wall's foot nothing is walked on: no long grass
@@ -303,10 +309,12 @@ export class RegionWorld extends World {
     const still = sd < 1.5 ? 1 : 0;
     const sand = Math.max(w.sand, w.desert);
     BM2[o] = wet * 255; BM2[o + 1] = gravel * 255; BM2[o + 2] = still * 255; BM2[o + 3] = sand * 255;
+    if (this.place && this.place.paint) this.place.paint(this, x, z, h, slope, sd, w, BM, BM2, o);   // (lands8) the place's own channels
   }
 
   // a dry, gentle spot on the shore, from the cut's suggestion; the trees keep clear of it
   spawnSpot() {
+    if (this.place && this.place.spawn) { this.SPAWN = this.place.spawn(this); return; }   // (lands8) a dry place picks its own
     const S = this.D.spawn || { x: this.middle.x, z: this.middle.z, lookX: this.middle.x, lookZ: this.middle.z };
     // the flattest dry ground 6 to 30 m from the water, near the cut's suggestion
     let best = null;
@@ -354,10 +362,13 @@ export class RegionWorld extends World {
 
   // ---------------------------------------------------------------- the land: chunks, each with four levels of detail
   terrainMaterial() {
+    // (lands8) a place may paint its own ground: place.terrain = { uniforms, decl, glsl (sets c, the ground's colour),
+    // lit (after the light: col) }
+    const PT = (this.place && this.place.terrain) || {};
     return new THREE.ShaderMaterial({
-      uniforms: { ...U, uB2: this.uB2, uWLT: this.uWLT },
+      uniforms: { ...U, uB2: this.uB2, uWLT: this.uWLT, ...(PT.uniforms || {}) },
       vertexShader: `varying vec3 vW; varying vec3 vN; void main(){ vW=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
-      fragmentShader: GLSL + `uniform sampler2D uB2; uniform sampler2D uWLT; varying vec3 vW; varying vec3 vN;
+      fragmentShader: GLSL + `uniform sampler2D uB2; uniform sampler2D uWLT; varying vec3 vW; varying vec3 vN; ${PT.decl || ''}
       void main(){ vec2 uv=hmUV(vW.xz); vec4 b=texture2D(uB,uv); vec4 b2=texture2D(uB2,uv); vec3 n=normalize(vN);
         float fd=smoothstep(40.,160.,distance(vW,uCam)); float n1=mix(vnoise(vW.xz*0.35),0.5,fd*0.7), n2=vnoise(vW.xz*0.05), n3=mix(vnoise(vW.xz*1.9),0.5,fd);
         vec3 moss=mix(vec3(0.05,0.12,0.04),vec3(0.08,0.17,0.05),n2);
@@ -373,10 +384,12 @@ export class RegionWorld extends World {
         float wl=texture2D(uWLT,(vW.xz/uSize+0.5)).r;
         c=mix(c,vec3(0.05,0.04,0.035),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
         c*=0.75+0.5*n3;
+        ${PT.glsl || ''}
         float ndl=max(dot(n,uMoonDir),0.);
         vec3 col=c*(hemi(n)*2.2+MOON*ndl*1.6);
         float wet=b2.r*(1.-fd); vec3 v=normalize(uCam-vW);                          // a faint sheen on wet ground
         col+=pow(max(dot(reflect(-uMoonDir,n),v),0.),24.)*vec3(0.5,0.5,0.7)*wet*0.6;
+        ${PT.lit || ''}
         gl_FragColor=vec4(fogIt(col,vW),1.); ${FINISH} }`,
     });
   }
@@ -574,7 +587,9 @@ export class RegionWorld extends World {
     const K = this.kinds = {};
     for (const d of defs) { const kind = { ...d, items: [], geos: d.lods.map(b => b.build()) }; kind.tris = kind.geos.map(g => g.userData.tris ?? (g.index ? g.index.count / 3 : 0)); K[d.name] = kind; }
     const R = rng(4321);
-    const add = (name, x, z, s, rot) => { const y = this.h(x, z); K[name].items.push([x, y, z, rot ?? R() * 6.283, s]); };
+    // (lands8) a place may keep only a share of some of the valley's own kinds (no ferns on the snow): place.valleyK
+    const VK = this.place && this.place.valleyK;
+    const add = (name, x, z, s, rot) => { if (VK && VK[name] !== undefined && R() >= VK[name]) return; const y = this.h(x, z); K[name].items.push([x, y, z, rot ?? R() * 6.283, s]); };
     const SP = this.SPAWN, clear = (x, z, r) => Math.hypot(x - SP.x, z - SP.z) < r || this.sites.some(t => Math.hypot(x - t.x, z - t.z) < t.r + r * 0.25);
     // trees on a jittered grid, by the map's forest; pines on the high and steep ground, willows by the water
     const TS = 7.5;

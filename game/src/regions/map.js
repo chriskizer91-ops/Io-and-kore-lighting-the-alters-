@@ -35,6 +35,7 @@ export class RegionMap {
         c = mix(c, [36, 68, 50], forest * 0.85);
         c = mix(c, [112, 104, 128], rock);
         c = mix(c, [60, 54, 44], wet * 0.4);
+        if (W.place && W.place.mapColour) c = W.place.mapColour(W, wx, wz, c);   // (lands8) a place's own ground (snow, red rock, sand, glass)
         c = c.map(v => v * shade);
       }
       if (W.wallDist(wx, wz) < 0) c = c.map(v => v * 0.45);   // past the wall: dimmed

@@ -270,7 +270,7 @@ function loop() {
 }
 // the wind, seen: streaks of pale air and leaves blowing past the witches, back into the region
 function windFx(dt) {
-  if (edge) { const s = player.wind || 0, f = edge.footForce || 0; if ((s > 0.02 || f > 0.2) && !S.windTold) { S.windTold = true; toast(f > 0.2 ? 'The black water drags you back.' : 'A strong wind off the wall pushes you back.', 3000); } if (s < 0.02 && f < 0.2) S.windTold = false; return; }
+  if (edge) { const s = player.wind || 0, f = edge.footForce || 0; if ((s > 0.02 || f > 0.2) && !S.windTold) { S.windTold = true; toast(f > 0.2 ? (PLACE && PLACE.pushNote) || 'The black water drags you back.' : 'A strong wind off the wall pushes you back.', 3000); } if (s < 0.02 && f < 0.2) S.windTold = false; return; }
   const s = player.wind || 0;
   if (s > 0.02 && !S.windTold) { S.windTold = true; toast('A strong wind off the rim pushes you back.', 3000); }
   if (s < 0.4) S.windTold = s < 0.02 ? false : S.windTold;
