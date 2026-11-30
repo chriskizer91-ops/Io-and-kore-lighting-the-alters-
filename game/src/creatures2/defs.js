@@ -99,6 +99,8 @@ Object.assign(DEFS, {
   anchor: { region: 'stormwall', make: () => props5.make('anchor') },
   chain: { region: 'stormwall', make: () => props5.make('chain') },
   lens: { region: 'stormwall', make: () => props5.make('lens') },
+});
+
 // ---------------------------------------------------------------- slip creatures8 (November 29, 2026): Frostcrown Peaks,
 // the Red Mesas and the Glass Desert. One block, added at the end; its imports sit here too (imports are hoisted).
 import * as hare8 from './frostcrown/hare.src.js';
