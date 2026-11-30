@@ -24,5 +24,12 @@
   "greenHands":  { "name": "Green Hands", "kind": "passive", "cost": 3, "effect": { "healing": 20 }, "learn": { "io": 40 }, "text": "Her heals are a fifth stronger." },
   "hearthheart": { "name": "Hearthheart", "kind": "passive", "cost": 4, "effect": { "boost": ["Ember"] }, "learn": { "io": 50, "kore": 50 }, "text": "Her Ember is half again as strong." },
   "lastLaugh":   { "name": "Last Laugh", "kind": "passive", "cost": 6, "effect": { "lowLightStrength": 50 }, "learn": { "kore": 70 }, "text": "Below a quarter of her light, her blade hits half again as hard." },
-  "evergreen":   { "name": "Evergreen", "kind": "passive", "cost": 11, "effect": { "regen": 1 }, "learn": { "io": 100, "kore": 120 }, "text": "Always mending: one light back every second." }
+  "evergreen":   { "name": "Evergreen", "kind": "passive", "cost": 11, "effect": { "regen": 1 }, "learn": { "io": 100, "kore": 120 }, "text": "Always mending: one light back every second." },
+
+  "crescentCut": { "name": "Crescent Cut", "kind": "blade", "mult": 1.5, "learn": { "io": 60 }, "text": "A quick arc that cuts two threads at once." },
+  "undertow":    { "name": "Undertow", "kind": "spell", "element": "Tide", "power": 10, "learn": { "io": 70, "kore": 60 }, "text": "Pulls nearby foes together." },
+  "reapingArc":  { "name": "Reaping Arc", "kind": "blade", "mult": 1.7, "learn": { "kore": 80 }, "text": "A wide sweep all the way round her." },
+  "kindred":     { "name": "Kindred", "kind": "passive", "cost": 6, "effect": { "kindredHour": 50 }, "learn": { "io": 80, "kore": 80 }, "text": "When one witch faints, the other's Witching Hour fills by half." },
+  "brassFlare":  { "name": "Brass Flare", "kind": "spell", "element": "Ember", "power": 16, "learn": { "io": 110 }, "text": "A burst of sunlight that hits all around her." },
+  "shardstep":   { "name": "Shardstep", "kind": "blade", "mult": 2.2, "learn": { "io": 120 }, "text": "A dash through a line of foes, cutting each." }
 }

@@ -301,6 +301,11 @@ export class Blades {
       else if (fx === 'wheat') P.emit(at.x, at.y, at.z, r() * 3, Math.random() * 2.5, r() * 3, [1, 0.82, 0.4], 0.18, 1.1, 2, 1.2);
       else if (fx === 'spray') P.emit(at.x, at.y, at.z, r() * 3, 1 + Math.random() * 2, r() * 3, [0.75, 0.9, 1], 0.14, 0.6, 0.8, 6);
       else if (fx === 'shards') P.emit(at.x, at.y, at.z, r() * 5, Math.random() * 3, r() * 5, [0.95, 0.97, 1], 0.15, 0.5, 0.8, 5);
+      // the woven blades: spray drawn into the cut (an undertow) with a pearl glint; amber resin sparks and bone flecks;
+      // noon motes and glass shards
+      else if (fx === 'tide') { const a = Math.random() * 6.283, d = 0.35 + Math.random() * 0.25; P.emit(at.x + Math.cos(a) * d, at.y + r() * 0.3, at.z + Math.sin(a) * d, -Math.cos(a) * d * 2.6, 0.4 + Math.random(), -Math.sin(a) * d * 2.6, Math.random() < 0.25 ? [1, 0.95, 1] : [0.55, 0.82, 1], 0.14, 0.45, 0.4, 2); }
+      else if (fx === 'pine') { if (i % 2) P.emit(at.x, at.y, at.z, r() * 2, 0.5 + Math.random() * 1.5, r() * 2, [1, 0.62, 0.18], 0.16, 1.1, 1.2, -0.8); else P.emit(at.x, at.y, at.z, r() * 3.5, Math.random() * 2.5, r() * 3.5, [0.92, 0.86, 0.74], 0.13, 0.8, 1, 4); }
+      else if (fx === 'noon') { if (i % 2) P.emit(at.x, at.y, at.z, r() * 3, 1 + Math.random() * 2.5, r() * 3, [1, 0.9, 0.55], 0.2, 0.8, 1.2, -1); else P.emit(at.x, at.y, at.z, r() * 5, Math.random() * 3, r() * 5, [0.95, 0.98, 1], 0.15, 0.5, 0.8, 5); }
     }
   }
   glint(s) { const p = V3(); (s.b.drawn ? s.b.blade.mark('mid') : s.b.blade.mark('base')).getWorldPosition(p); this.parts.burst(p, s.b.info.spark, 10, 1.5, 0.22, 0.35); }

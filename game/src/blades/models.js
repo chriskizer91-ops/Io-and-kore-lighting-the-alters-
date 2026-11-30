@@ -20,6 +20,7 @@
 import * as THREE from 'three';
 import { LOD, TAU, V3, clamp, lerp, sst, seeded, pw, noise, fbm, surf, Atlas, WRig, star, moon } from '../wkit.js';
 import { MORE } from './more.js';
+import { WOVEN } from './woven.js';
 import { PAL, SW, CH, lathe, bar, curveBar, FACE, bladeSurf, grind, brassRound, cells, hammer, grindLines, grain, helix, crossWrap, stitches, pits, sum, band, hbase, steelFace, paintBlade, paintBone, paintBrass, paintLeather, threadBand } from './bladekit.js';
 const PI = Math.PI;
 
@@ -250,8 +251,9 @@ function backHook(rig, A, root) {
 // Every model, and the atlas sheet it is painted on. 'home': the first blades and the Home Isle's; 'mid': regions 2 to 6;
 // 'far': regions 7 to 11. A sheet is only built, painted and loaded when a blade on it is first made (make.js).
 const FIRST = { herbknife: herbKnife, sheath, sickle, grip: sickleGrip, segment: haftSegment, scythe, hook: backHook };
-export const MODELS = { ...FIRST, ...Object.fromEntries(Object.entries(MORE).map(([k, [b]]) => [k, b])) };
-export const SHEET = { ...Object.fromEntries(Object.keys(FIRST).map(k => [k, 'home'])), ...Object.fromEntries(Object.entries(MORE).map(([k, [, s]]) => [k, s])) };
+const REST = { ...MORE, ...WOVEN }; // more.js: every blade in the lore's tables; woven.js: the woven blades the lore proposes
+export const MODELS = { ...FIRST, ...Object.fromEntries(Object.entries(REST).map(([k, [b]]) => [k, b])) };
+export const SHEET = { ...Object.fromEntries(Object.keys(FIRST).map(k => [k, 'home'])), ...Object.fromEntries(Object.entries(REST).map(([k, [, s]]) => [k, s])) };
 export const SHEETS = ['home', 'mid', 'far'];
 export const SEGMENT = SEG;
 

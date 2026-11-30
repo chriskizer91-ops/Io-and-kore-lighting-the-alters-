@@ -2,5 +2,8 @@
   "_about": "Weaving: two fully learned pieces laid together on an altar weave into a new piece.",
   "cinder":   { "a": "crescentKnife", "b": "emberBangle", "makes": "cinderCrescent" },
   "ossuary":  { "a": "sickle", "b": "boneBangle", "makes": "ossuaryScythe" },
-  "stargaze": { "a": "wideBrim", "b": "owlHat", "makes": "stargazerHat" }
+  "stargaze": { "a": "wideBrim", "b": "owlHat", "makes": "stargazerHat" },
+  "tide":     { "a": "heronBillKnife", "b": "pearlShellBangle", "makes": "tideCrescent" },
+  "antler":   { "a": "wolfToothScythe", "b": "antlerBangle", "makes": "antlerScythe" },
+  "noon":     { "a": "sunBronzeKnife", "b": "glassKnife", "makes": "noonCrescent" }
 }

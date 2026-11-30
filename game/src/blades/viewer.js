@@ -31,7 +31,7 @@ export function startViewer() {
   const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.01, 50);
   const K = bladeKit();
   const stand = new THREE.Group(); scene.add(stand);
-  let cur = null, yaw = 0.5, pitch = 0.15, dist = 1, auto = true, clayOn = false;
+  let cur = null, yaw = 0.5, pitch = 0.15, dist = 1, auto = true, clayOn = false; const tgt = new THREE.Vector3();
   const clay = new THREE.MeshStandardMaterial({ color: '#b9aeb4', roughness: 0.6, side: THREE.DoubleSide });
   function make(id) {
     const st = id.match(/^(.*?)(\d)$/); if (st && BLADES[st[1]] && BLADES[st[1]].kind === 'sickle') return buildSickle(+st[2], 'kore', st[1]);
@@ -43,7 +43,7 @@ export function startViewer() {
     cur = make(id); cur.id = id; stand.add(cur.root);
     cur.root.traverse(m => { if (m.isMesh) { m.userData.mat = m.userData.mat || m.material; m.material = clayOn ? clay : m.userData.mat; } });
     cur.root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(cur.root), s = new THREE.Sphere(); b.getBoundingSphere(s);
-    cur.root.position.sub(s.center); dist = s.radius * 4.1; if (o.yaw !== undefined) { yaw = o.yaw; auto = false; } if (o.pitch !== undefined) pitch = o.pitch;
+    cur.root.position.sub(s.center); dist = s.radius * 4.1; tgt.set(0, 0, 0); if (o.yaw !== undefined) { yaw = o.yaw; auto = false; } if (o.pitch !== undefined) pitch = o.pitch;
     const [nm, who] = NAMES[id] || [id, ''];
     const detail = [...new Set(cur.parts)].reduce((a, p) => a + (DETAIL_TRIS[p] || 0), 0); // each baked part once (the haft segments share one bake)
     document.getElementById('vName').textContent = nm; document.getElementById('vWho').textContent = who;
@@ -64,8 +64,10 @@ export function startViewer() {
   show('herbknife');
   const clock = new THREE.Timer();
   (function loop() { requestAnimationFrame(loop); clock.update(); const dt = Math.min(0.05, clock.getDelta()); if (auto) yaw += dt * 0.4;
-    cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); cam.lookAt(0, 0, 0); renderer.render(scene, cam); })();
-  window.__V = { show, setClay, ready: () => bladesReady, set: (y, p, d) => { yaw = y; pitch = p; if (d) dist *= d; auto = false; }, K };
+    cam.position.set(tgt.x + Math.sin(yaw) * Math.cos(pitch) * dist, tgt.y + Math.sin(pitch) * dist, tgt.z + Math.cos(yaw) * Math.cos(pitch) * dist); cam.lookAt(tgt); renderer.render(scene, cam); })();
+  // close-ups: focus(mark, d) aims at one of the shown model's marks ('head', 'grip', 'tip'...) from d metres, or at [x, y, z]
+  const focus = (m, d) => { if (!cur) return; cur.root.updateMatrixWorld(true); if (Array.isArray(m)) tgt.set(...m); else { const o = cur.root.getObjectByName('mk_' + m); if (o) o.getWorldPosition(tgt); } if (d) dist = d; auto = false; };
+  window.__V = { show, setClay, focus, ready: () => bladesReady, set: (y, p, d) => { yaw = y; pitch = p; if (d) dist *= d; auto = false; }, K };
 }
 
 // The fit view (play/blades-test.html#fit): both witches wearing their blades, at rest or drawn.

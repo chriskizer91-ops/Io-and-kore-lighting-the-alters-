@@ -7,6 +7,7 @@
 // Home Isle:      moonsilver (Io), cinder (Io, woven), briar + briargrip (Kore)
 // Regions 2 to 6: heronbill, bogoak, acorn (Io), wolftooth, reaper (Kore)
 // Regions 7 to 11: seaglass, sunbronze, glass, firstcrescent (Io), frost, hollow (Kore)
+// (the three woven blades the lore proposes, tide, antler and noon, are in woven.js and use these same patterns)
 // Glow: a chart's emissive share (CH's last number) lights its painted colour, so dark steel stays dark and only the
 // bright parts painted on it (ember cracks, star specks, ice, the Heartfire) shine.
 import { THREE, LOD, TAU, V3, lerp, sst, pw, noise, fbm, surf, star, moon, PI, PAL, CH, lathe, bar, curveBar, FACE, bladeSurf, grind, brassRound,
@@ -404,6 +405,9 @@ const hollow = scythe({
         P.ink('#c890ff', 0.5, k => { for (let i = 0; i < 8; i++) { const [x, y] = at(0.1 + P.R() * 0.6, P.R()); star(k, x, y, 2.5 + P.R() * 2, 4, 0.3, P.R()); } });
       } } },
 });
+
+// the patterns and paints, for the woven blades (woven.js)
+export { paint, C2, charm, plate, knifeMicro, ringProf };
 
 // name -> builder, and which atlas sheet it is painted on
 export const MORE = {

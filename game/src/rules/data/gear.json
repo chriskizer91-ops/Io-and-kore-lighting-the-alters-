@@ -21,5 +21,16 @@
 
   "cinderCrescent": { "name": "Cinder Crescent", "slot": "blade", "attack": 12, "element": "Ember", "abilities": ["emberleaf", "hearthheart"], "offering": { "magic": 2 }, "text": "Woven from the herb knife and the ember bangle." },
   "ossuaryScythe":  { "name": "Ossuary Scythe", "slot": "blade", "attack": 15, "abilities": ["rootsnare", "lastLaugh", "thornWaltz"], "offering": { "strength": 2 }, "text": "The sickle has grown into a scythe, bound with bone." },
-  "stargazerHat":   { "name": "Stargazer's Hat", "slot": "hat", "stats": { "guard": 1, "ward": 3, "magic": 1, "resolve": 1 }, "abilities": ["greenHands", "eagerHands", "moonTithe"], "offering": { "magic": 1 }, "text": "Brim and feathers woven into one. Stars sit in the band." }
+  "stargazerHat":   { "name": "Stargazer's Hat", "slot": "hat", "stats": { "guard": 1, "ward": 3, "magic": 1, "resolve": 1 }, "abilities": ["greenHands", "eagerHands", "moonTithe"], "offering": { "magic": 1 }, "text": "Brim and feathers woven into one. Stars sit in the band." },
+
+  "heronBillKnife":   { "name": "Heron-Bill Knife", "slot": "blade", "attack": 13, "abilities": ["tidewhisper", "crescentCut"], "offering": { "magic": 1 }, "text": "Long and slender as a heron's bill, pearls along its spine." },
+  "pearlShellBangle": { "name": "Pearl-Shell Bangle", "slot": "bangle", "stats": { "ward": 1, "resolve": 1 }, "elements": { "resist": ["Tide"] }, "abilities": ["undertow"], "offering": { "magic": 1 }, "text": "Shell and pearl from the Pearl Spring." },
+  "wolfToothScythe":  { "name": "Wolf's-Tooth Scythe", "slot": "blade", "attack": 22, "abilities": ["reapingArc"], "offering": { "strength": 2 }, "text": "Charcoal-black and toothed like a wolf's jaw; a shed tooth hangs from it." },
+  "antlerBangle":     { "name": "Antler Bangle", "slot": "bangle", "stats": { "strength": 1, "resolve": 1 }, "abilities": ["kindred"], "offering": { "resolve": 1 }, "text": "Cut from the antler the Bare Crown wore, older than the First Coven." },
+  "sunBronzeKnife":   { "name": "Sun-Bronze Knife", "slot": "blade", "attack": 24, "element": "Ember", "abilities": ["brassFlare"], "offering": { "magic": 2 }, "text": "A bronze crescent from the sun temple, turquoise along the spine." },
+  "glassKnife":       { "name": "Glass Knife", "slot": "blade", "attack": 26, "abilities": ["shardstep"], "offering": { "strength": 1 }, "text": "Knapped from the desert's glass, where the first of them burned." },
+
+  "tideCrescent":     { "name": "Tide Crescent", "slot": "blade", "attack": 17, "element": "Tide", "abilities": ["tidewhisper", "undertow"], "offering": { "magic": 2 }, "text": "Woven from the heron-bill knife and the pearl-shell bangle. A tide line rolls along its edge." },
+  "antlerScythe":     { "name": "Antler Scythe", "slot": "blade", "attack": 27, "abilities": ["reapingArc", "kindred"], "offering": { "strength": 3 }, "text": "Woven from the wolf's-tooth scythe and the antler bangle. A crown of antler points rings its collar." },
+  "noonCrescent":     { "name": "Noon Crescent", "slot": "blade", "attack": 31, "element": "Ember", "abilities": ["brassFlare", "shardstep"], "offering": { "magic": 3 }, "text": "Woven from the sun-bronze knife and the glass knife. Noon light lives in its glass edge." }
 }
