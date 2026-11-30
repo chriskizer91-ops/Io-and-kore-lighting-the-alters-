@@ -139,9 +139,69 @@ test('home valley: a corrupted beast calms in 3 to 6 small spells', () => {
       numbers.push(`${foe.name} (curse ${foe.curse}) by ${R.D.abilities[spell].name}: ${least}${least !== most ? '-' + most : ''} a cast, calms in ${fewest === mostCasts ? fewest : fewest + '-' + mostCasts}`);
     }
   }
-  const w = R.spellHit(st, 'io', 'starbolt', 'wraith', { rng: low }).damage, g = R.spellHit(st, 'io', 'lunara', 'wraith', { rng: low }).damage;
-  ok(w < g / 10, 'a Blight Wraith barely feels small spells but feels Lunara');
-  numbers.push(`Blight Wraith (curse 400): Starbolt ${w} a cast, Lunara's Answer ${g}`);
+  for (const id of Object.keys(R.D.foes)) if (R.D.foes[id].kind === 'beast') for (const w of R.WHO) {
+    eq(R.vsGnaw(w, id, 'spells'), 1, `${w}'s Gnaw bonus never touches a beast (${id})`); eq(R.vsGnaw(w, id, 'blades'), 1, `nor her blade (${id})`);
+  }
+});
+
+// ------------------------------------------------------------------ the Gnaw: Chris's word (Nov 29)
+// "Both do far more damage to the entities that are fought, and Kore's power is seriously, extremely strong."
+// The game's own numbers on a Blight Wraith (main.js, ults.js, blades/attacks.js), which the rules must at least match:
+const GAME = { starbolt: 20, spark: 8, ioEvery: 0.32, koreEvery: 0.42, lunara: 450, sealedFate: 270, io: { quick: 16, heavy: 52 }, kore: { quick: 22, heavy: 84 } };
+const mid = () => 0.5;
+test('the Gnaw: both witches hit a Blight Wraith at least as hard as the game does, and harder than before', () => {
+  const st = fresh();
+  const bolt = R.spellHit(st, 'io', 'starbolt', 'wraith', { rng: low }), sparks = R.spellHit(st, 'kore', 'jestSparks', 'wraith', { rng: low });
+  ok(bolt.damage >= GAME.starbolt, `Io's Starbolt ${bolt.damage} (the game: ${GAME.starbolt})`);
+  ok(sparks.hits.every(h => h >= GAME.spark), `each of Kore's Jest Sparks ${sparks.hits.join(', ')} (the game: ${GAME.spark})`);
+  ok(bolt.damage >= GAME.starbolt * 1.4 && sparks.damage >= GAME.spark * 3 * 2.4, 'far harder: Starbolt half again the game\'s, Jest Sparks well over twice');
+  const lun = R.spellHit(st, 'io', 'lunara', 'wraith', { rng: low }).damage, seal = R.spellHit(st, 'kore', 'sealedFate', 'wraith', { rng: low }).damage;
+  ok(lun >= GAME.lunara, `Lunara's Answer ${lun} (the game: about ${GAME.lunara})`);
+  ok(seal >= GAME.sealedFate * 2, `Sealed Fate ${seal} (the game: about ${GAME.sealedFate})`);
+  for (const w of R.WHO) for (const move of ['quick', 'heavy']) {
+    const d = R.bladeHit(st, w, 'wraith', { move, rng: mid }).damage;
+    ok(d >= GAME[w][move], `${w}'s ${move} blade ${d} (the game: ${GAME[w][move]})`);
+  }
+  // the helpers main.js uses: never below the game's own number, and the same as the rules
+  eq(R.boltPower(st, 'io', 'starbolt', 'wraith', GAME.starbolt), bolt.damage, 'boltPower gives the rules\' Starbolt');
+  ok(R.greatScale(st, 'kore', 'wraith', GAME.sealedFate) > 2, 'greatScale lifts Sealed Fate\'s 58 a second');
+  ok(R.bladeScale(st, 'io', 'stag', 999) === 1, 'the helpers never go below the game\'s number');
+});
+
+test('the Gnaw: Kore is clearly the stronger, by the cast, by the second, in her great ritual and with her blade', () => {
+  const st = fresh();
+  const io = R.spellHit(st, 'io', 'starbolt', 'wraith', { rng: low }).damage, kore = R.spellHit(st, 'kore', 'jestSparks', 'wraith', { rng: low }).damage;
+  ok(kore >= io * 1.8, `a cast: Kore ${kore}, Io ${io}`);
+  const ioS = io / GAME.ioEvery, koreS = kore / GAME.koreEvery;
+  ok(koreS >= ioS * 1.4, `a second of casting: Kore ${Math.round(koreS)}, Io ${Math.round(ioS)}`);
+  const lun = R.spellHit(st, 'io', 'lunara', 'wraith', { rng: low }).damage, seal = R.spellHit(st, 'kore', 'sealedFate', 'wraith', { rng: low }).damage;
+  ok(seal >= lun * 1.3, `great rituals: Sealed Fate ${seal}, Lunara ${lun}`);
+  for (const move of ['quick', 'heavy']) {
+    const i = R.bladeHit(st, 'io', 'wraith', { move, rng: mid }).damage, k = R.bladeHit(st, 'kore', 'wraith', { move, rng: mid }).damage;
+    ok(k >= i * 2, `${move} blade: Kore ${k}, Io ${i}`);
+  }
+  st.witches.io.witching.gauge = st.witches.kore.witching.gauge = 100; R.startWitching(st, 'io'); R.startWitching(st, 'kore');
+  const fp = R.spellHit(st, 'io', 'lunara', 'wraith', { rng: low }).damage, cc = R.spellHit(st, 'kore', 'sealedFate', 'wraith', { rng: low }).damage;
+  ok(cc >= R.D.foes.wraith.curse, `Curtain Call (${cc}) cuts a Blight Wraith (${R.D.foes.wraith.curse}) loose in one`);
+  ok(fp > lun && cc > fp, `in the Witching Hour: full prayer ${fp}, Curtain Call ${cc}`);
+  const t = s => Math.ceil(R.D.foes.wraith.curse / s * 10) / 10;
+  numbers.push(`Blight Wraith (${R.D.foes.wraith.curse}), small spells alone: Io ${io} a cast, ${t(ioS)} s of casting; Kore ${kore} a cast, ${t(koreS)} s (the game before: ${t(GAME.starbolt / GAME.ioEvery)} s and ${t(GAME.spark * 3 / GAME.koreEvery)} s)`);
+  numbers.push(`Great rituals on it: Lunara ${lun}, Sealed Fate ${seal}; in the Witching Hour full prayer ${fp}, Curtain Call ${cc}`);
+});
+
+test('Kindred: when one witch faints, the other\'s Witching Hour fills by half', () => {
+  const st = fresh(); R.addGear(st, 'antlerBangle'); ok(R.equip(st, 'kore', 'antlerBangle').ok, 'Kore wears the Antler Bangle');
+  levelUp(st, [{ kind: 'candle' }, { kind: 'candle' }, { kind: 'jar' }, { kind: 'bone' }]);
+  ok(R.setPassive(st, 'kore', 'kindred', true).ok, 'she lights Kindred (6 flames)');
+  st.witches.kore.witching.gauge = 20;
+  const r = R.hurt(st, 'io', 999);
+  ok(r.fainted, 'Io faints');
+  eq(r.kindred, { kore: 50 }, 'Kindred answers');
+  eq(st.witches.kore.witching.gauge, 70, 'Kore\'s Hour goes from 20% to 70%');
+  R.revive(st, 'io'); const ioBefore = st.witches.io.witching.gauge, k = R.hurt(st, 'kore', 999);
+  ok(k.fainted && !k.kindred && st.witches.io.witching.gauge === ioBefore, 'Io has not lit Kindred, so Kore fainting does nothing for her');
+  const st2 = fresh(); st2.witches.kore.witching.gauge = 20; R.hurt(st2, 'io', 999);
+  eq(st2.witches.kore.witching.gauge, 20, 'without Kindred, nothing');
 });
 
 test('blades: the same math with strength; heavy swings hit harder; Io can miss, Kore never does', () => {

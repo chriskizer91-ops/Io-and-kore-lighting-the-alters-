@@ -8,6 +8,6 @@ export { addGear, equip, unequip, candles, setPassive, unlearnedOn, fullyLearned
 export {
   seeded, elementMult, twoStep, resolveScale, statusSeconds, addStatus, hasStatus,
   witchingFrom, startWitching, witchingNow, castAs, spellHit, heal, mend, bladeHit,
-  comboOptions, comboStrike, hurt, revive, foesPrefer, tick,
+  comboOptions, comboStrike, hurt, revive, foesPrefer, tick, vsGnaw, boltPower, greatScale, bladeScale,
 } from './fight.js';
 export { save, load } from './save.js';

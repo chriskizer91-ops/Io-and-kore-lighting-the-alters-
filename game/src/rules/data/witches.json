@@ -1,10 +1,11 @@
 {
-  "_about": "The two witches at level 1, before any altar or gear. 'knows' are spells they always have. 'flames' is the candle budget they start with (the little altar they already keep at home).",
+  "_about": "The two witches at level 1, before any altar or gear. 'knows' are spells they always have. 'flames' is the candle budget they start with (the little altar they already keep at home). 'vsGnaw' is how much harder she hits the Gnaw (entities) than their guard and ward alone allow: spells (and great rituals) and blades. Chris (Nov 29): both hit the entities far harder, and Kore's power is seriously, extremely strong.",
   "io": {
     "name": "Io",
     "title": "the Herbal Witch",
     "stats": { "light": 100, "magic": 4, "strength": 2, "guard": 2, "ward": 3, "resolve": 5 },
     "flames": 4,
+    "vsGnaw": { "spells": 1.5, "blades": 3 },
     "knows": ["starbolt", "moonwell", "lunara"],
     "fate": {},
     "witching": {
@@ -18,6 +19,7 @@
     "title": "the Jester",
     "stats": { "light": 140, "magic": 3, "strength": 4, "guard": 3, "ward": 2, "resolve": 5 },
     "flames": 4,
+    "vsGnaw": { "spells": 3.5, "blades": 2.5 },
     "knows": ["jestSparks", "mirage", "sealedFate"],
     "fate": {
       "text": "Kore's Fate rules: very high light, draws foes onto herself, never misses.",
