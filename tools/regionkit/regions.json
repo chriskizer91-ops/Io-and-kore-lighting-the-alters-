@@ -94,5 +94,58 @@
     "r": 34
    }
   ]
+ },
+ "heartisle": {
+  "n": 11,
+  "name": "The Heartisle",
+  "at": [
+   2340,
+   1240
+  ],
+  "method": "island",
+  "reach": 980,
+  "margin": 200,
+  "wall": "The sea, with currents too strong to swim",
+  "edge": "heartisle",
+  "island": {
+   "fall": 420,
+   "strait": 700,
+   "fall2": 380,
+   "wobble": 0.13,
+   "seed": 11,
+   "sea": 260,
+   "barSea": 170,
+   "floor": 12,
+   "bar": {
+    "side": "n",
+    "from": 600,
+    "reach": 1600,
+    "depth": 2.5,
+    "min": 8,
+    "bearing": 3,
+    "spread": 12
+   }
+  },
+  "spawn": {
+   "at": [
+    2346,
+    1166
+   ],
+   "look": [
+    2340,
+    1240
+   ]
+  },
+  "sites": [
+   {
+    "name": "Hearthstone Keep",
+    "at": [
+     2340,
+     1240
+    ],
+    "r": 122
+   }
+  ],
+  "_slip": "heartisle (Nov 30, 2026): the keep's end of the map's island in the Hearthsea, made an island of its own (tools/regionkit/island.py)"
  }
 }

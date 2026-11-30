@@ -73,7 +73,8 @@ export class RegionWorld extends World {
     for (let i = 0; i < n * n; i++) {
       let g = KG[this.cK[i]];
       if (g === 'river' && this.D.fen) g = 'lake';                        // the fen's channels hold black water
-      if (g === 'lake' && !this.cL && Math.abs(this.cH[i] - WL) > 4) g = 'fen';
+      if (g === 'sea' && this.D.island) g = 'lake';                       // an island's water is the sea round it (the Heartisle)
+      if (g === 'lake' && !this.cL && Math.abs(this.cH[i] - WL) > 4 && !(this.D.island && this.cK[i] === 0)) g = 'fen';
       if (!this.cW[g]) this.cW[g] = new Float32Array(n * n); this.cW[g][i] = 1;
     }
     this.groups = Object.keys(this.cW);
@@ -174,7 +175,7 @@ export class RegionWorld extends World {
     for (let t = 0; t < 4000; t += 4) { const x = sp.x + dx / L * t, z = sp.z + dz / L * t, s = W.shoreAt(x, z); if (s < 0) wet = true; if (wet && s > 8) { fx = x; fz = z; break; } }
     const lake = { x: (sp.x + fx) / 2, z: (sp.z + fz) / 2 };
     const NM = (this.place && this.place.bench) || {};
-    return [
+    const stops = [
       { name: NM.spawn || 'Spawn on the shore', x: sp.x, z: sp.z, look: [mid.x, mid.z], pitch: 0.2 },
       { name: NM.lake || 'Swimming in the lake', x: lake.x, z: lake.z, look: [fx, fz], pitch: 0.15 },
       { name: NM.forest || 'Deep forest', x: forest.x, z: forest.z, look: [mid.x, mid.z], pitch: 0.2 },
@@ -183,6 +184,7 @@ export class RegionWorld extends World {
       { name: NM.wall || 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
       { name: NM.air || 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
     ];
+    return this.place && this.place.benchStops ? this.place.benchStops(this, stops) : stops;   // a place may set its own (the Heartisle's keep)
   }
 
   // ---------------------------------------------------------------- building the land
@@ -303,6 +305,7 @@ export class RegionWorld extends World {
     const still = sd < 1.5 ? 1 : 0;
     const sand = Math.max(w.sand, w.desert);
     BM2[o] = wet * 255; BM2[o + 1] = gravel * 255; BM2[o + 2] = still * 255; BM2[o + 3] = sand * 255;
+    if (this.place && this.place.paint) this.place.paint(this, x, z, h, BM, BM2, o);   // the place's own marks (the Heartisle's old road)
   }
 
   // a dry, gentle spot on the shore, from the cut's suggestion; the trees keep clear of it
@@ -734,7 +737,8 @@ export class RegionWorld extends World {
     let gsum = 0, fsum = 0; for (let i = 0; i < this.td.length; i++) { gsum += this.td[i]; fsum += Math.min(1, this.tf[i] * 1.4); }
     const grassBlades = gsum * this.Q.grassNear, flowers = fsum * this.Q.flowers;
     total += grassBlades * 5 + flowers * 8;
-    this.stats = { world: total, per, grassBlades, flowers, terrain: this.terrainTris, props: total - this.terrainTris - grassBlades * 5 - flowers * 8,
+    const extra = this.place && this.place.extraTris ? this.place.extraTris(this) : 0; total += extra;   // the place's own things beyond its kinds (the Heartisle's altar, statues, braziers)
+    this.stats = { extra, world: total, per, grassBlades, flowers, terrain: this.terrainTris, props: total - this.terrainTris - grassBlades * 5 - flowers * 8,
       trees: ['oak', 'birch', 'willow', 'pine', 'cap'].reduce((a, n) => a + this.kinds[n].items.length, 0) };
   }
 

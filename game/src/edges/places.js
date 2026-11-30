@@ -87,8 +87,9 @@ export const PLACES = {
   heartisle: {
     id: 'heartisle', n: 11, name: 'The Heartisle', spot: [2356, 1252], style: 'spray', foot: 0.99,
     walls: [
-      { shape: 'shore', from: 0.88, to: 0.97, note: 'the island\'s shore, then the sea' },
-      { force: 'current', from: 0.95, to: 1.0, push: 6, note: 'currents too strong to swim' },
+      { shape: 'shore', from: 0.9, to: 0.99, note: 'the island\'s shore, then the sea: deeper and deeper out to the race' },
+      { piece: 'seastack', from: 0.985, to: 1.02, every: 64, scale: 0.16, note: 'low rocks in the race, the current breaking on them (heartisle session)' },
+      { force: 'current', from: 0.93, to: 1.0, push: 6, note: 'currents too strong to swim: they walk a swimmer back to the island' },
     ],
   },
 };

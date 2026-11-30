@@ -487,3 +487,42 @@ const C8 = [
     made: 'Old Sounding freed, lit from within: Io\'s spirit', calm: 'Io calls it: it rises out of the ground under her foes and swallows their threads (Gale and Root).' },
 ];
 CATALOG.push(...C8); for (const e of C8) byKey[e.key] = e;
+// ---------------------------------------------------------------- slip heartisle (November 30, 2026): the creatures of
+// the Heartisle (11, Chapter XI: The Eleventh Altar). One block, added at the end; its imports sit here too (imports are
+// hoisted). Its moves are common/anim.js's PLANS plus heartisle/plans.js (the swans); its Gnaw is heartisle/gnaw.js.
+import './heartisle/plans.js';
+import * as G11 from './heartisle/gnaw.js';
+Object.assign(REGIONS, { heartisle: 'The Heartisle' });
+for (const [k, v] of Object.entries({ gnaw: 'Gnaw the root', constrict: 'Constrict', door: 'Through the door', flare: 'Throw embers', carry: 'Carry the witches' })) if (!(k in MOVE_NAMES)) MOVE_NAMES[k] = v;
+const C11 = [
+  {
+    key: 'pony', region: 'heartisle', kind: 'beast', name: 'Wild pony', data: () => import('./heartisle/pony.data.js'), scale: 0.86,
+    plan: 'quad5', P: { height: 1.45, stride: 0.85, walkF: 3.0, runF: 6.0, flex: 0.35, bound: true, attack: 'buck', thanks: 'bow', wild: 'graze', graze: { n0: 1.35, n1: 0.35, h: -0.2, pitch: 0.1, drop: 0.02, splay: 0.12 }, legLen: 0.8 }, ground: 'land', focus: [0, 1.4, 0.8], threadR: 0.003,
+    made: 'New (the Heartisle), from the wild horse of Harvest Downs (the four-legged kit): a stocky island pony, broader, its winter coat long and shaggy, a heavy mane falling both ways and a big forelock; dark bay with the mealy muzzle and eye rings of the old wild breeds', wild: 'Grazing the open grass inside the ring wall, the wind in its mane', calm: 'The herd runs at the witches across the open grass: dodge the kicks, calm them one by one. The snarl comes out of the mane.', thanks: 'Bows, one foreleg folded, its forelock to the grass',
+  },
+  {
+    key: 'swan', size: '1.5 m long, 2.3 m across the wings', region: 'heartisle', kind: 'beast', name: 'Swan', data: () => import('./heartisle/swan.data.js'),
+    plan: 'swan', P: { size: 1.5, beat: 1.7, flyH: 0.3, sink: 0.2 }, ground: 'water', waterY: 0.24, focus: [0, 0.6, 0.2], threads: 7, threadR: 0.004, names: { walk: 'Swim', run: 'Fly', attack: 'Threaten and hiss', wild: 'Dabbling' },
+    made: 'New (the Heartisle), on the perching-bird kit with a swan\'s neck: three bones in an S', wild: 'Dabbling off the shingle, head under and tail up; then a long preen', calm: 'It comes at the witches across the water with its wings arched up like sails, then lunges and hisses: step back from the lunge, calm it with small spells. The snarl comes out from under a wing.', thanks: 'A slow bow, its long neck bent low over the water',
+  },
+  {
+    key: 'hare_isle', size: '33 cm at the hips, 60 cm long', region: 'heartisle', kind: 'beast', name: 'Brown hare', data: () => import('./harvest/hare.data.js'),
+    plan: 'quad5', P: { height: 0.33, stride: 1.2, walkF: 5, runF: 11, flex: 1.4, bound: true, attack: 'box', thanks: 'stand', standK: 0.8, wild: 'graze', graze: 0.7, legLen: 0.14 }, ground: 'land', focus: [0, 0.28, 0.2], threadR: 0.004,
+    made: 'Reuse of Harvest Downs\' brown hare (the same model and file)', wild: 'Nibbling the turf by the ring wall, ears turning', calm: 'It stands up and boxes: step back from the paws, calm it with small spells. The snarl comes out from between its ears.', thanks: 'Sits up tall, ears up, and twitches its nose',
+  },
+  {
+    key: 'hearthswan', size: '9 m long, 14 m across the wings', region: 'heartisle', kind: 'beast', great: true, name: 'The Hearth Swan', data: () => import('./heartisle/hearthswan.data.js'), scale: 6,
+    plan: 'swan', P: { size: 1.5, beat: 1.1, flyH: 0.3, sink: 0.2, dur: { flare: 2.4 } }, moves: ['idle', 'walk', 'run', 'attack', 'flare', 'flinch', 'calmed', 'thanks', 'wild'], ground: 'water', waterY: 1.44, depth: 3, focus: [0, 0.6, 0.2], threads: 14, threadR: 0.0016, glowCol: '#ffb860',
+    names: { walk: 'Swim', run: 'Fly', attack: 'Threaten and hiss', wild: 'Dabbling', flare: 'Throw embers' },
+    made: 'New (the Heartisle), from the swan: made great and black, its flight feathers white, the bill blood-red with a pale band, red eyes; embers in its wings that glow (baked from 5 million triangles)', wild: 'On the dark water by the drowned causeway, its embers smouldering', calm: 'The great beast, the First Coven\'s bird: it rises on the water and beats its wings, throwing embers, then lunges. Never hurt: dodge the embers, hold it with Tide, calm it. Freed, it is Io\'s last spirit: it carries both witches and heals them as it flies (Ember and Moon).', thanks: 'Bows its long neck to the water, then lifts its wings and every ember burns gold',
+  },
+  { key: 'hearthswan_spirit', region: 'heartisle', kind: 'spirit', lookNames: ['Io\'s spirit', 'Io\'s spirit'], moves: ['idle', 'spirit'], ground: 'land', build: G11.buildHearthSpirit, name: 'The Hearth Swan, Io\'s spirit', of: 'hearthswan', spiritMove: 'carry', glowCol: '#ffd090', names: { spirit: 'Called: carry and heal' },
+    made: 'The Hearth Swan freed, lit from within: Io\'s last spirit', calm: 'Io calls it: it comes down low and broad, both witches on its back, and heals them while it flies (Ember and Moon).' },
+  {
+    key: 'coldheart', region: 'heartisle', kind: 'gnaw', lookNames: ['The Gnaw', 'Cut loose'], great: true, name: 'The Gnaw\'s Cold Heart', build: G11.buildColdHeart, rootScale: 3.0, moves: ['idle', 'gnaw', 'constrict', 'attack', 'flinch', 'door', 'cutloose'], ground: 'stone', view: { dist: 36, y: 7.5, fixed: true },
+    names: { attack: 'Lash a coil', gnaw: 'Gnaw the root', constrict: 'Constrict', door: 'Through the door' },
+    made: 'New: the first and greatest of the Gnaw, threads in code coiled five times round the Heartfire\'s root under the keep (the root baked from 5.9 million triangles: a great root of living ember with the fire in its cracks, grey where it has been gnawed), its jaws on the root, its spokes, and its cold heart hanging in the coils. It wears no stolen thing: it is trying to wear the world\'s own fire.',
+    calm: 'The last fight, under the keep, in three parts like the False Moon: cut its coils with blades, unweave the spokes with spells, banish its cold heart with a great ritual (Io and Kore together, light and dark). At the end Kore cuts the last thread; it pulls itself through a door of threads, she steps through after it, shuts it from the far side, and walks back out laughing. Cut loose, the root\'s fire blazes up gold.',
+  },
+];
+CATALOG.push(...C11); for (const e of C11) byKey[e.key] = e;

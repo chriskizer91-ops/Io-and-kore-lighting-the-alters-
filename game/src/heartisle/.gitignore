@@ -1,0 +1,4 @@
+# (slip heartisle) the bakes keep their working files in .cache folders: large, made again by each bake
+.cache/
+# pictures the tests take (the ones for the report are copied to docs/slips/heartisle/)
+shots/

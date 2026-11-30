@@ -177,7 +177,10 @@ function stepWitch(w, dt, want, jumpHeld) {
   }
   if (w.dashT > 0) { w.dashT -= dt; v = w.dashDir.clone().multiplyScalar(w.soar ? 26 : 19); if (w.soar) w.flyV = v.clone().multiplyScalar(0.8); }
   const wl = world.wlAt(w.pos.x, w.pos.z);
-  const swim = w.ground && world.h(w.pos.x, w.pos.z) < wl - 0.9; if (swim) v.multiplyScalar(0.6);
+  // a place may have things to stand on (the Heartisle: the dais, the wall walk, the drowned causeway's paving)
+  const pfl = (x, z) => (PLACE && PLACE.floor ? PLACE.floor(world, x, w.pos.y, z) : null);
+  const onFloor = (x, z) => { const f = pfl(x, z); return f !== null && f > world.wlAt(x, z) - 0.9 && f < w.pos.y + 0.65; };
+  const swim = w.ground && world.h(w.pos.x, w.pos.z) < wl - 0.9 && !onFloor(w.pos.x, w.pos.z); if (swim) v.multiplyScalar(0.6);
   // the wind at the wall: it blows straight back in, harder the nearer the border, faster than a witch can walk
   // (with a place's edge, this is the wind on foot; the edge's own wind takes over in the air)
   const wind = edge && !w.ground ? { x: 0, z: 0, s: 0 } : world.windAt(w.pos.x, w.pos.z); w.wind = wind.s;
@@ -188,10 +191,11 @@ function stepWitch(w, dt, want, jumpHeld) {
     if (w.soar && w.flyV) { w.flyV.x += wind.x * wind.s * WIND.speed * dt * 2; w.flyV.z += wind.z * wind.s * WIND.speed * dt * 2; }
   }
   const nx = w.pos.x + v.x * dt, nz = w.pos.z + v.z * dt;
-  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim) { w.pos.x = nx; w.pos.z = nz; }
+  if (world.h(nx, nz) > world.wlAt(nx, nz) - 0.9 || w.dashT > 0 || !w.ground || swim || onFloor(nx, nz)) { w.pos.x = nx; w.pos.z = nz; }
   if (edge) edge.step(w, dt, w === player ? want : null); else world.holdInside(w.pos);
   world.collide(w.pos, 0.35);
-  const g = edge && !w.ground ? Math.max(edge.groundAt(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9) : Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9);
+  let g = edge && !w.ground ? Math.max(edge.groundAt(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9) : Math.max(world.h(w.pos.x, w.pos.z), world.wlAt(w.pos.x, w.pos.z) - 0.9);
+  { const f = pfl(w.pos.x, w.pos.z); if (f !== null && f > g && f < w.pos.y + 0.65) g = f; }
   if (jumpHeld && w === player && !w.jumpLatch) {
     w.jumpLatch = true;
     if (w.ground) { w.vy = 7.8; w.ground = false; parts.burst(w.pos.clone(), COL.free, 10, 2, 0.3, 0.4); }
@@ -258,6 +262,7 @@ function loop() {
   if (S.freeCam) { camera.position.set(...S.freeCam.pos); camera.lookAt(...S.freeCam.look); } // a fixed view, for pictures
   world.sky.position.copy(camera.position);
   if (edge) edge.update(dt, player, camera.position);
+  if (PLACE && PLACE.update) PLACE.update(world, dt, S.t, camera.position);   // the place's own moving things (the Heartisle's altar and braziers)
   U.uCam.value.copy(camera.position); U.uPlayer.value.copy(player.pos); U.uAlly.value.copy(ally.pos);
   camera.updateMatrixWorld();
   pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pm);
@@ -301,7 +306,7 @@ export async function bench() {
   const frames = s => new Promise(res => { const out = []; let t0 = performance.now(), last = t0; const f = () => { const now = performance.now(); out.push(now - last); last = now; if (now - t0 < s * 1000) requestAnimationFrame(f); else res(out); }; requestAnimationFrame(f); });
   S.bench = true; const rows = [];
   for (const s of world.benchStops()) {
-    const y0 = s.air ? world.h(s.x, s.z) + s.air : Math.max(world.h(s.x, s.z), world.wlAt(s.x, s.z) - 0.9);
+    const y0 = s.y !== undefined ? s.y : s.air ? world.h(s.x, s.z) + s.air : Math.max(world.h(s.x, s.z), world.wlAt(s.x, s.z) - 0.9);
     const park = () => { player.pos.set(s.x, y0, s.z); player.vy = 0; player.ground = !s.air; player.soar = !!s.air; S.camYaw = Math.atan2(s.look[0] - s.x, s.look[1] - s.z); S.camPitch = s.pitch; };
     const hold = setInterval(park, 16); park();
     await wait(1.6);
