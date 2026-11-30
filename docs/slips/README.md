@@ -21,6 +21,12 @@ and never on `main`. The hub (Chris's main conversation) merges finished branche
 | `creatures8.md` | Every creature for Frostcrown, the Red Mesas and the Glass Desert | Round 2 | `creatures`, `deer` |
 | `gear.md` | Gear, offering and weaving screens; the rules' fighting numbers to Chris's word; bangles and charms | Round 2 | `rules`, `blades2` |
 | `props.md` | Rite props for places 3 to 11, statues of the First Coven, altar looks by place, the Mesas' ruins | Round 2 | nothing |
+| `chapter3.md` | Chapter III playable at Bogmire Fen; Reedbreath and Featherfoot travel (owns `rites.js`, `fieldspells.js`) | Round 3 | round 2 merged |
+| `chapter4.md` | Chapter IV playable in the Heartwood (Rootway, Vinecall in its own folder) | Round 3 | round 2 merged |
+| `lands5.md` | Northwood, Harvest Downs and the Stormwall cut from the map, with walls, far land and kits | Round 3 | `lands` |
+| `lands8.md` | Frostcrown Peaks, the Red Mesas and the Glass Desert cut from the map, with walls, far land and kits | Round 3 | `lands` |
+| `heartisle.md` | The Heartisle: its land, Hearthstone Keep and ten towers, the greatest altar, its creatures and the Cold Heart | Round 3 | round 2 merged |
+| `mirrormere2.md` | Proper models for Mirrormere's lodge, jetties, drowned village, cairns, spring and nest | Round 3 | `chapter2` |
 
 ## How every slip ends
 1. Write a short **Report for the hub** at the top of your slip (on your branch): what was built, screenshots, simple

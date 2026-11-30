@@ -8,6 +8,7 @@
 import { KIT } from '../altars.js';
 import { lathe, ell, tube, warp, V3 } from '../kit.js';
 import { LEVEL_PIECES } from './levelpieces.js';
+import { LOOK_PIECES } from '../props/altar-looks/looks.js'; // each place's own looks for the level pieces (the props slip)
 
 const { THREE, block, rock, crescent, star5, wire, placeSkull, candle, glowcap, glowcapCluster, flower, fern, mossOn, vessel, runner, hewn, medallion, board, plinth, oathLamp,
   stoneCol, mix, n3, sst, C, STONE, BASALT, MOSS, MOSS2, GOLD, IRON, MOON, WAX, CAP, ASTONE, SLATE, WARM, BRASS, WALNUT, LEAF, TILE, KINDS, runeRow } = KIT;
@@ -222,6 +223,8 @@ export const PIECES = [
     .map(([k, n]) => ({ id: 'whole_' + k, cat: 'ready', name: n + ' altar', altar: k, secs: null, big: true })),
   // the level-up pieces (levelpieces.js); they show in the free workshop too
   ...LEVEL_PIECES,
+  // the places' looks for the same kinds (Mirrormere's lily-pad jar, Bogmire's rush-light, ...)
+  ...LOOK_PIECES,
 ];
 export const BY_ID = Object.fromEntries(PIECES.map(p => [p.id, p]));
 // the options a piece starts with: the first value of each list

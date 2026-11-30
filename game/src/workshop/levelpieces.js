@@ -4,6 +4,7 @@
 // the herb bundle and the flower crown); the rest are the workshop's own pieces. Later regions swap the looks
 // (docs/lore/4-things-to-find.md, "Altar pieces, by kind"), never the kinds.
 import { KIT } from '../altars.js';
+import { REGION_LOOKS } from '../props/altar-looks/looks.js';
 import { lathe, ell, tube, V3 } from '../kit.js';
 
 const { THREE, crescent, star5, wire, candle, flower, briar, bough, mix, n3, sst, GOLD, IRON, BRASS, WAX, LEAF } = KIT;
@@ -96,3 +97,5 @@ export const KIND_PIECE = {
   herb: { id: 'herbbundle' }, flower: { id: 'flowercrown' },
 };
 export const PIECE_KIND = Object.fromEntries(Object.entries(KIND_PIECE).map(([k, v]) => [v.id, k]));
+// each place's look for a kind counts as that kind (the first kind wins where one look shows two)
+for (const m of Object.values(REGION_LOOKS)) for (const [k, id] of Object.entries(m)) if (!PIECE_KIND[id]) PIECE_KIND[id] = k;

@@ -58,6 +58,7 @@ h1 small{display:block;font:italic 500 clamp(22px,4.4vw,30px)/1.2 var(--serif);c
 #hourFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#5a2a98,#d08aff);transition:width .3s}
 #hourMeter.full span{border-color:#e6b8ff;box-shadow:0 0 10px #d08aff}#hourMeter.on #hourFill{background:linear-gradient(90deg,#ffd27a,#fff6e0)}
 body.air-scene #hud,body.air-scene #touch,body.air-scene #toast{display:none!important}
+@media (pointer: coarse) and (orientation: portrait){#toast{bottom:auto;top:24vh}} /* story lines clear of the thumb buttons on an upright phone (chapter2's hook 6) */
 
 .top{position:absolute;left:50%;top:12px;transform:translateX(-50%);text-align:center;width:min(440px,52vw)}
 #obj{font:600 16px var(--serif);text-shadow:0 1px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

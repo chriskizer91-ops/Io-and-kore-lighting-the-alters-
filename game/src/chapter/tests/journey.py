@@ -147,7 +147,8 @@ with sync_playwright() as p:
         until("!!document.querySelector('#altar-workshop-host') && document.querySelector('#altar-workshop-host').style.display === '' && !!window.__W", 120)
         until("(() => { const r = document.querySelector('#altar-workshop-host').shadowRoot; return r.querySelectorAll('.th').length > 0 && !r.querySelector('.pic.wait') && !r.querySelector('#loading'); })()", 200)
         time.sleep(2); shot('workshop_level_up', 1)
-        for pid, x, z in [('candle', -0.12, 0.3), ('bottle', 0.22, 0.24), ('crystal', 0.0, 0.02), ('candle', 0.1, 0.32)]:
+        # at Mirrormere the jar and the crystal show as its own looks (the props slip's lily-pad jar and pearls)
+        for pid, x, z in [('candle', -0.12, 0.3), ('look_lilypadjar', 0.22, 0.24), ('look_pearls', 0.0, 0.02), ('candle', 0.1, 0.32)]:
             try:
                 pg.click(f'#altar-workshop-host .th[data-id="{pid}"]'); time.sleep(0.8)
                 sx, sy = pg.evaluate('([x, y, z]) => __W.project(x, y, z)', [x, 0.73, z]); pg.mouse.move(sx - 4, sy - 4); time.sleep(0.15); pg.mouse.move(sx, sy); time.sleep(0.6); pg.mouse.click(sx, sy); time.sleep(1.2)

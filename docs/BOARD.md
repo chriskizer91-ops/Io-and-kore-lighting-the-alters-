@@ -1,6 +1,37 @@
 # The board
 
-## Hub handoff (November 29, 2026, evening)
+## Hub handoff (November 30, 2026, morning)
+- **Round 2 is merged into `main`** (chapter2, lands, creatures5, creatures8, gear, props) and wired:
+  - **Chapter II is playable:** `play/chapter-mirrormere.html`, reached by airship from the home valley (and back).
+    The whole trip test passed after the merge with no errors (`game/src/chapter/tests/journey.py`: home → Mirrormere →
+    False Moon cut loose (52 beasts freed) → the rite (Reedbreath) → level 2 built → home). One page per place:
+    `cd game && node build.mjs --play` builds the home valley (14.0 MB) and Mirrormere (18.6 MB).
+  - **Gear** (`game/src/gear/`): the Gear screen in the pause menu, the altar sheet after resting (lay a piece down,
+    weave two), the bangles and charms on the witches, and the rules' fighting numbers to Chris's word (the witches
+    hit the Gnaw hard, Kore the hardest; beasts unchanged). Rules tests: 32 passed.
+  - **Altar looks:** a level built at Mirrormere lays its own pieces (lily-pad jar, pearls, heron skull, water lilies;
+    `props/altar-looks/`, wired into the workshop and the level-up; Bogmire's and the Heartwood's are ready too).
+  - **Lands:** Bogmire Fen and the Heartwood are cut (`play/region-bogmire.html`, `play/region-heartwood.html`, land
+    only), with six new kit pieces (reed beds, bulrushes, peat banks, lily pads, ruined house and roof).
+  - **Creatures:** every creature for places 5 to 10 (61 in all, viewers `play/creatures-creatures5.html` and
+    `-creatures8.html`). Region creatures stay out of the pages that do not use them (`build.mjs` stubs other places'
+    data; the Glass Desert's folder `desert` was added to that list at the merge).
+  - **Props:** the rite props for places 3 to 11 and two statues of the First Coven (`play/props-viewer.html`).
+  - **The map** (`tools/mapedit/map_ui.js`, rebuilt with `patch_island.py`): the eleven places in the story's order,
+    the real borders of Mirrormere, Bogmire and the Heartwood drawn over the trees, "Place n of 11", and the witches'
+    pin no longer sits on the place's own label.
+  - Story lines sit higher on an upright phone at home too (chapter2's hook 6).
+- **Merge notes:** the two creatures blocks are both kept at the end of `creatures2/catalog.js` and `defs.js`. The gear
+  hooks were applied with chapter2's new great-ritual line (`/tmp` copy of `src/gear/hooks.py`; the lines are in main.js).
+  The trip test now lays Mirrormere's own pieces (lily-pad jar, pearls).
+- **For Chris to decide** (from the reports): small spells on the Gnaw in full, or weak so blades and great rituals
+  matter most (gear); the False Moon in three parts (blades for the rim, spells for the spokes, a great ritual for the
+  heart) as the pattern for every great Gnaw (chapter2); Bogmire's very dark water (lands); the hinds and cows rearing
+  to strike (deer). The rest of the reports' choices were sensible defaults and stand unless he says otherwise.
+- Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
+- Play-test page for Chris's phone (the home valley): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
+
+## Earlier handoff (November 29, evening)
 - **All seven sessions are merged into `main`** (rules, regionkit, lore, edges, altars, blades, airship, creatures) and
   the game is wired to them. `play/eleven-altars.html` is the merged game.
 - **What is in the game now** (`game/src/main.js`, `game/src/index.html`):
@@ -33,20 +64,21 @@
 - Play-test page for Chris's phone (the merged game; the airship can't fly from it, the map isn't on it): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
 - Screenshots of the merge: `docs/merge/`.
 
-## Running (round 2, Nov 29 evening; six sessions)
-`chapter2` (owns `main.js` and `build.mjs` until merged), `lands`, `creatures5`, `creatures8`, `gear`, `props`.
-Their slips say what each owns. While `chapter2` runs, the hub does not edit `main.js`.
-Chris asked whether these could run as sub-agents of the hub: no for this round. This machine has 2 cores and 7 GB;
-six model bakes and browser tests would crawl here and stop with the hub. Separate sessions each get their own machine.
+## Ready to start (round 3, when Chris starts them)
+`chapter3` (Bogmire Fen's chapter; owns `rites.js`, `fieldspells.js`), `chapter4` (the Heartwood's chapter), `lands5`
+(Northwood, Harvest Downs, the Stormwall), `lands8` (Frostcrown, the Red Mesas, the Glass Desert), `heartisle` (its
+land, the keep and towers, the greatest altar, its creatures, the Cold Heart), `mirrormere2` (Mirrormere's places
+modelled properly). Their slips say what each owns. The hub keeps `main.js` (chapters may add a few listed lines).
 
 ## Next (hub)
-1. Merge round 2 as each finishes; the two creatures branches both add a block to `creatures2/catalog.js` and `defs.js`.
-2. Redraw the map's region outlines from the real borders (Mirrormere now; Bogmire and the Heartwood from `lands`),
-   and move the "Io & Kore" pin off the "1 Home Isle" label.
-3. Round 3 (after round 2): the last six lands, the Heartisle with the greatest altar, the Cold Heart and the ending,
-   the storybook scenes; then a round of fixing and balance.
+1. Merge round 3 as each finishes: `chapter3` and `chapter4` both touch the shared chapter parts, `build.mjs` and
+   `airship/places.js`; `lands5`, `lands8` and `heartisle` all add to `tools/regionkit/regions.json`, `edges/places.js`
+   and the creature lists.
+2. Redraw the map's borders as each place is cut (`tools/mapedit/map_ui.js`, `BORDERS`, then `patch_island.py`).
+3. Round 4: chapters V to XI on their lands, the storybook scenes and the ending; then a round of fixing and balance.
 
 ## Done
+- Nov 30: round 2 merged (chapter2, lands, creatures5, creatures8, gear, props) and wired; the map redrawn.
 - Nov 29: all seven sessions merged and wired into the game (above).
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
 - The ten-sided valley, in the game and on the map.

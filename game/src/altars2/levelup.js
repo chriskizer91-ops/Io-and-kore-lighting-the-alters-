@@ -6,6 +6,7 @@
 //      shows what grew, in numbers. The pieces stay on that altar in the world.
 // The rules are src/rules (the rules slip): R.nextLevel, R.checkAltar, R.buildAltar, R.stats.
 import { KIND_PIECE, PIECE_KIND } from '../workshop/levelpieces.js';
+import { lookFor } from '../props/altar-looks/looks.js';
 import { lesserAltar, greatAltar, greatestAltar } from './models.js';
 
 export const LINE = 'An altar wants to rise.';
@@ -66,15 +67,15 @@ export function createLevelUp(R, getState, workshop, host = {}) {
     },
     get held() { return held; }, get lineFor() { return lineFor; }, set lineFor(v) { lineFor = v; },
     // which pieces this level's altar may hold (rules kinds -> the workshop pieces that show them)
-    allowed() {
+    allowed(region) {
       const n = R.nextLevel(st()), kinds = Object.keys(R.D.pieces).filter(k => !R.D.pieces[k].fine || n.altar.fine);
-      return { level: n.level, altar: n.altar, kinds, pieces: kinds.map(k => KIND_PIECE[k] && KIND_PIECE[k].id).filter(Boolean) };
+      return { level: n.level, altar: n.altar, kinds, pieces: kinds.map(k => lookFor(k, region) || (KIND_PIECE[k] && KIND_PIECE[k].id)).filter(Boolean) };
     },
     // open the workshop's focused view at an altar. where: { id, kind: 'lesser' | 'great' | 'greatest', region }
     open(where) {
       if (busy || !R.levelReady(st())) return false;
       busy = true;
-      const A = this.allowed(), lit = { value: 0.5 };
+      const A = this.allowed(where.region), lit = { value: 0.5 };
       const model = where.kind === 'lesser' ? lesserAltar({ region: where.region, lit, raised: 1 }) : where.kind === 'greatest' ? greatestAltar({ lit }) : greatAltar({ region: where.region, lit });
       const lesser = where.kind === 'lesser', top = model.top;
       // set on the altar only: its top (and, at a great altar, the star floor), or on pieces already there
@@ -92,7 +93,7 @@ export function createLevelUp(R, getState, workshop, host = {}) {
       };
       const mode = {
         title: 'Raise an altar', base: { grp: model.grp, surfaces: model.surfaces }, reach: lesser ? 0.95 : model.floor.r, allow,
-        pieces: A.pieces, opts: id => (KIND_PIECE[PIECE_KIND[id]] || {}).opts, items: [],
+        pieces: A.pieces, opts: id => { const kp = KIND_PIECE[PIECE_KIND[id]]; return kp && kp.id === id ? kp.opts : undefined; }, items: [],
         label: def => { const k = PIECE_KIND[def.id], g = k && R.D.pieces[k]; return `${g ? g.name : def.name}<small>${g ? givesText(g.gives) : ''}</small>`; },
         hint: `Tap a piece, then tap the altar to set it there. This altar holds ${A.altar.pieces}.`,
         // a tall phone screen sees less from side to side, so it stands further back

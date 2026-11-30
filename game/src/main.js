@@ -28,7 +28,10 @@ import { createLevelUp } from './altars2/levelup.js';
 import { HOME_SITES, HOME_GREAT } from './altars2/sites.js';
 import { Airship } from './airship/index.js';
 import { PLACES } from './airship/places.js';
-import { Blades } from './blades/attacks.js';
+import { Blades, STANDIN } from './blades/attacks.js';
+import { createGear } from './gear/screens.js';
+import { WitchTrinkets } from './gear/fit.js';
+import { bladeForGear } from './blades/catalog.js';
 import { bindBladeInput } from './blades/ui.js';
 import { WitchingHour } from './trance/trance.js';
 import { CurtainCall } from './trance/curtain.js';
@@ -49,6 +52,7 @@ const NAMES = { io: 'Io', kore: 'Kore' };
 
 let Q, renderer, scene, camera, composer, world, parts, bolts, creatures, spires, star, clock, altars, great, wraiths, bloom, mapUI, grim;
 let blades, hour, curtain; // the blades slip
+let gear; // the gear slip
 let RS = null, rests = null, levelUp = null, airship = null, gotTicket = null; // rules, altars, airship
 let ch = null; // the chapter running on this page (null in the home valley)
 const PLACE = CHAPTER ? CHAPTER.id : 'home';
@@ -106,6 +110,10 @@ async function start(preset) {
   blades = new Blades(scene, parts); hour = new WitchingHour(scene); curtain = new CurtainCall(scene, parts, great);
   for (const w of [W.io, W.kore]) { blades.add(w, { level: 1 }); hour.add(w); }
   growthSetup(W);
+  for (const w of [W.io, W.kore]) { const worn = RS.witches[w.kind].worn; w.trinkets = new WitchTrinkets(w.m, w.kind); w.trinkets.setBangle(worn.bangle); w.trinkets.setCharm(worn.charm); const bl = bladeForGear(worn.blade); if (bl) blades.setBlade(w, bl); }
+  gear = createGear(R, () => RS, { who: () => player.kind, onChange: saveRules,
+    onWear: (k, slot, id, blade) => { const w = W[k]; if (slot === 'blade' && blade) blades.setBlade(w, blade); if (slot === 'bangle') w.trinkets.setBangle(id); if (slot === 'charm') w.trinkets.setCharm(id); },
+    pause: () => { S.paused = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (_) { } input.keys = {}; input.x = input.y = 0; }, resume: () => { S.paused = false; } });
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.42, 0.35, 1.05);
@@ -453,7 +461,7 @@ function boltTargets(b) {
 // the blades slip: what a blade can hit (beasts, the Gnaw, hostile motes), and what a hit does
 function bladeTargets() { return spellTargets().filter(t => !t.altar && !spires.list.includes(t) && t !== star); }
 function bladeHit(t, amount, w, kind) {
-  if (kind === 'entity') { R.witchingFrom(RS, 'thread'); if (wraiths.hit(t, amount, true, 'blade') === 'banished') { toast(`The ${t.name} is cut loose.`, 3000); deed('cutEntity'); } }
+  if (kind === 'entity') { amount *= R.bladeScale(RS, w.kind, 'wraith', STANDIN[w.kind].light[0] * ((blades.get(w) && blades.get(w).b.info.power) || 1)); R.witchingFrom(RS, 'thread'); if (wraiths.hit(t, amount, true, 'blade') === 'banished') { toast(`The ${t.name} is cut loose.`, 3000); deed('cutEntity'); } }
   else if (kind === 'beast') onFree(creatures.hit(t, amount, w.target), t);
   else if (kind === 'mote') { t.mote.life = 0; parts.burst(t.mote.pos, COL.free, 14, 3, 0.3, 0.5); }
 }
@@ -543,8 +551,8 @@ const foeKey = t => t && t.sp && R.D.foes[t.sp] ? t.sp : 'stag';
 // Spell power from the rules as the witches grow, never below the game's own numbers. Entities keep the game's numbers:
 // Chris (Nov 29) wants both witches to hit them far harder, and the rules' small-spell rule would make them nearly immune.
 function spellPower(w, id, t, fallback) {
-  if (!t || t.entity) { try { return fallback * R.witchingNow(RS, w.kind).spellPower; } catch (_) { return fallback; } }
-  try { const r = R.spellHit(RS, w.kind, id, foeKey(t)); if (!r.ok || !r.hits.length) return fallback; return Math.max(fallback, r.damage / r.hits.length); } catch (_) { return fallback; }
+  if (!t) { try { return fallback * R.witchingNow(RS, w.kind).spellPower; } catch (_) { return fallback; } }
+  return R.boltPower(RS, w.kind, id, t.entity ? 'wraith' : foeKey(t), fallback);
 }
 // light lost to a hit: the rules work it out (altars built make a witch sturdier); the game keeps light as a share of 100
 function hurtPct(w, dmg) {
@@ -562,6 +570,7 @@ function growthTick(dt) {
   if (!RS) return;
   for (const w of [player, ally]) { const k = w.kind; if (w.faint <= 0) { RS.witches[k].light = Math.max(0, w.light) / 100 * R.stats(RS, k).light; RS.witches[k].fainted = false; } }
   R.tick(RS, dt);
+  for (const w of [player, ally]) if (w.trinkets) w.trinkets.update(dt, w.speed || 0);
   for (const w of [player, ally]) { const on = R.witchingNow(RS, w.kind).active; if (on && !hour.active(w)) hour.start(w); else if (!on && hour.active(w)) { hour.stop(w); if (w === player) toast('The Witching Hour passes.', 2000); } }
   rests.update(dt, S.t); if (!S.building) levelUp.tick();
   if (S.frame % 120 === 0) saveRules();
@@ -578,7 +587,7 @@ function altarAct() {
   const o = nearAltar(), L = altarLabel(); if (!L) return false;
   if (L === 'Raise the altar') { rests.raise(o); toast('The altar rises.', 2000); }
   else if (L === 'Build the altar') { S.building = S.paused = true; try { document.exitPointerLock && document.exitPointerLock(); } catch (_) { } input.keys = {}; input.x = input.y = 0; levelUp.open({ id: o.id, kind: o.kind, region: PLACE }); }
-  else rests.rest(o);
+  else { rests.rest(o); gear.atAltar({ id: o.id, kind: o.kind, rested: true }); }
   updateRiteBtn(true); return true;
 }
 function remember() { if (!ch) progress.kindled = altars.list.filter(a => a.kindled).map(a => a.i); saveProgress(progress); saveRules(); if (ch) ch.save(); }
@@ -784,7 +793,7 @@ function loop() {
   great.update(dt, {
     camera, screenH: innerHeight, motes: () => bolts.list.filter(b => b.hostile),
     findGreatTarget: (p, r) => greatTarget(p, r),
-    great: (t, p) => { if (t === star) { if (star.hit(p) === 'unbound') toast('The Hollow Star… remembers it was a star.', 5000); } else if (t.entity && wraiths.hit(t, p, true, 'great') === 'banished' && ch) deed('cutEntity'); },
+    great: (t, p, c) => { if (t === star) { if (star.hit(p) === 'unbound') toast('The Hollow Star… remembers it was a star.', 5000); } else if (t.entity && wraiths.hit(t, p * (c ? R.greatScale(RS, c.kind, 'wraith', c.kind === 'io' ? 450 : 270) : 1), true, 'great') === 'banished' && ch) deed('cutEntity'); },
     mend: k => { for (const w of [player, ally]) if (w.faint <= 0) w.light = Math.min(100, w.light + k); },
   });
   curtain.update(dt, camera);
@@ -883,4 +892,4 @@ function benchRun() { if (ch) ch.bench({ S, player, ally, world, renderer, scene
 if (/^#bench-(phone|laptop|ultra)$/.test(location.hash)) { const q = location.hash.slice(7); start(q).then(() => setTimeout(benchRun, 2500)); }
 window.__ult = w => ultimate(w); window.__great = () => great;
 window.__A = () => altars.list; window.__A.kindle = a => altars.kindle(a);
-window.__G = () => ({ ch, PLACE, bench, RS, R, rests, levelUp, airship, edges, blades, hour, startHour, altarAct, altarLabel, S, player, ally, world, creatures, spires, star, camera, U, fps, renderer, look, cast, special, swap, toggleStats, hud, scene, solids, landmarks, altars, input, field, progress: () => progress, riteKey, beginRite, nearRite, pickSpell, updateRiteBtn });
+window.__G = () => ({ gear, ch, PLACE, bench, RS, R, rests, levelUp, airship, edges, blades, hour, startHour, altarAct, altarLabel, S, player, ally, world, creatures, spires, star, camera, U, fps, renderer, look, cast, special, swap, toggleStats, hud, scene, solids, landmarks, altars, input, field, progress: () => progress, riteKey, beginRite, nearRite, pickSpell, updateRiteBtn });

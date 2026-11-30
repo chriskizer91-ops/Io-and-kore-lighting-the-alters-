@@ -90,7 +90,7 @@ def swap(old, new):
 swap("<title>Aethermoor, with Io and Kore's valley</title>", '<title>Io and Kore: the map of Aethermoor</title>')
 swap('<button id="move" class="pill" type="button" hidden>Move Io</button>', '<button id="move" class="pill" type="button" hidden>Regions</button>')
 swap('<button id="find" class="round" type="button" aria-label="Find Io" hidden>', '<button id="find" class="round" type="button" aria-label="Find Io and Kore" hidden>')
-swap('<b>Put Io in…</b>', '<b>The ten regions</b>')
+swap('<b>Put Io in…</b>', '<b>The eleven places</b>')
 swap('</style>\n</head>', open(os.path.join(HERE, 'map_ui.css')).read() + '</style>\n</head>')
 swap('      if (lines > 0.5) {', '      if (lines > 0.5 && false) {') # Coven's zone lines are not drawn here
 i = html.index("<script>\n(function () {\n  'use strict';\n  const $ = (id) => document.getElementById(id), P = window.MapPlaces;")

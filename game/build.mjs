@@ -25,7 +25,7 @@ function placePlugin(id) {
       b.onLoad({ filter: /[\\/]chapter[\\/]current\.js$/ }, () => stub(`export { CHAPTER } from './chapter/${id}/index.js';`));
       if (!C.m7) b.onLoad({ filter: /[\\/]src[\\/]m7data\.js$/ }, () => stub('export default {};'));
       b.onLoad({ filter: /[\\/]src[\\/]edges[\\/]farland_data\.js$/ }, () => stub('export const FARLAND = null;'));
-      b.onLoad({ filter: /[\\/]creatures2[\\/](mirrormere|bogmire|heartwood|northwood|harvest|stormwall|frostcrown|mesas|glass|heartisle)[\\/][^\\/]+\.data\.js$/ }, a => {
+      b.onLoad({ filter: /[\\/]creatures2[\\/](mirrormere|bogmire|heartwood|northwood|harvest|stormwall|frostcrown|mesas|glass|desert|heartisle)[\\/][^\\/]+\.data\.js$/ }, a => {
         const region = a.path.split(/[\\/]/).slice(-2)[0];
         return C.creatures.includes(region) ? undefined : stub('export default null;');
       });
