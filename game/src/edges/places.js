@@ -25,8 +25,8 @@ export const PLACES = {
     id: 'bogmire', n: 3, name: 'Bogmire Fen', spot: [1900, 2332], style: 'mist', foot: 0.99,
     walls: [
       { shape: 'deepwater', from: 0.9, to: 1.0, depth: 7, note: 'deep black water: too deep to wade, swimming is pushed back' },
-      { piece: 'thicket', from: 0.88, to: 1.0, every: 6, kind: 'drowned', scale: 1.8 },
-      { piece: 'stumps', from: 0.9, to: 1.0, every: 7 },
+      { piece: 'thicket', from: 0.93, to: 1.0, every: 7, kind: 'drowned', scale: 1.8, note: 'band and spacing set by the lands session for the cut fen (Phone budget)' },
+      { piece: 'stumps', from: 0.95, to: 1.0, every: 9 },
       { force: 'current', from: 0.92, to: 1.0, push: 3, note: 'the black water drags you back from the thickets' },
     ],
   },

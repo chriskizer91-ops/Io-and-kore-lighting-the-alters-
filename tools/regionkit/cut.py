@@ -83,12 +83,30 @@ def find_region(spec, H, K):
         # where the crest stands right on the water, carry the region over it so the wall is never the shore itself
         region |= (dshore <= float(spec.get('minWall', 120))) & (k != KIND['sea'])
         notes['basin_km2'] = round(basin.sum() * DP * DP / 1e6, 3)
+    elif method == 'lake-basins':
+        # several small lakes (each at its own level) and all the land that drains into any of them: a basin of basins,
+        # bounded by the ridge lines round the group. Lakes count if their middle is within `lakeReach` of the spot.
+        lab, n = ndimage.label(k == KIND['lake'])
+        heart = np.zeros_like(k, bool); keep = []
+        for i in range(1, n + 1):
+            m = lab == i; r, c = np.argwhere(m).mean(0)
+            if np.hypot(r - W, c - W) * DP <= float(spec.get('lakeReach', 1200)) and m.sum() >= int(spec.get('minLake', 20)): heart |= m; keep.append(i)
+        basin = catchment(h, heart)
+        dshore = ndimage.distance_transform_edt(~heart) * DP
+        region = (basin & (dshore <= reach)) | heart
+        region |= (dshore <= float(spec.get('minWall', 120))) & (k != KIND['sea'])
+        notes['basin_km2'] = round(basin.sum() * DP * DP / 1e6, 3); notes['lakes'] = len(keep)
     elif method == 'kind-patch':
         # a stretch of one kind of ground (a fen, a forest, a desert), as far as it runs or `reach` allows
         kinds = [KIND[s] for s in spec['kinds']]
-        lab, n = ndimage.label(np.isin(k, kinds))
-        heart = lab == lab[W, W]
         dist = np.hypot(*np.mgrid[-W:W + 1, -W:W + 1]) * DP
+        ok = np.isin(k, kinds)
+        if 'rise' in spec:
+            # flat ground only (a fen): no higher than `rise` metres over the patch's own low ground near the spot
+            low = float(np.percentile(h[ok & (dist <= reach)], 10))
+            ok &= h <= low + float(spec['rise']); notes['low_m'] = round(low, 1)
+        lab, n = ndimage.label(ok)
+        heart = lab == lab[W, W]
         region = heart & (dist <= reach)
     else:
         sys.exit('unknown method ' + method)
@@ -134,6 +152,26 @@ def main():
     # the main water's level on the map; the cut is lifted so it sits at the game's water level (with no water, the
     # lowest ground inside sits just above it)
     wl_map = float(np.median(h[heart])) if heart.any() else float(np.percentile(h[region], 3)) - 1.0
+    # still water at more than one level (`levels`: small lakes, each at its own height; a fen's channels and pools,
+    # whose surface follows the flat land gently downstream): a level field, the level of the nearest water body
+    lev = None
+    if spec.get('levels') or spec.get('fen'):
+        wet = (k == KIND['lake']) | ((k == KIND['river']) if spec.get('fen') else False)
+        lev = np.zeros_like(h)
+        if spec.get('fen'):
+            # the fen's water surface: the land under the water, smoothed broadly, so it slopes only gently
+            hw = np.where(wet, h, 0.0); ww = wet.astype(float)
+            sm_ = ndimage.gaussian_filter(hw, 6) / np.maximum(ndimage.gaussian_filter(ww, 6), 1e-6)
+            lev[wet] = sm_[wet]
+        else:
+            lab, n = ndimage.label(wet)
+            for i in range(1, n + 1):
+                m = lab == i; lev[m] = float(np.median(h[m]))
+        idx = ndimage.distance_transform_edt(~wet, return_indices=True)[1]
+        lev = lev[idx[0], idx[1]]                               # every cell: the level of the nearest water
+        inside_wet = wet & region
+        if inside_wet.any(): wl_map = float(np.percentile(lev[inside_wet], 2 if spec.get('fen') else 50)) if spec.get('fen') else wl_map
+        notes['levels_m'] = sorted({round(float(v), 1) for v in np.unique(np.round(lev[inside_wet]))})[:12] if inside_wet.any() else []
     yoff = WL - wl_map
 
     # the frame: the border's box plus the margin, made square (the game's ground pictures are square)
@@ -150,6 +188,11 @@ def main():
     gr0, gc0, gn = r0 + fr0 - PAD, c0 + fc0 - PAD, side + 2 * PAD
     Hc = H[gr0:gr0 + gn, gc0:gc0 + gn] + yoff
     Kc = K[gr0:gr0 + gn, gc0:gc0 + gn]
+    Lc = None
+    if lev is not None:
+        # the level field over the coarse grid (the window holds it; outside the window, the nearest edge value)
+        rr = np.clip(np.arange(gr0, gr0 + gn) - r0, 0, lev.shape[0] - 1); cc = np.clip(np.arange(gc0, gc0 + gn) - c0, 0, lev.shape[1] - 1)
+        Lc = lev[np.ix_(rr, cc)] + yoff
     x0 = ((gc0) * 4 + 2 - axC) * 10.0                         # local x of coarse column 0
     z0 = -((gr0) * 4 + 2 - ayC) * 10.0                        # local z of coarse row 0 (the north-most)
 
@@ -194,7 +237,9 @@ def main():
         size=SIZE, waterLevelMap=round(wl_map, 2), yOffset=round(yoff, 2),
         coarse=dict(n=int(gn), step=DP, x0=x0, z0=z0,
                     h=[int(round(v * 10)) for v in Hc.ravel()],        # decimetres, already lifted to the game's level
-                    k=''.join('0123456789abc'[int(v)] if 0 <= v <= 12 else '0' for v in Kc.ravel())),
+                    k=''.join('0123456789abc'[int(v)] if 0 <= v <= 12 else '0' for v in Kc.ravel()),
+                    **({'w': [int(round(v * 10)) for v in Lc.ravel()]} if Lc is not None else {})),   # water level per cell (dm)
+        fen=bool(spec.get('fen')), edge=spec.get('edge'),
         border=[[round(float(x), 1), round(float(z), 1)] for x, z in loc],
         borderAtlas=[[round(float(x), 1), round(float(y), 1)] for x, y in atl],
         spawn=spawn, map=stats,

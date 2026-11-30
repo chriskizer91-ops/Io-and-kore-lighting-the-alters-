@@ -1,9 +1,98 @@
 {
-  "_about": "One entry per region. 'at' is the spot on map/aethermoor-map.html in atlas pixels (1 = 10 m). 'method' says how the cutter finds the natural border (see tools/regionkit/README.md). 'reach' is the budget lever: how far (metres) the border may run from the region's heart. 'margin' is the land kept outside the border, so the far side of the wall is real ground. 'wall' is the wall on foot (docs/regions.md).",
-  "mirrormere": {
-    "n": 2, "name": "Mirrormere", "at": [1396, 2452],
-    "method": "crater-lake", "reach": 900, "margin": 200, "minWall": 120,
-    "wall": "Steep wooded crater ridges around the lake",
-    "spawn": "shore"
-  }
+ "_about": "One entry per region. 'at' is the spot on map/aethermoor-map.html in atlas pixels (1 = 10 m). 'method' says how the cutter finds the natural border (see tools/regionkit/README.md). 'reach' is the budget lever: how far (metres) the border may run from the region's heart. 'margin' is the land kept outside the border, so the far side of the wall is real ground. 'wall' is the wall on foot (docs/regions.md).",
+ "mirrormere": {
+  "n": 2,
+  "name": "Mirrormere",
+  "at": [
+   1396,
+   2452
+  ],
+  "method": "crater-lake",
+  "reach": 900,
+  "margin": 200,
+  "minWall": 120,
+  "wall": "Steep wooded crater ridges around the lake",
+  "spawn": "shore"
+ },
+ "bogmire": {
+  "n": 3,
+  "name": "Bogmire Fen",
+  "at": [
+   1900,
+   2332
+  ],
+  "method": "kind-patch",
+  "kinds": [
+   "fen",
+   "river",
+   "lake"
+  ],
+  "reach": 1740,
+  "margin": 200,
+  "wall": "Deep black water and drowned thickets",
+  "edge": "bogmire",
+  "fen": true,
+  "sites": [
+   {
+    "name": "The dark heart (the great altar's peat island)",
+    "at": [
+     1800,
+     2385
+    ],
+    "r": 36
+   }
+  ],
+  "rise": 12
+ },
+ "heartwood": {
+  "n": 4,
+  "name": "The Heartwood",
+  "at": [
+   1500,
+   1500
+  ],
+  "method": "lake-basins",
+  "reach": 700,
+  "margin": 200,
+  "minWall": 120,
+  "wall": "Ancient trunks, briar and ruin walls too thick to pass",
+  "edge": "heartwood",
+  "spawn": "shore",
+  "lakeReach": 1250,
+  "levels": true,
+  "sites": [
+   {
+    "name": "The walled town",
+    "at": [
+     1546,
+     1458
+    ],
+    "r": 58
+   },
+   {
+    "name": "The chapel",
+    "at": [
+     1522,
+     1470
+    ],
+    "r": 30
+   },
+   {
+    "name": "The fallen belfry",
+    "at": [
+     1578,
+     1478
+    ],
+    "r": 32
+   },
+   {
+    "name": "The lakeside houses",
+    "at": [
+     1494,
+     1434
+    ],
+    "r": 34
+   }
+  ]
+ }
 }

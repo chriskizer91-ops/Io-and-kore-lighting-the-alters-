@@ -25,9 +25,18 @@ installed once (`cd game && npm install`).
      crests round the water. Good for any lake in hills (Mirrormere; the Heartwood's lakes as a start).
    - `kind-patch`: the stretch of one or more kinds of ground round the spot (`"kinds": ["fen", "river"]`), as far as
      it runs. Good for the fen, the desert, the snowfield, the mesas, Northwood's pines, the farmland.
+     `"rise": 12` keeps it to flat ground (no more than 12 m over the patch's own low ground): a fen stops where the
+     land starts to climb (Bogmire Fen).
+   - `lake-basins`: several small lakes near the spot (`lakeReach`, metres) and all the land that drains into any of
+     them: a basin of basins, bounded by the ridge lines round the group (the Heartwood: four lakes).
    - New shapes (a coast, a ridge line) are a new `method` in `find_region()`: return a mask of the cells inside.
    `reach` is the size lever (metres from the region's heart). `margin` is real land kept outside the border (200 m)
    so the far side of the wall is not a cliff edge. `wall` names the wall on foot. `spawn: "shore"` starts by water.
+   Water at more than one level: `"levels": true` (each small lake at its own height) or `"fen": true` (the fen's
+   channels and pools hold water, their surface following the flat land gently downstream). The cutter then writes a
+   water-level field (`coarse.w`) and the region builder draws the water at it (`world.wlAt(x, z)`).
+   `sites`: places kept for ruins or a great altar (`[{ "name", "at": [ax, ay], "r" }]`): levelled, dry, cleared.
+   `edge`: the region has a place file (below).
 2. **Cut:** `python3 tools/regionkit/cut.py <id>`. It prints the region's area, the map's lake area and ridge heights,
    and draws `tools/regionkit/out/<id>-cut.png` (the border in gold on the map's own data). Check the picture: the
    border should follow ridges, shores or the edge of the ground kind. Narrow notches are closed automatically.
@@ -44,6 +53,24 @@ installed once (`cd game && npm install`).
 A new kind of land may want its own touches in `region.js`: `detail()` shapes the ground by kind (add snow drifts,
 dunes, mesa steps, field edges there), `paint()` says what grows (the terrain shader already has sand; snow is a free
 channel), `makeKinds()` places the props (each kind's mix of trees, rocks and plants), and `FARTREE` gives far trees.
+
+## A region with a place file (Bogmire Fen, the Heartwood)
+`game/src/regions/places/<id>.js` gives a region what the map's cut can't: its wall on foot from the edges' wall kit
+(`game/src/edges/places.js` says which pieces; the place file brings the baked pieces it uses, so a region only carries
+its own), its far land (`game/src/edges/farland_<id>.js`, cut by `sh tools/regionkit/farland.sh <id>` after every cut),
+the look of its water, its own ground (`ground`, `bowl`: the fen's peat banks and channels), how its trees grow
+(`treeK`, `species`, `treeScale`, `grassK`), its kits (`kinds`, `scatter`: `game/src/kits/`), its solid things
+(`collide`), what the HUD calls where you are (`where`), and its benchmark stops' names (`bench`). With one:
+- `build.mjs` bundles it in (`boot(R, P)`), `RegionWorld` uses it, and the test page adds `RegionEdge`
+  (`game/src/regions/edge.js`): the wall's pieces placed along the border (near and far models by distance), the
+  current and other pushes on foot, the edges' wind in the air (pushes harder the further out, holds her up past the
+  wall so she never lands outside, the hard limit), the wind seen (`styles.js`), the far land from the frame's edge out
+  to 22 km, and "Call the airship?". The region builder's own wind on foot (`windAt`) stays: it keeps her from getting
+  stuck in the wall.
+- The wall, the far land and the wind count against the budget (`world.stats.world`, as the bench reports it).
+- Cutting it again: `python3 tools/regionkit/cut.py <id>`, `sh tools/regionkit/farland.sh <id>`,
+  `node tools/regionkit/build.mjs <id>`; pictures `python3 tools/regionkit/shots_place.py <id>`; the edge tested
+  `python3 tools/regionkit/edge_test.py <id>` (walking and flying at it; `out/<id>.edge.json`).
 
 ## How the land is made (the method)
 
@@ -102,6 +129,13 @@ const wind = world.windAt && world.windAt(w.pos.x, w.pos.z);
   the wall to the deepest point: 1038 m for Mirrormere), `WALL` (the band and the stop, in metres, from `region.js`),
   `world.middle`. Real land runs 200 m past the border; past the frame (Mirrormere: 3.68 km square) is for the far land.
 - **For the map:** `tools/regionkit/out/<id>.border.json` → `borderAtlas` (atlas pixels, anticlockwise from above).
+- **Water at several levels** (the Heartwood's lakes, the fen's channels): wherever main.js uses `WL` for a witch
+  (swimming, the ground she stands on, the camera's floor), use `world.wlAt ? world.wlAt(x, z) : WL` (play.js does).
+- **A region with a place file:** `new RegionWorld(scene, Q, data, place)`, then
+  `edge = new RegionEdge({ scene, world, U, quality, place }); await edge.build(prog);`, in `stepWitch` after the move
+  `edge.step(w, dt, want)` (in place of `holdInside`; the region's own wind on foot only while on the ground), in the
+  loop `edge.update(dt, player, camera.position)` and, with the kinds, `edge.updateWall(camera.position, frustum)`;
+  `edge.onAirship = yes => { ... }` for the airship. All of it is in `game/src/regions/play.js`.
 - **Ruins later** (the Heartwood, Harvest Downs): add `"sites": [{ "name": "...", "at": [ax, ay], "r": 40 }]` to the
   region in `regions.json`. Each site is levelled and kept clear of trees, rocks and long grass, ready for Coven's town
   models as overgrown ruins with strange light. A kind-patch cut of a dense, ruin-filled place should get a smaller

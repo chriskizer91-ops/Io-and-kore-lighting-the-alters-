@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { World, U, GLSL, WL } from '../world.js';
 import { noise, fbm, rng, smooth } from '../noise.js';
 import * as G from '../geo.js';
+import { SHAPES } from '../edges/wallkit.js';
 
 const FINISH = `
 #include <tonemapping_fragment>
@@ -37,9 +38,11 @@ export const WIND = { start: 60, speed: 11 };
 function cr(t) { const t2 = t * t, t3 = t2 * t; return [-0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, -1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2]; }
 
 export class RegionWorld extends World {
-  constructor(scene, Q, data) {
+  // place (optional, game/src/regions/places/<id>.js): the region's own wall from the edges' wall kit (then the pine
+  // wall is left out), its water's look, and its own kits (what grows and stands there)
+  constructor(scene, Q, data, place = null) {
     super(scene, Q);
-    this.D = data; this.name = data.name;
+    this.D = data; this.name = data.name; this.place = place;
     // the frame: a square SIZE metres across, centred on the local origin; the fine grid matches the valley's
     this.SIZE = data.size; this.HALF = data.size / 2;
     this.N = Math.round(this.SIZE / FINE) + 1; this.STEP = this.SIZE / (this.N - 1);
@@ -49,9 +52,11 @@ export class RegionWorld extends World {
     U.uSize.value = this.SIZE;
     this.coarse();
     this.edgeField();
+    // the wall's ground shapes (deep water round the fen...), placed by d = edgeD (0 middle, 1 wall)
+    this.shapes = (place && place.walls || []).filter(L => L.shape && SHAPES[L.shape]);
     // places kept for later (ruins, the great altar): level ground out to r, blending back to the land by r + 25 m; no
     // trees, rocks or long grass on them. From regions.json "sites" (atlas pixels), written by the cutter.
-    this.sites = (data.sites || []).map(t => ({ ...t, h: Math.max(WL + 1, this.mapH(t.x, t.z)) }));
+    this.sites = (data.sites || []).map(t => ({ ...t, h: Math.max(this.wlAt(t.x, t.z) + 1, this.mapH(t.x, t.z)) }));
   }
 
   // ---------------------------------------------------------------- the cut, read back
@@ -59,11 +64,16 @@ export class RegionWorld extends World {
     const C = this.D.coarse, n = C.n;
     this.cn = n; this.cH = Float32Array.from(C.h, v => v / 10);
     this.cK = Uint8Array.from(C.k, c => parseInt(c, 16));
+    // still water at several levels (cut.py's level field: each small lake at its own height, a fen's channels sloping
+    // gently downstream); without it, one level (WL) as in the valley
+    this.cL = C.w ? Float32Array.from(C.w, v => v / 10) : null;
     // one weight grid per ground group present, for smooth blending between kinds. Only water at the region's own level
     // is the lake; a pond standing higher or lower on the map becomes wet fen ground instead (it has no water plane).
     this.cW = {};
     for (let i = 0; i < n * n; i++) {
-      let g = KG[this.cK[i]]; if (g === 'lake' && Math.abs(this.cH[i] - WL) > 4) g = 'fen';
+      let g = KG[this.cK[i]];
+      if (g === 'river' && this.D.fen) g = 'lake';                        // the fen's channels hold black water
+      if (g === 'lake' && !this.cL && Math.abs(this.cH[i] - WL) > 4) g = 'fen';
       if (!this.cW[g]) this.cW[g] = new Float32Array(n * n); this.cW[g][i] = 1;
     }
     this.groups = Object.keys(this.cW);
@@ -80,6 +90,20 @@ export class RegionWorld extends World {
       s += r * wv[b];
     }
     return s;
+  }
+  // the still water's level at (x, z): the nearest water body's (bilinear on the 40 m grid); WL with one level
+  wlAt(x, z) {
+    const L = this.cL; if (!L) return WL;
+    const C = this.D.coarse, n = this.cn, u = Math.min(n - 1.001, Math.max(0, (x - C.x0) / C.step)), v = Math.min(n - 1.001, Math.max(0, (C.z0 - z) / C.step));
+    const i = u | 0, j = v | 0, fu = u - i, fv = v - j, k = j * n + i;
+    return (L[k] * (1 - fu) + L[k + 1] * fu) * (1 - fv) + (L[k + n] * (1 - fu) + L[k + n + 1] * fu) * fv;
+  }
+  // the wall's ground shape at (x, z): metres to add, and whether it is open water there (edges' wall kit, SHAPES)
+  shapeAt(x, z) {
+    let dh = 0, water = false; if (!this.shapes.length) return { dh, water };
+    const d = this.edgeD(x, z);
+    for (const L of this.shapes) { const r = SHAPES[L.shape](d, x, z, L); if (typeof r === 'number') dh += r; else { dh += r.dh; if (r.dh < -1) water = true; } }
+    return { dh, water };
   }
   // how much of each ground group is at (x, z): bilinear between the 40 m cells, the boundary wobbled so it never shows
   // the grid. `only` limits it to some groups (faster).
@@ -149,14 +173,15 @@ export class RegionWorld extends World {
     let fx = sp.x, fz = sp.z; const dx = mid.x - sp.x, dz = mid.z - sp.z, L = Math.hypot(dx, dz) || 1; let wet = false;
     for (let t = 0; t < 4000; t += 4) { const x = sp.x + dx / L * t, z = sp.z + dz / L * t, s = W.shoreAt(x, z); if (s < 0) wet = true; if (wet && s > 8) { fx = x; fz = z; break; } }
     const lake = { x: (sp.x + fx) / 2, z: (sp.z + fz) / 2 };
+    const NM = (this.place && this.place.bench) || {};
     return [
-      { name: 'Spawn on the shore', x: sp.x, z: sp.z, look: [mid.x, mid.z], pitch: 0.2 },
-      { name: 'Swimming in the lake', x: lake.x, z: lake.z, look: [fx, fz], pitch: 0.15 },
-      { name: 'Deep forest', x: forest.x, z: forest.z, look: [mid.x, mid.z], pitch: 0.2 },
-      { name: 'Far shore, looking back', x: fx, z: fz, look: [sp.x, sp.z], pitch: 0.22 },
-      { name: 'Ridge top, looking in', x: crest.x, z: crest.z, look: [mid.x, mid.z], pitch: 0.3 },
-      { name: 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
-      { name: 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
+      { name: NM.spawn || 'Spawn on the shore', x: sp.x, z: sp.z, look: [mid.x, mid.z], pitch: 0.2 },
+      { name: NM.lake || 'Swimming in the lake', x: lake.x, z: lake.z, look: [fx, fz], pitch: 0.15 },
+      { name: NM.forest || 'Deep forest', x: forest.x, z: forest.z, look: [mid.x, mid.z], pitch: 0.2 },
+      { name: NM.shore || 'Far shore, looking back', x: fx, z: fz, look: [sp.x, sp.z], pitch: 0.22 },
+      { name: NM.crest || 'Ridge top, looking in', x: crest.x, z: crest.z, look: [mid.x, mid.z], pitch: 0.3 },
+      { name: NM.wall || 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
+      { name: NM.air || 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
     ];
   }
 
@@ -171,7 +196,8 @@ export class RegionWorld extends World {
         const x = -H0 + i * step, k = j * N + i;
         HM[k] = this.mapH(x, z);
         const w = this.weights(x, z, WATERS);
-        if (w.lake > 0.5) water[k] = 1; else if (w.sea > 0.5) sea[k] = 1;
+        const dry = this.sites.some(t => Math.hypot(x - t.x, z - t.z) < t.r + 6);          // a site is dry ground (the fen's peat island)
+        if (!dry && (w.lake > 0.5 || (this.shapes.length && this.shapeAt(x, z).water))) water[k] = 1; else if (w.sea > 0.5) sea[k] = 1;
       }
       if (j % 160 === 0) await progress('Reading the map', j / N * 0.12);
     }
@@ -204,6 +230,9 @@ export class RegionWorld extends World {
     const tex = (data, fmt, type) => { const t = new THREE.DataTexture(data, N, N, fmt, type); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
     U.uH.value = tex(toHalf(HM), THREE.RedFormat, THREE.HalfFloatType); U.uB.value = tex(BM, THREE.RGBAFormat);
     this.uB2 = { value: tex(BM2, THREE.RGBAFormat) };
+    // the water's level over the frame (256 x 256), for the ground's wet darkening at each lake's own level
+    { const n = 256, a = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) a[j * n + i] = this.wlAt(-H0 + (i + 0.5) / n * this.SIZE, -H0 + (j + 0.5) / n * this.SIZE);
+      const t = new THREE.DataTexture(toHalf(a), n, n, THREE.RedFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; this.uWLT = { value: t }; }
     this.tileDensity();
     this.spawnSpot();
     this.makeSky(); this.makeTerrain(); this.makeWater(); this.makeFireflies();
@@ -239,14 +268,18 @@ export class RegionWorld extends World {
     h += smooth(70, 0, wd) * (1 - smooth(0, -70, wd)) * (3.5 + 3 * fbm(x * 0.02, z * 0.02, 2));
     for (const t of this.sites) { const k = 1 - smooth(t.r, t.r + 25, Math.hypot(x - t.x, z - t.z)); if (k > 0) h = h * (1 - k) + (t.h + fbm(x * 0.1, z * 0.1, 2) * 0.15) * k; }
     if (isSea) return Math.min(h, this.seaLevel - 1.5);
-    // the lake: a bowl deepening from the shore, a gentle bank rising out of it
-    if (sd < 0) { const d = -sd; return WL - Math.min(12, 0.35 + d * 0.085 + d * d * 0.0003) + fbm(x * 0.06, z * 0.06, 2) * 0.35 * smooth(2, 12, d); }
+    const L = this.wlAt(x, z), P = this.place;
+    // the lake: a bowl deepening from the shore, a gentle bank rising out of it (a fen's channels are shallower, and its
+    // deep water at the wall deeper: `bowl` from the place)
+    if (sd < 0) { const d = -sd, B = P && P.bowl ? P.bowl(this, x, z, d) : null; if (B !== null && B !== undefined) return L - B; return L - Math.min(12, 0.35 + d * 0.085 + d * d * 0.0003) + fbm(x * 0.06, z * 0.06, 2) * 0.35 * smooth(2, 12, d); }
     // a wide bank where the map's shore is gentle; where the crater wall drops straight into the lake, a narrow ledge
     // at the water's edge and then the cliff, as the map has it
-    const bank = WL + 0.3 + sd * 0.2 + fbm(x * 0.07, z * 0.07, 2) * 0.25;
+    const bank = L + 0.3 + sd * 0.2 + fbm(x * 0.07, z * 0.07, 2) * 0.25;
     const k = smooth(2, 5 + 30 * (1 - steep) * (1 - steep), sd);
     h = h * k + Math.min(h, bank + 0.5 * sd) * (1 - k);
-    return Math.max(h, WL + 0.25 + Math.min(sd, 3) * 0.08);
+    // the place's own ground (the fen's peat banks and tussocks), on top of the map's shape
+    if (P && P.ground) h = P.ground(this, x, z, h, L, sd, w);
+    return Math.max(h, L + 0.25 + Math.min(sd, 3) * 0.08);
   }
 
   // the ground's channels: grass (R), forest litter (G), flowers (B), rock (A); and wet bank, gravel, water, sand
@@ -255,16 +288,17 @@ export class RegionWorld extends World {
     const glade = smooth(-0.3, 0.12, fbm(x * 0.0045 + 50, z * 0.0045 - 20, 3));
     const forest = Math.min(1, (w.pine + w.leafy * 0.85 + w.fen * 0.3) * (0.55 + 0.45 * glade) + smooth(WALL.inner + 20, WALL.stop, wd) * 0.5);
     const rock = Math.max(smooth(0.5, 1.0, slope), w.rock * 0.9, w.mesa * 0.6);
-    const dry = smooth(WL + 0.2, WL + 1.0, h) * (isSea ? 0 : 1);
+    const L = this.wlAt(x, z), dry = smooth(L + 0.2, L + 1.0, h) * (isSea ? 0 : 1);
     const lush = 0.75 + 0.25 * noise(x * 0.02, z * 0.02);
-    const kindG = w.grass + w.farm * 0.9 + w.leafy * 0.85 + w.pine * 0.55 + w.fen * 0.75 + w.river * 0.7 + w.sand * 0.15 + w.desert * 0.05 + w.mesa * 0.1;
+    let kindG = w.grass + w.farm * 0.9 + w.leafy * 0.85 + w.pine * 0.55 + w.fen * 0.75 + w.river * 0.7 + w.sand * 0.15 + w.desert * 0.05 + w.mesa * 0.1;
+    if (this.place && this.place.grassK) kindG *= this.place.grassK(w, x, z);   // a place may grow less grass (the fen: reeds instead)
     const shoreBare = sd >= 0 ? smooth(1.2, 5, sd) : 0;
     let out = smooth(-45, 0, wd);                          // past the wall's foot nothing is walked on: no long grass
     for (const t of this.sites) out *= smooth(t.r * 0.8, t.r + 4, Math.hypot(x - t.x, z - t.z));
     const grass = Math.min(1, dry * (1 - rock) * kindG * (0.45 + 0.55 * (1 - forest * 0.6)) * lush * shoreBare * out * 1.05);
     const flowers = (1 - forest) * grass * smooth(0.42, 0.7, noise(x * 0.012 + 300, z * 0.012));
     BM[o] = grass * 255; BM[o + 1] = forest * 255; BM[o + 2] = flowers * 255; BM[o + 3] = rock * 255;
-    const wet = Math.max(sd >= 0 ? 1 - smooth(1.5, 9, sd) : 1, smooth(0.3, 0.7, w.river));
+    const wet = Math.max(sd >= 0 ? 1 - smooth(1.5, 9, sd) : 1, smooth(0.3, 0.7, w.river), this.D.fen ? 0.35 * w.fen + 0.25 * (1 - smooth(0.6, 2.5, h - L)) : 0);
     const gravel = sd >= 0 ? (1 - smooth(0.5, 3.5 + 2 * noise(x * 0.05, z * 0.05), sd)) * smooth(0.35, 0.6, noise(x * 0.03 + 9, z * 0.03)) : 0;
     const still = sd < 1.5 ? 1 : 0;
     const sand = Math.max(w.sand, w.desert);
@@ -321,9 +355,9 @@ export class RegionWorld extends World {
   // ---------------------------------------------------------------- the land: chunks, each with four levels of detail
   terrainMaterial() {
     return new THREE.ShaderMaterial({
-      uniforms: { ...U, uB2: this.uB2 },
+      uniforms: { ...U, uB2: this.uB2, uWLT: this.uWLT },
       vertexShader: `varying vec3 vW; varying vec3 vN; void main(){ vW=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
-      fragmentShader: GLSL + `uniform sampler2D uB2; varying vec3 vW; varying vec3 vN;
+      fragmentShader: GLSL + `uniform sampler2D uB2; uniform sampler2D uWLT; varying vec3 vW; varying vec3 vN;
       void main(){ vec2 uv=hmUV(vW.xz); vec4 b=texture2D(uB,uv); vec4 b2=texture2D(uB2,uv); vec3 n=normalize(vN);
         float fd=smoothstep(40.,160.,distance(vW,uCam)); float n1=mix(vnoise(vW.xz*0.35),0.5,fd*0.7), n2=vnoise(vW.xz*0.05), n3=mix(vnoise(vW.xz*1.9),0.5,fd);
         vec3 moss=mix(vec3(0.05,0.12,0.04),vec3(0.08,0.17,0.05),n2);
@@ -336,7 +370,8 @@ export class RegionWorld extends World {
         float pebble=smoothstep(0.35,0.75,vnoise(vW.xz*3.1))*0.6+0.4*n3;
         c=mix(c,mix(vec3(0.09,0.085,0.1),vec3(0.17,0.15,0.17),pebble),b2.g*(1.-fd*0.6));  // gravel on the beaches
         c=mix(c,vec3(0.035,0.03,0.025),b2.r*0.55);                                 // the wet bank and stream beds
-        c=mix(c,vec3(0.05,0.04,0.035),1.-smoothstep(${(WL - 0.3).toFixed(2)},${(WL + 0.9).toFixed(2)},vW.y));
+        float wl=texture2D(uWLT,(vW.xz/uSize+0.5)).r;
+        c=mix(c,vec3(0.05,0.04,0.035),1.-smoothstep(wl-0.3,wl+0.9,vW.y));
         c*=0.75+0.5*n3;
         float ndl=max(dot(n,uMoonDir),0.);
         vec3 col=c*(hemi(n)*2.2+MOON*ndl*1.6);
@@ -443,8 +478,41 @@ export class RegionWorld extends World {
       });
       const w = new THREE.Mesh(g, m); w.position.y = level; w.renderOrder = 2; this.scene.add(w); return w;
     };
-    this.water = mk(WL, true);
+    if (this.cL) this.water = this.levelWater(); else this.water = mk(WL, true);
     if (this.cW.sea) this.sea = mk(this.seaLevel, false);
+  }
+  // still water at several levels: a sheet of 16 m squares wherever there is water, each corner at the water's own
+  // level there (each small lake flat at its height; a fen's channels sloping gently). The place may tint it (black
+  // water in the fen, green lakes in the Heartwood).
+  levelWater() {
+    const T = 16, n = Math.ceil(this.SIZE / T), H0 = this.HALF, N = this.N, B2 = this.BM2, st = this.STEP;
+    const has = new Uint8Array(n * n);
+    for (let j = 0; j < N; j += 2) for (let i = 0; i < N; i += 2) if (B2[(j * N + i) * 4 + 2] > 127) { const a = Math.min(n - 1, Math.floor(i * st / T)), b = Math.min(n - 1, Math.floor(j * st / T)); for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const aa = a + di, bb = b + dj; if (aa >= 0 && bb >= 0 && aa < n && bb < n) has[bb * n + aa] = 1; } }
+    const vid = new Int32Array((n + 1) * (n + 1)).fill(-1), pos = [], idx = [];
+    const V = (i, j) => { const k = j * (n + 1) + i; if (vid[k] < 0) { const x = -H0 + i * T, z = -H0 + j * T; vid[k] = pos.length / 3; pos.push(x, this.wlAt(x, z), z); } return vid[k]; };
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (has[j * n + i]) { const a = V(i, j), b = V(i + 1, j), c = V(i, j + 1), d = V(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const P = this.place && this.place.water || {}, deep = new THREE.Color(...(P.deep || [0.01, 0.04, 0.06])), skyK = P.sky ?? 0.25;
+    const m = new THREE.ShaderMaterial({
+      uniforms: { ...U, uB2: this.uB2, uDeep: { value: deep }, uSkyK: { value: skyK }, uMurk: { value: P.murk ?? 0 }, uFres: { value: P.fres ?? 1 } }, transparent: true, depthWrite: false,
+      vertexShader: `varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: GLSL + `uniform sampler2D uB2; uniform vec3 uDeep; uniform float uSkyK, uMurk, uFres; varying vec3 vW;
+      void main(){ vec2 uv=hmUV(vW.xz); float d=vW.y-texture2D(uH,uv).r; if(d<-0.2) discard; if(texture2D(uB2,uv).b<0.5) discard;
+        vec2 p=vW.xz; float e=0.4;
+        float a=vnoise(p*0.35+uTime*0.3)+vnoise(p*0.9-uTime*0.45)*0.5;
+        float bx=vnoise((p+vec2(e,0.))*0.35+uTime*0.3)+vnoise((p+vec2(e,0.))*0.9-uTime*0.45)*0.5;
+        float bz=vnoise((p+vec2(0.,e))*0.35+uTime*0.3)+vnoise((p+vec2(0.,e))*0.9-uTime*0.45)*0.5;
+        vec3 n=normalize(vec3((a-bx)*0.8,1.,(a-bz)*0.8));
+        vec3 v=normalize(uCam-vW); float fr=pow(1.-max(dot(n,v),0.),3.);
+        vec3 sky=uFogColor*1.4;
+        vec3 col=mix(uDeep,sky,uSkyK+(1.-uSkyK)*fr*uFres);
+        col=mix(col,uDeep*0.6,uMurk*(1.-fr)*vnoise(p*0.02+3.)) ;                 // murk: darker patches of peat-stained water
+        float sp=pow(max(dot(reflect(-v,n),uMoonDir),0.),180.); col+=sp*vec3(1.,0.95,1.2)*6.;
+        float shore=smoothstep(0.,0.5,d);
+        col+=(1.-shore)*vec3(0.3,0.35,0.5)*0.15;
+        gl_FragColor=vec4(fogIt(col,vW),mix(0.35,0.95,shore)); ${FINISH} }`,
+    });
+    const w = new THREE.Mesh(g, m); w.renderOrder = 2; w.frustumCulled = false; this.scene.add(w); this.waterTris = idx.length / 3; return w;
   }
 
   updateTiles(cam, frustum) {
@@ -495,12 +563,16 @@ export class RegionWorld extends World {
       { name: 'lily', lods: G.lilyLODs(), dist: [Q.smallD * 0.6, Q.smallD * 1.3], h: 1 },
       { name: 'reed', lods: reedLODs(D), dist: [Q.smallD * 0.6, Q.smallD * 1.4], h: 2.2 },
     ];
+    // the place's own kits (reed beds and peat banks in the fen, ruins in the Heartwood...): each brings its geometry
+    // per level of detail, and its own material when it is a baked model
+    const own = this.place && this.place.kinds ? this.place.kinds(Q) : [];
+    for (const d of own) defs.push(d);
     // the trees get one more, very light level: a few triangles each out to FAR metres, so the forest on the far side of
     // the crater still stands (the valley, being smaller, lets the night haze hide its far trees instead)
     const FAR = Q.treeD[2] * 2.6;
     for (const d of defs) if (FARTREE[d.name]) { d.lods = [...d.lods, FARTREE[d.name]()]; d.dist = [...d.dist, FAR]; }
     const K = this.kinds = {};
-    for (const d of defs) { const kind = { ...d, items: [], geos: d.lods.map(b => b.build()) }; kind.tris = kind.geos.map(g => g.userData.tris); K[d.name] = kind; }
+    for (const d of defs) { const kind = { ...d, items: [], geos: d.lods.map(b => b.build()) }; kind.tris = kind.geos.map(g => g.userData.tris ?? (g.index ? g.index.count / 3 : 0)); K[d.name] = kind; }
     const R = rng(4321);
     const add = (name, x, z, s, rot) => { const y = this.h(x, z); K[name].items.push([x, y, z, rot ?? R() * 6.283, s]); };
     const SP = this.SPAWN, clear = (x, z, r) => Math.hypot(x - SP.x, z - SP.z) < r || this.sites.some(t => Math.hypot(x - t.x, z - t.z) < t.r + r * 0.25);
@@ -510,9 +582,10 @@ export class RegionWorld extends World {
       const px = x + (R() - 0.5) * TS * 0.9, pz = z + (R() - 0.5) * TS * 0.9;
       const wd = this.wallDist(px, pz); if (wd < -260) continue;
       const h = this.h(px, pz), sd = this.shoreAt(px, pz), f = this.b(px, pz, 1), rock = this.b(px, pz, 3);
-      if (h < WL + 0.6 || sd < 3 || rock > 0.65 || clear(px, pz, 24) || this.b2(px, pz, 2) > 0.5) continue;
+      if (h < this.wlAt(px, pz) + 0.6 || sd < 3 || rock > 0.65 || clear(px, pz, 24) || this.b2(px, pz, 2) > 0.5) continue;
+      if (this.place && this.place.tree && !this.place.tree(this, px, pz, h, sd, R)) continue;  // the place may thin its trees
       const w = this.weights(px, pz);
-      const p = (f * 0.8 + 0.025) * (wd < WALL.outer ? 0.6 : 1);
+      const p = (f * 0.8 + 0.025) * (wd < WALL.outer ? 0.6 : 1) * (this.place && this.place.treeK ? this.place.treeK : 1);
       if (R() > p) continue;
       const glade = noise(px * 0.006 + 200, pz * 0.006 - 50);
       let sp;
@@ -520,15 +593,17 @@ export class RegionWorld extends World {
       else if (w.pine > w.leafy || h > 140 || wd < 140) sp = R() < 0.92 ? 'pine' : 'birch';
       else if (glade > 0.7 && R() < 0.35) sp = 'cap';
       else sp = noise(px * 0.01 - 70, pz * 0.01) > 0.55 ? 'birch' : 'oak';
-      add(sp, px, pz, 0.75 + R() * 0.6);
+      if (this.place && this.place.species) sp = this.place.species(this, px, pz, sp, w, sd, R) || sp;
+      add(sp, px, pz, (0.75 + R() * 0.6) * (this.place && this.place.treeScale ? this.place.treeScale(sp, R) : 1));
     }
     await progress('Thickening the crater wall', 0.7);
-    // the wall on foot: pines too thick to pass, rocks and brush between them, all along the border
+    // the wall on foot: pines too thick to pass, rocks and brush between them, all along the border (a place with its
+    // own wall from the edges' wall kit builds that instead: game/src/regions/edge.js)
     const WS = 3.4;
-    for (let z = -H0; z < H0; z += WS) for (let x = -H0; x < H0; x += WS) {
+    if (!this.place) for (let z = -H0; z < H0; z += WS) for (let x = -H0; x < H0; x += WS) {
       const px = x + R() * WS, pz = z + R() * WS, wd = this.wallDist(px, pz);
       if (wd > WALL.inner || wd < WALL.outer) continue;
-      if (this.h(px, pz) < WL + 0.6 || this.shoreAt(px, pz) < 3) continue;
+      if (this.h(px, pz) < this.wlAt(px, pz) + 0.6 || this.shoreAt(px, pz) < 3) continue;
       const r = R(), k = smooth(WALL.inner, WALL.stop + 6, wd);
       if (r < 0.62 * k) add('pine', px, pz, 0.8 + R() * 0.55);
       else if (r < 0.8 * k) add('rock', px, pz, 0.9 + R() * 1.6);
@@ -546,9 +621,9 @@ export class RegionWorld extends World {
     for (let z = -H0; z < H0; z += 3.2) for (let x = -H0; x < H0; x += 3.2) {
       const px = x + R() * 3.2, pz = z + R() * 3.2; if (this.wallDist(px, pz) < -30) continue;
       const sd = this.shoreAt(px, pz);
-      if (sd < 0) { if (sd > -30 && sd < -2.5 && R() < 0.05 * smooth(-30, -8, sd) + 0.02) K.lily.items.push([px, WL, pz, R() * 6.28, 0.8 + R() * 0.5]); continue; }
+      if (sd < 0) { if (sd > -30 && sd < -2.5 && R() < (0.05 * smooth(-30, -8, sd) + 0.02) * (this.place && this.place.lilyK !== undefined ? this.place.lilyK : 1)) K.lily.items.push([px, this.wlAt(px, pz), pz, R() * 6.28, 0.8 + R() * 0.5]); continue; }
       const h = this.h(px, pz), f = this.b(px, pz, 1);
-      if (h < WL + 0.4 || clear(px, pz, 14)) continue;
+      if (h < this.wlAt(px, pz) + 0.4 || clear(px, pz, 14)) continue;
       const r = R();
       if (r < f * 0.32) add('fern', px, pz, 0.7 + R() * 0.8);
       else if (r < f * 0.32 + 0.012 + f * 0.04) add('shroom', px, pz, 0.8 + R() * 0.9);
@@ -559,8 +634,10 @@ export class RegionWorld extends World {
       if (sd < -4 || sd > 2.5) continue;
       if (clear(px, pz, 9) || this.wallDist(px, pz) < -15) continue;
       const patch = smooth(0.4, 0.62, noise(px * 0.045 + 11, pz * 0.045));
-      if (R() < patch * 0.7) K.reed.items.push([px, Math.max(this.h(px, pz), WL - 0.6), pz, R() * 6.28, 0.7 + R() * 0.6]);
+      if (R() < patch * 0.7 * (this.place && this.place.reedK !== undefined ? this.place.reedK : 1)) K.reed.items.push([px, Math.max(this.h(px, pz), this.wlAt(px, pz) - 0.6), pz, R() * 6.28, 0.7 + R() * 0.6]);
     }
+    // the place's own scattering (its kits, and anything of the valley's it wants more of)
+    if (this.place && this.place.scatter) { await progress('Laying out ' + (this.place.scatterLabel || 'the land'), 0.8); this.place.scatter(this, K, R, { add, clear }); }
     // cells + matrices + meshes (as in the valley)
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sv = new THREE.Vector3(), pv = new THREE.Vector3();
     const CAPS = this.Q.caps;
@@ -570,7 +647,8 @@ export class RegionWorld extends World {
       kind.cells = Array.from({ length: CN * CN }, () => []);
       kind.items.forEach((it, i) => {
         const [x, y, z, rot, s] = it;
-        q.setFromEuler(e.set(0, rot, 0)); m4.compose(pv.set(x, y - (kind.name === 'reed' || kind.name === 'lily' ? 0 : 0.15 * s), z), q, sv.set(s, s, s)); m4.toArray(kind.mats, i * 16);
+        const sink = kind.sink !== undefined ? kind.sink : (kind.name === 'reed' || kind.name === 'lily' ? 0 : 0.15);
+        q.setFromEuler(e.set(0, rot, 0)); m4.compose(pv.set(x, y - sink * s, z), q, sv.set(s, s, s)); m4.toArray(kind.mats, i * 16);
         kind.pos.set([x, y, z, s], i * 4);
         const cx = Math.min(CN - 1, Math.max(0, Math.floor((x + H0) / CELL))), cz = Math.min(CN - 1, Math.max(0, Math.floor((z + H0) / CELL)));
         kind.cells[cz * CN + cx].push(i);
@@ -578,7 +656,7 @@ export class RegionWorld extends World {
       kind.cells = kind.cells.map(a => Int32Array.from(a));
       kind.meshes = kind.geos.map((g, l) => {
         const cap = l === 3 ? CAPS[2] * 3 : (CAPS[l] ?? CAPS[CAPS.length - 1]);
-        const mesh = new THREE.InstancedMesh(g, mat, Math.max(1, Math.min(n, cap)));
+        const mesh = new THREE.InstancedMesh(g, kind.material ? kind.material(l) : mat, Math.max(1, Math.min(n, kind.cap ? kind.cap[l] ?? cap : cap)));
         mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.count = 0; mesh.frustumCulled = false;
         this.scene.add(mesh); return mesh;
       });
@@ -587,7 +665,7 @@ export class RegionWorld extends World {
     for (let j = 0; j < CN; j++) for (let i = 0; i < CN; i++) {
       let lo = 1e9, hi = -1e9;
       for (let a = 0; a <= 4; a++) for (let c = 0; c <= 4; c++) { const hh = this.h(-H0 + (i + a / 4) * CELL, -H0 + (j + c / 4) * CELL); lo = Math.min(lo, hh); hi = Math.max(hi, hh); }
-      this.cellH[(j * CN + i) * 2] = Math.min(lo, WL); this.cellH[(j * CN + i) * 2 + 1] = hi;
+      this.cellH[(j * CN + i) * 2] = Math.min(lo, this.wlAt(-H0 + (i + 0.5) * CELL, -H0 + (j + 0.5) * CELL)); this.cellH[(j * CN + i) * 2 + 1] = hi;
     }
     const maxR = Math.ceil(Math.max(...Object.values(K).map(k => k.dist[k.dist.length - 1])) / CELL) + 1;
     const offs = [];
@@ -632,6 +710,7 @@ export class RegionWorld extends World {
   }
 
   collide(p, r) {
+    if (this.place && this.place.collide) this.place.collide(this, p, r);   // the place's own solid things (the ruins' walls)
     if (this.wallDist(p.x, p.z) < WALL.inner + 2) return;      // in the wall's band only the wind holds a witch back
     const CELL = this.CELL, CN = this.CN, H0 = this.HALF;
     const ci = Math.floor((p.x + H0) / CELL), cj = Math.floor((p.z + H0) / CELL);
@@ -662,9 +741,9 @@ export class RegionWorld extends World {
   // checks against the map: the lake's area and the ridge's height, cut versus map (metres and square kilometres)
   measure() {
     const N = this.N, st = this.STEP; let lake = 0;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = -this.HALF + i * st, z = -this.HALF + j * st; if (this.HM[j * N + i] < WL && this.BM2[(j * N + i) * 4 + 2] > 127 && this.wallDist(x, z) > 0) lake++; }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = -this.HALF + i * st, z = -this.HALF + j * st; if (this.HM[j * N + i] < this.wlAt(x, z) && this.BM2[(j * N + i) * 4 + 2] > 127 && this.wallDist(x, z) > 0) lake++; }
     const P = this.D.border, ridge = [];
-    for (let i = 0; i < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % P.length], L = Math.hypot(bx - ax, bz - az); for (let t = 0; t < L; t += 10) ridge.push(this.h(ax + (bx - ax) * t / L, az + (bz - az) * t / L) - WL); }
+    for (let i = 0; i < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[(i + 1) % P.length], L = Math.hypot(bx - ax, bz - az); for (let t = 0; t < L; t += 10) { const x = ax + (bx - ax) * t / L, z = az + (bz - az) * t / L; ridge.push(this.h(x, z) - this.wlAt(x, z)); } }
     ridge.sort((a, b) => a - b);
     // the cut's shape against the map's, square by square (40 m), on land inside the border
     const C = this.D.coarse; let se = 0, n = 0;
