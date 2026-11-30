@@ -27,13 +27,16 @@ class Col {
 // ================================================================= Moonstair: a masonry tower with a stair wound round the outside
 function moonstair(A, K, o) {
   const H = o.h, R0 = 3.9, R1 = 3.3, rr = y => R0 + (R1 - R0) * y / H, a0 = o.a0;
+  // the Phone setting's tower (Chris's Pixel 7a, Nov 29: 34 frames a second on top, the tower alone 0.5 million triangles):
+  // the same stones cut with fewer, larger facets. SEG is how finely each stone is diced (metres).
+  const SEG = o.lite ? 0.3 : 0.08;
   // footing
   A.add(polySlab(6.6, 1.0, 8, 3, 0.02), stoneCol(STONE, 0.7, 1), 0, [0, 0.15, 0]);
   A.add(polySlab(5.2, 0.5, 8, 4, 0.02), stoneCol(STONE, 0.4, 2), 0, [0, 0.8, 0], [0, PI / 8, 0]);
   K.cyl(6.6, 6.6, 0.65, [0, 0, 0], 16);
   // the column: coursed masonry, crisp mortar lines, moss low down
   const CH = 0.62, prof = []; for (let y = 0; y < H; y += CH) { prof.push([rr(y) + 0.03, y], [rr(y + 0.05), y + 0.05], [rr(y + CH - 0.05), y + CH - 0.05], [rr(y + CH) + 0.03, y + CH]); }
-  const col = lathe(prof.filter(p => p[1] <= H), 176);
+  const col = lathe(prof.filter(p => p[1] <= H), o.lite ? 96 : 176);
   A.add(col, (v, n) => {
     const y = v.y, a = atan2(v.z, v.x), row = floor(y / CH), fy = y / CH - row, R = rr(y), u = a * R + (row % 2) * 0.6, c2 = floor(u / 1.2), fu = u / 1.2 - c2;
     if (fy < 0.06 || fy > 0.94 || fu < 0.035) return '#2a2636';
@@ -55,9 +58,9 @@ function moonstair(A, K, o) {
   for (let k = 0; k < N; k++) {
     const a = a0 + (k + 0.5) / N * sweep, y = (k + 1) * H / N, mid = (rr(y) + RAIL + 0.1) / 2, len = RAIL + 0.2 - rr(y) + 0.1;
     const p = [cos(a) * mid, y - 0.13, sin(a) * mid], r = [0, -a, 0];
-    A.add(hewn(len, 0.26, 1.18, { seed: 10 + k, chamfer: 0.06, rough: 0.012 }), stoneCol(STONE, 0.35, k), 0, p, r);
+    A.add(hewn(len, 0.26, 1.18, { seed: 10 + k, chamfer: 0.06, rough: 0.012, seg: SEG }), stoneCol(STONE, 0.35, k), 0, p, r);
     K.box(len, 0.26, 1.25, p, r);
-    if (k % 2 === 0) A.add(hewn(len * 0.55, 0.55, 0.5, { seed: 300 + k, chamfer: 0.08 }), stoneCol(STONE, 0.2, k + 9), 0, [cos(a) * (rr(y) + len * 0.3), y - 0.52, sin(a) * (rr(y) + len * 0.3)], r);
+    if (k % 2 === 0) A.add(hewn(len * 0.55, 0.55, 0.5, { seed: 300 + k, chamfer: 0.08, seg: SEG }), stoneCol(STONE, 0.2, k + 9), 0, [cos(a) * (rr(y) + len * 0.3), y - 0.52, sin(a) * (rr(y) + len * 0.3)], r);
     rail.push(V3(cos(a) * RAIL, y + 0.95, sin(a) * RAIL));
     if (k % 3 === 0) { A.add(wire([V3(cos(a) * RAIL, y, sin(a) * RAIL), V3(cos(a) * RAIL, y + 0.98, sin(a) * RAIL)], 0.03, IRON, 0, 2, 6)); A.add(new THREE.SphereGeometry(0.05, 8, 6), GOLD, 0.25, [cos(a) * RAIL, y + 1.0, sin(a) * RAIL]); }
     if (k % 14 === 7) { // a lantern hung out from the railing
@@ -79,7 +82,7 @@ function moonstair(A, K, o) {
   for (let k = 0; k < 28; k++) {
     const a = k / 28 * TAU; let da = ((a - arrive) % TAU + TAU) % TAU; if (da > PI) da -= TAU; if (da > -1.5 && da < 0.35) continue;
     const h = k % 2 ? 0.75 : 1.15, p = [cos(a) * 6.5, H + h / 2, sin(a) * 6.5], r = [0, -a, 0];
-    A.add(hewn(0.45, h, 1.25, { seed: 70 + k, chamfer: 0.06 }), stoneCol(STONE, 0.5, 70 + k), 0, p, r); K.box(0.5, h, 1.4, p, r);
+    A.add(hewn(0.45, h, 1.25, { seed: 70 + k, chamfer: 0.06, seg: SEG }), stoneCol(STONE, 0.5, 70 + k), 0, p, r); K.box(0.5, h, 1.4, p, r);
   }
   for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; A.add(new THREE.BoxGeometry(0.05, 0.01, 0.42), '#d8c8ff', -1.4, [cos(a) * 3.2, H + 0.07, sin(a) * 3.2], [0, -a, 0]); }
   A.add(new THREE.TorusGeometry(3.35, 0.04, 6, 96).rotateX(PI / 2), '#d8c8ff', -1.2, [0, H + 0.08, 0]);
@@ -543,7 +546,7 @@ export class Landmarks {
   async build(progress) {
     const W = this.world, h = (x, z) => W.h(x, z);
     await progress('Raising the Moonstair', 0.935);
-    { const gy = h(MOONSTAIR.x, MOONSTAIR.z); this.place(moonstair, [MOONSTAIR.x, gy, MOONSTAIR.z], 0, 5, { h: MOONSTAIR.h, turns: MOONSTAIR.turns, a0: Math.atan2(-525 - MOONSTAIR.z, 0 - MOONSTAIR.x) });
+    { const gy = h(MOONSTAIR.x, MOONSTAIR.z); this.place(moonstair, [MOONSTAIR.x, gy, MOONSTAIR.z], 0, 5, { h: MOONSTAIR.h, turns: MOONSTAIR.turns, a0: Math.atan2(-525 - MOONSTAIR.z, 0 - MOONSTAIR.x), lite: this.lite });
       this.marks.push({ x: MOONSTAIR.x, z: MOONSTAIR.z, name: MOONSTAIR.name }); this.tops = [{ x: MOONSTAIR.x, z: MOONSTAIR.z, y: gy + MOONSTAIR.h }]; }
     await progress('Raising the Windneedle', 0.94);
     { const gy = h(NEEDLE.x, NEEDLE.z); this.place(needle, [NEEDLE.x, gy, NEEDLE.z], 0, 9, { h: NEEDLE.h }); this.marks.push({ x: NEEDLE.x, z: NEEDLE.z, name: NEEDLE.name }); }

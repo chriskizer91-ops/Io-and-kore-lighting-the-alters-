@@ -51,6 +51,27 @@ Every region gets the same budget: **the home valley's own numbers above are the
 been run on Chris's MSI laptop and Pixel 7a (`Run all three settings`, then `Copy results`). If his laptop holds a
 smooth frame rate on 10M View, the budget can grow; if the phone struggles at 2 million, Phone gets trimmed.
 
+**Chris's Pixel 7a, Phone setting** (Nov 29, 18:22, the merged game; Mali-G710, 411×768 drawn at 1.5×; the screen
+tops out at 60 frames a second):
+
+| Spot | Frames a second (slowest moments) | Drawn | Draws |
+| --- | --- | --- | --- |
+| Spawn meadow | 60 (51) | 1.7 million | 156 |
+| Valley middle | 52 (50) | 1.6 million | 165 |
+| Old forest | 59 (41) | 1.8 million | 170 |
+| Lake shore | 52 (28) | 2.0 million | 157 |
+| Waterfall | 60 (51) | 1.3 million | 148 |
+| Moonstair top | 34 (20) | 2.2 million | 153 |
+| Rim, looking in | 60 (49) | 1.1 million | 97 |
+
+Loaded 7.2 million; whole valley 432 million. Reading: the phone is smooth up to about 1.8 million drawn and starts to
+dip at 2 million; the one weak spot is the high lookout. So Phone keeps its budget on the ground, and gets trimmed
+where the view opens up from high places. The laptop's numbers come Nov 30 afternoon.
+
+**Done (Nov 29):** on Phone the Moonstair is cut with fewer, larger facets (same stones, same look): the tower went from
+0.50 to 0.10 million triangles, and the view from its top from 2.17 to 1.76 million drawn (test browser, same view as
+the benchmark). Before and after: `docs/merge/43_moonstair_top_phone_before_after.jpg`.
+
 ## Fighting and calming (real time only)
 - **Beasts** are calmed (their spirit soothed), never killed. **Entities** are fought and cut loose.
 - **Blades:** no sword fighter. The witches are exceptionally skilled with ritual blades: Io a moon-crescent herb

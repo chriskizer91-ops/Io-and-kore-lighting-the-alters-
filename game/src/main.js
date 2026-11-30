@@ -86,7 +86,7 @@ async function start(preset) {
   star = new HollowStar(scene, world, parts, bolts);
   altars = new Altars(scene, world, parts);
   await prog('Raising your own altars', 0.93); raiseBuilt();
-  landmarks = new Landmarks(scene, world, solids); await landmarks.build(prog); solids.build(); world.stats.world += landmarks.tris;
+  landmarks = new Landmarks(scene, world, solids); landmarks.lite = preset === 'phone'; await landmarks.build(prog); solids.build(); world.stats.world += landmarks.tris;
   edges = new Edges({ scene, world, U, quality: preset }); await edges.build(prog); world.stats.world += edges.tris;
   edges.onAirship = yes => toast(yes ? 'You signal the airship.' : 'Not now.', 2400);
   great = new GreatSpells(scene, parts, world);
