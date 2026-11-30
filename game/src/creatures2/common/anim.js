@@ -163,6 +163,12 @@ PLANS.quad = (o, m, t, P, st) => {
       const toss = env(t, 0.55, 0.65, 0.75, 0.95);
       o.r('neck0', 0.4 * crouch + 0.3 * lunge - 0.7 * toss, 0, 0); o.r('head', 0.3 * crouch + 0.2 * lunge - 0.4 * toss, 0.3 * toss, 0); o.r('hips', -0.1 * crouch, 0, 0); o.root.z = 0.25 * lunge * H;
       for (const l of ['l_b', 'r_b']) o.r(l + 'u', 0.3 * crouch, 0, 0);
+    } else if (style === 'strike') { // deer hinds: rear up on the hind legs and strike down with the forefeet
+      const rear = env(t, 0.05, 0.42, 0.62, 1.0), hit = env(t, 0.42, 0.55, 0.62, 0.85), tuck = rear * (1 - hit);
+      o.r('hips', -0.36 * rear, 0, 0); o.r('spine', -0.06 * rear, 0, 0);
+      for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 0.42 * rear, 0, 0); o.r(l + 'l', -0.25 * rear, 0, 0); o.r(l + 'f', 0.2 * rear, 0, 0); }
+      for (const [l, k] of [['l_f', 1], ['r_f', 0.85]]) { o.r(l + 'u', (-0.45 * tuck - 0.6 * hit) * k, 0, 0); o.r(l + 'l', (-0.4 * tuck + 0.05 * hit) * k, 0, 0); o.r(l + 'f', (1.3 * tuck + 0.1 * hit) * k, 0, 0); }
+      o.r('neck0', -0.25 * rear + 0.2 * hit, 0, 0); o.r('head', 0.25 * rear, 0, 0); o.root.z = 0.12 * hit * H;
     } else {
       o.r('hips', -0.15 * crouch + 0.05 * lunge, 0, 0); o.r('neck0', -0.25 * crouch + 0.35 * lunge, 0, 0); o.r('head', 0.15 * crouch - 0.2 * lunge, 0, 0); o.r('jaw', 0.6 * bite, 0, 0);
       for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 0.35 * crouch - 0.4 * lunge, 0, 0); o.r(l + 'l', -0.4 * crouch + 0.3 * lunge, 0, 0); }
@@ -186,6 +192,11 @@ PLANS.quad = (o, m, t, P, st) => {
       for (const l of ['l_f', 'r_f']) { o.r(l + 'u', -0.5 * up, 0, (l[0] === 'l' ? -0.4 : 0.4) * up); o.r(l + 'l', -0.9 * up, 0, 0); }
       for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 1.0 * up, 0, 0); o.r(l + 'l', -0.4 * up, 0, 0); o.r(l + 'f', -0.5 * up, 0, 0); }
       o.root.y = 0.02 * up * H; tailWag(0.3 * up, 6);
+    } else if (g === 'kneel') { // the deer: down on the knees (the forefeet folded under), the head bowed low, then up again
+      const k = env(t, 0.2, 1.0, 1.9, 2.7);
+      for (const l of ['l_f', 'r_f']) { o.r(l + 'u', 0.25 * k, 0, 0); o.r(l + 'l', -1.15 * k, 0, 0); o.r(l + 'f', 2.3 * k, 0, 0); }
+      o.r('hips', 0.3 * k, 0, 0); for (const l of ['l_b', 'r_b']) { o.r(l + 'u', -0.3 * k, 0, 0); o.r(l + 'l', 0.1 * k, 0, 0); }
+      o.root.y = -0.2 * k * H; o.r('neck0', 0.7 * k, 0, 0); o.r('neck1', 0.25 * k, 0, 0); o.r('head', 0.35 * k, 0, 0); ears(0.25 * k); tailWag(0.25 * k, 6);
     } else if (g === 'nuzzle') { // badger: a slow nod and a snuffle
       const nod = env(t, 0.2, 0.7, 1.0, 1.4) + env(t, 1.4, 1.8, 2.1, 2.6); o.r('neck0', 0.4 * nod, 0, 0); o.r('head', 0.4 * nod, sin(t * 12) * 0.06 * nod, 0); ears(0.2 * nod); tailWag(0.2, 5);
     } else { // bow: front legs fold, head low (deer, boar)
@@ -195,7 +206,13 @@ PLANS.quad = (o, m, t, P, st) => {
     }
   } else if (m === 'wild') {
     const g = P.wild || 'graze', T = 6, c = t % T;
-    if (g === 'graze') { const down = env(c, 0.5, 1.2, 4.2, 5.0); o.r('neck0', 0.8 * down, sin(c * 0.6) * 0.1, 0); o.r('neck1', 0.4 * down, 0, 0); o.r('head', 0.3 * down + sin(c * 7) * 0.04 * down, 0, 0); o.r('jaw', abs(sin(c * 6)) * 0.08 * down, 0, 0); ears(0.1); tailWag(0.15, 2); }
+    if (g === 'graze' && typeof P.graze === 'object') { // the deer: the body tips forward, the neck swings down from the withers, the nose to the grass
+      const Gz = P.graze, down = env(c, 0.5, 1.4, 4.2, 5.1), nib = sin(c * 7) * 0.05 * down;
+      o.r('hips', Gz.pitch * down, 0, 0); o.root.y = -(Gz.drop || 0) * down * H;
+      for (const l of ['l_f', 'r_f']) { o.r(l + 'u', -Gz.pitch * down, 0, (l[0] === 'l' ? 1 : -1) * (Gz.splay || 0) * down); o.r(l + 'l', -0.08 * down, 0, 0); o.r(l + 'f', 0.08 * down, 0, 0); }
+      for (const l of ['l_b', 'r_b']) o.r(l + 'u', -Gz.pitch * down, 0, 0);
+      o.r('neck0', Gz.n0 * down, sin(c * 0.6) * 0.08 * down, 0); o.r('neck1', Gz.n1 * down, 0, 0); o.r('head', Gz.h * down + nib, 0, 0); o.r('jaw', abs(sin(c * 6)) * 0.06 * down, 0, 0); ears(0.1); tailWag(0.15, 2);
+    } else if (g === 'graze') { const down = env(c, 0.5, 1.2, 4.2, 5.0), G = P.graze || 1; o.r('neck0', 0.8 * G * down, sin(c * 0.6) * 0.1, 0); o.r('neck1', 0.4 * G * down, 0, 0); o.r('head', 0.3 * G * down + sin(c * 7) * 0.04 * down, 0, 0); o.r('jaw', abs(sin(c * 6)) * 0.08 * down, 0, 0); ears(0.1); tailWag(0.15, 2); }
     else if (g === 'dig') { const dig = env(c, 0.3, 0.6, 4.5, 5.0); o.r('hips', -0.2 * dig, 0, 0); o.r('neck0', 0.5 * dig, 0, 0); o.r('head', 0.4 * dig, 0, 0); o.r('l_fu', (-0.6 + sin(c * 14) * 0.5) * dig, 0, 0); o.r('r_fu', (-0.6 + sin(c * 14 + PI) * 0.5) * dig, 0, 0); o.r('l_fl', 0.5 * dig, 0, 0); o.r('r_fl', 0.5 * dig, 0, 0); }
     else if (g === 'root') { const d = env(c, 0.3, 0.8, 4.5, 5.2); o.r('neck0', 0.6 * d, 0, 0); o.r('head', 0.35 * d + sin(c * 9) * 0.12 * d, sin(c * 3) * 0.15 * d, 0); tailWag(0.3, 5); }
     else if (g === 'groom') { const gr = env(c, 0.3, 0.7, 4.3, 4.9); o.r('hips', -0.9 * gr, 0, 0); o.r('neck0', 0.5 * gr, 0, 0); o.r('head', 0.6 * gr + sin(c * 10) * 0.12 * gr, 0, 0); o.r('l_fu', -0.9 * gr + sin(c * 10) * 0.3 * gr, 0, -0.3 * gr); o.r('r_fu', -0.9 * gr + sin(c * 10) * 0.3 * gr, 0, 0.3 * gr); o.r('l_fl', -1.0 * gr, 0, 0); o.r('r_fl', -1.0 * gr, 0, 0); for (const l of ['l_b', 'r_b']) { o.r(l + 'u', 0.9 * gr, 0, 0); o.r(l + 'l', -0.6 * gr, 0, 0); } }

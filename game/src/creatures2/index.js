@@ -5,12 +5,13 @@
 import { byKey, CATALOG } from './catalog.js';
 import { makeBeast, makeBeastNow, loadBaked } from './common/beast.js';
 import { makeM7Beast, makeM7BeastNow } from './common/m7re.js';
+import { loadDeer, loadAntlers, makeDeer, makeDeerNow } from './common/deer.js';
 import { loadM7 } from '../m7.js';
 import { CLOCK } from './common/runtime.js';
 
 export async function build(e, o = {}) {
   if (e.needs) return placeholder(e);
-  if (e.kind === 'beast') return e.m7 ? makeM7Beast(e, o) : makeBeast(e, o);
+  if (e.kind === 'beast') return e.deer ? makeDeer(e, o) : e.m7 ? makeM7Beast(e, o) : makeBeast(e, o);
   if (e.build) return e.build(e, o);
   throw new Error('cannot build ' + e.key);
 }
@@ -23,13 +24,14 @@ const READY = new Map();
 export async function preload(keys, o = {}) {
   for (const k of keys) {
     const e = byKey[k]; if (!e || e.kind !== 'beast' || e.needs || READY.has(k)) continue;
-    if (e.m7) { if (e.m7src === 'coven') await (await import('./common/m7x.js')).loadM7x(e.m7); else await loadM7(); const d = e.antlers ? (await e.antlers()).default : null; READY.set(k, { A: d ? await loadBaked(d, o.small) : null, kb: d ? Math.round(JSON.stringify(d).length / 1024) : 0 }); }
+    if (e.deer) { READY.set(k, { B: await loadDeer(e.deer.coat, o.small), A: await loadAntlers(e, o.small) }); }
+    else if (e.m7) { if (e.m7src === 'coven') await (await import('./common/m7x.js')).loadM7x(e.m7); else await loadM7(); const d = e.antlers ? (await e.antlers()).default : null; READY.set(k, { A: d ? await loadBaked(d, o.small) : null, kb: d ? Math.round(JSON.stringify(d).length / 1024) : 0 }); }
     else { const d = (await e.data()).default; READY.set(k, { B: await loadBaked(d, o.small), kb: Math.round(JSON.stringify(d).length / 1024) }); }
   }
 }
 export function makeNow(key, o = {}) {
   const e = byKey[key], r = READY.get(key); if (!r) throw new Error('preload ' + key + ' first');
-  return e.m7 ? makeM7BeastNow(e, r.A, o, r.kb) : makeBeastNow(e, r.B, o, r.kb);
+  return e.deer ? makeDeerNow(e, r.B, r.A, o) : e.m7 ? makeM7BeastNow(e, r.A, o, r.kb) : makeBeastNow(e, r.B, o, r.kb);
 }
 // the game advances this once a frame (seconds) so every thread and vein moves in time: CLOCK.value += dt
 export { CATALOG, byKey, CLOCK };

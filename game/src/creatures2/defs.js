@@ -12,6 +12,7 @@ import * as eel from './bogmire/eel.src.js';
 import * as dfly from './mirrormere/dragonfly.src.js';
 import * as owl from './heartwood/owl.src.js';
 import * as props from './common/props.src.js';
+import * as deer from './common/deer.src.js';
 
 export const DEFS = {
   threadtile: { region: 'common', make: () => thread.make() },
@@ -42,4 +43,9 @@ export const DEFS = {
   antlers_red: { region: 'heartwood', make: () => antlers.make('red') },
   antlers_elk: { region: 'mirrormere', make: () => antlers.make('elk') },
   antlers_grove: { region: 'heartwood', make: () => antlers.make('grove') },
+  // the deer body (slip deer): one model under the red deer, the lake elk and the Elder Hart, painted three ways.
+  // tools/deerpack.py packs the three into common/deer.data.js; morph: the maned neck, blended per animal in the game.
+  deer_red: { region: 'common', make: () => deer.make('red'), morph: () => deer.make('red', { mane: 1 }) },
+  deer_elk: { region: 'common', make: () => deer.make('elk'), morph: () => deer.make('elk', { mane: 1 }) },
+  deer_hart: { region: 'common', make: () => deer.make('hart'), morph: () => deer.make('hart', { mane: 1 }) },
 };

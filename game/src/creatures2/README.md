@@ -20,3 +20,12 @@ Made by the `creatures` session (November 29, 2026). See `docs/slips/creatures.m
 
 To remake one: `cd tools && python3 swatches.py && node bake.mjs <key> && python3 pack.py <key>`, then rebuild the viewer.
 Proof pictures: `node bake.mjs <key> --hi && python3 clay.py <key>`; viewer pictures: `python3 shots.py <key>`.
+
+## The deer body (slip `deer`, November 29, 2026)
+The red deer hind and stag, the lake elk cow and bull and the Elder Hart share one new body (they were Chris's Rot-Stag
+before). `common/deer.src.js` is the source (1.5 million triangles, built on the kit's quad bones), painted three ways
+(red deer, lake elk, the Hart) and packed by `tools/deerpack.py` into one file, `common/deer.data.js`: one game model,
+one normal map and shadowing, three coats, the mane mask and the maned neck as a morph. `common/deer.js` builds an
+animal from its catalog row (`deer: { coat, mane, maneCol, maneK }`, plus its `antlers`, which sit on the new skull as
+they are). To remake it: `cd tools && python3 swatches.py && node bake.mjs deer_red deer_elk deer_hart && python3 deerpack.py`,
+then rebuild the viewer. Proof pictures: `node bake.mjs deer_red --hi && python3 clay.py deer_red`.

@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { byKey } from '../catalog.js';
 import { loadBaked, makeBaked } from '../common/runtime.js';
-const PROPS = { bell: () => import('../heartwood/bell.data.js'), antlers_grove: () => import('../heartwood/antlers_grove.data.js'), lamp: () => import('../bogmire/lamp.data.js') };
+const deerCoat = c => async () => { const D = (await import('../common/deer.data.js')).default; return { default: { ...D, alb: D.coats[c] } }; }; // the deer body (slip deer)
+const PROPS = { bell: () => import('../heartwood/bell.data.js'), antlers_grove: () => import('../heartwood/antlers_grove.data.js'), lamp: () => import('../bogmire/lamp.data.js'), deer_red: deerCoat('red'), deer_elk: deerCoat('elk'), deer_hart: deerCoat('hart') };
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#2a2430');
 const key = new THREE.DirectionalLight('#fff4e8', 2.8); key.position.set(3, 5, 4); sc.add(key); const rim = new THREE.DirectionalLight('#b8c4ff', 1.2); rim.position.set(-4, 2, -3); sc.add(rim); sc.add(new THREE.HemisphereLight('#e8e0f0', '#3a3040', 0.9));
