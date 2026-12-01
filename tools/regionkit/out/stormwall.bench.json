@@ -1,0 +1,410 @@
+{
+ "region": {
+  "phone": {
+   "region": "stormwall",
+   "preset": "phone",
+   "load": 26.5,
+   "rows": [
+    {
+     "name": "Start, on the shingle",
+     "x": 12,
+     "z": -1496,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1336373,
+     "draws": 384
+    },
+    {
+     "name": "Swimming in the cove",
+     "x": -28,
+     "z": -1221,
+     "fps": 4,
+     "low": 4,
+     "drawn": 866415,
+     "draws": 337
+    },
+    {
+     "name": "On the headland",
+     "x": -24,
+     "z": 792,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1288389,
+     "draws": 315
+    },
+    {
+     "name": "Across the cove, looking back",
+     "x": -67,
+     "z": -946,
+     "fps": 6,
+     "low": 5,
+     "drawn": 664741,
+     "draws": 61
+    },
+    {
+     "name": "High on the cliffs, looking in",
+     "x": -900,
+     "z": -372,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1287315,
+     "draws": 283
+    },
+    {
+     "name": "The wall, up close",
+     "x": -924,
+     "z": -396,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1377373,
+     "draws": 141
+    },
+    {
+     "name": "In the air over the coast",
+     "x": -104,
+     "z": -688,
+     "fps": 5,
+     "low": 5,
+     "drawn": 825563,
+     "draws": 246
+    }
+   ],
+   "loaded": 844998,
+   "whole": 448279295,
+   "stats": {
+    "world": 448279295.3412668,
+    "per": {
+     "oak": 0,
+     "birch": 230,
+     "willow": 0,
+     "pine": 467,
+     "cap": 0,
+     "rock": 16471,
+     "bush": 2399,
+     "crystal": 1199,
+     "fern": 13465,
+     "shroom": 8374,
+     "lily": 1991,
+     "reed": 12478,
+     "seacliff": 376,
+     "shingle": 159,
+     "stack": 7
+    },
+    "grassBlades": 75125266.93139479,
+    "flowers": 2228371.585536605,
+    "terrain": 18849800,
+    "props": 16869562.00000001,
+    "trees": 697,
+    "wall": 19087818
+   },
+   "sizeM": 4800,
+   "check": {
+    "lakeKm2": 2.109190760644675,
+    "ridgeMedian": 266.94746066838087,
+    "ridgeHighest": 762.9683789779634,
+    "ridgeLowest": -12.25542704464875,
+    "shapeRms": 35.42992387317055,
+    "areaKm2": 7.545408
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "",
+      "n": 4467,
+      "near": 3914,
+      "far": 592
+     },
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 399,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 19087818
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "stormwall",
+   "preset": "laptop",
+   "load": 27.2,
+   "rows": [
+    {
+     "name": "Start, on the shingle",
+     "x": 12,
+     "z": -1496,
+     "fps": 2,
+     "low": 1,
+     "drawn": 2888462,
+     "draws": 401
+    },
+    {
+     "name": "Swimming in the cove",
+     "x": -28,
+     "z": -1221,
+     "fps": 3,
+     "low": 2,
+     "drawn": 893352,
+     "draws": 350
+    },
+    {
+     "name": "On the headland",
+     "x": -24,
+     "z": 792,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2479358,
+     "draws": 334
+    },
+    {
+     "name": "Across the cove, looking back",
+     "x": -67,
+     "z": -946,
+     "fps": 4,
+     "low": 3,
+     "drawn": 739340,
+     "draws": 78
+    },
+    {
+     "name": "High on the cliffs, looking in",
+     "x": -900,
+     "z": -372,
+     "fps": 2,
+     "low": 1,
+     "drawn": 2724112,
+     "draws": 297
+    },
+    {
+     "name": "The wall, up close",
+     "x": -924,
+     "z": -396,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3028642,
+     "draws": 154
+    },
+    {
+     "name": "In the air over the coast",
+     "x": -104,
+     "z": -688,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1139876,
+     "draws": 256
+    }
+   ],
+   "loaded": 899885,
+   "whole": 1034569534,
+   "stats": {
+    "world": 1034569534.0110205,
+    "per": {
+     "oak": 0,
+     "birch": 230,
+     "willow": 0,
+     "pine": 467,
+     "cap": 0,
+     "rock": 16471,
+     "bush": 2399,
+     "crystal": 1199,
+     "fern": 13465,
+     "shroom": 8374,
+     "lily": 1991,
+     "reed": 12478,
+     "seacliff": 376,
+     "shingle": 159,
+     "stack": 7
+    },
+    "grassBlades": 187813167.32848698,
+    "flowers": 4456743.17107321,
+    "terrain": 18849800,
+    "props": 21874318.000000022,
+    "trees": 697,
+    "wall": 19087818
+   },
+   "sizeM": 4800,
+   "check": {
+    "lakeKm2": 2.109190760644675,
+    "ridgeMedian": 266.94746066838087,
+    "ridgeHighest": 762.9683789779634,
+    "ridgeLowest": -12.25542704464875,
+    "shapeRms": 35.42992387317055,
+    "areaKm2": 7.545408
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "",
+      "n": 4467,
+      "near": 3914,
+      "far": 592
+     },
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 399,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 19087818
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "stormwall",
+   "preset": "ultra",
+   "load": 28.0,
+   "rows": [
+    {
+     "name": "Start, on the shingle",
+     "x": 12,
+     "z": -1496,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5802362,
+     "draws": 404
+    },
+    {
+     "name": "Swimming in the cove",
+     "x": -28,
+     "z": -1221,
+     "fps": 3,
+     "low": 2,
+     "drawn": 967679,
+     "draws": 355
+    },
+    {
+     "name": "On the headland",
+     "x": -24,
+     "z": 792,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4410604,
+     "draws": 333
+    },
+    {
+     "name": "Across the cove, looking back",
+     "x": -67,
+     "z": -946,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1340846,
+     "draws": 80
+    },
+    {
+     "name": "High on the cliffs, looking in",
+     "x": -900,
+     "z": -372,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5454601,
+     "draws": 303
+    },
+    {
+     "name": "The wall, up close",
+     "x": -924,
+     "z": -396,
+     "fps": 1,
+     "low": 1,
+     "drawn": 5907888,
+     "draws": 154
+    },
+    {
+     "name": "In the air over the coast",
+     "x": -104,
+     "z": -688,
+     "fps": 2,
+     "low": 1,
+     "drawn": 2304548,
+     "draws": 256
+    }
+   ],
+   "loaded": 964105,
+   "whole": 1709705537,
+   "stats": {
+    "world": 1709705536.98623,
+    "per": {
+     "oak": 0,
+     "birch": 230,
+     "willow": 0,
+     "pine": 467,
+     "cap": 0,
+     "rock": 16471,
+     "bush": 2399,
+     "crystal": 1199,
+     "fern": 13465,
+     "shroom": 8374,
+     "lily": 1991,
+     "reed": 12478,
+     "seacliff": 376,
+     "shingle": 159,
+     "stack": 7
+    },
+    "grassBlades": 317837667.78667027,
+    "flowers": 6685114.756609815,
+    "terrain": 18849800,
+    "props": 29040614.000000097,
+    "trees": 697,
+    "wall": 19087818
+   },
+   "sizeM": 4800,
+   "check": {
+    "lakeKm2": 2.109190760644675,
+    "ridgeMedian": 266.94746066838087,
+    "ridgeHighest": 762.9683789779634,
+    "ridgeLowest": -12.25542704464875,
+    "shapeRms": 35.42992387317055,
+    "areaKm2": 7.545408
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "",
+      "n": 4467,
+      "near": 3914,
+      "far": 592
+     },
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 399,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 19087818
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

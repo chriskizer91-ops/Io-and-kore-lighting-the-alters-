@@ -174,7 +174,7 @@ export class RegionWorld extends World {
     for (let t = 0; t < 4000; t += 4) { const x = sp.x + dx / L * t, z = sp.z + dz / L * t, s = W.shoreAt(x, z); if (s < 0) wet = true; if (wet && s > 8) { fx = x; fz = z; break; } }
     const lake = { x: (sp.x + fx) / 2, z: (sp.z + fz) / 2 };
     const NM = (this.place && this.place.bench) || {};
-    return [
+    const list = [
       { name: NM.spawn || 'Spawn on the shore', x: sp.x, z: sp.z, look: [mid.x, mid.z], pitch: 0.2 },
       { name: NM.lake || 'Swimming in the lake', x: lake.x, z: lake.z, look: [fx, fz], pitch: 0.15 },
       { name: NM.forest || 'Deep forest', x: forest.x, z: forest.z, look: [mid.x, mid.z], pitch: 0.2 },
@@ -183,6 +183,8 @@ export class RegionWorld extends World {
       { name: NM.wall || 'The wall, up close', x: wallIn.x, z: wallIn.z, look: [wallIn.x * 2 - mid.x, wallIn.z * 2 - mid.z], pitch: 0.12 },
       { name: NM.air || 'In the air over the crater', x: mid.x, z: mid.z, air: 180, look: [crest.x, crest.z], pitch: 0.45 },
     ];
+    // a place without a lake picks its own spots for the ones that need water (Northwood, Harvest Downs)
+    return this.place && this.place.stops ? this.place.stops(this, list) : list;
   }
 
   // ---------------------------------------------------------------- building the land
@@ -303,6 +305,8 @@ export class RegionWorld extends World {
     const still = sd < 1.5 ? 1 : 0;
     const sand = Math.max(w.sand, w.desert);
     BM2[o] = wet * 255; BM2[o + 1] = gravel * 255; BM2[o + 2] = still * 255; BM2[o + 3] = sand * 255;
+    // the place's own ground colours on top (Harvest Downs' fields, the Stormwall's shingle and heath)
+    if (this.place && this.place.paint) this.place.paint(this, x, z, h, slope, sd, w, BM, BM2, o);
   }
 
   // a dry, gentle spot on the shore, from the cut's suggestion; the trees keep clear of it
@@ -355,9 +359,9 @@ export class RegionWorld extends World {
   // ---------------------------------------------------------------- the land: chunks, each with four levels of detail
   terrainMaterial() {
     return new THREE.ShaderMaterial({
-      uniforms: { ...U, uB2: this.uB2, uWLT: this.uWLT },
+      uniforms: { ...U, uB2: this.uB2, uWLT: this.uWLT, uSandC: { value: new THREE.Color(...(this.place && this.place.sandColor || [0.16, 0.13, 0.09])) } },   // a place may tint its bare ground (Harvest Downs' fields)
       vertexShader: `varying vec3 vW; varying vec3 vN; void main(){ vW=position; vN=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
-      fragmentShader: GLSL + `uniform sampler2D uB2; uniform sampler2D uWLT; varying vec3 vW; varying vec3 vN;
+      fragmentShader: GLSL + `uniform sampler2D uB2; uniform sampler2D uWLT; uniform vec3 uSandC; varying vec3 vW; varying vec3 vN;
       void main(){ vec2 uv=hmUV(vW.xz); vec4 b=texture2D(uB,uv); vec4 b2=texture2D(uB2,uv); vec3 n=normalize(vN);
         float fd=smoothstep(40.,160.,distance(vW,uCam)); float n1=mix(vnoise(vW.xz*0.35),0.5,fd*0.7), n2=vnoise(vW.xz*0.05), n3=mix(vnoise(vW.xz*1.9),0.5,fd);
         vec3 moss=mix(vec3(0.05,0.12,0.04),vec3(0.08,0.17,0.05),n2);
@@ -365,7 +369,7 @@ export class RegionWorld extends World {
         litter=mix(litter,vec3(0.07,0.045,0.03),smoothstep(0.55,0.8,n2)*0.6);   // pine needles: a warmer brown
         vec3 rockc=mix(vec3(0.07,0.065,0.095),vec3(0.13,0.12,0.16),n3);
         vec3 c=mix(moss,litter,b.g); c=mix(c,vec3(0.11,0.06,0.16),smoothstep(0.6,0.85,n2)*0.5*(1.-b.g));
-        c=mix(c,vec3(0.16,0.13,0.09)*(0.8+0.4*n3),b2.a);                          // sand
+        c=mix(c,uSandC*(0.8+0.4*n3),b2.a);                                          // sand
         c=mix(c,rockc,max(b.a,smoothstep(0.65,0.45,n.y)));
         float pebble=smoothstep(0.35,0.75,vnoise(vW.xz*3.1))*0.6+0.4*n3;
         c=mix(c,mix(vec3(0.09,0.085,0.1),vec3(0.17,0.15,0.17),pebble),b2.g*(1.-fd*0.6));  // gravel on the beaches

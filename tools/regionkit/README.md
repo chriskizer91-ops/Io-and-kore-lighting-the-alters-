@@ -29,7 +29,19 @@ installed once (`cd game && npm install`).
      land starts to climb (Bogmire Fen).
    - `lake-basins`: several small lakes near the spot (`lakeReach`, metres) and all the land that drains into any of
      them: a basin of basins, bounded by the ridge lines round the group (the Heartwood: four lakes).
-   - New shapes (a coast, a ridge line) are a new `method` in `find_region()`: return a mask of the cells inside.
+   - `ridge-walk`: a forest with no water to bound it (Northwood): as far as you could walk from the spot before the
+     ridges, the walk costing more the higher the ground climbs above the forest's own middle height (`floor`: the
+     height percentile that is free, `climb`: metres that double the cost) and the steeper it is (`steep`). `reach` is
+     the walk's length in metres; the border pulls in to the ridge flanks and runs out along the low ground.
+   - `coast-band`: a slim band along a coast (the Stormwall): the mainland within `inland` metres of the sea, `reach`
+     metres either way along the coast's own direction from the spot, and the sea within `offshore` metres of that
+     shore. The sea is the region's main water (lifted to the game's water level).
+   - New shapes are a new `method` in `find_region()`: return a mask of the cells inside.
+   - `remap`: read the map's ground kinds as this place's own in the cut (`{"mesa": "grass"}`); `"sea": "lake"` makes
+     the sea the region's still water, so it gets a shore, beaches and a bed (the Stormwall).
+   - `ring`: a river round the region just inside its border (Harvest Downs): a water-level field whose level follows
+     the lowest land within `ring` metres of the border, smoothed, so the river runs gently downhill round the vale
+     while the vale itself stays dry. The wall kit's `river` shape then cuts its channel.
    `reach` is the size lever (metres from the region's heart). `margin` is real land kept outside the border (200 m)
    so the far side of the wall is not a cliff edge. `wall` names the wall on foot. `spawn: "shore"` starts by water.
    Water at more than one level: `"levels": true` (each small lake at its own height) or `"fen": true` (the fen's
@@ -71,6 +83,16 @@ the look of its water, its own ground (`ground`, `bowl`: the fen's peat banks an
 - Cutting it again: `python3 tools/regionkit/cut.py <id>`, `sh tools/regionkit/farland.sh <id>`,
   `node tools/regionkit/build.mjs <id>`; pictures `python3 tools/regionkit/shots_place.py <id>`; the edge tested
   `python3 tools/regionkit/edge_test.py <id>` (walking and flying at it; `out/<id>.edge.json`).
+
+### What a place file can also give (added by `lands5`)
+- `ground(world, x, z, h, L, sd, w)`: the region builder only reads the wall kit's water shapes (deep water, river,
+  shore); a place raises its own land shapes (ridge, downs, cliff) here (Northwood, Harvest Downs, the Stormwall).
+- `paint(world, x, z, h, slope, sd, w, BM, BM2, o)`: changes the ground's channels after the builder's own paint (the
+  fields' colours, the shingle). `sandColor: [r, g, b]`: the colour of the bare-ground (sand) channel (the fields'
+  gold-brown earth); others keep the old sand colour.
+- `stops(world, list)`: replaces benchmark stops that need a lake (a dry place's "lake" and "far shore" stops).
+- `side(world, x, z, 'land' | 'sea')` with layers marked `side` in `game/src/edges/places.js`: a wall piece for one
+  side of the border only (the Stormwall's sea stacks on the sea side, rock faces along the land side's cliffs).
 
 ## How the land is made (the method)
 

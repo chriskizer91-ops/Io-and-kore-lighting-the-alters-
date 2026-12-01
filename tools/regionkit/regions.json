@@ -94,5 +94,99 @@
     "r": 34
    }
   ]
+ },
+ "northwood": {
+  "n": 5,
+  "name": "Northwood",
+  "at": [
+   1180,
+   676
+  ],
+  "method": "ridge-walk",
+  "kinds": [
+   "pine",
+   "leafy",
+   "grass"
+  ],
+  "reach": 1730,
+  "climb": 60,
+  "steep": 1.5,
+  "margin": 200,
+  "wall": "Trees too thick, and ridges",
+  "edge": "northwood",
+  "floor": 70
+ },
+ "harvest": {
+  "n": 6,
+  "name": "Harvest Downs",
+  "at": [
+   1900,
+   244
+  ],
+  "method": "kind-patch",
+  "kinds": [
+   "farm"
+  ],
+  "reach": 1400,
+  "margin": 200,
+  "wall": "High downs and a wide river around the vale",
+  "edge": "harvest",
+  "sites": [
+   {
+    "name": "The windmill",
+    "at": [
+     1926,
+     252
+    ],
+    "r": 18
+   },
+   {
+    "name": "The great barn",
+    "at": [
+     1862,
+     254
+    ],
+    "r": 42
+   },
+   {
+    "name": "The north farm",
+    "at": [
+     1902,
+     196
+    ],
+    "r": 34
+   },
+   {
+    "name": "The east farm",
+    "at": [
+     2010,
+     220
+    ],
+    "r": 30
+   }
+  ],
+  "ring": 160
+ },
+ "stormwall": {
+  "n": 7,
+  "name": "The Stormwall",
+  "at": [
+   4300,
+   1750
+  ],
+  "method": "coast-band",
+  "reach": 2150,
+  "inland": 820,
+  "offshore": 220,
+  "margin": 200,
+  "wall": "The sea on one side, sheer cliffs and peaks on the other",
+  "edge": "stormwall",
+  "spawn": "shore",
+  "remap": {
+   "sea": "lake",
+   "mesa": "grass",
+   "desert": "grass",
+   "rock": "grass"
+  }
  }
 }

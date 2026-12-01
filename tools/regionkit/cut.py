@@ -69,7 +69,9 @@ def find_region(spec, H, K):
     ax, ay = spec['at']; cy, cx = int(ay // 4), int(ax // 4)
     W = 90                                                    # a 7.2 km window round the spot
     r0, c0 = cy - W, cx - W
-    h = H[r0:cy + W + 1, c0:cx + W + 1].copy(); k = K[r0:cy + W + 1, c0:cx + W + 1].copy()
+    # (a window running off the map's edge, as Harvest Downs' does at the north coast, is filled with deep sea)
+    Hp = np.pad(H, W, constant_values=-200.0); Kp = np.pad(K, W, constant_values=KIND['sea'])
+    h = Hp[r0 + W:cy + 2 * W + 1, c0 + W:cx + 2 * W + 1].copy(); k = Kp[r0 + W:cy + 2 * W + 1, c0 + W:cx + 2 * W + 1].copy()
     method, reach = spec['method'], float(spec.get('reach', 1000))
     notes = {}
     if method == 'crater-lake':
@@ -108,15 +110,62 @@ def find_region(spec, H, K):
         lab, n = ndimage.label(ok)
         heart = lab == lab[W, W]
         region = heart & (dist <= reach)
+    elif method == 'ridge-walk':
+        # a forest with no water to bound it (Northwood): as far as you could walk from the spot before the ridges, the
+        # walk costing more the higher the ground climbs above the forest floor and the steeper it is, so the border pulls
+        # in to the ridge flanks and runs out along the low ground between them
+        from skimage.graph import MCP_Geometric
+        dist = np.hypot(*np.mgrid[-W:W + 1, -W:W + 1]) * DP
+        low = float(np.percentile(h[dist <= reach], float(spec.get('floor', 50)))); notes['low_m'] = round(low, 1)
+        gy, gx = np.gradient(h, DP); slope = np.hypot(gy, gx)
+        cost = 1.0 + np.maximum(0.0, h - low) / float(spec.get('climb', 60)) + slope * float(spec.get('steep', 4))
+        cost[k == KIND['sea']] = 1e3
+        cum, _ = MCP_Geometric(cost).find_costs([(W, W)])
+        region = (cum * DP <= reach) & np.isin(k, [KIND[s_] for s_ in spec.get('kinds', ['pine', 'leafy', 'grass'])])
+        lab, n = ndimage.label(region); region = lab == lab[W, W]
+        heart = np.zeros_like(region)
+    elif method == 'coast-band':
+        region, heart = coast_band(spec, h, k, W, reach, notes)
     else:
         sys.exit('unknown method ' + method)
     region = smooth_mask(region)
-    # the region's main water: the crater's lake, or else the biggest lake inside the region (if it has one)
+    # the region's main water: the crater's lake, or else the biggest lake inside the region (if it has one); on a
+    # coast, the sea inside the border
     if method == 'crater-lake': water = heart
+    elif method == 'coast-band': water = heart & region
     else:
         lab, n = ndimage.label((k == KIND['lake']) & region)
         water = lab == (np.argmax(np.bincount(lab.ravel())[1:]) + 1) if n else np.zeros_like(region)
     return r0, c0, h, k, region, water, notes
+
+
+def coast_band(spec, h, k, W, reach, notes):
+    """A slim band of land along a coast (the Stormwall): the mainland within `inland` metres of the sea, `reach` metres
+    either way along the coast from the spot, and the sea within `offshore` metres of that shore (so the beach and the
+    shallows are inside and the border on that side runs out on the water). The land side's border falls across the
+    headlands and the coves alike; the wall there is the edges' cliff (land side only, `side` in the place file)."""
+    sea = k == KIND['sea']
+    lab, n = ndimage.label(sea); edge_l = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    ocean = np.isin(lab, list(edge_l))                                   # the open sea (not a pond inland)
+    land = ~ocean; lab2, n2 = ndimage.label(land)
+    main = lab2 == (np.argmax(np.bincount(lab2.ravel())[1:]) + 1)        # the mainland (offshore islands left out)
+    dsea = ndimage.distance_transform_edt(~ocean) * DP                   # metres to the sea, on land
+    dland = ndimage.distance_transform_edt(~main) * DP                   # metres from the mainland, at sea
+    # along the coast: the coast's own direction near the spot (its shore points, their main axis), so a coast that
+    # runs a little off north-south is followed
+    shore = main & ndimage.binary_dilation(ocean)
+    pts = np.argwhere(shore).astype(float); near = pts[np.hypot(pts[:, 0] - W, pts[:, 1] - W) * DP <= reach * 1.2]
+    c = near - near.mean(0); ev = np.linalg.eigh(c.T @ c)[1][:, -1]          # (row, col) unit vector along the coast
+    rr, cc = np.mgrid[0:k.shape[0], 0:k.shape[1]]
+    along = np.abs((rr - W) * ev[0] + (cc - W) * ev[1]) * DP
+    inl = float(spec.get('inland', 900)); off = float(spec.get('offshore', 220))
+    band = main & (dsea <= inl) & (along <= reach)
+    water = ocean & (dland <= off) & (along <= reach)
+    region = band | water
+    lab3, n3 = ndimage.label(region); region = lab3 == np.argmax(np.bincount(lab3.ravel())[1:]) + 1
+    notes['coast_km'] = round(2 * reach / 1000, 2); notes['inland_m'] = inl; notes['offshore_m'] = off
+    notes['coast_axis_deg'] = round(float(np.degrees(np.arctan2(ev[1], -ev[0]))), 1)   # 0 = north-south
+    return region, ocean
 
 
 def border_points(region, tol_px=0.35):
@@ -152,6 +201,7 @@ def main():
     # the main water's level on the map; the cut is lifted so it sits at the game's water level (with no water, the
     # lowest ground inside sits just above it)
     wl_map = float(np.median(h[heart])) if heart.any() else float(np.percentile(h[region], 3)) - 1.0
+    if spec['method'] == 'coast-band': wl_map = 0.0                      # a coast's main water is the sea, at the map's sea level
     # still water at more than one level (`levels`: small lakes, each at its own height; a fen's channels and pools,
     # whose surface follows the flat land gently downstream): a level field, the level of the nearest water body
     lev = None
@@ -172,6 +222,18 @@ def main():
         inside_wet = wet & region
         if inside_wet.any(): wl_map = float(np.percentile(lev[inside_wet], 2 if spec.get('fen') else 50)) if spec.get('fen') else wl_map
         notes['levels_m'] = sorted({round(float(v), 1) for v in np.unique(np.round(lev[inside_wet]))})[:12] if inside_wet.any() else []
+    if spec.get('ring'):
+        # a river round the vale (Harvest Downs): its water follows the land just inside the border (the band's lowest
+        # ground near each spot, smoothed, so it runs gently downhill round the ring); deeper inside, the level sits far
+        # under the ground, so the vale itself stays dry
+        band = float(spec['ring']); s_ = max(3, int(round(200 / DP))) | 1
+        dw = ndimage.distance_transform_edt(region) * DP
+        ring = region & (dw <= band)
+        lo_ = ndimage.minimum_filter(np.where(ring, h, 1e4), size=s_)
+        idx = ndimage.distance_transform_edt(~ring, return_indices=True)[1]
+        rl = ndimage.gaussian_filter(lo_[idx[0], idx[1]], 2.0) - 1.5
+        lev = np.where(dw > band + 80, h - 80.0, np.where(dw > band, rl + (h - 80.0 - rl) * (dw - band) / 80.0, rl))
+        notes['ring_m'] = band; notes['ring_levels_m'] = [round(float(np.percentile(rl[ring], q)), 1) for q in (5, 50, 95)]
     yoff = WL - wl_map
 
     # the frame: the border's box plus the margin, made square (the game's ground pictures are square)
@@ -188,6 +250,15 @@ def main():
     gr0, gc0, gn = r0 + fr0 - PAD, c0 + fc0 - PAD, side + 2 * PAD
     Hc = H[gr0:gr0 + gn, gc0:gc0 + gn] + yoff
     Kc = K[gr0:gr0 + gn, gc0:gc0 + gn]
+    if spec.get('remap'):
+        # the map's ground kinds read as this place's own (the Stormwall: the map paints its coast range as mesa and
+        # desert; here it is granite and sea heath). `sea` -> `lake` makes the sea the region's still water: the region
+        # builder then gives it a shore, beaches and a bed deepening from the shore (its floor is lifted to within a metre
+        # of the water so it stays one level of water).
+        Kc = Kc.copy(); Hc = Hc.copy()
+        for a, b in spec['remap'].items():
+            m = Kc == KIND[a]; Kc[m] = KIND[b]
+            if a == 'sea' and b == 'lake': Hc[m] = np.maximum(Hc[m], WL - 1.0)
     Lc = None
     if lev is not None:
         # the level field over the coarse grid (the window holds it; outside the window, the nearest edge value)
