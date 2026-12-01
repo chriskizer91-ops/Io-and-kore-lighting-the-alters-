@@ -21,7 +21,7 @@ export const PLACES = [
   { id: 'harvest', n: 6, chapter: 'VI', title: 'The Reaping', name: 'Harvest Downs', atlas: [1900, 244], page: 'region-harvest.html', land: 'in a fallow field' },
   { id: 'stormwall', n: 7, chapter: 'VII', title: 'Cliffs of the Wrecklight', name: 'The Stormwall', atlas: [4300, 1750], page: 'region-stormwall.html', land: 'on the causeway at low tide' },
   { id: 'frostcrown', n: 8, chapter: 'VIII', title: 'Crown of Frost', name: 'Frostcrown Peaks', atlas: [3532, 796], page: 'region-frostcrown.html', land: 'below the snow line' },
-  { id: 'redmesas', n: 9, chapter: 'IX', title: 'The Third Sun', name: 'Red Mesas', atlas: [3916, 1492], page: 'region-redmesas.html', land: 'on a mesa top' },
+  { id: 'redmesas', n: 9, chapter: 'IX', title: 'The Third Sun', name: 'Red Mesas', atlas: [3916, 1492], page: 'region-mesas.html', land: 'on a mesa top' },
   { id: 'glass', n: 10, chapter: 'X', title: 'The Hourglass', name: 'Glass Desert', atlas: [3436, 2020], page: 'region-glass.html', land: "at the caravan town's ruin" },
   { id: 'heartisle', n: 11, chapter: 'XI', title: 'The Eleventh Altar', name: 'The Heartisle', atlas: [2356, 1252], page: 'region-heartisle.html', land: 'on the Heartisle, for the first time in his life' },
 ];
