@@ -1,2 +1,2 @@
 // Written by build.mjs: the bytes of each baked kit piece.
-export default {"barn":2090941,"bulrush":191158,"corn":400684,"fallenpine":487241,"hedgerow":899400,"lilypads":304489,"peatbank":235592,"reedbed":370346,"ruinhouse":2090983,"ruinroof":346147,"seacliff":1873624,"shingle":560886,"wheat":461086,"windmill":1451106};
+export default {"barn":2090941,"bulrush":191158,"butte":235463,"canyonwall":392234,"cliffdwelling":371091,"corn":400684,"crevasse":442732,"fallenpine":487241,"glassdune":223380,"glassshards":381789,"hedgerow":899400,"icewall":422075,"lilypads":304489,"peatbank":235592,"reedbed":370346,"ruinhouse":2090983,"ruinroof":346147,"scrub":459299,"seacliff":1873624,"shingle":560886,"snowdrift":252931,"suntemple":349551,"wheat":461086,"windmill":1451106};

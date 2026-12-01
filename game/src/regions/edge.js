@@ -182,11 +182,23 @@ export class RegionEdge {
     // the haze thins when you are up over the wall or high in the air, so you can see out
     const k = 1 - 0.55 * Math.max(sm(0.9, 1.05, fx.d), sm(120, 380, cam.y - this.o.world.wlAt(cam.x, cam.z)));
     U.uFogDensity.value = this.fog0 * k; if (scene.fog) scene.fog.density = this.sfog0 * k;
+    if (this.o.place.storm) this.storm(cam);   // (lands8) a whiteout or a sandstorm thickens and pales the haze near the wall
     const s = this.state, hard = !player.ground && s.d > 1.1 && s.out > 0.55 && s.want > 2;
     this.pushT = hard ? this.pushT + dt : Math.max(0, this.pushT - dt * 0.5);
     if (!this.prompt.open && this.pushT > 1.0 && this.cool <= 0) { this.prompt.show(); this.asked = (this.asked || 0) + 1; }
     if (this.prompt.open) { if (s.d < 1.0 || player.ground) this.awayT = (this.awayT || 0) + dt; else this.awayT = 0; if (this.awayT > 2) { this.prompt.hide(); this.awayT = 0; } }
     return fx;
+  }
+  // (lands8) the storm at the wall (place.storm = { from, to (edgeD), thick (the haze grows by 1 + thick), col, mix }):
+  // walking or flying into it, the haze closes in and takes the storm's colour (white snow, blowing sand), so the land
+  // past the wall is lost in it; it clears again as you come back in
+  storm(cam) {
+    const S = this.o.place.storm, { U, scene, world } = this.o;
+    if (!this.fogC0) { this.fogC0 = U.uFogColor.value.clone(); this.stormC = new THREE.Color(...S.col); this.sfogC0 = scene.fog ? scene.fog.color.clone() : null; }
+    const e = Math.min(world.edgeD(cam.x, cam.z), this.reg.dist(cam.x, cam.z)), t = sm(S.from, S.to, e);
+    this.stormT = t;
+    U.uFogDensity.value *= 1 + S.thick * t; if (scene.fog) scene.fog.density *= 1 + S.thick * t;
+    U.uFogColor.value.copy(this.fogC0).lerp(this.stormC, t * S.mix); if (this.sfogC0) scene.fog.color.copy(this.sfogC0).lerp(this.stormC, t * S.mix);
   }
   numbers() {
     const w = this.reg.wind, at = d => Math.round(pushAt(d, { ...w, gust: 0 }) * 10) / 10;

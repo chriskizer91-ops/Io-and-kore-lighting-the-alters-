@@ -94,6 +94,29 @@ the look of its water, its own ground (`ground`, `bowl`: the fen's peat banks an
 - `side(world, x, z, 'land' | 'sea')` with layers marked `side` in `game/src/edges/places.js`: a wall piece for one
   side of the border only (the Stormwall's sea stacks on the sea side, rock faces along the land side's cliffs).
 
+## A dry place (Frostcrown Peaks, the Red Mesas, the Glass Desert: lands8)
+No still water anywhere, so nothing to start beside or measure round, and ground the valley's kits don't cover. The
+cut: `kind-patch` (`"kinds": ["snow", "rock"]`, `["mesa", "desert"]`, `["desert"]`) and a start spot on the map,
+`"spawnAt": [ax, ay]` (and `"lookAt"`), which `cut.py` writes into the data's `spawn`. The place file
+(`game/src/regions/places/<id>.js`) then uses these hooks of `RegionWorld` (all optional; a place without them is cut
+and drawn exactly as before):
+- `dry: true`: no banks and no floor at the water line; `ground(world, x, z, h, L, sd, w, slope)` shapes the land
+  (the snow's drifts and sastrugi and the crevasses; the sandstone's ledges and the canyon walls rising in steps; the
+  dunes and the Old Burn).
+- `grassKind(w, x, z, h, slope)`: the ground cover's density where the valley's grass has none (snow, sand, mesa), and
+  `paint(world, x, z, h, slope, sd, w, BM, BM2, o)`: the place's own ground channels after the valley's (snow in the
+  sand channel; the glass and the crevasses in the gravel channel; which cover in the forest channel).
+- `terrain: { uniforms, decl, glsl, lit }`: the ground's own colour in the terrain shader (`glsl` sets `c`), and after
+  the light (`lit` adds to `col`: the snow's glints, the glass's shine). The ground photos: `game/src/kits/tex/ground.js`.
+- `grassLook(world)`: the ground cover's look (kits/dry `grassLook`: colours, height, width, and by GLSL which of two
+  looks and how tall: Frostcrown's hoarfrost crust and white heather).
+- `valleyK: { rock: 0, ... }`: how much of each of the valley's own kinds to keep (none of its mossy rocks on the snow).
+- `spawn(world)`, `benchStops(world)`: the start and the seven benchmark stops (kits/dry `drySpawn`, `dryStops`).
+- `mapColour(world, x, z, c)`: the mini map's and full map's colour for the ground (`regions/map.js`).
+- `storm: { from, to, thick, col, mix }` (in `regions/edge.js`): the haze closes in and takes the storm's colour near
+  the wall (the whiteout, the sandstorm); `pushNote`: what the page says when the storm pushes you back on foot.
+The kits: `game/src/kits/frost/`, `mesa/`, `glass/`, `dry/` (README there).
+
 ## How the land is made (the method)
 
 1. **The big shape is the map's.** The map holds one height and one ground kind every 40 m. The cutter finds the

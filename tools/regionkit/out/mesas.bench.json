@@ -1,0 +1,395 @@
+{
+ "region": {
+  "phone": {
+   "region": "mesas",
+   "preset": "phone",
+   "load": 18.2,
+   "rows": [
+    {
+     "name": "Start, on the mesa top",
+     "x": 26,
+     "z": 576,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1249441,
+     "draws": 222
+    },
+    {
+     "name": "The sun temple",
+     "x": 380,
+     "z": 870,
+     "fps": 5,
+     "low": 4,
+     "drawn": 1015749,
+     "draws": 136
+    },
+    {
+     "name": "Across the tableland",
+     "x": 16,
+     "z": -16,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1276305,
+     "draws": 175
+    },
+    {
+     "name": "Across the mesa, looking back",
+     "x": -11,
+     "z": -1630,
+     "fps": 3,
+     "low": 2,
+     "drawn": 795219,
+     "draws": 71
+    },
+    {
+     "name": "On a high rim, looking in",
+     "x": 120,
+     "z": 1656,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1180182,
+     "draws": 334
+    },
+    {
+     "name": "The wall, up close",
+     "x": 26,
+     "z": 1700,
+     "fps": 3,
+     "low": 2,
+     "drawn": 918765,
+     "draws": 53
+    },
+    {
+     "name": "In the air over the canyons",
+     "x": 16,
+     "z": -16,
+     "fps": 4,
+     "low": 3,
+     "drawn": 753482,
+     "draws": 190
+    }
+   ],
+   "loaded": 775474,
+   "whole": 447978057,
+   "stats": {
+    "world": 447978056.8147545,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "canyonwall": 1447,
+     "butte": 307,
+     "cliffdwelling": 7,
+     "suntemple": 1,
+     "scrub": 70008
+    },
+    "grassBlades": 50044015.09073149,
+    "flowers": 190704.67013713275,
+    "terrain": 12570098,
+    "props": 127164417.99999997,
+    "trees": 0,
+    "wall": 56479020
+   },
+   "sizeM": 3920,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 312.2297338670807,
+    "ridgeHighest": 829.9052907918208,
+    "ridgeLowest": 210.56229555746907,
+    "shapeRms": 37.76755893229326,
+    "areaKm2": 9.580672
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "red",
+      "n": 14430,
+      "near": 3914,
+      "far": 592
+     }
+    ],
+    "wallTris": 56479020
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "mesas",
+   "preset": "laptop",
+   "load": 19.1,
+   "rows": [
+    {
+     "name": "Start, on the mesa top",
+     "x": 26,
+     "z": 576,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3209638,
+     "draws": 235
+    },
+    {
+     "name": "The sun temple",
+     "x": 380,
+     "z": 870,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2580284,
+     "draws": 150
+    },
+    {
+     "name": "Across the tableland",
+     "x": 16,
+     "z": -16,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3132794,
+     "draws": 188
+    },
+    {
+     "name": "Across the mesa, looking back",
+     "x": -11,
+     "z": -1630,
+     "fps": 2,
+     "low": 1,
+     "drawn": 910641,
+     "draws": 86
+    },
+    {
+     "name": "On a high rim, looking in",
+     "x": 120,
+     "z": 1656,
+     "fps": 1,
+     "low": 1,
+     "drawn": 1488051,
+     "draws": 350
+    },
+    {
+     "name": "The wall, up close",
+     "x": 26,
+     "z": 1700,
+     "fps": 1,
+     "low": 1,
+     "drawn": 1757786,
+     "draws": 66
+    },
+    {
+     "name": "In the air over the canyons",
+     "x": 16,
+     "z": -16,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1088713,
+     "draws": 201
+    }
+   ],
+   "loaded": 881417,
+   "whole": 824852815,
+   "stats": {
+    "world": 824852815.3563377,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "canyonwall": 1447,
+     "butte": 307,
+     "cliffdwelling": 7,
+     "suntemple": 1,
+     "scrub": 70008
+    },
+    "grassBlades": 125110037.72682871,
+    "flowers": 381409.3402742655,
+    "terrain": 12570098,
+    "props": 127164417.99999996,
+    "trees": 0,
+    "wall": 56479020
+   },
+   "sizeM": 3920,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 312.2297338670807,
+    "ridgeHighest": 829.9052907918208,
+    "ridgeLowest": 210.56229555746907,
+    "shapeRms": 37.76755893229326,
+    "areaKm2": 9.580672
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "red",
+      "n": 14430,
+      "near": 3914,
+      "far": 592
+     }
+    ],
+    "wallTris": 56479020
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "mesas",
+   "preset": "ultra",
+   "load": 20.2,
+   "rows": [
+    {
+     "name": "Start, on the mesa top",
+     "x": 26,
+     "z": 576,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7511292,
+     "draws": 236
+    },
+    {
+     "name": "The sun temple",
+     "x": 380,
+     "z": 870,
+     "fps": 2,
+     "low": 1,
+     "drawn": 6043029,
+     "draws": 151
+    },
+    {
+     "name": "Across the tableland",
+     "x": 16,
+     "z": -16,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7346877,
+     "draws": 191
+    },
+    {
+     "name": "Across the mesa, looking back",
+     "x": -11,
+     "z": -1630,
+     "fps": 1,
+     "low": 1,
+     "drawn": 1136793,
+     "draws": 85
+    },
+    {
+     "name": "On a high rim, looking in",
+     "x": 120,
+     "z": 1656,
+     "fps": 1,
+     "low": 1,
+     "drawn": 3270168,
+     "draws": 351
+    },
+    {
+     "name": "The wall, up close",
+     "x": 26,
+     "z": 1700,
+     "fps": 1,
+     "low": 1,
+     "drawn": 2861018,
+     "draws": 66
+    },
+    {
+     "name": "In the air over the canyons",
+     "x": 16,
+     "z": -16,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3284596,
+     "draws": 205
+    }
+   ],
+   "loaded": 1092917,
+   "whole": 1259471892,
+   "stats": {
+    "world": 1259471892.2333803,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "canyonwall": 1447,
+     "butte": 307,
+     "cliffdwelling": 7,
+     "suntemple": 1,
+     "scrub": 70008
+    },
+    "grassBlades": 211724679.2300178,
+    "flowers": 572114.0104113983,
+    "terrain": 12570098,
+    "props": 127164418.0000001,
+    "trees": 0,
+    "wall": 56479020
+   },
+   "sizeM": 3920,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 312.2297338670807,
+    "ridgeHighest": 829.9052907918208,
+    "ridgeLowest": 210.56229555746907,
+    "shapeRms": 37.76755893229326,
+    "areaKm2": 9.580672
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "rockface",
+      "kind": "red",
+      "n": 14430,
+      "near": 3914,
+      "far": 592
+     }
+    ],
+    "wallTris": 56479020
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

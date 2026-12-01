@@ -188,5 +188,128 @@
    "desert": "grass",
    "rock": "grass"
   }
+ },
+ "frostcrown": {
+  "n": 8,
+  "name": "Frostcrown Peaks",
+  "at": [
+   3532,
+   796
+  ],
+  "method": "kind-patch",
+  "kinds": [
+   "snow",
+   "rock"
+  ],
+  "reach": 1500,
+  "margin": 200,
+  "wall": "Crevasses and a whiteout",
+  "edge": "frostcrown",
+  "spawnAt": [
+   3520,
+   770
+  ],
+  "lookAt": [
+   3600,
+   800
+  ],
+  "sites": [
+   {
+    "name": "The ice town",
+    "at": [
+     3500,
+     735
+    ],
+    "r": 50
+   },
+   {
+    "name": "The observatory",
+    "at": [
+     3442,
+     738
+    ],
+    "r": 30
+   }
+  ],
+  "dry": true
+ },
+ "mesas": {
+  "n": 9,
+  "name": "Red Mesas",
+  "at": [
+   3900,
+   1530
+  ],
+  "method": "kind-patch",
+  "kinds": [
+   "mesa",
+   "desert"
+  ],
+  "reach": 1750,
+  "margin": 200,
+  "wall": "Canyon walls",
+  "edge": "mesas",
+  "spawnAt": [
+   3905,
+   1470
+  ],
+  "lookAt": [
+   3934,
+   1438
+  ],
+  "sites": [
+   {
+    "name": "The sun temple",
+    "at": [
+     3934,
+     1438
+    ],
+    "r": 34
+   }
+  ],
+  "dry": true
+ },
+ "glass": {
+  "n": 10,
+  "name": "Glass Desert",
+  "at": [
+   3436,
+   2020
+  ],
+  "method": "kind-patch",
+  "kinds": [
+   "desert"
+  ],
+  "reach": 2000,
+  "margin": 200,
+  "wall": "A wall of sandstorm",
+  "edge": "glass",
+  "spawnAt": [
+   3430,
+   2010
+  ],
+  "lookAt": [
+   3470,
+   2070
+  ],
+  "sites": [
+   {
+    "name": "The caravan town",
+    "at": [
+     3485,
+     2068
+    ],
+    "r": 50
+   },
+   {
+    "name": "The dry oasis",
+    "at": [
+     3448,
+     2090
+    ],
+    "r": 30
+   }
+  ],
+  "dry": true
  }
 }

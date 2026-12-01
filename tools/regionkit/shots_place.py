@@ -73,6 +73,20 @@ EXTRA = {
     const fr = (it, r, up) => [it[0] - Math.sin(it[3]) * r, it[1] + up, it[2] - Math.cos(it[3]) * r];
     return { shingle: { cam: fr(sh, 7, 2.2), look: [sh[0], sh[1] + 0.4, sh[2]] }, cliff: { cam: fr(cl, 38, 9), look: [cl[0], cl[1] + 12, cl[2]] },
       stack: { cam: [st[0] + 55, W.WL + 22, st[2] + 40], look: [st[0], W.WL + 10, st[2]] } }; })()""",
+  # (lands8) the dry places' close-ups
+  'frostcrown': """(() => { const W = __R().world, K = W.kinds, sp = W.SPAWN; const near = (k, x, z) => { let b = null; for (const it of K[k].items) { const d = Math.hypot(it[0] - x, it[2] - z); if (!b || d < b.d) b = { it, d }; } return b && b.it; };
+    const iw = near('icewall', sp.x, sp.z), cv = K.crevasse.items.find(it => W.place.crevAt(it[0], it[2]) > 0.3) || K.crevasse.items[0], t = W.sites[0];
+    const f = (it, d, up) => { const fx = -Math.sin(it[3]), fz = -Math.cos(it[3]), cx = it[0] + fx * d, cz = it[2] + fz * d; return { cam: [cx, Math.max(it[1] + up, W.h(cx, cz) + 2.5), cz], look: [it[0], it[1] + 4, it[2]] }; };
+    const along = (it, d, up) => { const ax = Math.cos(it[3]), az = -Math.sin(it[3]); return { cam: [it[0] + ax * d + 6, it[1] + up, it[2] + az * d + 6], look: [it[0], it[1] - 3, it[2]] }; };
+    return { icewall: f(iw, 22, 6), crevasses: along(cv, 26, 14), icetown: { cam: [t.x + 60, W.h(t.x, t.z) + 30, t.z - 50], look: [t.x, W.h(t.x, t.z), t.z] } }; })()""",
+  'mesas': """(() => { const W = __R().world, K = W.kinds; const T = K.suntemple.items[0], D = K.cliffdwelling.items[0], B = K.butte.items.reduce((a, b) => b[4] > a[4] ? b : a);
+    const f = (it, d, up) => { const fx = -Math.sin(it[3]), fz = -Math.cos(it[3]); return { cam: [it[0] + fx * d, it[1] + up, it[2] + fz * d], look: [it[0], it[1] + up * 0.5, it[2]] }; };
+    return { temple: { cam: [T[0] + 26, T[1] + 14, T[2] - 22], look: [T[0], T[1] + 2, T[2]] }, dwelling: f(D, 30, 6), butte: { cam: [B[0] + 30 * B[4], B[1] + 10, B[2] + 24 * B[4]], look: [B[0], B[1] + 8 * B[4], B[2]] },
+      canyon: { at: [D[0] - Math.sin(D[3]) * 60, D[2] - Math.cos(D[3]) * 60], yaw: Math.atan2(Math.sin(D[3]), Math.cos(D[3])), pitch: 0.25, dist: 7 } }; })()""",
+  'glass': """(() => { const W = __R().world, K = W.kinds, sp = W.SPAWN; const near = (k, x, z) => { let b = null; for (const it of K[k].items) { const d = Math.hypot(it[0] - x, it[2] - z); if (!b || d < b.d) b = { it, d }; } return b && b.it; };
+    const g = near('glassdune', sp.x, sp.z), s = near('glassshards', sp.x + 200, sp.z), B = { x: -700, z: 520 };
+    return { glassdune: (() => { const cx = g[0] + Math.sin(g[3]) * 26 + 8, cz = g[2] + Math.cos(g[3]) * 26; return { cam: [cx, Math.max(g[1] + 7, W.h(cx, cz) + 4), cz], look: [g[0], g[1] + 1, g[2]] }; })(), shards: { cam: [s[0] + 6, s[1] + 2.2, s[2] + 5], look: [s[0], s[1] + 1, s[2]] },
+      burn: { cam: [B.x + 170, W.h(B.x, B.z) + 60, B.z - 150], look: [B.x, W.h(B.x, B.z), B.z] } }; })()""",
 }
 def jpg(png, name):
     Image.open(png).convert('RGB').save(os.path.join(OUT, name + '.jpg'), quality=86); os.remove(png)

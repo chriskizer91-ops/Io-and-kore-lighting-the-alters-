@@ -1,0 +1,365 @@
+{
+ "region": {
+  "phone": {
+   "region": "glass",
+   "preset": "phone",
+   "load": 23.7,
+   "rows": [
+    {
+     "name": "Start, on the sand",
+     "x": -68,
+     "z": 192,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1257019,
+     "draws": 182
+    },
+    {
+     "name": "The caravan town",
+     "x": 530,
+     "z": -430,
+     "fps": 4,
+     "low": 3,
+     "drawn": 936089,
+     "draws": 238
+    },
+    {
+     "name": "Among the dunes",
+     "x": -696,
+     "z": -184,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1372570,
+     "draws": 242
+    },
+    {
+     "name": "Across the desert, looking back",
+     "x": -1587,
+     "z": -717,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1318548,
+     "draws": 354
+    },
+    {
+     "name": "On a mesa foot, looking in",
+     "x": 1016,
+     "z": -568,
+     "fps": 3,
+     "low": 3,
+     "drawn": 876606,
+     "draws": 301
+    },
+    {
+     "name": "The wall, up close",
+     "x": 314,
+     "z": -742,
+     "fps": 5,
+     "low": 4,
+     "drawn": 1053159,
+     "draws": 129
+    },
+    {
+     "name": "In the air over the glass",
+     "x": -696,
+     "z": -184,
+     "fps": 4,
+     "low": 3,
+     "drawn": 843853,
+     "draws": 246
+    }
+   ],
+   "loaded": 881902,
+   "whole": 443679177,
+   "stats": {
+    "world": 443679176.5254304,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "glassdune": 1214,
+     "glassshards": 7362,
+     "scrub": 92009
+    },
+    "grassBlades": 50749394.50508608,
+    "flowers": 0,
+    "terrain": 15837192,
+    "props": 174076204,
+    "trees": 0,
+    "wall": 0
+   },
+   "sizeM": 4400,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 80.18846806986559,
+    "ridgeHighest": 299.19394736581603,
+    "ridgeLowest": 8.47021643374664,
+    "shapeRms": 2.2056081749105974,
+    "areaKm2": 9.738048
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "glass",
+   "preset": "laptop",
+   "load": 25.7,
+   "rows": [
+    {
+     "name": "Start, on the sand",
+     "x": -68,
+     "z": 192,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3151418,
+     "draws": 197
+    },
+    {
+     "name": "The caravan town",
+     "x": 530,
+     "z": -430,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1869704,
+     "draws": 251
+    },
+    {
+     "name": "Among the dunes",
+     "x": -696,
+     "z": -184,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3179751,
+     "draws": 255
+    },
+    {
+     "name": "Across the desert, looking back",
+     "x": -1587,
+     "z": -717,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3174610,
+     "draws": 368
+    },
+    {
+     "name": "On a mesa foot, looking in",
+     "x": 1016,
+     "z": -568,
+     "fps": 2,
+     "low": 1,
+     "drawn": 1173840,
+     "draws": 316
+    },
+    {
+     "name": "The wall, up close",
+     "x": 314,
+     "z": -742,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1928972,
+     "draws": 142
+    },
+    {
+     "name": "In the air over the glass",
+     "x": -696,
+     "z": -184,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1164953,
+     "draws": 255
+    }
+   ],
+   "loaded": 979027,
+   "whole": 824318643,
+   "stats": {
+    "world": 824318643.313576,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "glassdune": 1214,
+     "glassshards": 7362,
+     "scrub": 92009
+    },
+    "grassBlades": 126873486.26271519,
+    "flowers": 0,
+    "terrain": 15837192,
+    "props": 174076204,
+    "trees": 0,
+    "wall": 0
+   },
+   "sizeM": 4400,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 80.18846806986559,
+    "ridgeHighest": 299.19394736581603,
+    "ridgeLowest": 8.47021643374664,
+    "shapeRms": 2.2056081749105974,
+    "areaKm2": 9.738048
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "glass",
+   "preset": "ultra",
+   "load": 26.6,
+   "rows": [
+    {
+     "name": "Start, on the sand",
+     "x": -68,
+     "z": 192,
+     "fps": 1,
+     "low": 1,
+     "drawn": 6933436,
+     "draws": 197
+    },
+    {
+     "name": "The caravan town",
+     "x": 530,
+     "z": -430,
+     "fps": 2,
+     "low": 1,
+     "drawn": 4368964,
+     "draws": 252
+    },
+    {
+     "name": "Among the dunes",
+     "x": -696,
+     "z": -184,
+     "fps": 1,
+     "low": 1,
+     "drawn": 6724370,
+     "draws": 257
+    },
+    {
+     "name": "Across the desert, looking back",
+     "x": -1587,
+     "z": -717,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7364792,
+     "draws": 369
+    },
+    {
+     "name": "On a mesa foot, looking in",
+     "x": 1016,
+     "z": -568,
+     "fps": 1,
+     "low": 1,
+     "drawn": 2331758,
+     "draws": 317
+    },
+    {
+     "name": "The wall, up close",
+     "x": 314,
+     "z": -742,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3258968,
+     "draws": 143
+    },
+    {
+     "name": "In the air over the glass",
+     "x": -696,
+     "z": -184,
+     "fps": 2,
+     "low": 2,
+     "drawn": 3164801,
+     "draws": 252
+    }
+   ],
+   "loaded": 1287747,
+   "whole": 1263516328,
+   "stats": {
+    "world": 1263516327.7614362,
+    "per": {
+     "oak": 0,
+     "birch": 0,
+     "willow": 0,
+     "pine": 0,
+     "cap": 0,
+     "rock": 0,
+     "bush": 0,
+     "crystal": 0,
+     "fern": 0,
+     "shroom": 0,
+     "lily": 0,
+     "reed": 0,
+     "glassdune": 1214,
+     "glassshards": 7362,
+     "scrub": 92009
+    },
+    "grassBlades": 214708976.75228724,
+    "flowers": 0,
+    "terrain": 15837192,
+    "props": 174076204,
+    "trees": 0,
+    "wall": 0
+   },
+   "sizeM": 4400,
+   "check": {
+    "lakeKm2": 0,
+    "ridgeMedian": 80.18846806986559,
+    "ridgeHighest": 299.19394736581603,
+    "ridgeLowest": 8.47021643374664,
+    "shapeRms": 2.2056081749105974,
+    "areaKm2": 9.738048
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [],
+    "wallTris": 0
+   },
+   "errors": []
+  }
+ },
+ "valley": {}
+}

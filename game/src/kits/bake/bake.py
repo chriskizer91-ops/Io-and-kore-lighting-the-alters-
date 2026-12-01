@@ -17,6 +17,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the region kits (game/src/kits/): the same bake as the edges' wall kit, its photos (Chris's texture packs) shared
 TEX = os.path.join(HERE, '..', '..', 'edges', 'bake', 'tex'); CACHE = os.path.join(HERE, '.cache')
+TEX2 = os.path.join(HERE, '..', 'tex')
 
 def photo(repo, name, size=512):
     raw = subprocess.run(['git', '-C', repo, 'show', f'HEAD:game/texture-packs/made-web/{name}.webp'], check=True, capture_output=True).stdout
@@ -44,9 +45,10 @@ def bake(name, extra):
     piece_src = open(os.path.join(HERE, 'pieces', name + '.mjs')).read()
     # 1. photos -> raw linear-ready bytes for the painter
     os.makedirs(os.path.join(CACHE, 'tex'), exist_ok=True)
-    for f in sorted(os.listdir(TEX)):
+    # (lands8) the kits' own photos too (game/src/kits/tex/: Coven's map textures of sand, desert, mesa, snow, rock)
+    for d, f in sorted([(TEX, f) for f in os.listdir(TEX)] + [(TEX2, f) for f in os.listdir(TEX2)]):
         if not f.endswith('.webp') or f[:-5] not in piece_src: continue
-        im = Image.open(os.path.join(TEX, f)).convert('RGB'); a = np.asarray(im)
+        im = Image.open(os.path.join(d, f)).convert('RGB'); a = np.asarray(im)
         a.tofile(os.path.join(CACHE, 'tex', f[:-5] + '.rgb')); json.dump({'w': im.size[0], 'h': im.size[1]}, open(os.path.join(CACHE, 'tex', f[:-5] + '.json'), 'w'))
     # 2. the bake
     subprocess.run(['node', os.path.join(HERE, 'bake.mjs'), name] + extra, check=True)
@@ -60,7 +62,7 @@ def bake(name, extra):
         b = webp(a, q, sizes[k]); by[k] = len(b); out[k] = 'data:image/webp;base64,' + base64.b64encode(b).decode()
     # the close-up grain: a photo's fine light and dark only (its broad shading taken out), tiling, small
     if meta.get('detail'):
-        dt = meta['detail']; a = np.asarray(Image.open(os.path.join(TEX, dt['photo'] + '.webp')).convert('L'), np.float32)
+        dt = meta['detail']; a = np.asarray(Image.open(os.path.join(TEX if os.path.exists(os.path.join(TEX, dt['photo'] + '.webp')) else TEX2, dt['photo'] + '.webp')).convert('L'), np.float32)
         b = a.copy()
         for r in (12, 12, 12):  # wrap-round box blur, three times
             b = sum(np.roll(b, k, 0) for k in range(-r, r + 1)) / (2 * r + 1); b = sum(np.roll(b, k, 1) for k in range(-r, r + 1)) / (2 * r + 1)

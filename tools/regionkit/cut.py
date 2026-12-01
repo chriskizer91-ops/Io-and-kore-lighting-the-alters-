@@ -202,6 +202,11 @@ def main():
     # lowest ground inside sits just above it)
     wl_map = float(np.median(h[heart])) if heart.any() else float(np.percentile(h[region], 3)) - 1.0
     if spec['method'] == 'coast-band': wl_map = 0.0                      # a coast's main water is the sea, at the map's sea level
+    # (lands8) a dry place (`"dry": true`: no still water at all) is lifted so that all its ground, and the margin's,
+    # stands well above the game's water level (8 m and more): the witches never swim in thin air
+    if spec.get('dry'):
+        near = ndimage.binary_dilation(region, iterations=int(float(spec.get('margin', 200)) / DP) + PAD + 2)
+        wl_map = float(h[near].min()) - 8.0
     # still water at more than one level (`levels`: small lakes, each at its own height; a fen's channels and pools,
     # whose surface follows the flat land gently downstream): a level field, the level of the nearest water body
     lev = None
@@ -301,6 +306,14 @@ def main():
         _, r, c = best
         p, _ = to_local(np.array([[r, c]], float)); q, _ = to_local(np.array([[cr, cc]], float))
         spawn = dict(x=round(float(p[0, 0]), 1), z=round(float(p[0, 1]), 1), lookX=round(float(q[0, 0]), 1), lookZ=round(float(q[0, 1]), 1))
+
+    # (lands8) a start spot given on the map (`spawnAt`, atlas pixels; `lookAt` optional): for places with no water
+    # to start beside (the snowfield, the mesas, the desert); the place file picks the flattest ground near it
+    if spawn is None and spec.get('spawnAt'):
+        sa, la = spec['spawnAt'], spec.get('lookAt')
+        sx, sz = (sa[0] - axC) * 10.0, -(sa[1] - ayC) * 10.0
+        lx, lz = ((la[0] - axC) * 10.0, -(la[1] - ayC) * 10.0) if la else (0.0, 0.0)
+        spawn = dict(x=round(sx, 1), z=round(sz, 1), lookX=round(lx, 1), lookZ=round(lz, 1))
 
     data = dict(
         id=spec['id'], n=spec['n'], name=spec['name'], wall=spec['wall'], method=spec['method'], reach=spec.get('reach'),
