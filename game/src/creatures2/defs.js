@@ -148,3 +148,17 @@ Object.assign(DEFS, {
   hglass: { region: 'desert', make: () => dprops8.make('hglass') },
   greatglass: { region: 'desert', make: () => dprops8.make('greatglass') },
 });
+
+// ---------------------------------------------------------------- slip heartisle (November 30, 2026): the creatures of
+// the Heartisle (11, Chapter XI: The Eleventh Altar). One block, added at the end; its sources live in heartisle/.
+// The hares are Harvest Downs' brown hare (the same model and file); the Gnaw's Cold Heart is threads in code round the
+// baked Heartfire's root (heartisle/root.src.js).
+import * as pony11 from './heartisle/pony.src.js';
+import * as swan11 from './heartisle/swan.src.js';
+import * as root11 from './heartisle/root.src.js';
+Object.assign(DEFS, {
+  pony: { region: 'heartisle', make: () => pony11.make('pony') },
+  swan: { region: 'heartisle', make: () => swan11.make('swan') },
+  hearthswan: { region: 'heartisle', make: () => swan11.make('hearth') },
+  heartroot: { region: 'heartisle', make: () => root11.make() },
+});

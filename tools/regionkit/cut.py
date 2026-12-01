@@ -126,9 +126,18 @@ def find_region(spec, H, K):
         heart = np.zeros_like(region)
     elif method == 'coast-band':
         region, heart = coast_band(spec, h, k, W, reach, notes)
+    elif method == 'island':
+        # an island (island.py): the keep's end of the map's island, cut off by a strait, and the sea round it out to
+        # `island.sea` metres; its water is that sea (at the map's sea level, 0 m)
+        import island
+        L = spec['_isl']; nwin = 2 * W + 1
+        region = island.region_mask(spec, L['land'], L['bar'], r0, c0, nwin)
+        notes.update(L['info'])
     else:
         sys.exit('unknown method ' + method)
     region = smooth_mask(region)
+    if method == 'island':
+        return r0, c0, h, k, region, (k == KIND['sea']) & region, notes
     # the region's main water: the crater's lake, or else the biggest lake inside the region (if it has one); on a
     # coast, the sea inside the border
     if method == 'crater-lake': water = heart
@@ -195,6 +204,10 @@ def main():
     spec = dict(specs[a.region]); spec['id'] = a.region
     if a.reach: spec['reach'] = a.reach
     H, K = load_map(a.map)
+    if spec.get('island'):
+        # the island cut changes the map's heights and kinds round the region first (a copy; island.py)
+        import island
+        H, K, spec['_isl'] = island.reshape(spec, H, K)
     r0, c0, h, k, region, heart, notes = find_region(spec, H, K)
     poly = border_points(region)                               # window data px (row, col)
 
@@ -207,6 +220,7 @@ def main():
     if spec.get('dry'):
         near = ndimage.binary_dilation(region, iterations=int(float(spec.get('margin', 200)) / DP) + PAD + 2)
         wl_map = float(h[near].min()) - 8.0
+    if spec.get('island'): wl_map = 0.0                       # an island's water is the sea, at the map's sea level
     # still water at more than one level (`levels`: small lakes, each at its own height; a fen's channels and pools,
     # whose surface follows the flat land gently downstream): a level field, the level of the nearest water body
     lev = None
@@ -314,6 +328,11 @@ def main():
         sx, sz = (sa[0] - axC) * 10.0, -(sa[1] - ayC) * 10.0
         lx, lz = ((la[0] - axC) * 10.0, -(la[1] - ayC) * 10.0) if la else (0.0, 0.0)
         spawn = dict(x=round(sx, 1), z=round(sz, 1), lookX=round(lx, 1), lookZ=round(lz, 1))
+    if isinstance(spec.get('spawn'), dict):
+        # a spot given by hand (atlas pixels): where the witches start, and what they look at
+        S_ = spec['spawn']; p, _ = to_local(np.array([[S_['at'][1] / 4 - r0 - 0.5, S_['at'][0] / 4 - c0 - 0.5]]))
+        q, _ = to_local(np.array([[S_['look'][1] / 4 - r0 - 0.5, S_['look'][0] / 4 - c0 - 0.5]]))
+        spawn = dict(x=round(float(p[0, 0]), 1), z=round(float(p[0, 1]), 1), lookX=round(float(q[0, 0]), 1), lookZ=round(float(q[0, 1]), 1))
 
     data = dict(
         id=spec['id'], n=spec['n'], name=spec['name'], wall=spec['wall'], method=spec['method'], reach=spec.get('reach'),
@@ -323,7 +342,7 @@ def main():
                     h=[int(round(v * 10)) for v in Hc.ravel()],        # decimetres, already lifted to the game's level
                     k=''.join('0123456789abc'[int(v)] if 0 <= v <= 12 else '0' for v in Kc.ravel()),
                     **({'w': [int(round(v * 10)) for v in Lc.ravel()]} if Lc is not None else {})),   # water level per cell (dm)
-        fen=bool(spec.get('fen')), edge=spec.get('edge'),
+        fen=bool(spec.get('fen')), edge=spec.get('edge'), island=bool(spec.get('island')),
         border=[[round(float(x), 1), round(float(z), 1)] for x, z in loc],
         borderAtlas=[[round(float(x), 1), round(float(y), 1)] for x, y in atl],
         spawn=spawn, map=stats,

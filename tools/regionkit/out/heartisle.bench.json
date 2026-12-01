@@ -1,0 +1,462 @@
+{
+ "region": {
+  "phone": {
+   "region": "heartisle",
+   "preset": "phone",
+   "load": 21.9,
+   "rows": [
+    {
+     "name": "Start, at the causeway's foot",
+     "x": 88,
+     "z": 620,
+     "fps": 4,
+     "low": 4,
+     "drawn": 1154898,
+     "draws": 212
+    },
+    {
+     "name": "Swimming in the Hearthsea",
+     "x": 93,
+     "z": 684,
+     "fps": 4,
+     "low": 3,
+     "drawn": 923005,
+     "draws": 215
+    },
+    {
+     "name": "In the great hall, at the altar",
+     "x": 43,
+     "z": -254,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1041325,
+     "draws": 200
+    },
+    {
+     "name": "On the ring wall, looking in",
+     "x": 99,
+     "z": -321,
+     "fps": 5,
+     "low": 4,
+     "drawn": 965125,
+     "draws": 194
+    },
+    {
+     "name": "On the drowned causeway, looking back",
+     "x": 101,
+     "z": 1020,
+     "fps": 4,
+     "low": 3,
+     "drawn": 851159,
+     "draws": 235
+    },
+    {
+     "name": "Across the island, looking back",
+     "x": -51,
+     "z": -1189,
+     "fps": 4,
+     "low": 3,
+     "drawn": 1248645,
+     "draws": 273
+    },
+    {
+     "name": "The current, up close",
+     "x": 1066,
+     "z": -344,
+     "fps": 5,
+     "low": 5,
+     "drawn": 632045,
+     "draws": 63
+    },
+    {
+     "name": "In the air over the keep",
+     "x": 190,
+     "z": 40,
+     "fps": 5,
+     "low": 4,
+     "drawn": 847075,
+     "draws": 172
+    }
+   ],
+   "loaded": 1023426,
+   "whole": 428354707,
+   "stats": {
+    "extra": 259634,
+    "world": 428354706.6661626,
+    "per": {
+     "oak": 160,
+     "birch": 132,
+     "willow": 0,
+     "pine": 7,
+     "cap": 0,
+     "rock": 934,
+     "bush": 1562,
+     "crystal": 161,
+     "fern": 0,
+     "shroom": 2880,
+     "lily": 0,
+     "reed": 1290,
+     "keep_curtain": 4,
+     "keep_curtain_b": 5,
+     "keep_curtain_gate": 1,
+     "keep_tower": 5,
+     "keep_tower_broken": 5,
+     "keep_hallwall": 6,
+     "keep_hallwall_ruin": 3,
+     "keep_halldoor": 1,
+     "keep_keeptower": 1,
+     "keep_statuehall": 5,
+     "keep_causeway": 29
+    },
+    "grassBlades": 79430777.37116732,
+    "flowers": 2120126.476290758,
+    "terrain": 8803208,
+    "props": 4907251.999999978,
+    "trees": 299,
+    "wall": 510540
+   },
+   "sizeM": 3280,
+   "check": {
+    "lakeKm2": 1.9808382493291081,
+    "ridgeMedian": -13.980112952402918,
+    "ridgeHighest": -13.651257784134005,
+    "ridgeLowest": -14.357404907620147,
+    "shapeRms": 1.055234722628352,
+    "areaKm2": 4.401984
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 15360,
+    "windTris": 3448,
+    "wall": [
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 127,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 510540
+   },
+   "errors": []
+  },
+  "laptop": {
+   "region": "heartisle",
+   "preset": "laptop",
+   "load": 22.5,
+   "rows": [
+    {
+     "name": "Start, at the causeway's foot",
+     "x": 88,
+     "z": 620,
+     "fps": 2,
+     "low": 2,
+     "drawn": 2726698,
+     "draws": 228
+    },
+    {
+     "name": "Swimming in the Hearthsea",
+     "x": 93,
+     "z": 684,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1528972,
+     "draws": 232
+    },
+    {
+     "name": "In the great hall, at the altar",
+     "x": 43,
+     "z": -254,
+     "fps": 2,
+     "low": 2,
+     "drawn": 1338933,
+     "draws": 216
+    },
+    {
+     "name": "On the ring wall, looking in",
+     "x": 99,
+     "z": -321,
+     "fps": 3,
+     "low": 3,
+     "drawn": 1049726,
+     "draws": 208
+    },
+    {
+     "name": "On the drowned causeway, looking back",
+     "x": 101,
+     "z": 1020,
+     "fps": 3,
+     "low": 2,
+     "drawn": 876011,
+     "draws": 251
+    },
+    {
+     "name": "Across the island, looking back",
+     "x": -51,
+     "z": -1189,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3152221,
+     "draws": 290
+    },
+    {
+     "name": "The current, up close",
+     "x": 1066,
+     "z": -344,
+     "fps": 3,
+     "low": 2,
+     "drawn": 638381,
+     "draws": 76
+    },
+    {
+     "name": "In the air over the keep",
+     "x": 190,
+     "z": 40,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1591978,
+     "draws": 190
+    }
+   ],
+   "loaded": 1082591,
+   "whole": 1044416253,
+   "stats": {
+    "extra": 259634,
+    "world": 1044416252.7602437,
+    "per": {
+     "oak": 160,
+     "birch": 132,
+     "willow": 0,
+     "pine": 7,
+     "cap": 0,
+     "rock": 934,
+     "bush": 1562,
+     "crystal": 161,
+     "fern": 0,
+     "shroom": 2880,
+     "lily": 0,
+     "reed": 1290,
+     "keep_curtain": 4,
+     "keep_curtain_b": 5,
+     "keep_curtain_gate": 1,
+     "keep_tower": 5,
+     "keep_tower_broken": 5,
+     "keep_hallwall": 6,
+     "keep_hallwall_ruin": 3,
+     "keep_halldoor": 1,
+     "keep_keeptower": 1,
+     "keep_statuehall": 5,
+     "keep_causeway": 29
+    },
+    "grassBlades": 198576943.42791831,
+    "flowers": 4240252.952581516,
+    "terrain": 8803208,
+    "props": 8257947.999999955,
+    "trees": 299,
+    "wall": 510540
+   },
+   "sizeM": 3280,
+   "check": {
+    "lakeKm2": 1.9808382493291081,
+    "ridgeMedian": -13.980112952402918,
+    "ridgeHighest": -13.651257784134005,
+    "ridgeLowest": -14.357404907620147,
+    "shapeRms": 1.055234722628352,
+    "areaKm2": 4.401984
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 32768,
+    "windTris": 5048,
+    "wall": [
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 127,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 510540
+   },
+   "errors": []
+  },
+  "ultra": {
+   "region": "heartisle",
+   "preset": "ultra",
+   "load": 23.5,
+   "rows": [
+    {
+     "name": "Start, at the causeway's foot",
+     "x": 88,
+     "z": 620,
+     "fps": 1,
+     "low": 1,
+     "drawn": 6239968,
+     "draws": 231
+    },
+    {
+     "name": "Swimming in the Hearthsea",
+     "x": 93,
+     "z": 684,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3533876,
+     "draws": 234
+    },
+    {
+     "name": "In the great hall, at the altar",
+     "x": 43,
+     "z": -254,
+     "fps": 2,
+     "low": 1,
+     "drawn": 3186855,
+     "draws": 218
+    },
+    {
+     "name": "On the ring wall, looking in",
+     "x": 99,
+     "z": -321,
+     "fps": 3,
+     "low": 2,
+     "drawn": 1386320,
+     "draws": 208
+    },
+    {
+     "name": "On the drowned causeway, looking back",
+     "x": 101,
+     "z": 1020,
+     "fps": 3,
+     "low": 2,
+     "drawn": 906584,
+     "draws": 253
+    },
+    {
+     "name": "Across the island, looking back",
+     "x": -51,
+     "z": -1189,
+     "fps": 1,
+     "low": 1,
+     "drawn": 7050862,
+     "draws": 291
+    },
+    {
+     "name": "The current, up close",
+     "x": 1066,
+     "z": -344,
+     "fps": 2,
+     "low": 2,
+     "drawn": 643471,
+     "draws": 76
+    },
+    {
+     "name": "In the air over the keep",
+     "x": 190,
+     "z": 40,
+     "fps": 1,
+     "low": 1,
+     "drawn": 4257569,
+     "draws": 194
+    }
+   ],
+   "loaded": 1179549,
+   "whole": 1754092176,
+   "stats": {
+    "extra": 259634,
+    "world": 1754092175.821056,
+    "per": {
+     "oak": 160,
+     "birch": 132,
+     "willow": 0,
+     "pine": 7,
+     "cap": 0,
+     "rock": 934,
+     "bush": 1562,
+     "crystal": 161,
+     "fern": 0,
+     "shroom": 2880,
+     "lily": 0,
+     "reed": 1290,
+     "keep_curtain": 4,
+     "keep_curtain_b": 5,
+     "keep_curtain_gate": 1,
+     "keep_tower": 5,
+     "keep_tower_broken": 5,
+     "keep_hallwall": 6,
+     "keep_hallwall_ruin": 3,
+     "keep_halldoor": 1,
+     "keep_keeptower": 1,
+     "keep_statuehall": 5,
+     "keep_causeway": 29
+    },
+    "grassBlades": 336053288.8780156,
+    "flowers": 6360379.428872272,
+    "terrain": 8803208,
+    "props": 13570899.99999988,
+    "trees": 299,
+    "wall": 510540
+   },
+   "sizeM": 3280,
+   "check": {
+    "lakeKm2": 1.9808382493291081,
+    "ridgeMedian": -13.980112952402918,
+    "ridgeHighest": -13.651257784134005,
+    "ridgeLowest": -14.357404907620147,
+    "shapeRms": 1.055234722628352,
+    "areaKm2": 4.401984
+   },
+   "edge": {
+    "start": 0.9,
+    "hard": 1.6,
+    "atWall": 1.4,
+    "out10": 4.3,
+    "out25": 10.6,
+    "out50": 25,
+    "farTris": 51200,
+    "windTris": 6848,
+    "wall": [
+     {
+      "piece": "seastack",
+      "kind": "",
+      "n": 127,
+      "near": 4020,
+      "far": 630
+     }
+    ],
+    "wallTris": 510540
+   },
+   "errors": []
+  }
+ },
+ "valley": {
+  "phone": {
+   "load": 27.1,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/30/2026, 12:23:09 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\nPhone (1000\u00d7640 at 1\u00d7 (0.75\u00d7 drawn)):\n  Spawn meadow: 3 frames/s (low 2), 2.0 million drawn, 166 draws\n  Valley middle: 2 frames/s (low 1), 2.0 million drawn, 178 draws\n  Old forest: 3 frames/s (low 2), 2.0 million drawn, 199 draws\n  Lake shore: 2 frames/s (low 2), 2.3 million drawn, 173 draws\n  Waterfall: 4 frames/s (low 3), 1.4 million drawn, 192 draws\n  Moonstair top: 2 frames/s (low 2), 2.0 million drawn, 158 draws\n  Rim, looking in: 4 frames/s (low 3), 1.2 million drawn, 99 draws\n  loaded 6.8 million, whole valley 431.6 million",
+   "whole": 431644579.83590066,
+   "errors": []
+  },
+  "laptop": {
+   "load": 25.9,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/30/2026, 12:24:27 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\nLaptop (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn meadow: 1 frames/s (low 1), 6.1 million drawn, 184 draws\n  Valley middle: 1 frames/s (low 1), 5.7 million drawn, 191 draws\n  Old forest: 1 frames/s (low 1), 5.7 million drawn, 181 draws\n  Lake shore: 1 frames/s (low 1), 6.8 million drawn, 220 draws\n  Waterfall: 2 frames/s (low 2), 3.6 million drawn, 193 draws\n  Moonstair top: 1 frames/s (low 1), 5.8 million drawn, 179 draws\n  Rim, looking in: 2 frames/s (low 1), 3.4 million drawn, 111 draws\n  loaded 8.9 million, whole valley 1.04 billion",
+   "whole": 1044710790.7934384,
+   "errors": []
+  },
+  "ultra": {
+   "load": 31.3,
+   "text": "Io & Kore: Eleven Altars benchmark, 11/30/2026, 12:26:06 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\n10M View (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn meadow: 1 frames/s (low 0), 11.5 million drawn, 185 draws\n  Valley middle: 1 frames/s (low 1), 9.9 million drawn, 192 draws\n  Old forest: 1 frames/s (low 0), 10.7 million drawn, 173 draws\n  Lake shore: 1 frames/s (low 0), 12.8 million drawn, 236 draws\n  Waterfall: 1 frames/s (low 1), 5.9 million drawn, 180 draws\n  Moonstair top: 1 frames/s (low 1), 9.8 million drawn, 182 draws\n  Rim, looking in: 1 frames/s (low 1), 5.5 million drawn, 115 draws\n  loaded 9.2 million, whole valley 1.78 billion",
+   "whole": 1779528514.8840396,
+   "errors": []
+  }
+ }
+}

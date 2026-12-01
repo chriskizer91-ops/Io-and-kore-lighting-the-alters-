@@ -1,0 +1,41 @@
+{
+ "foot": [
+  {
+   "at": 0.1,
+   "held_m_in_from_border": 52.6,
+   "where": "In the wind off the wall",
+   "after_6s_walking_in": 80
+  },
+  {
+   "at": 0.43,
+   "held_m_in_from_border": 54.8,
+   "where": "In the Hearthsea",
+   "after_6s_walking_in": 81
+  },
+  {
+   "at": 0.76,
+   "held_m_in_from_border": 52,
+   "where": "In the wind off the wall",
+   "after_6s_walking_in": 80
+  }
+ ],
+ "air": [
+  {
+   "at": 0.25,
+   "furthest_past_border_m": 405,
+   "landed_outside": false,
+   "airship_prompt_after_s": 16.6
+  }
+ ],
+ "numbers": {
+  "start": 0.9,
+  "hard": 1.6,
+  "atWall": 1.4,
+  "out10": 4.3,
+  "out25": 10.6,
+  "out50": 25,
+  "farTris": 15360,
+  "windTris": 3448,
+  "wallTris": 510540
+ }
+}

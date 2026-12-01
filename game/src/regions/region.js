@@ -73,7 +73,8 @@ export class RegionWorld extends World {
     for (let i = 0; i < n * n; i++) {
       let g = KG[this.cK[i]];
       if (g === 'river' && this.D.fen) g = 'lake';                        // the fen's channels hold black water
-      if (g === 'lake' && !this.cL && Math.abs(this.cH[i] - WL) > 4) g = 'fen';
+      if (g === 'sea' && this.D.island) g = 'lake';                       // an island's water is the sea round it (the Heartisle)
+      if (g === 'lake' && !this.cL && Math.abs(this.cH[i] - WL) > 4 && !(this.D.island && this.cK[i] === 0)) g = 'fen';
       if (!this.cW[g]) this.cW[g] = new Float32Array(n * n); this.cW[g][i] = 1;
     }
     this.groups = Object.keys(this.cW);
@@ -752,7 +753,8 @@ export class RegionWorld extends World {
     let gsum = 0, fsum = 0; for (let i = 0; i < this.td.length; i++) { gsum += this.td[i]; fsum += Math.min(1, this.tf[i] * 1.4); }
     const grassBlades = gsum * this.Q.grassNear, flowers = fsum * this.Q.flowers;
     total += grassBlades * 5 + flowers * 8;
-    this.stats = { world: total, per, grassBlades, flowers, terrain: this.terrainTris, props: total - this.terrainTris - grassBlades * 5 - flowers * 8,
+    const extra = this.place && this.place.extraTris ? this.place.extraTris(this) : 0; total += extra;   // the place's own things beyond its kinds (the Heartisle's altar, statues, braziers)
+    this.stats = { extra, world: total, per, grassBlades, flowers, terrain: this.terrainTris, props: total - this.terrainTris - grassBlades * 5 - flowers * 8,
       trees: ['oak', 'birch', 'willow', 'pine', 'cap'].reduce((a, n) => a + this.kinds[n].items.length, 0) };
   }
 
