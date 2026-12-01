@@ -52,9 +52,9 @@ with sync_playwright() as p:
     # ------------------------------------------------------------------ 1. Mirrormere: Noi, the map, the Heartwood offered
     if want('fly'):
         pg.goto('file://' + SITE + '/play/chapter-mirrormere.html#auto-laptop'); pg.evaluate('()=>localStorage.clear()')
-        # what the witches carry from the first two chapters: the valley's rites (Vinecall among them), some XP, both places reached
+        # what the witches carry from the first three chapters: the valley's rites (Vinecall among them), some XP, Mirrormere and Bogmire reached (so the Heartwood is next)
         pg.evaluate("""()=>{ localStorage.setItem('eleven-altars.progress', JSON.stringify({learned:['lantern','windcall','moonstep','vinecall'], kindled:[0,2,5,7]}));
-          localStorage.setItem('eleven-altars.travel', JSON.stringify({at:'mirrormere', reached:['home','mirrormere'], lit:['home','mirrormere'], metNoi:true, visits:{}})); }""")
+          localStorage.setItem('eleven-altars.travel', JSON.stringify({at:'mirrormere', reached:['home','mirrormere','bogmire'], lit:['home','mirrormere','bogmire'], metNoi:true, visits:{}})); }""")
         pg.reload(); started(); time.sleep(3)
         ev("""()=>{ const g=__G(); for (let i=0;i<30;i++) g.R.award(g.RS,'cutEntity'); localStorage.setItem('eleven-altars.rules', JSON.stringify(g.R.save(g.RS))); }""")
         pg.reload(); started(); time.sleep(3); nums('mirrormere_before')
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     if STEPS is not None and 'setup' in STEPS:          # only when asked for by name
         pg.goto('file://' + SITE + '/play/chapter-heartwood.html'); pg.evaluate('()=>localStorage.clear()')
         pg.evaluate("""()=>{ localStorage.setItem('eleven-altars.progress', JSON.stringify({learned:['lantern','windcall','moonstep','vinecall'], kindled:[0,2,5,7]}));
-          localStorage.setItem('eleven-altars.travel', JSON.stringify({at:'mirrormere', reached:['home','mirrormere'], lit:['home','mirrormere'], metNoi:true, visits:{}})); }""")
+          localStorage.setItem('eleven-altars.travel', JSON.stringify({at:'mirrormere', reached:['home','mirrormere','bogmire'], lit:['home','mirrormere','bogmire'], metNoi:true, visits:{}})); }""")
         pg.reload()
     # ------------------------------------------------------------------ 2. the Heartwood: arriving by airship
     if want('arrive'):

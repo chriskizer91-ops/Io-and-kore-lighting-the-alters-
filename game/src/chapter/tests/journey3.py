@@ -205,7 +205,7 @@ with sync_playwright() as p:
         until("(() => { const r = document.querySelector('#altar-workshop-host').shadowRoot; return r.querySelectorAll('.th').length > 0 && !r.querySelector('.pic.wait') && !r.querySelector('#loading'); })()", 200)
         time.sleep(2); shot('workshop_level_up', 1)
         ids = ev("()=>[...document.querySelector('#altar-workshop-host').shadowRoot.querySelectorAll('.th')].map(t=>t.dataset.id).slice(0,40)"); log('workshop pieces', ids)
-        for pid, x, z in [('candle', -0.12, 0.3), ('look_rushlight', 0.2, 0.26), ('look_toadskull', 0.0, 0.04), ('look_bogmyrtle', -0.2, 0.06)]:
+        for pid, x, z in [('bottle', -0.12, 0.3), ('look_rushlight', 0.2, 0.26), ('look_toadskull', 0.0, 0.04), ('look_bogmyrtle', -0.2, 0.06)]:
             try:
                 pg.click(f'#altar-workshop-host .th[data-id="{pid}"]'); time.sleep(0.8)
                 sx, sy = pg.evaluate('([x, y, z]) => __W.project(x, y, z)', [x, 0.73, z]); pg.mouse.move(sx - 4, sy - 4); time.sleep(0.15); pg.mouse.move(sx, sy); time.sleep(0.6); pg.mouse.click(sx, sy); time.sleep(1.2)
