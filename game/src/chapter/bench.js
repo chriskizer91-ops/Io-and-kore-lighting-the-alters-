@@ -18,7 +18,8 @@ export async function runBenchAt(G, stops, place) {
   const overlay = show(`<h2>Benchmark</h2><p class="hint">Flying a fixed route through ${place} on <b>${LABEL[G.preset]}</b>. Hands off for about ${Math.round(stops.length * (SETTLE + MEASURE + 0.5))} seconds.</p><p id="benchNow"></p>`);
   for (const s of stops) {
     overlay.querySelector('#benchNow').textContent = s.name + '…';
-    const y0 = s.air ? world.h(s.x, s.z) + s.air : Math.max(world.h(s.x, s.z), (world.WL ?? 3) - 0.9);
+    const wl = world.wlAt ? world.wlAt(s.x, s.z) : (world.WL ?? 3);   // the water at this stop (the fen's channels lie at several levels)
+    const y0 = s.air ? world.h(s.x, s.z) + s.air : Math.max(world.h(s.x, s.z), wl - 0.9);
     const park = () => { player.pos.set(s.x, y0 + 0.05, s.z); player.vy = 0; player.ground = !s.air; if (s.air) { player.soar = false; player.leapUsed = true; } if (G.ally) { G.ally.pos.set(s.x - 2, y0, s.z - 2); }
       S.camYaw = Math.atan2(s.look[0] - s.x, s.look[1] - s.z); S.camPitch = s.pitch; };
     const hold = setInterval(park, 16); park();

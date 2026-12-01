@@ -20,7 +20,7 @@ export class Finds {
     s.gear = (s.gear || []).filter(id => { if (this.R.D.gear && this.R.D.gear[id]) { try { this.R.addGear(RS, id); return false; } catch (_) { } } return true; });
     this.save.save();
   }
-  y(f) { return f.y ?? (f.under ? this.world.h(f.x, f.z) + 0.9 : Math.max(this.world.h(f.x, f.z), this.WL) + 1.2); }
+  y(f) { const wl = this.world.wlAt ? this.world.wlAt(f.x, f.z) : this.WL; return f.y ?? (f.under ? this.world.h(f.x, f.z) + 0.9 : Math.max(this.world.h(f.x, f.z), wl) + 1.2); }
   update(dt, t, player, diving) {
     for (const f of this.items) {
       const ready = !f.taken && (!f.when || f.when()), d = Math.hypot(player.pos.x - f.x, player.pos.z - f.z);
