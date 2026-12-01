@@ -71,8 +71,12 @@ async function start(G) {
   const S = findSites(W, WL), save = new ChapterSave(ID), lines = new Lines(G.toast);
   S.island.face = Math.atan2(S.stones.x - S.island.x, S.stones.z - S.island.z);
   // clear the trees and rocks from where the chapter's things stand
-  clearProps(W, [{ ...S.landing, r: 20 }, { ...S.spawn, r: 9 }, { ...S.lodge, r: 15 }, ...S.jetties.map(j => ({ ...j, r: 9 })), { ...S.stones, r: 11 }, { ...S.nest, r: 9 },
-    { ...S.spring, r: 9 }, ...S.cairns.map(c => ({ ...c, r: 6 })), ...S.lesser.map(l => ({ ...l, r: 8 }))]);
+  // (willows too: the land kit's list leaves them out; the lodge's spot is cleared out to its terrace's levelled ground)
+  clearProps(W, [{ ...S.landing, r: 20 }, { ...S.spawn, r: 9 }, { ...S.lodge, r: 17 }, ...S.jetties.map(j => ({ ...j, r: 9 })), { ...S.stones, r: 11 }, { ...S.nest, r: 9 },
+    { ...S.spring, r: 9 }, ...S.cairns.map(c => ({ ...c, r: 6 })), ...S.lesser.map(l => ({ ...l, r: 8 }))], ['oak', 'birch', 'willow', 'pine', 'cap', 'rock', 'bush', 'crystal', 'fern', 'shroom', 'reed']);
+  // the striped purple "wall" left of the airship on arriving was one of the home valley's violet willows, which the land
+  // kit plants along the shore: none round the landing, the lodge and the jetties' roots, so the first view is the Mere's
+  clearProps(W, [{ ...S.landing, r: 62 }, { ...S.lodge, r: 36 }, ...S.jetties.map(j => ({ ...j, r: 16 }))], ['willow']);
   // the drowned island, the dais and the broken ring of pillars
   const base = raiseIsland(W, U, S.island, WL);
   daisSolids(solids, S.island, S.island.face);
@@ -82,7 +86,7 @@ async function start(G) {
   await edges.build(prog); W.stats.world += edges.tris;
   // places to find, the rite's stones
   await prog('Setting the stones', 0.84);
-  const marks = new Landmarks({ scene, solids, world: W, WL, S });
+  const marks = new Landmarks({ scene, solids, world: W, WL, S, U, preset });
   for (const m of marks.marks) if (save.found('place:' + m.name)) marks.found.add(m.name);
   marks.onFound = m => { save.find('place:' + m.name); if (m.name === 'The drowned village') lines.say('Deep under the east shore, the old village sleeps.', 3000); };
   const rite = new StillMere({ scene, solids, world: W, at: S.stones, save });
