@@ -1,6 +1,29 @@
 # The board
 
-## Hub handoff (November 30, 2026, morning)
+## Hub handoff (December 1, 2026)
+- **Round 3 is merged into `main`** (chapter3, chapter4, lands5, lands8, heartisle, mirrormere2). Every page rebuilt
+  from the merged code and loaded on a phone-sized screen with no errors (home, three chapters, ten lands).
+  - **Chapters playable:** II Mirrormere (21.6 MB, its places now proper models), III Bogmire Fen (24.0 MB),
+    IV the Heartwood (28.3 MB): `play/chapter-<place>.html`, all reached by airship. Home valley 14.0 MB.
+  - **Lands cut:** all ten places outside the home valley (`play/region-<place>.html`); the Heartisle with Hearthstone
+    Keep, its ten towers and the greatest altar. Every creature is built, the Heartisle's included (the Cold Heart).
+  - **The map:** the real borders of all ten cut places.
+- **Merge notes:** the three lands branches each added cut methods and region hooks; kept side by side (`cut.py`:
+  ridge-walk, coast-band, island, dry places; `region.js`: lands5's `stops(world, list)` and the long `paint` call, which
+  the Heartisle's place file now follows). The two chapter branches' shared-part options are joined (`kinds`/`small`,
+  `keepOut`/`fence`, `wlAt` handed in or the land's). **chapter4's seven `main.js` lines were not in its branch**;
+  added at the merge, fitted to chapter3's `wlAt`. The Red Mesas' airship page is `region-mesas.html`.
+- **Left from the reports (hub):** remove Mirrormere's own copy of Reedbreath (chapter3's hook 2: harmless while it
+  stays); Bogmire's and the Heartwood's found gear is not in the rules' `gear.json` yet (waits in the chapter saves);
+  `fieldspells.js` draws Moonstep's shimmer at one water level (chapter4's hook 6); the big map still shows the
+  Heartisle's whole island (heartisle's `island.py --map-out`); the Stormwall is painted red rock on the big map.
+- **For Chris:** 23 questions from the six reports, each with its picture, on one page with answer buttons and a
+  "Copy my answers" button: https://claude.ai/artifact/2BFasZEQ39wmoc2vZEpEbS (it links the chapters and the lands).
+- Play pages: home https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm · II https://claude.ai/artifact/6b9VuGh9QmdBdpfn3ihke9 ·
+  III https://claude.ai/artifact/QkDhxJhhpLw8TV2LbRXENW · IV https://claude.ai/artifact/DYjXYphN2zjUh1hZHHs2HR
+- Session prompts page (copy buttons): https://claude.ai/artifact/FsLLT3YtPwXdCu4bvDPUkK
+
+## Earlier handoff (November 30, morning)
 - **Round 2 is merged into `main`** (chapter2, lands, creatures5, creatures8, gear, props) and wired:
   - **Chapter II is playable:** `play/chapter-mirrormere.html`, reached by airship from the home valley (and back).
     The whole trip test passed after the merge with no errors (`game/src/chapter/tests/journey.py`: home → Mirrormere →
@@ -63,20 +86,20 @@
 - Play-test page for Chris's phone (the merged game; the airship can't fly from it, the map isn't on it): https://claude.ai/artifact/BaAUFy11PzKDsQuoxknXgm
 - Screenshots of the merge: `docs/merge/`.
 
-## Ready to start (round 3, when Chris starts them)
+## Round 3 (done, merged Dec 1)
 `chapter3` (Bogmire Fen's chapter; owns `rites.js`, `fieldspells.js`), `chapter4` (the Heartwood's chapter), `lands5`
 (Northwood, Harvest Downs, the Stormwall), `lands8` (Frostcrown, the Red Mesas, the Glass Desert), `heartisle` (its
 land, the keep and towers, the greatest altar, its creatures, the Cold Heart), `mirrormere2` (Mirrormere's places
 modelled properly). Their slips say what each owns. The hub keeps `main.js` (chapters may add a few listed lines).
 
 ## Next (hub)
-1. Merge round 3 as each finishes: `chapter3` and `chapter4` both touch the shared chapter parts, `build.mjs` and
-   `airship/places.js`; `lands5`, `lands8` and `heartisle` all add to `tools/regionkit/regions.json`, `edges/places.js`
-   and the creature lists.
-2. Redraw the map's borders as each place is cut (`tools/mapedit/map_ui.js`, `BORDERS`, then `patch_island.py`).
-3. Round 4: chapters V to XI on their lands, the storybook scenes and the ending; then a round of fixing and balance.
+1. Chris's answers to the 23 questions (the review page) into `docs/decisions.md`; then the changes they ask for.
+2. Round 4: chapters V to XI on their lands (Northwood, Harvest Downs, the Stormwall, Frostcrown, the Red Mesas, the
+   Glass Desert, the Heartisle and the ending), the storybook scenes, and a model pass on the first-pass shapes the
+   chapter reports list; then a round of fixing and balance.
 
 ## Done
+- Dec 1: round 3 merged (chapter3, chapter4, lands5, lands8, heartisle, mirrormere2); all pages rebuilt and loaded.
 - Nov 30: round 2 merged (chapter2, lands, creatures5, creatures8, gear, props) and wired; the map redrawn.
 - Nov 29: all seven sessions merged and wired into the game (above).
 - Home valley, rites, landmarks, Altar Workshop (before this repo existed; history in the old local repo).
