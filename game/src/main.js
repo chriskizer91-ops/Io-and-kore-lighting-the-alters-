@@ -170,7 +170,7 @@ async function startChapter(preset, prog) {
     deed: (name, n = 1) => { for (let i = 0; i < n; i++) deed(name); }, R, rules: () => RS, saveRules: () => saveRules(),
     witches: () => [player, ally], player: () => player, ally: () => ally, input,
     rests: () => rests, airship: () => airship, lightGreat: id => { const o = rests && rests.byId(id); if (o && !rests.isLit(o)) rests.light(o); },
-    hud: () => hud(), refreshMap: () => mapUI && mapUI.refresh && mapUI.refresh() });
+    hud: () => hud(), refreshMap: () => mapUI && mapUI.refresh && mapUI.refresh(), field: () => field });   // field: the valley's field rites (the Heartwood sees Vinecall cast)
   creatures = ch.beasts; spires = ch.spires; star = ch.star; altars = ch.altars; landmarks = ch.marks; wraiths = ch.gnaw; edges = ch.edges;
   await prog('Raising your own altars', 0.93); raiseBuilt();
   solids.build();
@@ -238,7 +238,7 @@ function openBuild() {
 function siteAhead() {
   const p = player.pos, x = p.x + Math.sin(S.camYaw) * 3.5, z = p.z + Math.cos(S.camYaw) * 3.5;
   if (ch ? world.wallDist(x, z) < 60 : edgeD(x, z) > 0.76) return { bad: ch ? 'That is too close to the wall round ' + ch.name + '. Try further in.' : 'That is too close to the mountains. Try further into the valley.' };
-  if (world.h(x, z) < WL + 0.4) return { bad: 'That spot is under water. Try on dry ground.' };
+  if (world.h(x, z) < wlAt(x, z) + 0.4) return { bad: 'That spot is under water. Try on dry ground.' };
   for (const a of altars.list) if (Math.hypot(a.x - x, a.z - z) < 12) return { bad: 'That is too close to the ' + a.name + '.' };
   for (const sp of spires.list) if (Math.hypot(sp.x - x, sp.z - z) < 30) return { bad: 'That is too close to the ' + sp.name + '.' };
   if (ch) { const bad = ch.siteProblem(x, z); if (bad) return { bad }; }
@@ -635,7 +635,7 @@ function updateRiteBtn(force) {
   b.classList.toggle('glow', !!near);
   const chip = $('#cdRite'); chip.classList.toggle('gone', !near && !has); chip.classList.toggle('glow', !!near); chip.textContent = near ? 'T · Rite' : has ? 'T · ' + b.textContent + (L.length > 1 ? '  (1–' + L.length + ')' : '') : '';
 }
-const wlAt = (x, z) => (ch && world.wlAt ? world.wlAt(x, z) : WL);   // still water at several levels (Bogmire's fen); one level elsewhere
+const wlAt = (x, z) => (ch && ch.wlAt ? ch.wlAt(x, z) : ch && world.wlAt ? world.wlAt(x, z) : WL);   // still water at several levels (Bogmire's fen, the Heartwood's lakes); one level elsewhere
 function stepWitch(w, dt, want, jumpHeld) {
   for (const k in w.cd) w.cd[k] = Math.max(0, w.cd[k] - dt);
   w.invT -= dt; w.hurtT -= dt; w.regenWait = (w.regenWait || 0) - dt;
@@ -659,7 +659,7 @@ function stepWitch(w, dt, want, jumpHeld) {
   world.collide(w.pos, 0.35);
   if (solids.push(w.pos, 0.35, 1.6) && w.vy > 0) w.vy = 0;           // walls and ceilings of towers, islands, the cave
   const sf = solids.floor(w.pos.x, w.pos.y, w.pos.z, w.ground ? 0.55 : 0.15);
-  const g = Math.max(world.h(w.pos.x, w.pos.z), ch ? ch.swimFloor(w, WL - 0.9) : field.swimFloor(w, WL - 0.9), sf ?? -1e9, moon ? field.waterFloor() : -1e9); // Reedbreath may take her under
+  const wlw = wlAt(w.pos.x, w.pos.z), g = Math.max(world.h(w.pos.x, w.pos.z), ch ? ch.swimFloor(w, wlw - 0.9) : field.swimFloor(w, wlw - 0.9), sf ?? -1e9, moon ? field.waterFloor() - WL + wlw : -1e9); // Reedbreath may take her under
   // updraft wells: the wind lifts her, and she can Moonleap again from the top
   const up = landmarks && landmarks.updraft(w.pos);
   if (up) { if (w.ground) { w.ground = false; w.vy = Math.max(w.vy, 5); } w.soar = true; w.leapUsed = false; w.pos.x += (up.x - w.pos.x) * Math.min(1, dt * 0.8); w.pos.z += (up.z - w.pos.z) * Math.min(1, dt * 0.8);
@@ -820,7 +820,7 @@ function loop() {
   const fov = 62 + S.flyCam * 10; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   const cp = Math.cos(S.camPitch), off = V3(-Math.sin(S.camYaw) * cp, Math.sin(S.camPitch), -Math.cos(S.camYaw) * cp).multiplyScalar(S.camDist + S.flyCam * 4);
   const want2 = tgt.clone().add(off);
-  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, ch ? ch.camFloor(WL + 0.4) : field.camFloor(WL + 0.4));
+  want2.y = Math.max(want2.y, world.h(want2.x, want2.z) + 0.6, ch ? ch.camFloor(wlAt(want2.x, want2.z) + 0.4) : field.camFloor(WL + 0.4));
   { const cf = solids.clear(tgt, want2); if (cf < 1) want2.lerpVectors(tgt, want2, Math.max(0.12, cf));
     for (let i = 1; i <= 12; i++) { const t = i / 12, px = tgt.x + (want2.x - tgt.x) * t, py = tgt.y + (want2.y - tgt.y) * t, pz = tgt.z + (want2.z - tgt.z) * t; if (py < world.h(px, pz) + 0.25) { want2.lerpVectors(tgt, want2, Math.max(0.15, (i - 1) / 12)); break; } } }
   if (S.frame < 3) camera.position.copy(want2); else camera.position.lerp(want2, Math.min(1, dt * 12));

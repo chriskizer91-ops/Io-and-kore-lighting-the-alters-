@@ -1,0 +1,308 @@
+{
+ "steps": [
+  "numbers mirrormere_before {\"place\": \"mirrormere\", \"level\": 1, \"xp\": 1200, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [], \"reached\": [\"home\", \"mirrormere\"], \"lit\": [\"home\", \"mirrormere\"], \"freed\": 0}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/01_mirrormere_noi_talks.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/02_mirrormere_boarding.jpg",
+  "ticket carries xp 1200",
+  "map offers ['home:yes', 'mirrormere:no', 'bogmire:no', 'heartwood:yes', 'northwood:no', 'harvest:no', 'stormwall:no', 'frostcrown:no', 'redmesas:no', 'glass:no', 'heartisle:no']",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/03_map_where_to.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/04_map_heartwood_chosen.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/05_map_flight.jpg",
+  "at file:///home/claude/io-and-kore-lighting-the-alters-/play/chapter-heartwood.html?arrive=heartwood&from=mirrormere#ticket=zrZNNb9swDIb_C8_aEOerrY47DSiw43aocmBkWt",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/06_heartwood_start_plate.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/07_arriving_by_airship_1.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/08_arriving_by_airship_2.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/09_arriving_stepping_off.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/10_arrived_title_card.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/11_arrived_lines.jpg",
+  "numbers heartwood_after_arriving {\"place\": \"heartwood\", \"level\": 1, \"xp\": 1220, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\"], \"freed\": 0}",
+  "beast ['deerhind', -27, 925]",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/12_beast_cursed.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/13_beast_calming.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/14_beast_calmed_thanks.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/15_beast_wild_again.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/16_toll_struck.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/17_toll_ring_spreading.jpg",
+  "turned by the toll 23",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/18_toll_ring_passing_1.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/19_toll_ring_passing_2.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/20_toll_ring_passing_3.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/21_toll_ring_passing_4.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/22_arch_closed.jpg",
+  "vinecall cast [False, 21]",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/23_vinecall_flung_up.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/24_arch_vines_drawing_back.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/25_arch_open.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/26_vinecall_into_the_arch.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/27_through_the_arch.jpg",
+  "inside the ring [18, 'in']",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/28_elder_hart_cursed.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/29_elder_hart_charges_at_the_toll.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/30_elder_hart_charging.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/31_elder_hart_calming.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/32_elder_hart_kneels.jpg",
+  "numbers after_hart {\"place\": \"heartwood\", \"level\": 1, \"xp\": 1410, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\"], \"freed\": 4}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/33_knell_in_its_belfry.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/34_knell_wakes.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/35_knell_roots_blades.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/36_knell_roots_cut.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/37_knell_tolls_in_the_fight.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/38_knell_wrap_spells.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/39_knell_heart_bare.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/40_knell_great_ritual.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/41_knell_cut_loose_1.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/42_knell_cut_loose_2.jpg",
+  "numbers after_knell {\"place\": \"heartwood\", \"level\": 1, \"xp\": 1570, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 48}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/43_great_altar_lighting.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/44_great_altar_lit.jpg",
+  "numbers after_altar {\"place\": \"heartwood\", \"level\": 1, \"xp\": 1590, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 48}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/45_cut_trunk.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/46_rite_panel.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/47_rite_heart_ring_true.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/48_rite_solved.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/49_rite_trunk_glows.jpg",
+  "rite [True, [0, 0, 0, 0, 0]]",
+  "numbers after_rite {\"place\": \"heartwood\", \"level\": 1, \"xp\": 1655, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [\"rootway\"], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 48}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/50_rootway_tree_glows.jpg",
+  "rootway panel True",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/51_rootway_choose.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/52_rootway_into_the_roots.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/53_rootway_up_in_the_clearing.jpg",
+  "after rootway [31, 'in']",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/54_rootway_clearing_freed.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/55_lesser_altar_asleep.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/56_lesser_altar_rising.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/57_lesser_altar_raised.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/58_build_the_altar_button.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/59_workshop_level_up.jpg",
+  "pieces offered ['look_beeswax', 'bottle', 'crescentknife', 'crystal', 'bones', 'brasscrescent', 'look_acorns']",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/60_workshop_pieces_set.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/61_level_built_growth.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/62_lesser_altar_built.jpg",
+  "numbers after_level {\"place\": \"heartwood\", \"level\": 2, \"xp\": 1655, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [\"rootway\"], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 48}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/63_leaving_noi_talks.jpg",
+  "numbers heartwood_before_leaving {\"place\": \"heartwood\", \"level\": 2, \"xp\": 1655, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [\"rootway\"], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 48}",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/64_leaving_boarding.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/65_leaving_lifting.jpg",
+  "map offers ['home:yes', 'mirrormere:yes', 'bogmire:no', 'heartwood:no', 'northwood:no', 'harvest:no', 'stormwall:no', 'frostcrown:no', 'redmesas:no', 'glass:no', 'heartisle:no']",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/66_map_from_the_heartwood.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/67_map_flight_home.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/68_home_arriving.jpg",
+  "shot /home/claude/io-and-kore-lighting-the-alters-/docs/slips/chapter4/journey/69_home_again.jpg",
+  "numbers home_after {\"place\": \"home\", \"level\": 2, \"xp\": 1655, \"rites\": [\"lantern\", \"windcall\", \"moonstep\", \"vinecall\"], \"chapterRites\": [\"rootway\"], \"reached\": [\"home\", \"mirrormere\", \"heartwood\"], \"lit\": [\"home\", \"mirrormere\", \"heartwood\"], \"freed\": 0}"
+ ],
+ "numbers": {
+  "mirrormere_before": {
+   "place": "mirrormere",
+   "level": 1,
+   "xp": 1200,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [],
+   "reached": [
+    "home",
+    "mirrormere"
+   ],
+   "lit": [
+    "home",
+    "mirrormere"
+   ],
+   "freed": 0
+  },
+  "heartwood_after_arriving": {
+   "place": "heartwood",
+   "level": 1,
+   "xp": 1220,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere"
+   ],
+   "freed": 0
+  },
+  "after_hart": {
+   "place": "heartwood",
+   "level": 1,
+   "xp": 1410,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere"
+   ],
+   "freed": 4
+  },
+  "after_knell": {
+   "place": "heartwood",
+   "level": 1,
+   "xp": 1570,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 48
+  },
+  "after_altar": {
+   "place": "heartwood",
+   "level": 1,
+   "xp": 1590,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 48
+  },
+  "after_rite": {
+   "place": "heartwood",
+   "level": 1,
+   "xp": 1655,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [
+    "rootway"
+   ],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 48
+  },
+  "after_level": {
+   "place": "heartwood",
+   "level": 2,
+   "xp": 1655,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [
+    "rootway"
+   ],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 48
+  },
+  "heartwood_before_leaving": {
+   "place": "heartwood",
+   "level": 2,
+   "xp": 1655,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [
+    "rootway"
+   ],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 48
+  },
+  "home_after": {
+   "place": "home",
+   "level": 2,
+   "xp": 1655,
+   "rites": [
+    "lantern",
+    "windcall",
+    "moonstep",
+    "vinecall"
+   ],
+   "chapterRites": [
+    "rootway"
+   ],
+   "reached": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "lit": [
+    "home",
+    "mirrormere",
+    "heartwood"
+   ],
+   "freed": 0
+  }
+ },
+ "errors": []
+}

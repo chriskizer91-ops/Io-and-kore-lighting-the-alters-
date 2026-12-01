@@ -8,6 +8,8 @@
 // onWater(c) is called when a cursed land beast is dragged to the water's edge.
 // A place may bring its own kinds (o.kinds, the same shape as KINDS; Bogmire's in chapter/bogmire/kinds.js) and its
 // water may lie at several levels (world.wlAt, the regionkit's fen); with one level (Mirrormere) nothing changes.
+// (chapter4) A land with water at several levels may also hand in wlAt(x, z) itself; a place that walls part of itself
+// off hands in fence(c, x, z) (true: the beast may not step to x, z).
 import * as THREE from 'three';
 import { preload, makeNow, CLOCK } from '../creatures2/index.js';
 import { COL } from '../magic.js';
@@ -29,7 +31,7 @@ export const KINDS = {
 export class Beasts {
   // o: { scene, world, parts, WL, preset, keys (the place's creatures2 keys), small (half-size textures on a phone), kinds }
   constructor(o) {
-    Object.assign(this, o); this.K = o.kinds ? { ...KINDS, ...o.kinds } : KINDS; this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
+    Object.assign(this, o); this.K = o.kinds ? { ...KINDS, ...o.kinds } : KINDS; this.wlAt = o.wlAt || null; this.fence = o.fence || null; this.kinds = o.kinds || null; this.list = []; this.freedCount = 0; this.activeCount = 0; this.tmp = V3(); this.onWater = null; this.pullAt = null;
     this.maxBuild = 2; this.made = 0;
   }
   async load(keys) { await preload(keys, { small: this.preset === 'phone' }); }
@@ -78,8 +80,8 @@ export class Beasts {
     return false;
   }
   los(a, b) { const W = this.world; for (let k = 1; k < 10; k++) { const t = k / 10; if (W.h(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t) > a.y + (b.y - a.y) * t) return false; } return true; }
-  // the still water's level here (one level in Mirrormere; the fen's channels at several)
-  wl(x, z) { return this.world.wlAt ? this.world.wlAt(x, z) : this.WL; }
+  // the still water's level here (one level in Mirrormere; the fen's channels and the Heartwood's lakes at several)
+  wl(x, z) { return this.wlAt ? this.wlAt(x, z) : this.world.wlAt ? this.world.wlAt(x, z) : this.WL; }
   // where a beast of this kind may stand
   ok(S, x, z) {
     if (this.world.wallDist(x, z) < 70) return false;
@@ -159,7 +161,7 @@ export class Beasts {
       c.speed += (want - c.speed) * Math.min(1, dt * (c.state === 'attack' ? 10 : 4));
       let nx = c.x + Math.sin(c.yaw) * c.speed * dt, nz = c.z + Math.cos(c.yaw) * c.speed * dt;
       if (pullV) { nx += pullV.x * dt; nz += pullV.z * dt; }
-      if (this.ok(S, nx, nz)) { c.x = nx; c.z = nz; }
+      if (this.ok(S, nx, nz) && !(this.fence && this.fence(c, nx, nz))) { c.x = nx; c.z = nz; }
       else { if (pullV && S.ground === 'land' && this.onWater && !c.atWaterT) { c.atWaterT = 6; this.onWater(c); } c.yaw += 4.5 * dt; c.t = Math.min(c.t, 0.2); c.wt = null; }
       if (c.atWaterT) c.atWaterT = Math.max(0, c.atWaterT - dt);
       if (S.ground !== 'fly' && S.ground !== 'water') { const p = { x: c.x, z: c.z }; W.collide(p, S.R * 0.6); c.x = p.x; c.z = p.z; }

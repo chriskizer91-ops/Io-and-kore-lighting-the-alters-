@@ -14,6 +14,7 @@ const SRC = path.resolve('src');
 const CHAPTERS = {
   mirrormere: { creatures: ['mirrormere'], m7: false },
   bogmire: { creatures: ['bogmire'], m7: ['glowcap'], deer: false },   // the bogcaps are Chris's Glowcap (M7), recoloured; no deer here
+  heartwood: { creatures: ['heartwood'], m7: ['wickstoat'] },   // m7 as a list: only those of Chris's M7 creatures (its pine marten is his Wickstoat, recoloured)
 };
 const args = process.argv.slice(2), play = args.includes('--play'), only = args.filter(a => !a.startsWith('--'));
 const want = only.length ? only : ['home', ...Object.keys(CHAPTERS)];

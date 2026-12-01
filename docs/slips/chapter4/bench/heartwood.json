@@ -1,0 +1,348 @@
+{
+ "text": "Io & Kore: Eleven Altars benchmark (The Heartwood), 11/30/2026, 1:15:00 PM\nGraphics: ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)\nPhone (1000\u00d7640 at 1\u00d7 (0.75\u00d7 drawn)):\n  Spawn on the shore: 4 frames/s (low 3), 1.46 million drawn, 241 draws\n  The landing by the green lake: 3 frames/s (low 3), 1.18 million drawn, 225 draws\n  Swimming in a green lake: 3 frames/s (low 2), 1.68 million drawn, 165 draws\n  Deep old forest: 3 frames/s (low 2), 1.52 million drawn, 320 draws\n  Across the lake, looking back: 4 frames/s (low 2), 917 thousand drawn, 185 draws\n  High ground, looking in: 3 frames/s (low 2), 1.60 million drawn, 282 draws\n  The wall, up close: 2 frames/s (low 2), 1.55 million drawn, 99 draws\n  In the air over the lakes: 4 frames/s (low 2), 972 thousand drawn, 183 draws\n  The belfry's clearing: the Knell and the Hart: 3 frames/s (low 2), 1.53 million drawn, 171 draws\n  The high root arch, outside: 3 frames/s (low 2), 1.68 million drawn, 163 draws\n  The chapel and the great altar: 3 frames/s (low 2), 1.39 million drawn, 196 draws\n  The walled town: 3 frames/s (low 2), 1.69 million drawn, 309 draws\n  A herd by the lake: 4 frames/s (low 3), 1.38 million drawn, 138 draws\n  loaded 1.80 million, whole place 447.77 million\nLaptop (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn on the shore: 2 frames/s (low 1), 2.91 million drawn, 247 draws\n  The landing by the green lake: 2 frames/s (low 1), 2.41 million drawn, 229 draws\n  Swimming in a green lake: 1 frames/s (low 1), 4.88 million drawn, 188 draws\n  Deep old forest: 2 frames/s (low 1), 3.41 million drawn, 244 draws\n  Across the lake, looking back: 2 frames/s (low 1), 1.72 million drawn, 145 draws\n  High ground, looking in: 1 frames/s (low 1), 5.41 million drawn, 167 draws\n  The wall, up close: 1 frames/s (low 1), 2.80 million drawn, 96 draws\n  In the air over the lakes: 2 frames/s (low 1), 1.68 million drawn, 248 draws\n  The belfry's clearing: the Knell and the Hart: 1 frames/s (low 1), 3.86 million drawn, 175 draws\n  The high root arch, outside: 1 frames/s (low 1), 4.82 million drawn, 172 draws\n  The chapel and the great altar: 1 frames/s (low 1), 3.99 million drawn, 249 draws\n  The walled town: 2 frames/s (low 1), 3.56 million drawn, 304 draws\n  A herd by the lake: 2 frames/s (low 2), 2.84 million drawn, 141 draws\n  loaded 2.19 million, whole place 868.27 million\n10M View (1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)):\n  Spawn on the shore: 1 frames/s (low 1), 5.40 million drawn, 251 draws\n  The landing by the green lake: 1 frames/s (low 1), 3.74 million drawn, 234 draws\n  Swimming in a green lake: 1 frames/s (low 1), 10.93 million drawn, 186 draws\n  Deep old forest: 1 frames/s (low 1), 7.03 million drawn, 192 draws\n  Across the lake, looking back: 2 frames/s (low 1), 2.77 million drawn, 125 draws\n  High ground, looking in: 1 frames/s (low 0), 11.34 million drawn, 119 draws\n  The wall, up close: 1 frames/s (low 0), 5.50 million drawn, 96 draws\n  In the air over the lakes: 1 frames/s (low 1), 3.36 million drawn, 255 draws\n  The belfry's clearing: the Knell and the Hart: 1 frames/s (low 0), 7.82 million drawn, 175 draws\n  The high root arch, outside: 1 frames/s (low 1), 9.10 million drawn, 171 draws\n  The chapel and the great altar: 1 frames/s (low 0), 11.23 million drawn, 253 draws\n  The walled town: 1 frames/s (low 1), 8.28 million drawn, 279 draws\n  A herd by the lake: 1 frames/s (low 1), 5.36 million drawn, 136 draws\n  loaded 2.15 million, whole place 1.42 billion",
+ "all": [
+  {
+   "preset": "phone",
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "fps": 4,
+     "low": 3,
+     "drawn": 1461988,
+     "most": 1467290,
+     "draws": 241
+    },
+    {
+     "name": "The landing by the green lake",
+     "fps": 3,
+     "low": 3,
+     "drawn": 1182872,
+     "most": 1189984,
+     "draws": 225
+    },
+    {
+     "name": "Swimming in a green lake",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1680358,
+     "most": 1698878,
+     "draws": 165
+    },
+    {
+     "name": "Deep old forest",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1523679,
+     "most": 1542970,
+     "draws": 320
+    },
+    {
+     "name": "Across the lake, looking back",
+     "fps": 4,
+     "low": 2,
+     "drawn": 916925,
+     "most": 1187748,
+     "draws": 185
+    },
+    {
+     "name": "High ground, looking in",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1595955,
+     "most": 1618740,
+     "draws": 282
+    },
+    {
+     "name": "The wall, up close",
+     "fps": 2,
+     "low": 2,
+     "drawn": 1546472,
+     "most": 1566996,
+     "draws": 99
+    },
+    {
+     "name": "In the air over the lakes",
+     "fps": 4,
+     "low": 2,
+     "drawn": 972265,
+     "most": 1324998,
+     "draws": 183
+    },
+    {
+     "name": "The belfry's clearing: the Knell and the Hart",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1525129,
+     "most": 1561191,
+     "draws": 171
+    },
+    {
+     "name": "The high root arch, outside",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1681168,
+     "most": 1681779,
+     "draws": 163
+    },
+    {
+     "name": "The chapel and the great altar",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1385668,
+     "most": 1389016,
+     "draws": 196
+    },
+    {
+     "name": "The walled town",
+     "fps": 3,
+     "low": 2,
+     "drawn": 1685500,
+     "most": 1700086,
+     "draws": 309
+    },
+    {
+     "name": "A herd by the lake",
+     "fps": 4,
+     "low": 3,
+     "drawn": 1384750,
+     "most": 1412395,
+     "draws": 138
+    }
+   ],
+   "loaded": 1795742,
+   "whole": 447769488,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+   "screen": "1000\u00d7640 at 1\u00d7 (0.75\u00d7 drawn)",
+   "when": "11/30/2026, 1:15:00 PM"
+  },
+  {
+   "preset": "laptop",
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "fps": 2,
+     "low": 1,
+     "drawn": 2906227,
+     "most": 2908424,
+     "draws": 247
+    },
+    {
+     "name": "The landing by the green lake",
+     "fps": 2,
+     "low": 1,
+     "drawn": 2406923,
+     "most": 2498966,
+     "draws": 229
+    },
+    {
+     "name": "Swimming in a green lake",
+     "fps": 1,
+     "low": 1,
+     "drawn": 4879569,
+     "most": 5104974,
+     "draws": 188
+    },
+    {
+     "name": "Deep old forest",
+     "fps": 2,
+     "low": 1,
+     "drawn": 3414562,
+     "most": 4419836,
+     "draws": 244
+    },
+    {
+     "name": "Across the lake, looking back",
+     "fps": 2,
+     "low": 1,
+     "drawn": 1717480,
+     "most": 3595872,
+     "draws": 145
+    },
+    {
+     "name": "High ground, looking in",
+     "fps": 1,
+     "low": 1,
+     "drawn": 5410660,
+     "most": 6518850,
+     "draws": 167
+    },
+    {
+     "name": "The wall, up close",
+     "fps": 1,
+     "low": 1,
+     "drawn": 2798202,
+     "most": 2870244,
+     "draws": 96
+    },
+    {
+     "name": "In the air over the lakes",
+     "fps": 2,
+     "low": 1,
+     "drawn": 1678589,
+     "most": 3285819,
+     "draws": 248
+    },
+    {
+     "name": "The belfry's clearing: the Knell and the Hart",
+     "fps": 1,
+     "low": 1,
+     "drawn": 3864504,
+     "most": 5185756,
+     "draws": 175
+    },
+    {
+     "name": "The high root arch, outside",
+     "fps": 1,
+     "low": 1,
+     "drawn": 4816996,
+     "most": 4834850,
+     "draws": 172
+    },
+    {
+     "name": "The chapel and the great altar",
+     "fps": 1,
+     "low": 1,
+     "drawn": 3988786,
+     "most": 4100940,
+     "draws": 249
+    },
+    {
+     "name": "The walled town",
+     "fps": 2,
+     "low": 1,
+     "drawn": 3562916,
+     "most": 4069791,
+     "draws": 304
+    },
+    {
+     "name": "A herd by the lake",
+     "fps": 2,
+     "low": 2,
+     "drawn": 2842961,
+     "most": 3080277,
+     "draws": 141
+    }
+   ],
+   "loaded": 2190735,
+   "whole": 868265675,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+   "screen": "1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)",
+   "when": "11/30/2026, 1:16:55 PM"
+  },
+  {
+   "preset": "ultra",
+   "rows": [
+    {
+     "name": "Spawn on the shore",
+     "fps": 1,
+     "low": 1,
+     "drawn": 5400287,
+     "most": 5404538,
+     "draws": 251
+    },
+    {
+     "name": "The landing by the green lake",
+     "fps": 1,
+     "low": 1,
+     "drawn": 3741269,
+     "most": 4492656,
+     "draws": 234
+    },
+    {
+     "name": "Swimming in a green lake",
+     "fps": 1,
+     "low": 1,
+     "drawn": 10927215,
+     "most": 11703004,
+     "draws": 186
+    },
+    {
+     "name": "Deep old forest",
+     "fps": 1,
+     "low": 1,
+     "drawn": 7034091,
+     "most": 9246048,
+     "draws": 192
+    },
+    {
+     "name": "Across the lake, looking back",
+     "fps": 2,
+     "low": 1,
+     "drawn": 2770462,
+     "most": 5910870,
+     "draws": 125
+    },
+    {
+     "name": "High ground, looking in",
+     "fps": 1,
+     "low": 0,
+     "drawn": 11339639,
+     "most": 12037170,
+     "draws": 119
+    },
+    {
+     "name": "The wall, up close",
+     "fps": 1,
+     "low": 0,
+     "drawn": 5497111,
+     "most": 5685170,
+     "draws": 96
+    },
+    {
+     "name": "In the air over the lakes",
+     "fps": 1,
+     "low": 1,
+     "drawn": 3357697,
+     "most": 8146785,
+     "draws": 255
+    },
+    {
+     "name": "The belfry's clearing: the Knell and the Hart",
+     "fps": 1,
+     "low": 0,
+     "drawn": 7823928,
+     "most": 9030680,
+     "draws": 175
+    },
+    {
+     "name": "The high root arch, outside",
+     "fps": 1,
+     "low": 1,
+     "drawn": 9098311,
+     "most": 9191462,
+     "draws": 171
+    },
+    {
+     "name": "The chapel and the great altar",
+     "fps": 1,
+     "low": 0,
+     "drawn": 11229607,
+     "most": 11493096,
+     "draws": 253
+    },
+    {
+     "name": "The walled town",
+     "fps": 1,
+     "low": 1,
+     "drawn": 8278783,
+     "most": 8699023,
+     "draws": 279
+    },
+    {
+     "name": "A herd by the lake",
+     "fps": 1,
+     "low": 1,
+     "drawn": 5364601,
+     "most": 6002799,
+     "draws": 136
+    }
+   ],
+   "loaded": 2153109,
+   "whole": 1421731510,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+   "screen": "1000\u00d7640 at 1\u00d7 (1\u00d7 drawn)",
+   "when": "11/30/2026, 1:19:04 PM"
+  }
+ ],
+ "errors": []
+}
